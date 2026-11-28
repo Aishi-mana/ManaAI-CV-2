@@ -1,0 +1,16 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-29",
+  "saved_asset": "public/companion-room/manaverse-town-map.webp",
+  "final_source": "exec-86f23fa3-f906-4e77-81f9-102405278ce5.png",
+  "references": [
+    "public/companion-room/manaverse-town-map.webp (previous version)",
+    "public/companion-room/town-residents/garden-lane.webp",
+    "public/companion-room/workforce/residential-lane.webp"
+  ],
+  "prompt_set": {
+    "overview": "Expanded portrait cozy painterly anime town overview with exactly fourteen buildings, fountain plaza and pond park. Office/caf\u00e9/workshop across the top; Town Hall and fountain below; three Garden Lane cottages left of the park and four Workforce Lane cottages right; original Mana/library/Luna row along bottom Main Street. No text, people, labels or UI. Preserve cottage identities and readable clear paths.",
+    "path_edit": "Preserve all fourteen buildings and positions. Close the park north entrance; route Main Street to plaza beside the park left edge, route park south gate around the library right side to Main Street. Connect park left gate to Garden Lane and park right gate to Workforce Lane. Garden Lane joins plaza left stairs. Workforce Lane joins far-right Second Street boundary road; remove the direct plaza-to-Workforce path. No paths through buildings. Keep front doors accessible, no labels or UI."
+  },
+  "marker_coordinates": "src/core/townMapLayout.ts"
+}

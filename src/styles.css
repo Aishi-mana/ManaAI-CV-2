@@ -1389,9 +1389,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .manaverse-town-art .manaverse-map-pin[aria-current="location"] { border-color: var(--berry); background: #ffe2ee; }
 .manaverse-map-characters {
-  position: absolute; display: flex; gap: 2px; translate: -50% calc(-100% - 13px);
+  position: absolute; display: flex; flex-wrap: wrap; justify-content: center; width: max-content; gap: 2px; translate: -50% calc(-100% - 13px);
 }
-.manaverse-map-characters:is([data-landmark="street"],[data-landmark="district"]) {
+.manaverse-map-characters:is([data-landmark="street"],[data-landmark="district"],[data-landmark="garden-lane"],[data-landmark="residential-lane"]) {
   translate: -50% 13px;
 }
 .manaverse-map-portrait {

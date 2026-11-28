@@ -1,3 +1,4 @@
+import {townMapLandmarks as mapLandmarks,townMapLandmark as mapLandmark} from '../core/townMapLayout';
 import {townActors,trackedTownIds,type TownCharacter} from '../core/townCharacters';
 import {useId,useRef,useState,type CSSProperties} from 'react';
 import SceneViewport,{ScenePanContext,SceneZoomControls} from './SceneViewport';
@@ -34,31 +35,6 @@ type MapCharacter={location:ManaverseArea;activity?:string;next?:{place:Manavers
 type CharacterId=keyof typeof characterPortraits;
 export type MapCharacters=Partial<Record<CharacterId,MapCharacter>>;
 
-function mapLandmark(area:ManaverseArea){
- if(area==='garden-lane'||['edda-home','bram-home','tessa-home'].includes(area))return 'garden-lane';
- if(area==='residential-lane'||['orion-home','atlas-home','iris-home','nova-home'].includes(area))return 'residential-lane';
- if(area==='bedroom')return 'living';
- if(area==='lyra-room')return 'library';
- if(Object.prototype.hasOwnProperty.call(officeRooms,area))return 'office';
- return area;
-}
-
-const mapLandmarks=[
- {id:'office',label:'Office',x:27,y:14},
- {id:'cafe',label:'Café',x:53,y:12},
- {id:'workshop',label:'Workshop',x:83,y:15},
- {id:'district',label:'Second Street',x:48,y:19},
- {id:'town-hall',label:'Town Hall',x:53,y:35},
- {id:'square',label:'Town Square',x:53,y:51},
- {id:'park',label:'Park',x:84,y:70},
- {id:'living',label:'Mana’s home',x:15,y:79},
- {id:'library',label:'Library',x:38,y:79},
- {id:'luna-home',label:'Luna’s home',x:61,y:79},
- {id:'garden-lane',label:'Garden Lane',x:14,y:64},
- {id:'residential-lane',label:'Workforce Lane',x:83,y:91},
- {id:'street',label:'Manaverse Street',x:39,y:87},
-] as const;
-
 export default function ManaverseMap({area,characters,onChoose,diving}:{
  diving?:boolean;area:ManaverseArea;characters:MapCharacters;
  onChoose:(area:ManaverseArea)=>void;
@@ -85,13 +61,13 @@ export default function ManaverseMap({area,characters,onChoose,diving}:{
    <ScenePanContext.Provider value={()=>{}}><SceneViewport className={zoom>1?"phone-map-viewport phone-map-zoomed":"phone-map-viewport"}>
    <div className="manaverse-town-art" style={{'--phone-map-zoom':zoom} as CSSProperties}>
     <img className="manaverse-town-illustration" src="./companion-room/manaverse-town-map.webp"
-     alt="Illustrated town overview from the residential street and pond park to the fountain square and Second Street." />
+     alt="Expanded Manaverse town map with fourteen buildings: Garden Lane left of the pond park, Workforce Lane on its right, the plaza stairs and the road from Second Street, plus Mana’s home, the library and Luna’s home along the main street." />
     {mapLandmarks.map(({id,label,x,y})=><button className="btn manaverse-map-pin" key={id} type="button"
-     style={{left:`${x}%`,top:`${y}%`}} aria-label={manaversePlaces[id]} aria-current={area===id?'location':undefined}
+     style={{left:`${x}%`,top:`${y}%`}} title={manaversePlaces[id]} aria-label={manaversePlaces[id]} aria-current={area===id?'location':undefined}
      onClick={()=>onChoose(id)}>{label}</button>)}
     {mapLandmarks.map(({id,x,y})=>{
      const group=tracked.filter(character=>mapLandmark(character.location)===id);
-     return group.length>0&&<div className="manaverse-map-characters" key={id} data-landmark={id} style={{left:`${x}%`,top:`${y}%`}}>
+     return group.length>0&&<div className="manaverse-map-characters" key={id} data-landmark={id} style={{left:`${x}%`,top:`${y}%`,maxWidth:`${Math.min(72,2*Math.min(x,100-x)-4)}%`}}>
       {group.map(({id,name,image,location})=>{
        const label=`${name} · ${manaversePlaces[location]}`;
        return <button key={id} type="button" className={`manaverse-map-portrait manaverse-map-portrait-${id}`}

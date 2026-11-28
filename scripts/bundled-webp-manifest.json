@@ -1378,17 +1378,6 @@
       "rgba_sha256": "e1448c807714b9a020f8df65fdfb6d1507a7e42eb50ffa8a8a12733f72dfae02"
     },
     {
-      "source": "public/companion-room/manaverse-town-map.png",
-      "target": "public/companion-room/manaverse-town-map.webp",
-      "width": 1024,
-      "height": 1536,
-      "original_bytes": 4069412,
-      "converted_bytes": 2954054,
-      "original_sha256": "306583d789ce727a128c5aa0b9463da77e86c8eb8ecc5f4acb9d4bbb47cc4d66",
-      "webp_sha256": "ef9928dbbe7191683384c68ffb9e82716040b74d6d2c33b8711971c2bd4a3947",
-      "rgba_sha256": "091351ec16de713c0e8bd3fa5bc6deacdb3576aa1f87cee777e1313b9bdb1e40"
-    },
-    {
       "source": "public/companion-room/pet_bot.png",
       "target": "public/companion-room/pet_bot.webp",
       "width": 49,
@@ -1486,6 +1475,20 @@
       "original_sha256": "241eb9707bb794254379a21e7b3b420db5ca831a4625759ac963bd3e1dfc90fe",
       "webp_sha256": "99b6c37201c257a3f7b569c9219d6912cf8750e2bce011ff5ad39bb63ff3ca46",
       "rgba_sha256": "16dd31c1e87e929b00b54a5df383225f32d32b7d7173f5ef1ddfc191ea428091"
+    }
+  ],
+  "superseded_images": [
+    {
+      "source": "public/companion-room/manaverse-town-map.png",
+      "target": "public/companion-room/manaverse-town-map.webp",
+      "width": 1024,
+      "height": 1536,
+      "original_bytes": 4069412,
+      "converted_bytes": 2954054,
+      "original_sha256": "306583d789ce727a128c5aa0b9463da77e86c8eb8ecc5f4acb9d4bbb47cc4d66",
+      "webp_sha256": "ef9928dbbe7191683384c68ffb9e82716040b74d6d2c33b8711971c2bd4a3947",
+      "rgba_sha256": "091351ec16de713c0e8bd3fa5bc6deacdb3576aa1f87cee777e1313b9bdb1e40",
+      "reason": "Replaced with expanded town artwork; see docs/town-map-art.json"
     }
   ]
 }
