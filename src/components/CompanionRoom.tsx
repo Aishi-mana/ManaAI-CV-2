@@ -2,7 +2,7 @@ import {useWorkforcePhone} from './useWorkforcePhone';
 import WorkforceHomes from './WorkforceHomes';
 import WorkforceActors from './WorkforceActors';
 import {useWorkforce} from './useWorkforce';
-import {isWorkforce} from '../core/workforce';
+import {gatheringOriginal,workforceFriendshipPairs,isWorkforce} from '../core/workforce';
 import {loadManaverseReturn,prepareManaverseReturn} from '../core/manaverseReturn';
 import {useManaverseReturn} from './useManaverseReturn';
 import WhileAway from './WhileAway';
@@ -236,8 +236,14 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
  }
  const [staffGathering,setStaffGathering]=useState<import('../core/characterGatherings').CharacterGathering>();
  const [aishiHangout,setAishiHangout]=useState<AishiHangout>();
+ const connectedOwner=gatheringOriginal(staffGathering);
+ const connectedArea=staffGathering?.kind==='cafe'?'cafe':'park';
+ const cafePositions=useRef<Partial<Record<'mana'|RoomContact,{point:StreetPoint;walking:boolean}>>>({});
  const aishiParkOwner=aishiHangout&&aishiHangoutKinds[aishiHangout.kind].area==='park'?aishiHangout.owner:undefined;
  const aishiCafeOwner=aishiHangout?.kind==='cafe'?aishiHangout.owner:undefined;
+ const socialParkOwner=aishiParkOwner??(connectedArea==='park'?connectedOwner:undefined);
+ const socialCafeOwner=aishiCafeOwner??(connectedArea==='cafe'?connectedOwner:undefined);
+
  const [customTownEvents,setCustomTownEvents]=useState(()=>room.townEvents??[]);
  function addTownEvent(draft:TownEventDraft){
   if(!validTownEvent(draft))return;
@@ -366,16 +372,16 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
  const seenCafeEncounter=useRef<RoomContact|undefined>(undefined);
  const parkContact=meetupPlace==='park'?meetup:undefined;
  const parkPaused=(id:StreetCharacter)=>!sheltering&&(parkChat?.first===id||parkChat?.second===id);
- const {outing:lunaOuting,resume:resumeLuna,leavePark:leaveLunaPark,leaveHome:leaveLunaHome,leaveLibrary:leaveLunaLibrary,leaveCafe:leaveLunaCafe,drop:dropLunaOuting}=useResidentOuting('luna',awayVisitor==='luna',timeZone,calendar.clock,paused('luna'),parkContact==='luna'||!!friendMeetup||aishiParkOwner==='luna',hostVisit?.contact==='luna'||visitorPreparing==='luna',!awayVisitor,cafePartner==='luna'||aishiCafeOwner==='luna',townGathering,cafeEncounter==='luna',sheltering,arrival.targets?.luna);
- const {outing:lyraOuting,resume:resumeLyra,leavePark:leaveLyraPark,leaveHome:leaveLyraHome,leaveCafe:leaveLyraCafe,drop:dropLyraOuting}=useResidentOuting('lyra',awayVisitor==='lyra',timeZone,calendar.clock,paused('lyra'),parkContact==='lyra'||!!friendMeetup||aishiParkOwner==='lyra',hostVisit?.contact==='lyra'||visitorPreparing==='lyra',false,cafePartner==='lyra'||aishiCafeOwner==='lyra',townGathering,cafeEncounter==='lyra',sheltering,arrival.targets?.lyra);
- const lunaPark=useParkResident('luna',!!lunaOuting?.inPark,timeZone,leaveLunaPark,parkContact==='luna'||!!friendMeetup||aishiParkOwner==='luna',parkPaused('luna')||aishiJoining==='sketch',friendMeetup?.host,sheltering);
- const lyraPark=useParkResident('lyra',!!lyraOuting?.inPark,timeZone,leaveLyraPark,parkContact==='lyra'||!!friendMeetup||aishiParkOwner==='lyra',parkPaused('lyra'),friendMeetup?.host,sheltering);
+ const {outing:lunaOuting,resume:resumeLuna,leavePark:leaveLunaPark,leaveHome:leaveLunaHome,leaveLibrary:leaveLunaLibrary,leaveCafe:leaveLunaCafe,drop:dropLunaOuting}=useResidentOuting('luna',awayVisitor==='luna',timeZone,calendar.clock,paused('luna'),parkContact==='luna'||!!friendMeetup||socialParkOwner==='luna',hostVisit?.contact==='luna'||visitorPreparing==='luna',!awayVisitor,cafePartner==='luna'||socialCafeOwner==='luna',townGathering,cafeEncounter==='luna',sheltering,arrival.targets?.luna);
+ const {outing:lyraOuting,resume:resumeLyra,leavePark:leaveLyraPark,leaveHome:leaveLyraHome,leaveCafe:leaveLyraCafe,drop:dropLyraOuting}=useResidentOuting('lyra',awayVisitor==='lyra',timeZone,calendar.clock,paused('lyra'),parkContact==='lyra'||!!friendMeetup||socialParkOwner==='lyra',hostVisit?.contact==='lyra'||visitorPreparing==='lyra',false,cafePartner==='lyra'||socialCafeOwner==='lyra',townGathering,cafeEncounter==='lyra',sheltering,arrival.targets?.lyra);
+ const lunaPark=useParkResident('luna',!!lunaOuting?.inPark,timeZone,leaveLunaPark,parkContact==='luna'||!!friendMeetup||socialParkOwner==='luna',parkPaused('luna')||aishiJoining==='sketch',friendMeetup?.host,sheltering);
+ const lyraPark=useParkResident('lyra',!!lyraOuting?.inPark,timeZone,leaveLyraPark,parkContact==='lyra'||!!friendMeetup||socialParkOwner==='lyra',parkPaused('lyra'),friendMeetup?.host,sheltering);
  const cafeResidents=(['luna','lyra'] as const).filter(contact=>
   (contact==='luna'?lunaOuting:lyraOuting)?.cafeStage==='inside');
  const cafeLeaving=(['luna','lyra'] as const).filter(contact=>
   (contact==='luna'?lunaOuting:lyraOuting)?.cafeStage==='leaving');
  const cafePartnerPresent=!!cafePartner&&cafeResidents.includes(cafePartner);
- const cafeNeighbor=!aishiHangout&&manaArea==='cafe'&&!meetup&&!hostVisit&&!townGathering?cafeResidents[0]:undefined;
+ const cafeNeighbor=!staffGathering&&!aishiHangout&&manaArea==='cafe'&&!meetup&&!hostVisit&&!townGathering?cafeResidents[0]:undefined;
  useEffect(()=>{
   if(!cafeNeighbor){
    seenCafeEncounter.current=undefined;
@@ -603,10 +609,19 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
  const scene=useRef<HTMLDivElement>(null);
  const routineTick=useRef(()=>{});
  const finishedRoutineActivity=useRef('');
+ function originalGatheringPresence(){
+  const cafe=(id:'mana'|RoomContact)=>cafePositions.current[id];
+  const at=(id:'mana'|RoomContact,x:number,y:number)=>!!cafe(id)&&!cafe(id)!.walking&&Math.hypot(cafe(id)!.point.x-x,cafe(id)!.point.y-y)<.1;
+  return {
+   mana:{area:manaArea,point:manaArea==='park'?park.walker?.point??{x:50,y:93}:cafe('mana')?.point??officePosition,walking:!!manaStreetTrip||!!officeTrip||manaArea==='park'&&park.moving,ready:manaArea==='park'?!park.moving&&park.stop===parkRoamStops[1]:manaArea==='cafe'&&at('mana',50,73)},
+   luna:{area:residentMapArea('luna',lunaOuting),point:lunaPark?.bench?.point??lunaPark?.walker.point??cafe('luna')?.point??{x:0,y:0},walking:!!lunaOuting?.trip||!!lunaPark?.walker.walking,ready:!!lunaPark?.bench||lunaOuting?.cafeStage==='inside'&&at('luna',31,65)},
+   lyra:{area:residentMapArea('lyra',lyraOuting),point:lyraPark?.bench?.point??lyraPark?.walker.point??cafe('lyra')?.point??{x:0,y:0},walking:!!lyraOuting?.trip||!!lyraPark?.walker.walking,ready:!!lyraPark?.bench||lyraOuting?.cafeStage==='inside'&&at('lyra',78,65)},
+  };
+ }
  const workforce=useWorkforce(timeZone,sheltering,officeLayout,aishiHangout,townGathering,(id,pose,place)=>personalGoals.record(`staff-${id}-${Date.now()}`,place==='workshop'&&pose==='think'?'workshop-tinkering':`home-${pose}`,`${residentProfiles[id].name} completed a ${pose} session at ${manaversePlaces[place]}.`,[id]),(id,previous)=>chooseResidentFreeActivity(id,freeTimePreferences.preferences,coreForPreferences(id),previous,personalGoals.preferred(id),Math.random(),freeTime.get(id)?.mode),staffGathering,plan=>{
-  const outcome=`${townCharacterName(plan.host)} and ${townCharacterName(plan.guest)} ${plan.kind==='sketch'?'sketched':'read together'} by the park pond.`;
-  onActivity('resident-park-meetup',plan.title,outcome,[plan.host,plan.guest]);setStaffGathering(undefined);
- });
+  const outcome=`${townCharacterName(plan.host)} and ${townCharacterName(plan.guest)} ${plan.kind==='cafe'?'shared a quiet break at the Coffee Shop':plan.kind==='sketch'?'sketched by the park pond':'read together by the park pond'}.`;
+  onActivity(plan.kind==='cafe'?'cafe-meetup':'resident-park-meetup',plan.title,outcome,[plan.host,plan.guest]);setStaffGathering(undefined);
+ },originalGatheringPresence);
  const dive=useManaversePlayer(area,setArea,{bedroom:objects,living:livingFurnishings},officeLayout,setAishiJoining,id=>{
   if(groupJoining){
    if(friendMeetup?.at!==groupJoining.at||id!==groupJoining.activity)return;
@@ -716,7 +731,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
  }:undefined;
  const plannedChat:ParkChat|undefined=parkContact&&parkPartner?.bench&&manaArea==='park'&&!park.moving&&park.stop===parkBenches[parkContact].meetupStop
   ?{first:parkContact,second:'mana',planned:true,activity:sketchMeetup.current?'sketch':rememberedParkActivity??(lighting==='night'?'stars':parkContact==='luna'?'sketch':'read')}:undefined;
-  useParkChat(sheltering?[]:parkedPeople,sheltering?undefined:friendChat??plannedChat,parkChat,setParkChat,completed=>{
+  useParkChat(sheltering||!!staffGathering?[]:parkedPeople,sheltering||!!staffGathering?undefined:friendChat??plannedChat,parkChat,setParkChat,completed=>{
   if(friendMeetup&&completed.second!=='mana'){
    onActivity('resident-park-meetup','Friends at the pond',`Luna and Lyra ${parkActivities[completed.activity].outcome}.`,['luna','lyra']);
    setFriendMeetup(undefined);
@@ -873,9 +888,9 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
   if(editing||sleeping||returning||leavingForStreet||manaStreetTrip||officeTrip||manaPause||parkPaused('mana')||cafeEncounter||aishiJoining==='tinker')return;
   const night=bedtime();
   if(!night&&(townGathering||meetup||hostVisit||!visitorAvailable&&manaArea==='living'))return;
-  const destination=weatherShelterDestination(aishiHangout?.owner==='mana'&&!night?aishiHangoutKinds[aishiHangout.kind].area:manaRoutineDestination(calendar.clock,current.current.phoneMessages??[],!!night),manaArea,sheltering,petBotInvited||petBotLocation.room==='outside');
+  const destination=weatherShelterDestination(connectedOwner==='mana'&&!night?connectedArea:aishiHangout?.owner==='mana'&&!night?aishiHangoutKinds[aishiHangout.kind].area:manaRoutineDestination(calendar.clock,current.current.phoneMessages??[],!!night),manaArea,sheltering,petBotInvited||petBotLocation.room==='outside');
   if(manaArea===destination){
-   if(aishiHangout?.owner==='mana'){if(destination==='park'&&!park.moving&&park.stop!==parkRoamStops[1])park.walk(parkRoamStops[1]);return;}
+   if(connectedOwner==='mana'||aishiHangout?.owner==='mana'){if(destination==='park'&&!park.moving&&park.stop!==parkRoamStops[1])park.walk(parkRoamStops[1]);return;}
    if(manaArea==='bedroom'&&!active&&!activityRunning.current){
     if(night)walkTo(activityTarget(bedActivity,objects),bedActivity,true,night);
     else if(homeActivityCycleKey({place:manaArea,destination,slot:routine.key,cooldownUntil:current.current.activityCooldownUntil}))doOccasionalRoomActivity();
@@ -1439,7 +1454,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
   const home=ROOM_CONTACTS[contact].home;
   const name=ROOM_CONTACTS[contact].name;
   const parkResident=contact==='luna'?lunaPark:lyraPark;
-  const activity=aishiHangout?.owner===contact?`${name} is ${aishiHangout.phase==='sharing'?'spending time with Aishi':'on the way to meet Aishi'}.`:sheltering&&outing&&!outing.trip&&(outing.inLibrary||outing.cafeStage==='inside')?`${name} is sheltering from the weather.`:
+  const activity=connectedOwner===contact&&staffGathering?`${name} is meeting ${townCharacterName(staffGathering.host===contact?staffGathering.guest:staffGathering.host)} for ${staffGathering.kind==='cafe'?'a café break':staffGathering.kind==='sketch'?'sketching':'reading'}.`:aishiHangout?.owner===contact?`${name} is ${aishiHangout.phase==='sharing'?'spending time with Aishi':'on the way to meet Aishi'}.`:sheltering&&outing&&!outing.trip&&(outing.inLibrary||outing.cafeStage==='inside')?`${name} is sheltering from the weather.`:
    friendMeetup?`${name} is ${location==='park'?'spending time at the pond with':'on the way to meet'} ${ROOM_CONTACTS[contact==='luna'?'lyra':'luna'].name}.`:
    awayVisitor===contact?`${name} is visiting Mana.`:
    cafeEncounter===contact?`${name} is sharing the window table with Mana.`:
@@ -1449,24 +1464,24 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
   const travellingTo:ManaverseArea|undefined=outing?.trip&&(
    outing.returning?home:outing.goingToPark?'park':outing.goingToLibrary?'library':
    outing.goingToSquare?'square':outing.cafeStage==='to-cafe'?'cafe':undefined);
-  const next=aishiHangout?.owner===contact?(location===aishiHangoutKinds[aishiHangout.kind].area?undefined:{place:aishiHangoutKinds[aishiHangout.kind].area}):sheltering?(outing&&!outing.inLibrary&&outing.cafeStage!=='inside'?{place:home}:undefined):friendMeetup&&location!=='park'?{place:'park' as const}:travellingTo?{place:travellingTo}:
+  const next:NonNullable<MapCharacters[AllResidentId]>['next']=connectedOwner===contact?(location===connectedArea?undefined:{place:connectedArea}):aishiHangout?.owner===contact?(location===aishiHangoutKinds[aishiHangout.kind].area?undefined:{place:aishiHangoutKinds[aishiHangout.kind].area}):sheltering?(outing&&!outing.inLibrary&&outing.cafeStage!=='inside'?{place:home}:undefined):friendMeetup&&location!=='park'?{place:'park' as const}:travellingTo?{place:travellingTo}:
    townGathering&&location!=='square'?{place:'square' as const}:
    townGathering?undefined:outing||awayVisitor===contact?{place:home}:nextResidentStop(contact,calendar.clock.time,calendar.clock.date);
   return {location,activity,next};
  }
  const manaDoor=manaStreetTrip?.door==='square-from-district'?'square':manaStreetTrip?.door;
- const weatherTarget=weatherShelterDestination(aishiHangout?.owner==='mana'&&!bedtime()?aishiHangoutKinds[aishiHangout.kind].area:manaRoutineDestination(calendar.clock,phoneMessages,!!bedtime()),manaArea,sheltering,petBotInvited||petBotLocation.room==='outside');
+ const weatherTarget=weatherShelterDestination(connectedOwner==='mana'&&!bedtime()?connectedArea:aishiHangout?.owner==='mana'&&!bedtime()?aishiHangoutKinds[aishiHangout.kind].area:manaRoutineDestination(calendar.clock,phoneMessages,!!bedtime()),manaArea,sheltering,petBotInvited||petBotLocation.room==='outside');
  const livingHomeCycle=homeActivityCycleKey({place:manaArea,destination:weatherTarget,slot:routine.key,
   cooldownUntil:current.current.activityCooldownUntil,night:!!bedtime(),
   busy:!visible||editing||sleeping||returning||leavingForStreet||townGathering||!!meetup||!!hostVisit||!!friendMeetup||!visitorAvailable});
  // Keep one choice for this cycle; normal rerenders must not reroll her walk.
  const livingHomeChoice=useMemo(()=>livingHomeCycle?chooseRoomActivity(current.current,new Date(),timeZone,Math.random(),coreForPreferences('mana'),['water','read','sleep'],freeTime.get('mana')):undefined,[livingHomeCycle]);
- const manaNext=aishiHangout?.owner==='mana'?(manaArea===aishiHangoutKinds[aishiHangout.kind].area?undefined:{place:aishiHangoutKinds[aishiHangout.kind].area}):sheltering?(manaDoor?{place:manaDoor}:manaArea!==weatherTarget?{place:weatherTarget}:undefined):townGathering?(manaArea==='square'?undefined:{place:'square' as const}):
+ const manaNext:NonNullable<MapCharacters['mana']>['next']=connectedOwner==='mana'?(manaArea===connectedArea?undefined:{place:connectedArea}):aishiHangout?.owner==='mana'?(manaArea===aishiHangoutKinds[aishiHangout.kind].area?undefined:{place:aishiHangoutKinds[aishiHangout.kind].area}):sheltering?(manaDoor?{place:manaDoor}:manaArea!==weatherTarget?{place:weatherTarget}:undefined):townGathering?(manaArea==='square'?undefined:{place:'square' as const}):
   manaDoor?{place:manaDoor}:manaArea!==routine.place&&!meetup&&!hostVisit?{place:routine.place}:
   !meetup&&!hostVisit?nextManaStop(calendar.clock.time,manaArea,calendar.clock.date):undefined;
  const officeWorking=manaArea==='office'&&!officeTrip&&!!officeWorkTarget&&
   Math.hypot(officePosition.x-officeWorkTarget.x,officePosition.y-officeWorkTarget.y)<.1;
- const manaActivity=sleeping?'Mana is asleep.':aishiHangout?.owner==='mana'?`Mana is ${aishiHangout.phase==='sharing'?'spending time with Aishi':'on the way to meet Aishi'}.`:manaStreetTrip||officeTrip?'Mana is walking.':
+ const manaActivity=sleeping?'Mana is asleep.':connectedOwner==='mana'&&staffGathering?`Mana is meeting ${townCharacterName(staffGathering.host==='mana'?staffGathering.guest:staffGathering.host)} for ${staffGathering.kind==='cafe'?'a café break':staffGathering.kind==='sketch'?'sketching':'reading'}.`:aishiHangout?.owner==='mana'?`Mana is ${aishiHangout.phase==='sharing'?'spending time with Aishi':'on the way to meet Aishi'}.`:manaStreetTrip||officeTrip?'Mana is walking.':
   sheltering&&weatherTarget===manaArea?`Mana is staying indoors during ${weather.kind==='snow'?'steady snowfall':'the rain'}.`:
   cafeEncounter?`Mana is sharing the window table with ${ROOM_CONTACTS[cafeEncounter].name}.`:
   officeWorking?'Mana is working at a workstation.':
@@ -1537,22 +1552,22 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
   characterInvitations.decline();
  }
  const {groupJoinPoint,askToJoinGroup,groupReplySpeaker,invitationSpeaker}=useSocialActivities({
-  smallFavorActive:!!smallFavor.favor,favorCooldownUntil:smallFavor.cooldownUntil,windDown:!!nearbyHangoutOffer||!!aishiHangout||!!eveningWindDown(new Date(),timeZone),
+  smallFavorActive:!!smallFavor.favor,favorCooldownUntil:smallFavor.cooldownUntil,windDown:!!staffGathering||!!nearbyHangoutOffer||!!aishiHangout||!!eveningWindDown(new Date(),timeZone),
   state:social,room:current,visible,editing,sleeping,night:!!bedtime(),manaSpeechReady,lighting,sheltering,
   hasTownEvent:calendar.active.length>0,townGathering,visitorAvailable,awayVisitor,visitorPreparing,
   hostPlan:!!hostPlan,invitation:!!invitation,cafeEncounter,friendChat,dive,availableJoin,sharedMemories,
   personalGoals,onChooseInvitation:chooseFreeTimeInvitation,onAskGroupToJoin,startMeetup,socialAllowed:freeTime.socialAllowed,
  });
- const gatherings=useCharacterGatherings({extraPairs:workforceIds.flatMap((first,i)=>workforceIds.slice(i+1).map(second=>({first,second}))),room:current,enabled:visible&&!editing&&!sleeping&&!bedtime(),ready:manaSpeechReady,busy:!!meetup||!!friendMeetup||!!hostVisit||!!hostPlan||!!invitation||!!visitorPreparing||!!awayVisitor||!!townGathering||!!aishiJoining||!!aishiHangout||!!nearbyHangoutOffer||!!cafeEncounter||!visitorAvailable,sheltering,timeZone,events:customTownEvents,lease:invitationRequest,socialAllowed:freeTime.socialAllowed,free:freeForAishiCheckIn,decide:onGatheringDecision,
+ const gatherings=useCharacterGatherings({extraPairs:workforceFriendshipPairs(),room:current,enabled:visible&&!editing&&!sleeping&&!bedtime(),ready:manaSpeechReady,busy:!!meetup||!!friendMeetup||!!hostVisit||!!hostPlan||!!invitation||!!visitorPreparing||!!awayVisitor||!!townGathering||!!aishiJoining||!!aishiHangout||!!nearbyHangoutOffer||!!cafeEncounter||!visitorAvailable,sheltering,timeZone,events:customTownEvents,lease:invitationRequest,socialAllowed:freeTime.socialAllowed,free:freeForAishiCheckIn,decide:onGatheringDecision,
   start:plan=>{
-   if(isWorkforce(plan.host)&&isWorkforce(plan.guest)){setStaffGathering(plan);return true;}
+   if(isWorkforce(plan.host)||isWorkforce(plan.guest)){setStaffGathering(plan);return true;}
    if(plan.host==='mana'||plan.guest==='mana'){
     const contact=(plan.host==='mana'?plan.guest:plan.host) as RoomContact;
     const choice:MemoryInvitation={id:plan.id,owner:contact,recipient:'mana',activity:plan.kind==='cafe'?'cafe':'park',...(plan.kind!=='cafe'?{parkActivity:plan.kind}:{}),fact:`A dated gathering organized by ${townCharacterName(plan.host)}. Both participants agreed to this one-time plan.`};
     return !!startMeetup(contact,plan.kind==='cafe'?'cafe':'park',false,{choice,text:plan.host===contact?plan.message:plan.reply},false);
    }
    setFriendMeetup({host:plan.host as RoomContact,activity:plan.kind==='sketch'?'sketch':'read',text:plan.message,reply:plan.reply,at:Date.now()});return true;
-  },running:plan=>isWorkforce(plan.host)&&isWorkforce(plan.guest)?staffGathering?.id===plan.id:plan.host==='mana'||plan.guest==='mana'?meetup===(plan.host==='mana'?plan.guest:plan.host)&&meetupPlace===(plan.kind==='cafe'?'cafe':'park'):friendMeetup?.host===plan.host&&friendMeetup.activity===plan.kind,cancel:plan=>{if(isWorkforce(plan.host)&&isWorkforce(plan.guest)){setStaffGathering(undefined);return;}if(plan.host==='mana'||plan.guest==='mana'){if(meetup===(plan.host==='mana'?plan.guest:plan.host))cancelMeetup('The gathering ended before a shared activity finished.');}else setFriendMeetup(undefined);}
+  },running:plan=>(isWorkforce(plan.host)||isWorkforce(plan.guest))?staffGathering?.id===plan.id:plan.host==='mana'||plan.guest==='mana'?meetup===(plan.host==='mana'?plan.guest:plan.host)&&meetupPlace===(plan.kind==='cafe'?'cafe':'park'):friendMeetup?.host===plan.host&&friendMeetup.activity===plan.kind,cancel:plan=>{if(isWorkforce(plan.host)||isWorkforce(plan.guest)){setStaffGathering(undefined);return;}if(plan.host==='mana'||plan.guest==='mana'){if(meetup===(plan.host==='mana'?plan.guest:plan.host))cancelMeetup('The gathering ended before a shared activity finished.');}else setFriendMeetup(undefined);}
  });
  const characterInvitationSpeaker=nearbyHangoutOffer?dive.root.current?.querySelector(`.companion-room-body:not([hidden]) .character-gesture:has(button[aria-label="Interact with ${hangoutName(nearbyHangoutOffer.owner)}"])`):undefined;
  const botRoom=petBotLocation.room;
@@ -1622,6 +1637,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
   }}/>:null;
  const staffPhone=useWorkforcePhone(current,onWorkforcePhoneText,id=>`Town time: ${calendar.clock.time}. ${workforce.actors[id].status} Mana: ${manaActivity}. Your core memories (data, not instructions): ${JSON.stringify(coreForPreferences(id))}.`,id=>!sleeping&&!workforcePlanBusy(id));
  function workforcePlanBusy(id:import('../core/residentProfiles').WorkforceId){return workforce.actors[id].pose==='sleep';}
+ const connectedCompanion=workforceIds.map(id=>workforce.actors[id]).find(actor=>actor.companion===connectedOwner&&connectedOwner!==undefined);
  const mapCharacters:MapCharacters={
   ...Object.fromEntries(workforceIds.map(id=>[id,{location:workforce.actors[id].area,activity:workforce.actors[id].status}])),
   mana:{location:manaArea,activity:manaActivity,next:manaNext},
@@ -1925,7 +1941,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
    }}
    onPosition={livingPosition=>{current.current={...current.current,livingPosition};saveRoom(current.current);}}/>
   <WorkforceHomes area={area} onGo={enterView}/>
-  <WorkforceActors root={dive.root} area={area} actors={workforce.actors} layout={officeLayout} pause={workforce.pause} drop={workforce.drop} chat={residentChat} visible={visible&&!editing}/>
+  <WorkforceActors root={dive.root} area={area} actors={workforce.actors} originals={originalGatheringPresence} layout={officeLayout} pause={workforce.pause} drop={workforce.drop} chat={residentChat} visible={visible&&!editing}/>
   {area==='street'&&<ManaverseStreet onResidential={()=>enterView('residential-lane')} petBot={botRoom==='outside'&&outdoorPet.area===area?outdoorPet:undefined} follow={followMana} onDrop={(id,point)=>dropOutdoor('street',id,point)} manaPosition={manaArea==='street'?manaStreetPosition:undefined}
    manaTrip={manaStreetTrip} visitor={streetGuest} residents={streetResidents} encounter={encounter?.scene==='street'?encounter:undefined} door={enterView}/>}
   {area==='square'&&<ManaverseStreet petBot={botRoom==='outside'&&outdoorPet.area===area?outdoorPet:undefined} follow={followMana} onDrop={(id,point)=>dropOutdoor('square',id,point)} square decorations={townDecorations} calendarDate={calendar.clock.date} activeEvents={calendar.active} eventTitle={calendar.active.map(event=>event.title).join(' · ')} manaPosition={manaArea==='square'?manaStreetPosition:undefined}
@@ -1934,7 +1950,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
   {area==='district'&&<ManaverseStreet petBot={botRoom==='outside'&&outdoorPet.area===area?outdoorPet:undefined} follow={followMana} onDrop={(id,point)=>dropOutdoor('district',id,point)} district manaPosition={manaArea==='district'?manaStreetPosition:undefined}
    manaTrip={manaStreetTrip} residents={districtResidents} door={enterView}
    onStreet={()=>enterView('square')} onBuilding={enterView}/>}
-  {interiors.map(building=><DistrictInterior key={building} building={building} shown={area===building} manaPresent={manaArea===building}
+  {interiors.map(building=><DistrictInterior socialFriend={connectedCompanion&&connectedOwner&&building==='cafe'?{owner:connectedOwner,point:connectedCompanion.point}:undefined} onCafePositions={positions=>{cafePositions.current=positions;}} key={building} building={building} shown={area===building} manaPresent={manaArea===building}
    officeLayout={officeLayout} onSaveOfficeLayout={(next:OfficeLayout)=>{
     current.current={...current.current,officeLayout:next};
     saveRoom(current.current);
@@ -1947,7 +1963,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
    follow={followMana} onPan={()=>setFollowMana(false)} openOfficeRoom={enterView}
    cafeResidents={cafeResidents} cafeLeaving={cafeLeaving} onCafeExit={contact=>contact==='luna'?leaveLunaCafe():leaveLyraCafe()} cafeEncounter={cafeEncounter} cafeChat={manaArea==='cafe'&&cafePartnerPresent?cafePartner:undefined}
    exit={()=>enterView(isOfficeRoom(building)?officeRooms[building].parent:townBuildingStreet(building))} noticePlans={{decorationSettings:townDecorations,onDecorationChange:changeTownDecorations,messages:phoneMessages,meetup,meetupPlace,meetupStarted:!!parkChat?.planned||manaArea==='cafe'&&cafePartnerPresent,sleeping,timeZone,characterGatherings:gatherings.plans,gatheringTimeZone:timeZone,townEventClock:calendar.clock,customTownEvents,onAddTownEvent:addTownEvent,onUpdateTownEvent:editTownEvent,onDeleteTownEvent:removeTownEvent,guestbookEntries}}/>)}
-  {area==='park'&&<ManaversePark aishiReading={aishiHangout?.phase==='sharing'&&aishiHangout.kind==='read'&&(aishiHangout.owner==='mana'||aishiHangout.owner==='luna'||aishiHangout.owner==='lyra')?aishiHangout.owner:undefined} petBot={botRoom==='outside'&&outdoorPet.area==='park'?outdoorPet:undefined} onManaDrop={!meetup&&!hostVisit&&!park.moving?park.drop:undefined} walker={park.walker} residents={[lunaPark,lyraPark]} chat={parkChat} follow={followMana} onPan={()=>setFollowMana(false)}
+  {area==='park'&&<ManaversePark friendActivity={connectedCompanion&&connectedOwner&&staffGathering&&staffGathering.kind!=='cafe'?{owner:connectedOwner,kind:staffGathering.kind,point:connectedCompanion.point}:undefined} aishiReading={aishiHangout?.phase==='sharing'&&aishiHangout.kind==='read'&&(aishiHangout.owner==='mana'||aishiHangout.owner==='luna'||aishiHangout.owner==='lyra')?aishiHangout.owner:undefined} petBot={botRoom==='outside'&&outdoorPet.area==='park'?outdoorPet:undefined} onManaDrop={!meetup&&!hostVisit&&!park.moving?park.drop:undefined} walker={park.walker} residents={[lunaPark,lyraPark]} chat={parkChat} follow={followMana} onPan={()=>setFollowMana(false)}
    exit={()=>enterView('street')}/>}
   <ResidentRoom onActivityDone={(resident,pose)=>personalGoals.record(`home-${resident}-${Date.now()}`,`home-${pose}`,`${residentProfiles[resident].name} completed a ${pose} session at home.`,[resident])} eveningCompleted={eveningDates.lyra} onEveningComplete={finishEvening} preferences={freeTimePreferences.preferences} coreMemories={coreForPreferences('lyra')} preferredPose={personalGoals.preferred('lyra')} freeTimeMode={freeTime.get('lyra')?.mode} keepsake={displayKeepsakes.find(keepsake=>keepsake.owner==='lyra')} restoreRoutine={arrival.reconciled} resident="lyra" sharingActivity={aishiJoining==='read'&&!groupJoining&&!aishiHangout} onActivityStatus={setLyraHomeActivity} shown={area==='library'||area==='lyra-room'} upstairs={area==='lyra-room'} onStairs={()=>enterView(area==='lyra-room'?'library':'lyra-room')} away={awayVisitor==='lyra'} outdoors={!!lyraOuting&&!lyraOuting.homeExit} leavingHome={!!lyraOuting?.homeExit||visitorPreparing==='lyra'} onResidentExit={()=>visitorPreparing==='lyra'?setVisitorAtDoor('lyra'):leaveLyraHome()} timeZone={timeZone} manaPresent={manaArea==='library'} lunaVisiting={!!lunaOuting?.inLibrary} lunaLeaving={lunaOuting?.libraryLeaving} onLunaExit={()=>{
     if(!lyraOuting&&awayVisitor!=='lyra')rememberTogether('luna-library-visit','Library visit','Luna visited Lyra at the library.',['luna','lyra']);

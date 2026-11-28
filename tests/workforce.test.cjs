@@ -89,3 +89,52 @@ test('workforce gatherings respect work hours and require both physical arrivals
  for(const id of ['atlas','iris']){const target=w.workforceGatheringPlan(plan,id);let actor=actors[id];let n=0;while((actor.area!==target.area||actor.walking||Math.hypot(actor.point.x-target.point.x,actor.point.y-target.point.y)>.1)&&n++<10000)actor=w.stepStaff(actor,target,150).actor;assert.ok(n<10000);actors[id]=actor;}
  assert.equal(w.workforceGatheringArrived(plan,actors),true);actors.atlas={...actors.atlas,walking:true};assert.equal(w.workforceGatheringArrived(plan,actors),false);
 });
+
+test('all twelve workforce-to-original friendships have independent supported pairs',()=>{
+ const pairs=w.workforceFriendshipPairs();assert.equal(pairs.length,18);
+ const keys=pairs.map(pair=>[pair.first,pair.second].sort().join(':'));assert.equal(new Set(keys).size,18);
+ for(const id of p.workforceIds)for(const original of ['mana','luna','lyra'])assert.ok(keys.includes([id,original].sort().join(':')));
+});
+test('mixed pairs walk to reachable park and café spots and wait for the original resident',()=>{
+ for(const id of p.workforceIds)for(const original of ['mana','luna','lyra'])for(const kind of ['read','sketch','cafe']){
+  const plan={host:original,guest:id,kind},target=w.workforceGatheringPlan(plan,id);assert.ok(target);
+  let actor=w.initialStaff(id,new Date('2026-11-29T20:00:00+08:00'),zone),n=0;
+  while((actor.area!==target.area||actor.walking||Math.hypot(actor.point.x-target.point.x,actor.point.y-target.point.y)>.1)&&n++<10000){actor=w.stepStaff(actor,target,150).actor;assert.ok(!actor.blocked,`${id}/${original}/${kind}: route blocked`);}
+  assert.ok(n<10000,`${id}/${original}/${kind}: did not arrive`);
+  const actors={[id]:actor};assert.equal(w.workforceGatheringArrived(plan,actors),false,'staff arrival alone never proves shared attendance');
+  const waiting={[original]:{area:target.area,point:target.point,walking:true,ready:false}};
+  assert.equal(w.workforceGatheringArrived(plan,actors,waiting),false);
+  waiting[original]={...waiting[original],walking:false,ready:true};assert.equal(w.workforceGatheringArrived(plan,actors,waiting),true);
+  waiting[original]={...waiting[original],area:'street'};assert.equal(w.workforceGatheringArrived(plan,actors,waiting),false);
+ }
+});
+test('mixed gathering offers use Luna sketching, Lyra reading and real café slots',()=>{
+ const g=load('src/core/characterGatherings.ts'),now=new Date('2026-11-29T02:00:00Z');
+ for(const id of p.workforceIds){
+  const luna=g.gatheringSlots(id,'luna',zone,[],now),lyra=g.gatheringSlots(id,'lyra',zone,[],now);
+  assert.ok(luna.some(slot=>slot.kind==='sketch'));assert.ok(luna.some(slot=>slot.kind==='cafe'));assert.ok(!luna.some(slot=>slot.kind==='read'));
+  assert.ok(lyra.some(slot=>slot.kind==='read'));assert.ok(lyra.some(slot=>slot.kind==='cafe'));assert.ok(!lyra.some(slot=>slot.kind==='sketch'));
+  const slot=luna.find(slot=>slot.kind==='cafe');
+  const plan={id:`cafe-${id}`,host:id,guest:'luna',kind:'cafe',message:'A little coffee break?',reply:'I would like that.',createdAt:now.toISOString(),startsAt:slot.startsAt,endsAt:slot.endsAt,status:'planned'};
+  assert.equal(g.validateCharacterGatherings([plan]).length,1);
+ }
+});
+
+test('mixed gathering controller records one completion only after both residents actually share time',()=>{
+ let now=0,tick,completed=0,ready=false,lastActors;const effects=[];
+ class ClockDate extends Date{constructor(...args){super(...(args.length?args:['2026-11-29T18:00:00+08:00']));}}
+ const react={useRef:v=>({current:v}),useState:v=>[typeof v==='function'?v():v,value=>lastActors=value],useEffect:fn=>effects.push(fn)};
+ const controller=loader({react},{Date:ClockDate,clearInterval(){},performance:{now:()=>now},document:{visibilityState:'visible'},window:{setInterval:fn=>{tick=fn;return 1;},clearInterval(){}}})('src/components/useWorkforce.ts');
+ const plan={id:'mixed-live',host:'luna',guest:'orion',kind:'sketch'};
+ controller.useWorkforce(zone,false,undefined,undefined,false,()=>{},undefined,plan,()=>completed++,()=>({luna:{area:'park',point:{x:72,y:25},walking:!ready,ready}}));
+ const cleanup=effects[0]();for(let i=0;i<2000;i++){now+=150;tick();}assert.equal(completed,0,'waiting alone never completes');
+ ready=true;for(let i=0;i<400;i++){now+=150;tick();}assert.equal(completed,1);assert.equal(lastActors.orion.facing,-1,'faces Luna after arriving');
+ for(let i=0;i<400;i++){now+=150;tick();}assert.equal(completed,1,'the same gathering cannot be recorded twice');cleanup();
+});
+test('completed mixed activities enter each participant’s own shared memory history',()=>{
+ const memories=load('src/core/residentRelationships.ts');
+ for(const id of p.workforceIds)for(const original of ['mana','luna','lyra']){
+  const result=memories.rememberSharedActivity([],`actual-${id}-${original}`,'Shared reading',`${original} and ${id} read together.`,[original,id]);
+  assert.equal(result.length,2);assert.ok(result.some(m=>m.owner===original&&m.with===id));assert.ok(result.some(m=>m.owner===id&&m.with===original));
+ }
+});

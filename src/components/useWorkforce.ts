@@ -1,15 +1,15 @@
 import {useEffect,useRef,useState} from 'react';
 import {workforceIds,residentProfiles,type WorkforceId,type ResidentActivity} from '../core/residentProfiles';
-import {initialStaff,stepStaff,workforcePlan,workforceGatheringPlan,workforceGatheringArrived,type StaffActor,type StaffPlan} from '../core/workforce';
+import {initialStaff,stepStaff,workforcePlan,workforceGatheringPlan,workforceGatheringArrived,isWorkforce,type GatheringPresence,type StaffActor,type StaffPlan} from '../core/workforce';
 import type {OfficeLayout} from '../core/manaverseStreet';
 import type {AishiHangout} from '../core/aishiHangouts';
 import {aishiHangoutKinds} from '../core/aishiHangouts';
-export function useWorkforce(timeZone:string,shelter:boolean,layout:OfficeLayout|undefined,hangout:AishiHangout|undefined,eventActive:boolean,onDone:(id:WorkforceId,pose:string,area:import('./ManaverseMap').ManaverseArea)=>void,chooseHome?:(id:WorkforceId,previous?:string)=>ResidentActivity,gathering?:import('../core/characterGatherings').CharacterGathering,onGathered?:(plan:import('../core/characterGatherings').CharacterGathering)=>void){
+export function useWorkforce(timeZone:string,shelter:boolean,layout:OfficeLayout|undefined,hangout:AishiHangout|undefined,eventActive:boolean,onDone:(id:WorkforceId,pose:string,area:import('./ManaverseMap').ManaverseArea)=>void,chooseHome?:(id:WorkforceId,previous?:string)=>ResidentActivity,gathering?:import('../core/characterGatherings').CharacterGathering,onGathered?:(plan:import('../core/characterGatherings').CharacterGathering)=>void,originals?:()=>Partial<Record<import('../core/townCharacters').TownCharacter,GatheringPresence>>){
  const [actors,setActors]=useState(()=>Object.fromEntries(workforceIds.map(id=>[id,initialStaff(id,new Date(),timeZone)])) as Record<WorkforceId,StaffActor>);
  const homeChoices=useRef<Partial<Record<WorkforceId,{session:number;activity:ResidentActivity}>>>({});
  const gatheringTime=useRef({id:'',elapsed:0,done:false});
  const paused=useRef(new Set<WorkforceId>());
- const current=useRef(actors),latest=useRef({timeZone,shelter,layout,hangout,eventActive,onDone,chooseHome,gathering,onGathered});latest.current={timeZone,shelter,layout,hangout,eventActive,onDone,chooseHome,gathering,onGathered};
+ const current=useRef(actors),latest=useRef({timeZone,shelter,layout,hangout,eventActive,onDone,chooseHome,gathering,onGathered,originals});latest.current={timeZone,shelter,layout,hangout,eventActive,onDone,chooseHome,gathering,onGathered,originals};
  useEffect(()=>{let last=performance.now();const timer=window.setInterval(()=>{
   const now=performance.now(),dt=Math.min(250,now-last);last=now;const o=latest.current,next={...current.current};
   for(const id of workforceIds){next[id]={...next[id],companion:undefined};let plan=workforcePlan(id,new Date(),o.timeZone,o.shelter,o.layout,next[id].session);
@@ -31,9 +31,13 @@ export function useWorkforce(timeZone:string,shelter:boolean,layout:OfficeLayout
    if(gatheringTime.current.id!==shared.id)gatheringTime.current={id:shared.id,elapsed:0,done:false};
    const progress=gatheringTime.current;
    const free=workforceIds.filter(id=>id===shared.host||id===shared.guest).every(id=>!workforcePlan(id,new Date(),o.timeZone,o.shelter,o.layout).busy);
-   if(free&&!o.shelter&&!o.eventActive&&document.visibilityState==='visible'&&workforceGatheringArrived(shared,next)){
+   if(free&&!o.shelter&&!o.eventActive&&document.visibilityState==='visible'&&workforceGatheringArrived(shared,next,o.originals?.())){
     progress.elapsed+=dt;
-    for(const id of workforceIds)if(id===shared.host||id===shared.guest)next[id]={...next[id],companion:(id===shared.host?shared.guest:shared.host) as WorkforceId};
+    const originals=o.originals?.();
+    for(const id of workforceIds)if(id===shared.host||id===shared.guest){
+     const companion=id===shared.host?shared.guest:shared.host,partner=isWorkforce(companion)?next[companion]:originals?.[companion];
+     next[id]={...next[id],companion,facing:partner?partner.point.x<next[id].point.x?-1:1:next[id].facing};
+    }
    }else progress.elapsed=0;
    if(!progress.done&&progress.elapsed>=40_000){progress.done=true;o.onGathered?.(shared);}
   }

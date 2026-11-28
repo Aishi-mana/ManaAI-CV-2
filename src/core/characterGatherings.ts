@@ -16,7 +16,7 @@ export function validateCharacterGatherings(raw:unknown):CharacterGathering[]{
  if(!Array.isArray(raw))return [];
  const seen=new Set<string>();
  return raw.flatMap(item=>{
-  if(!isRecord(item)||typeof item.id!=='string'||!item.id||item.id.length>220||seen.has(item.id)||!townCharacterIds.includes(item.host as TownCharacter)||!townCharacterIds.includes(item.guest as TownCharacter)||item.host===item.guest||typeof item.kind!=='string'||!['sketch','read','cafe'].includes(item.kind)||item.kind==='cafe'&&item.host!=='mana'&&item.guest!=='mana'||typeof item.status!=='string'||!['planned','going','completed','cancelled'].includes(item.status))return [];
+  if(!isRecord(item)||typeof item.id!=='string'||!item.id||item.id.length>220||seen.has(item.id)||!townCharacterIds.includes(item.host as TownCharacter)||!townCharacterIds.includes(item.guest as TownCharacter)||item.host===item.guest||typeof item.kind!=='string'||!['sketch','read','cafe'].includes(item.kind)||item.kind==='cafe'&&item.host!=='mana'&&item.guest!=='mana'&&!isWorkforce(String(item.host))&&!isWorkforce(String(item.guest))||typeof item.status!=='string'||!['planned','going','completed','cancelled'].includes(item.status))return [];
   if(!['createdAt','startsAt','endsAt'].every(key=>typeof item[key]==='string'&&Number.isFinite(Date.parse(item[key] as string))))return [];
   const created=Date.parse(item.createdAt as string),start=Date.parse(item.startsAt as string),end=Date.parse(item.endsAt as string);
   if(start-created<15*60_000||end-start!==30*60_000||start-created>72*60*60_000||typeof item.message!=='string'||!item.message.trim()||item.message.length>240||typeof item.reply!=='string'||!item.reply.trim()||item.reply.length>240)return [];
@@ -43,7 +43,9 @@ export function gatheringSlots(host:TownCharacter,guest:TownCharacter,timeZone:s
  for(let at=first;at<now.getTime()+48*60*60_000&&slots.length<12;at+=30*60_000){
   const startsAt=new Date(at).toISOString(),endsAt=new Date(at+30*60_000).toISOString();
   if(!gatheringWindowAvailable(host,guest,startsAt,endsAt,timeZone,events))continue;
-  for(const kind of (host==='mana'||guest==='mana'?['sketch','read','cafe']:['sketch','read']) as GatheringKind[])slots.push({id:`${kind}:${startsAt}`,kind,startsAt,endsAt});
+  const mixed=isWorkforce(host)||isWorkforce(guest),original=mixed?[host,guest].find(id=>!isWorkforce(id)):undefined;
+  const kinds:GatheringKind[]=mixed?(original==='luna'?['sketch','cafe']:original==='lyra'?['read','cafe']:['sketch','read','cafe']):host==='mana'||guest==='mana'?['sketch','read','cafe']:['sketch','read'];
+  for(const kind of kinds)slots.push({id:`${kind}:${startsAt}`,kind,startsAt,endsAt});
  }
  return slots;
 }

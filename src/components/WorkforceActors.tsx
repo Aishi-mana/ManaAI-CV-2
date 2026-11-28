@@ -3,18 +3,22 @@ import {createPortal} from 'react-dom';
 import type {ManaverseArea} from './ManaverseMap';
 import {workforceIds,residentProfiles,type WorkforceId} from '../core/residentProfiles';
 import type {OfficeLayout} from '../core/manaverseStreet';
-import type {StaffActor} from '../core/workforce';
+import {townCharacterName} from '../core/townCharacters';
+import type {StaffActor,GatheringPresence} from '../core/workforce';
 import CharacterGesture from './CharacterGesture';
 import RoomSpeech from './ManaRoomSpeech';
 import {useSceneLine} from './SceneVoice';
 import {manaverseWalkRoute} from '../core/manaverseNavigation';
 import {cafeActorDepth,officeActorDepth,officeRoomActorDepth,isWalkableOfficeRoom,meetingRoomActorDepth} from '../core/officeWalk';
 export type StaffChat={ready:boolean;onSend:(message:string,context:string,onReply:(text:string)=>void,signal:AbortSignal)=>Promise<void>};
-export default function WorkforceActors({root,area,actors,drop,pause,layout,chat,visible}:{layout?:OfficeLayout;pause:(id:WorkforceId,value:boolean)=>void;root:RefObject<HTMLElement|null>;area:ManaverseArea;actors:Record<WorkforceId,StaffActor>;drop:(id:WorkforceId,point:{x:number;y:number})=>void;chat:(id:WorkforceId)=>StaffChat|undefined;visible:boolean}){
+export default function WorkforceActors({root,area,actors,drop,pause,layout,chat,visible,originals}:{originals?:()=>Partial<Record<import('../core/townCharacters').TownCharacter,GatheringPresence>>;layout?:OfficeLayout;pause:(id:WorkforceId,value:boolean)=>void;root:RefObject<HTMLElement|null>;area:ManaverseArea;actors:Record<WorkforceId,StaffActor>;drop:(id:WorkforceId,point:{x:number;y:number})=>void;chat:(id:WorkforceId)=>StaffChat|undefined;visible:boolean}){
  const [stage,setStage]=useState<Element>();
  useLayoutEffect(()=>{const bodies=root.current?.querySelectorAll('.companion-room-body:not([hidden])')??[];setStage(Array.from(bodies).map(body=>body.querySelector('.companion-room-scene,.manaverse-street,.manaverse-park-map,.district-interior')).find(Boolean)??undefined);},[area,root,visible]);
  if(!stage||!visible)return null;
- return createPortal(<>{workforceIds.filter(id=>actors[id].area===area).map(id=><StaffFigure key={id} actor={actors[id]} pause={value=>pause(id,value)} layout={layout} chat={chat(id)} drop={point=>drop(id,point)}/>)}</>,stage);
+ const external=originals?.();
+ const originalLine=workforceIds.map(id=>actors[id]).find(actor=>actor.area===area&&actor.companion&&!workforceIds.includes(actor.companion as WorkforceId));
+ return createPortal(<>{originalLine?.companion&&external?.[originalLine.companion]&&<OriginalFriendLine owner={originalLine.companion as 'mana'|'luna'|'lyra'} partner={originalLine.id} point={external[originalLine.companion]!.point} area={area} pose={originalLine.pose}/>}
+ {workforceIds.filter(id=>actors[id].area===area).map(id=><StaffFigure key={id} actor={actors[id]} pause={value=>pause(id,value)} layout={layout} chat={chat(id)} drop={point=>drop(id,point)}/>)}</>,stage);
 }
 function StaffFigure({actor:a,chat,drop,pause,layout}:{actor:StaffActor;pause:(value:boolean)=>void;layout?:OfficeLayout;chat:StaffChat|undefined;drop:(point:{x:number;y:number})=>void}){
  const [open,setOpen]=useState(false),p=residentProfiles[a.id],asleep=a.pose==='sleep';
@@ -25,7 +29,7 @@ function StaffFigure({actor:a,chat,drop,pause,layout}:{actor:StaffActor;pause:(v
  const pose=asleep?'sleep':a.walking?`walk-${frame+1}`:a.pose==='read'||a.pose==='write'?'read':a.pose==='think'||a.pose==='sketch'?'think':Math.floor(performance.now()/150)%20===0?'blink':'idle';
  const point=asleep?p.sleep.point:a.point;
  const depth=a.area==='office'?officeActorDepth(point,layout):a.area==='cafe'?cafeActorDepth(point):a.area==='meeting-room'?meetingRoomActorDepth(point):isWalkableOfficeRoom(a.area)?officeRoomActorDepth(a.area,point):Math.round(point.y);
- const line=useSceneLine(!open&&!a.walking&&!asleep?a.companion?`NPC conversation: Shared-moment partner: ${a.companion}. You and ${residentProfiles[a.companion].name} are together by the park pond, ${a.pose==='sketch'?'sketching':'reading'}. Give one brief present-moment line directly to your companion. Aishi is not a participant.`:`You are in ${a.area}. ${a.status} Give one brief present-moment thought, without inventing completed work or other people’s presence. Activity session ${a.session}.`:undefined,a.id);
+ const line=useSceneLine(!open&&!a.walking&&!asleep?a.companion?`NPC conversation: Shared-moment partner: ${a.companion}. You and ${townCharacterName(a.companion)} are together ${a.area==='cafe'?'taking a café break':a.pose==='sketch'?'sketching by the park pond':'reading by the park pond'}. Give one brief present-moment line directly to your companion. Aishi is not a participant.`:`You are in ${a.area}. ${a.status} Give one brief present-moment thought, without inventing completed work or other people’s presence. Activity session ${a.session}.`:undefined,a.id);
  const anchor={'--thought-x':`${point.x}%`,'--thought-y':`${point.y-20}%`} as CSSProperties;
  return <>
   <CharacterGesture character={a.id} asleep={asleep} className={`companion-room-mana living-visitor workforce-actor ${asleep?'resident-in-bed':''}`} style={{left:`${point.x}%`,top:`${point.y}%`,zIndex:depth}} onDrop={!a.walking&&!asleep?point=>{if(manaverseWalkRoute(a.area,a.point,point,undefined,layout).length)drop(point);}:undefined}>
@@ -35,4 +39,11 @@ function StaffFigure({actor:a,chat,drop,pause,layout}:{actor:StaffActor;pause:(v
   {!open&&line&&<div className="companion-room-thought scene-ambient-line" role="status" style={anchor}><p>{line}</p></div>}
   {open&&!asleep&&!a.walking&&chat&&<RoomSpeech name={p.name} open ready={chat.ready} onClose={()=>setOpen(false)} context={`Current location: ${a.area}. ${a.status} Aishi is talking to you. Only describe the supplied current activity as current, not completed. Your schedule and routes remain controlled by the town.`} anchor={anchor} onChat={chat.onSend}/>}
  </>;
+}
+
+function OriginalFriendLine({owner,partner,point,area,pose}:{owner:'mana'|'luna'|'lyra';partner:WorkforceId;point:{x:number;y:number};area:ManaverseArea;pose:string}){
+ const [reply,setReply]=useState(false);
+ useEffect(()=>{setReply(false);const timer=window.setTimeout(()=>setReply(true),4000);return ()=>clearTimeout(timer);},[owner,partner,area]);
+ const line=useSceneLine(reply?`NPC conversation: Shared-moment partner: ${partner}. You and ${townCharacterName(partner)} are together ${area==='cafe'?'at the Coffee Shop':pose==='sketch'?'sketching by the park pond':'reading by the park pond'}. Give one brief warm line directly to your companion. Aishi is not a participant. Do not invent completed projects, gifts or past meetings.`:undefined,owner);
+ return line?<div className="companion-room-thought scene-conversation-line" role="status" style={{'--thought-x':`${point.x}%`,'--thought-y':`${point.y-15}%`} as CSSProperties}><p>{line}</p></div>:null;
 }

@@ -53,8 +53,10 @@ export function clearInteriorFloor(building:TownInterior,point:StreetPoint){
 }
 
 export default function DistrictInterior({
- building,shown=true,manaPresent,cafeResidents,cafeLeaving,onCafeExit,cafeChat,cafeEncounter,exit,noticePlans,workshopWorking,officeWorking=false,follow,onPan,openOfficeRoom,officePosition,officeTrip,officeLayout,onSaveOfficeLayout,onManaDrop,onManaPosition,
+ building,shown=true,manaPresent,onCafePositions,socialFriend,cafeResidents,cafeLeaving,onCafeExit,cafeChat,cafeEncounter,exit,noticePlans,workshopWorking,officeWorking=false,follow,onPan,openOfficeRoom,officePosition,officeTrip,officeLayout,onSaveOfficeLayout,onManaDrop,onManaPosition,
 }:{
+ socialFriend?:{owner:'mana'|RoomContact;point:StreetPoint};
+ onCafePositions?:(actors:Record<'mana'|RoomContact,{point:StreetPoint;walking:boolean}>)=>void;
  officeWorking?:boolean;
  building:TownInterior;shown?:boolean;manaPresent:boolean;cafeResidents:RoomContact[];cafeLeaving:RoomContact[];onCafeExit:(contact:RoomContact)=>void;cafeChat?:RoomContact;cafeEncounter?:RoomContact;exit:()=>void;noticePlans?:TownNoticePlans;
  onManaDrop?:(point:StreetPoint)=>void;onManaPosition:(point:StreetPoint)=>void;officeLayout?:OfficeLayout;onSaveOfficeLayout:(layout:OfficeLayout)=>void;
@@ -129,7 +131,11 @@ export default function DistrictInterior({
  const cafeMana=useEntranceWalk('cafe',building==='cafe'&&manaPresent,cafeEntry,officeTrip?undefined:cafeManaTarget);
  const cafeLuna=useEntranceWalk('cafe',building==='cafe'&&lunaPresent,cafeEntry,lunaLeaving?cafeEntry:tableGuest==='luna'?cafeFloor.windowGuest:cafeFloor.luna);
  const cafeLyra=useEntranceWalk('cafe',building==='cafe'&&lyraPresent,cafeEntry,lyraLeaving?cafeEntry:tableGuest==='lyra'?cafeFloor.windowGuest:cafeFloor.lyra);
+ const friendFacing=(id:'mana'|RoomContact,point:StreetPoint,fallback:number)=>socialFriend?.owner===id?(socialFriend.point.x<point.x?-1:1):fallback;
  const cafeActors={luna:cafeLuna,lyra:cafeLyra};
+ const cafeObserver=useRef(onCafePositions);cafeObserver.current=onCafePositions;
+ useEffect(()=>{if(building==='cafe')cafeObserver.current?.({mana:{point:cafeMana.point,walking:cafeMana.walking},luna:{point:cafeLuna.point,walking:cafeLuna.walking},lyra:{point:cafeLyra.point,walking:cafeLyra.walking}});},[building,cafeMana.point,cafeMana.walking,cafeLuna.point,cafeLuna.walking,cafeLyra.point,cafeLyra.walking]);
+
  useEffect(()=>{
   if(building!=='cafe')return;
   if(lunaLeaving&&cafeLuna.point.x===cafeEntry.x&&cafeLuna.point.y===cafeEntry.y)onCafeExit('luna');
@@ -235,12 +241,12 @@ export default function DistrictInterior({
    })}
    {manaPresent&&<CharacterGesture character="mana" onDrop={onManaDrop&&!officeTrip&&!draftLayout&&!workshopWorking&&!tableGuest&&!cafeMana.walking?point=>dropCharacter('mana',point):undefined} className="district-interior-piece interior-actor" style={manaPosition}>
     <ManaSprite walking={!!officeTrip||building==='cafe'&&cafeMana.walking} pose={workshopWorking||officeWorking?'think':'idle'}
-     facing={officeTrip?officeTrip.to.x<officeTrip.from.x?-1:1:building==='cafe'?cafeMana.facing:1}/>
+     facing={officeTrip?officeTrip.to.x<officeTrip.from.x?-1:1:building==='cafe'?friendFacing('mana',cafeMana.point,cafeMana.facing):1}/>
    </CharacterGesture>}
    {building==='cafe'&&([...cafeResidents,...cafeLeaving]).map(contact=><CharacterGesture key={contact} character={contact}
     onDrop={contact!==tableGuest&&!cafeLeaving.includes(contact)&&!cafeActors[contact].walking?point=>dropCharacter(contact,point):undefined}
     className="district-interior-piece interior-actor" style={cafePosition(cafeActors[contact].point)}>
-    <ResidentSprite resident={contact} walking={cafeActors[contact].walking} facing={contact===tableGuest&&!cafeActors[contact].walking?-1:cafeActors[contact].facing} visible={shown}/>
+    <ResidentSprite resident={contact} walking={cafeActors[contact].walking} facing={friendFacing(contact,cafeActors[contact].point,contact===tableGuest&&!cafeActors[contact].walking?-1:cafeActors[contact].facing)} visible={shown}/>
    </CharacterGesture>)}
    {building==='cafe'&&speakerSpot&&cafeLine&&!cafeMana.walking&&(!tableGuest||!cafeActors[tableGuest].walking)&&<p className="cafe-chat" role="status"
     style={{left:`${Math.min(speakerSpot.x,75)}%`,top:`${speakerSpot.y}%`}}>
