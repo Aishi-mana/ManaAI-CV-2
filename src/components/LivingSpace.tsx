@@ -380,7 +380,7 @@ export default function LivingSpace({petBot,quietCompanyChance,renderSpeech,posi
     event.stopPropagation();
     onBedroom();
    }}><span aria-hidden="true"/></button>
-   <MapTransferArrow point={homeThresholds.livingToStreet} direction="down-right" label="Go to Manaverse Street" onClick={onStreet}/>
+   <MapTransferArrow from="living" to="street" label="Go to Manaverse Street" onClick={onStreet}/>
    {livingFurnishings.map(piece=>{
     const style={left:`${piece.x/799*100}%`,top:`${piece.y/698*100}%`,width:`${piece.width/799*100}%`,zIndex:sharedRoomFurnitureDepth(piece)};
     return <img key={piece.id} className="companion-room-decoration" src={ROOM_ART+piece.image} alt="" draggable={false} style={style}/>;

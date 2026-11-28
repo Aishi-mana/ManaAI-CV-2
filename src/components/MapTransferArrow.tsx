@@ -1,10 +1,12 @@
-import type {StreetPoint} from '../core/manaverseStreet';
+import type {ManaverseArea} from './ManaverseMap';
+import {manaverseTransferArrow} from '../core/manaverseArrows';
 
-export default function MapTransferArrow({point,direction,label,onClick,disabled}:{
- point:StreetPoint;direction:'left'|'right'|'down'|'up-left'|'down-left'|'down-right';label:string;onClick?:()=>void;disabled?:boolean;
+export default function MapTransferArrow({from,to,label,onClick,disabled}:{
+ from:ManaverseArea;to:ManaverseArea;label:string;onClick?:()=>void;disabled?:boolean;
 }){
- return <button className="btn map-transfer-arrow" type="button" aria-label={label}
-  data-direction={direction} style={{left:`${point.x}%`,top:`${point.y}%`}} onClick={onClick} disabled={disabled}>
+ const arrow=manaverseTransferArrow(from,to);if(!arrow)return null;
+ return <button className="btn map-transfer-arrow" type="button" aria-label={label} title={label}
+  data-from={from} data-to={to} data-direction={arrow.direction} style={{left:`${arrow.point.x}%`,top:`${arrow.point.y}%`}} onClick={onClick} disabled={disabled}>
   <svg viewBox="0 0 24 24" aria-hidden="true">
    <path d="M4 12h15m-6-6 6 6-6 6"/>
   </svg>

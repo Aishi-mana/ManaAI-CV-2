@@ -1978,7 +1978,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
    <p id="room-controls">{editing?'Drag furniture or wall decorations, or focus a piece and use the arrow keys.':'Watch Mana go about her day.'}</p>
    <SceneViewport disabled={editing}>
    <div ref={scene} className="companion-room-scene" tabIndex={0} role="group" aria-label="Room floor" aria-describedby="room-controls">
-    {!editing&&<MapTransferArrow point={homeThresholds.bedroomToLiving} direction="down-right" label="Go to the living space" onClick={()=>enterView('living')}/>}
+    {!editing&&<MapTransferArrow from="bedroom" to="living" label="Go to the living space" onClick={()=>enterView('living')}/>}
     <img className="companion-room-art" src={(editing?draftBackground:current.current.background)??backgroundReference} alt="" draggable={false}/>
     {finishes.wall!=='Original'&&<img className="companion-room-art companion-room-wall-finish" data-finish={finishes.wall} src={(editing?draftBackground:current.current.background)??backgroundReference} alt="" draggable={false}/>}
     {finishes.floor!=='Original'&&<img className="companion-room-art companion-room-floor-finish" data-finish={finishes.floor} src={(editing?draftBackground:current.current.background)??backgroundReference} alt="" draggable={false}/>}

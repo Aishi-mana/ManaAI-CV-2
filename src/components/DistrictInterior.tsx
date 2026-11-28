@@ -268,7 +268,7 @@ export default function DistrictInterior({
    {exitPoint&&(illustratedExit?<button type="button" className="office-door interior-archway"
     aria-label={`Return to ${exitDestination}`}
     style={{left:`${exitPoint.x}%`,top:`${exitPoint.y-13}%`}} disabled={!!officeTrip} onClick={exit}/>:
-    <MapTransferArrow point={exitPoint} direction={building==='office-hallway'?'down-left':'down-right'}
+    <MapTransferArrow from={building} to={building==='town-hall'?'square':building==='office'||districtThreshold?'district':officeRooms[building as OfficeRoom].parent}
      label={`Return to ${exitDestination}`} disabled={!!officeTrip||!!draftLayout} onClick={exit}/>)}
   </div>
   </div>

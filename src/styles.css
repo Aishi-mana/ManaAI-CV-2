@@ -946,6 +946,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .map-transfer-arrow[data-direction="left"] svg { rotate: 180deg; }
 .map-transfer-arrow[data-direction="down"] svg { rotate: 90deg; }
+.map-transfer-arrow[data-direction="up"] svg { rotate: -90deg; }
+.map-transfer-arrow[data-direction="up-right"] svg { rotate: -45deg; }
 .map-transfer-arrow[data-direction="up-left"] svg { rotate: -135deg; }
 .map-transfer-arrow[data-direction="down-left"] svg { rotate: 135deg; }
 .map-transfer-arrow[data-direction="down-right"] svg { rotate: 45deg; }

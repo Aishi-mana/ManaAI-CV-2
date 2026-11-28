@@ -111,3 +111,35 @@ test('manual panning stays put while Aishi walks and the next chosen move resume
  player.onKeyDown({key:'ArrowRight',target:{closest:()=>false},preventDefault(){}});
  effects[2]();assert.notEqual(viewport.scrollLeft,400,'the next deliberate move restores follow');
 });
+
+test('every actual doorway has a shared arrow at the same entry and exit used by walkers',()=>{
+ const arrows=load('src/core/manaverseArrows.ts'),passages=load('src/core/manaversePassage.ts');
+ for(const [a,at,b,bt] of passages.manaverseDoorways){
+  const outward=arrows.manaverseTransferArrow(a,b),back=arrows.manaverseTransferArrow(b,a);
+  assert.ok(outward,`${a} -> ${b} has no arrow`);assert.ok(back,`${b} -> ${a} has no arrow`);
+  assert.equal(JSON.stringify(outward.point),JSON.stringify(at));assert.equal(JSON.stringify(back.point),JSON.stringify(bt));
+ }
+ assert.equal(arrows.manaverseTransferArrow('park','square'),undefined,'nonexistent shortcuts cannot produce arrows');
+});
+test('outdoor return arrows reverse one another and match the illustrated roads rather than button positions',()=>{
+ const arrows=load('src/core/manaverseArrows.ts'),weather=load('src/core/townWeather.ts');
+ const opposite={left:'right',right:'left',up:'down',down:'up','up-left':'down-right','down-right':'up-left','up-right':'down-left','down-left':'up-right'};
+ const expected=[['park','street','up-right'],['street','square','up-right'],['square','district','right'],['square','garden-lane','up-left'],['park','garden-lane','up'],['park','residential-lane','right'],['district','residential-lane','down']];
+ for(const [from,to,direction] of expected){assert.equal(arrows.manaverseTransferArrow(from,to).direction,direction);assert.equal(arrows.manaverseTransferArrow(to,from).direction,opposite[direction]);}
+ const actual=load('src/core/manaversePassage.ts').manaverseDoorways.filter(([a,,b])=>weather.isOutdoorMap(a)&&weather.isOutdoorMap(b));
+ assert.equal(actual.length,expected.length,'new outdoor links need an explicit map direction');
+ const css=fs.readFileSync('src/styles.css','utf8');for(const direction of ['up','up-right','left','down','up-left','down-left','down-right'])assert.ok(css.includes(`[data-direction="${direction}"]`),`${direction} must rotate visibly`);
+});
+test('indoor exit arrows follow room perspective, including seven homes and both library stair landings',()=>{
+ const arrows=load('src/core/manaverseArrows.ts'),profiles=load('src/core/residentProfiles.ts'),neighborhoods=load('src/core/townNeighborhoods.ts');
+ for(const id of profiles.mobileResidentIds)assert.equal(arrows.manaverseTransferArrow(profiles.residentProfiles[id].home,neighborhoods.homeNeighborhood(id)).direction,'down-right',`${id} exits via the foreground right opening`);
+ for(const [from,to] of [['living','street'],['bedroom','living'],['library','street'],['luna-home','street'],['lyra-room','library'],['town-hall','square'],['cafe','district'],['workshop','district'],['office','district'],['meeting-room','office'],['pantry','office-hallway'],['rest-area','office-hallway'],['aishi-office','office-hallway']])assert.equal(arrows.manaverseTransferArrow(from,to).direction,'down-right',from);
+ assert.equal(arrows.manaverseTransferArrow('office-hallway','office').direction,'down-left');assert.equal(arrows.manaverseTransferArrow('library','lyra-room').direction,'up-left');
+});
+test('rendered transfer button takes its direction and point from its route and preserves activation',()=>{
+ const jsx=(type,props)=>({type,props});const arrow=loader({'react/jsx-runtime':{jsx,jsxs:jsx}})('src/components/MapTransferArrow.tsx').default;
+ let chosen=0;const tree=arrow({from:'residential-lane',to:'district',label:'Go to Second Street',onClick:()=>chosen++});
+ assert.equal(tree.props['data-direction'],'up');assert.equal(tree.props['data-from'],'residential-lane');assert.equal(tree.props['data-to'],'district');
+ assert.equal(tree.props.style.left,'92%');assert.equal(tree.props.style.top,'85%');tree.props.onClick();assert.equal(chosen,1);
+ assert.equal(arrow({from:'park',to:'square',label:'Not a real road'}),null);
+});

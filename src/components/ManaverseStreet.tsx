@@ -18,7 +18,7 @@ import type {RoomContact} from '../core/roomPhone';
 import OutdoorPetBot from './OutdoorPetBot';
 import type {OutdoorPetPosition} from './useOutdoorPetWalk';
 import {useSceneLine} from './SceneVoice';
-import {districtBuildings,districtEntry,squareDistrictExit,squareEntry,streetDoors,streetPositionAt,streetLegAt,streetTripDuration,townHall,type TownBuilding,type StreetCharacter,type StreetDoor,type StreetPoint,type StreetTrip} from '../core/manaverseStreet';
+import {districtBuildings,streetPositionAt,streetLegAt,streetTripDuration,townHall,type TownBuilding,type StreetCharacter,type StreetDoor,type StreetPoint,type StreetTrip} from '../core/manaverseStreet';
 const doorArt={
  living:{x:24.4,y:71.8,width:6.8,height:22.5},
  library:{x:51.4,y:63.7,width:7.5,height:21},
@@ -148,11 +148,11 @@ export default function ManaverseStreet({petBot,manaPosition,manaTrip,visitor,re
    {district&&Object.entries(districtBuildings).map(([id,building])=><button key={id} className="manaverse-street-door" type="button" aria-label={building.name}
     style={{left:`${building.door.x}%`,top:`${building.artBottom}%`,width:'7%',height:'24%'}}
     onClick={()=>onBuilding?.(id as TownBuilding)}/>)}
-   {plaza?<><MapTransferArrow point={district?districtEntry:squareEntry} direction="left"
+   {plaza?<><MapTransferArrow from={district?'district':'square'} to={district?'square':'street'}
     label={district?'Return to Town Square':'Return to Manaverse Street'} onClick={onStreet}/>
-    {square&&<MapTransferArrow point={squareDistrictExit} direction="right" label="Go to Second Street" onClick={onDistrict}/>}</>:<>
-    <MapTransferArrow point={streetDoors.park} direction="left" label="Go to Park" onClick={()=>door('park')}/>
-    <MapTransferArrow point={streetDoors.square} direction="right" label="Go to Town Square" onClick={()=>door('square')}/>
+    {square&&<MapTransferArrow from="square" to="district" label="Go to Second Street" onClick={onDistrict}/>}</>:<>
+    <MapTransferArrow from="street" to="park" label="Go to Park" onClick={()=>door('park')}/>
+    <MapTransferArrow from="street" to="square" label="Go to Town Square" onClick={()=>door('square')}/>
    </>}
    {onNavigate&&<NeighborhoodTransfers area={district?'district':square?'square':'street'} onGo={onNavigate}/>}
    {manaPosition!==undefined&&actor('mana',manaPosition,manaTrip)}

@@ -6,7 +6,7 @@ import SceneViewport from './SceneViewport';
 import CharacterGesture from './CharacterGesture';
 import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import {ROOM_ART,roomSleepNight} from '../core/companionRoom';
-import {isResidentFloor,libraryStairFoot,lyraRoomLanding} from '../core/officeWalk';
+import {isResidentFloor,lyraRoomLanding} from '../core/officeWalk';
 import type {StreetPoint} from '../core/manaverseStreet';
 import ResidentSprite from './ResidentSprite';
 import ManaSprite from './ManaSprite';
@@ -223,9 +223,9 @@ export default function ResidentRoom({restoreRoutine=false,eveningCompleted,onEv
    </details>}
    {isLyra&&lunaVisiting&&<HomeVisitor visitor="luna" home="library" shown={shown&&!upstairs} hostPresent={!away&&!outdoors&&!night&&!leavingHome} leaving={lunaLeaving} onExit={onLunaExit}/>}
    {manaPresent&&<HomeVisitor visitor="mana" home={isLyra?'library':'luna-home'} shown={shown&&!upstairs} hostPresent={!away&&!outdoors&&!night} leaving={manaLeaving} onExit={onManaExit}/>}
-   {isLyra&&<MapTransferArrow point={upstairs?lyraRoomLanding:libraryStairFoot} direction={upstairs?"down-right":"up-left"}
+   {isLyra&&<MapTransferArrow from={upstairs?'lyra-room':'library'} to={upstairs?'library':'lyra-room'}
     label={upstairs?"Return to the library":"Go to Lyra’s room"} onClick={onStairs}/>}
-   {!upstairs&&<MapTransferArrow point={entrance} direction="down-right"
+   {!upstairs&&<MapTransferArrow from={isLyra?'library':'luna-home'} to="street"
     label="Go to Manaverse Street" onClick={onStreet}/>}
   </div>
   </SceneViewport>

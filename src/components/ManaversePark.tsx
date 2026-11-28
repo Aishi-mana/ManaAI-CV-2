@@ -83,7 +83,7 @@ export default function ManaversePark({onNavigate,friendActivity,aishiReading,pe
     <FlowerScenery season="summer" area="park"/>
     <div className="manaverse-park-lights" aria-hidden="true"/>
     {onNavigate&&<NeighborhoodTransfers area="park" onGo={onNavigate}/>}
-    <MapTransferArrow point={parkStreetThreshold} direction="down" label="Return to Manaverse Street" onClick={exit}/>
+    <MapTransferArrow from="park" to="street" label="Return to Manaverse Street" onClick={exit}/>
     {petBot&&<OutdoorPetBot point={petBot.point} facing={petBot.facing}/>}
     {residents.map(resident=>{
      if(!resident)return null;
