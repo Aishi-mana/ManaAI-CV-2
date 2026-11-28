@@ -1,22 +1,44 @@
 import {useEffect,useRef,useState} from 'react';
-import {workforceIds,residentProfiles,type WorkforceId} from '../core/residentProfiles';
-import {initialStaff,stepStaff,workforcePlan,type StaffActor,type StaffPlan} from '../core/workforce';
+import {workforceIds,residentProfiles,type WorkforceId,type ResidentActivity} from '../core/residentProfiles';
+import {initialStaff,stepStaff,workforcePlan,workforceGatheringPlan,workforceGatheringArrived,type StaffActor,type StaffPlan} from '../core/workforce';
 import type {OfficeLayout} from '../core/manaverseStreet';
 import type {AishiHangout} from '../core/aishiHangouts';
 import {aishiHangoutKinds} from '../core/aishiHangouts';
-export function useWorkforce(timeZone:string,shelter:boolean,layout:OfficeLayout|undefined,hangout:AishiHangout|undefined,eventActive:boolean,onDone:(id:WorkforceId,pose:string)=>void){
+export function useWorkforce(timeZone:string,shelter:boolean,layout:OfficeLayout|undefined,hangout:AishiHangout|undefined,eventActive:boolean,onDone:(id:WorkforceId,pose:string,area:import('./ManaverseMap').ManaverseArea)=>void,chooseHome?:(id:WorkforceId,previous?:string)=>ResidentActivity,gathering?:import('../core/characterGatherings').CharacterGathering,onGathered?:(plan:import('../core/characterGatherings').CharacterGathering)=>void){
  const [actors,setActors]=useState(()=>Object.fromEntries(workforceIds.map(id=>[id,initialStaff(id,new Date(),timeZone)])) as Record<WorkforceId,StaffActor>);
- const current=useRef(actors),latest=useRef({timeZone,shelter,layout,hangout,eventActive,onDone});latest.current={timeZone,shelter,layout,hangout,eventActive,onDone};
+ const homeChoices=useRef<Partial<Record<WorkforceId,{session:number;activity:ResidentActivity}>>>({});
+ const gatheringTime=useRef({id:'',elapsed:0,done:false});
+ const paused=useRef(new Set<WorkforceId>());
+ const current=useRef(actors),latest=useRef({timeZone,shelter,layout,hangout,eventActive,onDone,chooseHome,gathering,onGathered});latest.current={timeZone,shelter,layout,hangout,eventActive,onDone,chooseHome,gathering,onGathered};
  useEffect(()=>{let last=performance.now();const timer=window.setInterval(()=>{
   const now=performance.now(),dt=Math.min(250,now-last);last=now;const o=latest.current,next={...current.current};
-  for(const id of workforceIds){let plan=workforcePlan(id,new Date(),o.timeZone,o.shelter,o.layout,next[id].session);
+  for(const id of workforceIds){next[id]={...next[id],companion:undefined};let plan=workforcePlan(id,new Date(),o.timeZone,o.shelter,o.layout,next[id].session);
+   if(plan.area===residentProfiles[id].home&&!plan.busy&&o.chooseHome){
+    const old=homeChoices.current[id];
+    const choice=old?.session===next[id].session?old:{session:next[id].session,activity:o.chooseHome(id,old?.activity.pose)};
+    homeChoices.current[id]=choice;plan={...plan,...choice.activity,point:choice.activity.position};
+   }
+   const shared=o.gathering&&workforceGatheringPlan(o.gathering,id);
+   if(shared&&!plan.busy&&!o.shelter&&!o.eventActive)plan=shared;
    if(o.eventActive&&!o.shelter&&plan.pose!=='sleep')plan={area:'square',point:{x:18+workforceIds.indexOf(id)*12,y:76},pose:'idle',status:`${residentProfiles[id].name} is attending the town event.`,busy:true};
    if(o.hangout?.owner===id&&!plan.busy&&!o.shelter){const area=aishiHangoutKinds[o.hangout.kind].area;plan={area,point:area==='park'?{x:44,y:78}:{x:49,y:75},pose:o.hangout.kind==='read'?'read':'idle',status:`${residentProfiles[id].name} is meeting Aishi.`,busy:false} satisfies StaffPlan;}
+   if(paused.current.has(id)&&!plan.busy&&!o.shelter&&!o.eventActive&&!next[id].walking)continue;
    const result=stepStaff(next[id],plan,dt,o.layout);next[id]=result.actor;
-   if(result.completed&&!plan.busy&&!(o.hangout?.owner===id))o.onDone(id,result.completed);
+   if(result.completed&&!(o.hangout?.owner===id)&&!shared&&!o.eventActive)o.onDone(id,result.completed,next[id].area);
+  }
+  const shared=o.gathering;
+  if(shared){
+   if(gatheringTime.current.id!==shared.id)gatheringTime.current={id:shared.id,elapsed:0,done:false};
+   const progress=gatheringTime.current;
+   const free=workforceIds.filter(id=>id===shared.host||id===shared.guest).every(id=>!workforcePlan(id,new Date(),o.timeZone,o.shelter,o.layout).busy);
+   if(free&&!o.shelter&&!o.eventActive&&document.visibilityState==='visible'&&workforceGatheringArrived(shared,next)){
+    progress.elapsed+=dt;
+    for(const id of workforceIds)if(id===shared.host||id===shared.guest)next[id]={...next[id],companion:(id===shared.host?shared.guest:shared.host) as WorkforceId};
+   }else progress.elapsed=0;
+   if(!progress.done&&progress.elapsed>=40_000){progress.done=true;o.onGathered?.(shared);}
   }
   current.current=next;setActors(next);
  },150);return ()=>clearInterval(timer);},[]);
  function drop(id:WorkforceId,point:{x:number;y:number}){const a=current.current[id];if(a.walking||a.pose==='sleep')return;current.current={...current.current,[id]:{...a,point,route:undefined,from:undefined,hold:0}};setActors(current.current);}
- return {actors,drop,free:(id:WorkforceId)=>!workforcePlan(id,new Date(),timeZone,shelter,layout).busy&&!actors[id].walking};
+ return {actors,drop,pause:(id:WorkforceId,value:boolean)=>{if(value)paused.current.add(id);else paused.current.delete(id);},free:(id:WorkforceId)=>!paused.current.has(id)&&!workforcePlan(id,new Date(),timeZone,shelter,layout).busy&&!actors[id].walking};
 }

@@ -7,7 +7,7 @@ import type {TownCharacter} from '../core/townCharacters';
 import type {CustomTownEvent} from '../core/townEvents';
 import {useSceneTask} from './useSceneTask';
 
-type Options={room:RefObject<RoomState>;enabled:boolean;ready:boolean;busy:boolean;sheltering:boolean;timeZone:string;events:readonly CustomTownEvent[];lease:RefObject<AbortController|undefined>;socialAllowed:(owner:TownCharacter)=>boolean;free:(owner:TownCharacter)=>boolean;decide:(owner:TownCharacter,prompt:string,signal:AbortSignal)=>Promise<string>;start:(plan:CharacterGathering)=>boolean;running:(plan:CharacterGathering)=>boolean;cancel:(plan:CharacterGathering)=>void};
+type Options={extraPairs?:readonly import('../core/friendshipHabits').FriendshipPair[];room:RefObject<RoomState>;enabled:boolean;ready:boolean;busy:boolean;sheltering:boolean;timeZone:string;events:readonly CustomTownEvent[];lease:RefObject<AbortController|undefined>;socialAllowed:(owner:TownCharacter)=>boolean;free:(owner:TownCharacter)=>boolean;decide:(owner:TownCharacter,prompt:string,signal:AbortSignal)=>Promise<string>;start:(plan:CharacterGathering)=>boolean;running:(plan:CharacterGathering)=>boolean;cancel:(plan:CharacterGathering)=>void};
 export function useCharacterGatherings(options:Options){
  const [plans,setPlans]=useState(()=>options.room.current.characterGatherings??[]);
  const latest=useRef(options);latest.current=options;
@@ -17,7 +17,7 @@ export function useCharacterGatherings(options:Options){
  useSceneTask(options.enabled,options.ready,300_000,options.lease,async signal=>{
   const s=latest.current,now=new Date(),clock=journalClock(now,s.timeZone),history=s.room.current.characterGatherings??[];
   if(s.busy||clock.time<'09:00'||clock.time>='19:00'||history.some(plan=>plan.status==='planned'||plan.status==='going')||history.some(plan=>journalClock(new Date(plan.createdAt),s.timeZone).date===clock.date)||now.getTime()-Date.parse(s.room.current.gatheringProposedAt??'1970-01-01')<6*60*60_000)return;
-  const candidates=availableFriendshipPairs(true,true).filter(pair=>s.socialAllowed(pair.first)&&s.socialAllowed(pair.second)&&s.free(pair.first)&&s.free(pair.second));
+  const candidates=[...availableFriendshipPairs(true,true),...(s.extraPairs??[])].filter(pair=>s.socialAllowed(pair.first)&&s.socialAllowed(pair.second)&&s.free(pair.first)&&s.free(pair.second));
   const pair=chooseFriendshipPair(s.room.current.sharedMemories??[],candidates);if(!pair)return;
   const host=Math.random()<.5?pair.first:pair.second,guest=host===pair.first?pair.second:pair.first;
   const slots=gatheringSlots(host,guest,s.timeZone,s.events,now);if(!slots.length)return;

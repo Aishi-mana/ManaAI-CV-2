@@ -440,7 +440,7 @@ export default function App() {
     abortRef.current=controller;
     setReflecting(true);
     try{
-      const privateScene=context.startsWith('NPC conversation:');
+      const privateScene=/(?:^|\n)NPC conversation:/.test(context);
       const partner=channel==='scene'&&!message?recallPartner(context):undefined;
       const sceneRoom=loadRoom();
       const pending=projectFollowupTurn.current;

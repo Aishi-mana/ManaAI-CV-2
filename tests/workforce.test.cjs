@@ -68,3 +68,24 @@ test('all new home and animation assets are bundled as WebP',()=>{
  for(const id of p.workforceIds){for(const pose of ['idle','blink','walk-1','walk-2','read','think','drag','sleep','home'])assert.ok(fs.statSync(`public/companion-room/workforce/${id}-${pose}.webp`).size>1000);
  assert.ok(fs.statSync(`public/companion-room/portraits/${id}-fullbody-v1.webp`).size>1000);}
 });
+
+test('Atlas sleeps with his head toward the pillow regardless of his last walking direction',()=>{
+ assert.equal(p.residentProfiles.atlas.sleep.facing,-1);for(const id of ['orion','iris','nova'])assert.equal(p.residentProfiles[id].sleep.facing,1);
+ const actor=w.initialStaff('atlas',new Date('2026-11-30T23:00:00+08:00'),zone);assert.equal(actor.pose,'sleep');
+ const source=fs.readFileSync('src/components/WorkforceActors.tsx','utf8');assert.ok(source.includes('asleep?p.sleep.facing:a.facing'));
+});
+test('away summaries preserve all workforce routine targets while retaining old report compatibility',()=>{
+ const r=load('src/core/manaverseReturn.ts');const now=new Date('2026-11-30T23:00:00+08:00');
+ const targets=r.currentReturnTargets({},zone,now);for(const id of p.workforceIds)assert.equal(targets[id],`${id}-home`);
+ const report={from:'2026-11-30T10:00:00Z',to:now.toISOString(),timeZone:zone,targets,sleeping:true,zoneChanged:false,energyAdded:0,missedGatherings:0,expiredVisits:0};
+ const saved=r.validateManaverseReturn({report}).report;for(const id of p.workforceIds)assert.equal(saved.targets[id],targets[id]);
+ const old={...report,targets:{mana:'bedroom',luna:'luna-home',lyra:'lyra-room'}};assert.ok(r.validateManaverseReturn({report:old}).report);assert.equal(r.validateManaverseReturn({report:old}).report.targets.atlas,undefined);
+});
+test('workforce gatherings respect work hours and require both physical arrivals',()=>{
+ const g=load('src/core/characterGatherings.ts');assert.equal(g.gatheringWindowAvailable('atlas','iris','2026-11-30T02:00:00Z','2026-11-30T02:30:00Z',zone,[]),false);
+ assert.equal(g.gatheringWindowAvailable('atlas','iris','2026-11-30T10:00:00Z','2026-11-30T10:30:00Z',zone,[]),true);
+ const plan={host:'atlas',guest:'iris',kind:'read'};const actors=Object.fromEntries(p.workforceIds.map(id=>[id,w.initialStaff(id,new Date('2026-11-30T18:00:00+08:00'),zone)]));
+ assert.equal(w.workforceGatheringArrived(plan,actors),false);
+ for(const id of ['atlas','iris']){const target=w.workforceGatheringPlan(plan,id);let actor=actors[id];let n=0;while((actor.area!==target.area||actor.walking||Math.hypot(actor.point.x-target.point.x,actor.point.y-target.point.y)>.1)&&n++<10000)actor=w.stepStaff(actor,target,150).actor;assert.ok(n<10000);actors[id]=actor;}
+ assert.equal(w.workforceGatheringArrived(plan,actors),true);actors.atlas={...actors.atlas,walking:true};assert.equal(w.workforceGatheringArrived(plan,actors),false);
+});

@@ -9,7 +9,20 @@ import type {ManaverseArea} from '../components/ManaverseMap';
 import type {OfficeLayout,StreetPoint} from './manaverseStreet';
 export const isWorkforce=(id:string):id is WorkforceId=>(workforceIds as readonly string[]).includes(id);
 export type StaffPlan={area:ManaverseArea;point:StreetPoint;pose:string;status:string;busy:boolean};
-export type StaffActor={id:WorkforceId;area:ManaverseArea;point:StreetPoint;facing:number;walking:boolean;pose:string;status:string;route?:StreetPoint[];transfer?:ManaverseArea;elapsed:number;from?:StreetPoint;hold:number;session:number;planKey?:string;blocked?:boolean};
+export type StaffActor={id:WorkforceId;area:ManaverseArea;point:StreetPoint;facing:number;walking:boolean;pose:string;status:string;route?:StreetPoint[];transfer?:ManaverseArea;elapsed:number;from?:StreetPoint;hold:number;session:number;planKey?:string;blocked?:boolean;companion?:WorkforceId};
+// Office geometry changes only when its saved layout changes. Avoid a path search
+// for every actor on every animation tick.
+const officeSpots=new WeakMap<OfficeLayout,StreetPoint[]>();
+let defaultOfficeSpots:StreetPoint[]|undefined;
+function workforceOfficeSpots(layout?:OfficeLayout){
+ const cached=layout?officeSpots.get(layout):defaultOfficeSpots;if(cached)return cached;
+ const from={x:55,y:83},approach=officeWorkApproach(from,layout)??from;
+ const spots=workforceIds.map((_,index)=>{
+  const desired={x:approach.x+(index%2)*8,y:approach.y+(index>=2?14:0)-(index%2)*5.6};
+  return manaverseWalkRoute('office',from,desired,undefined,layout).length?desired:approach;
+ });
+ if(layout)officeSpots.set(layout,spots);else defaultOfficeSpots=spots;return spots;
+}
 export function workforcePlan(id:WorkforceId,now:Date,timeZone:string,shelter=false,layout?:OfficeLayout,session=0):StaffPlan{
  const p=residentProfiles[id],clock=journalClock(now,timeZone),hour=Number(clock.time.slice(0,2)),index=workforceIds.indexOf(id);
  const home=p.home;
@@ -17,10 +30,7 @@ export function workforcePlan(id:WorkforceId,now:Date,timeZone:string,shelter=fa
  const weekday=new Intl.DateTimeFormat('en-US',{timeZone,weekday:'short'}).format(now),workday=!['Sat','Sun'].includes(weekday);
  if(workday&&hour>=8&&hour<17&&hour!==12){
   if(id==='orion'&&hour>=14)return {area:'workshop',point:{x:47,y:69},pose:'think',status:'Orion is working on a small gadget at the Workshop.',busy:true};
-  const from={x:55,y:83},approach=officeWorkApproach(from,layout)??from;
-  const desired={x:approach.x+(index%2)*8,y:approach.y+(index>=2?14:0)-(index%2)*5.6};
-  const route=manaverseWalkRoute('office',from,desired,undefined,layout);
-  return {area:'office',point:route.length?desired:approach,pose:id==='iris'?'read':'think',status:`${p.name} is ${id==='orion'?'implementing a small feature':id==='atlas'?'reviewing a design':id==='iris'?'writing documentation':'reviewing a visual design'} at the office.`,busy:true};
+  return {area:'office',point:workforceOfficeSpots(layout)[index],pose:id==='atlas'?'read':'think',status:`${p.name} is ${id==='orion'?'implementing a small feature':id==='atlas'?'reviewing a design':id==='iris'?'writing documentation':'reviewing a visual design'} at the office.`,busy:true};
  }
  if(!shelter&&hour===12)return {area:'cafe',point:{x:41+index*7,y:75},pose:'idle',status:`${p.name} is taking a café break.`,busy:false};
  if(!shelter&&hour>=17&&hour<19)return {area:'park',point:{x:30+index*12,y:78},pose:id==='nova'?'sketch':id==='orion'?'think':'read',status:`${p.name} is taking a quiet park break.`,busy:false};
@@ -62,4 +72,13 @@ export function stepStaff(actor:StaffActor,plan:StaffPlan,dt:number,layout?:Offi
  a.hold=a.planKey===key?a.hold+dt:0;a.planKey=key;
  if(a.hold>=40_000&&plan.pose!=='sleep'){a.hold=0;a.session++;return {actor:a,completed:plan.pose};}
  return {actor:a};
+}
+
+/** New staff use their own shared walker; a gathering never bypasses work or bedtime. */
+export function workforceGatheringPlan(plan:import('./characterGatherings').CharacterGathering,id:WorkforceId):StaffPlan|undefined{
+ if(!isWorkforce(plan.host)||!isWorkforce(plan.guest)||(plan.host!==id&&plan.guest!==id))return;
+ return {area:'park',point:{x:plan.host===id?44:50,y:78},pose:plan.kind==='sketch'?'sketch':'read',status:`${residentProfiles[id].name} is joining ${residentProfiles[plan.host===id?plan.guest:plan.host].name} for ${plan.kind==='sketch'?'sketching':'reading'} by the pond.`,busy:false};
+}
+export function workforceGatheringArrived(plan:import('./characterGatherings').CharacterGathering,actors:Record<WorkforceId,StaffActor>){
+ return [plan.host,plan.guest].every(id=>{if(!isWorkforce(id))return false;const target=workforceGatheringPlan(plan,id)!,actor=actors[id];return actor.area===target.area&&!actor.walking&&!actor.blocked&&Math.hypot(actor.point.x-target.point.x,actor.point.y-target.point.y)<.1;});
 }

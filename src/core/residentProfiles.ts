@@ -8,7 +8,7 @@ type ResidentProfile={
  name:string;description:string;voice:string;home:ManaverseArea;upstairs?:ManaverseArea;
  avatar:string;blink:string;step:string;drag:string;
  outings:readonly ResidentOuting[];activities:readonly ResidentActivity[];
- sleep:{activity:ResidentActivity;point:StreetPoint;beforeBed?:ResidentActivity};
+ sleep:{activity:ResidentActivity;point:StreetPoint;facing?:number;beforeBed?:ResidentActivity};
  memory:{coreKey:string;visitKey:string;limit:number};
 };
 
@@ -52,7 +52,7 @@ const staff=(id:WorkforceId,name:string,description:string,voice:string,pose:str
  name,description,voice,home:`${id}-home` as `${WorkforceId}-home`,upstairs:undefined,
  avatar:staffArt(id,'idle'),blink:staffArt(id,'blink'),step:staffArt(id,'walk-1'),drag:staffArt(id,'drag'),outings:[],
  activities:[{pose,position:{x:46,y:59},status:`${name} is ${pose==='read'?'reading':pose==='sketch'?'sketching':'working on a small idea'} at home.`},{pose:'window',position:{x:23,y:62},status:`${name} is taking a quiet window break.`,shortPause:true}],
- sleep:{activity:{pose:'sleep',position:{x:65,y:54},status:`${name} is asleep in bed.`},point:{x:69,y:38.5},beforeBed:undefined},
+ sleep:{activity:{pose:'sleep',position:{x:65,y:54},status:`${name} is asleep in bed.`},point:{x:69,y:38.5},facing:id==='atlas'?-1:1,beforeBed:undefined},
  memory:{coreKey:`${id}CoreMemories` as `${WorkforceId}CoreMemories`,visitKey:`${id}VisitMemories` as `${WorkforceId}VisitMemories`,limit:CORE_MEMORY_LIMIT},
 });
 export const workforceProfiles={

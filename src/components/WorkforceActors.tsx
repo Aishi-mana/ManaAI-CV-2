@@ -1,7 +1,8 @@
-import {useLayoutEffect,useState,type RefObject,type CSSProperties} from 'react';
+import {useEffect,useLayoutEffect,useRef,useState,type RefObject,type CSSProperties} from 'react';
 import {createPortal} from 'react-dom';
 import type {ManaverseArea} from './ManaverseMap';
 import {workforceIds,residentProfiles,type WorkforceId} from '../core/residentProfiles';
+import type {OfficeLayout} from '../core/manaverseStreet';
 import type {StaffActor} from '../core/workforce';
 import CharacterGesture from './CharacterGesture';
 import RoomSpeech from './ManaRoomSpeech';
@@ -9,23 +10,26 @@ import {useSceneLine} from './SceneVoice';
 import {manaverseWalkRoute} from '../core/manaverseNavigation';
 import {cafeActorDepth,officeActorDepth,officeRoomActorDepth,isWalkableOfficeRoom,meetingRoomActorDepth} from '../core/officeWalk';
 export type StaffChat={ready:boolean;onSend:(message:string,context:string,onReply:(text:string)=>void,signal:AbortSignal)=>Promise<void>};
-export default function WorkforceActors({root,area,actors,drop,chat,visible}:{root:RefObject<HTMLElement|null>;area:ManaverseArea;actors:Record<WorkforceId,StaffActor>;drop:(id:WorkforceId,point:{x:number;y:number})=>void;chat:(id:WorkforceId)=>StaffChat|undefined;visible:boolean}){
+export default function WorkforceActors({root,area,actors,drop,pause,layout,chat,visible}:{layout?:OfficeLayout;pause:(id:WorkforceId,value:boolean)=>void;root:RefObject<HTMLElement|null>;area:ManaverseArea;actors:Record<WorkforceId,StaffActor>;drop:(id:WorkforceId,point:{x:number;y:number})=>void;chat:(id:WorkforceId)=>StaffChat|undefined;visible:boolean}){
  const [stage,setStage]=useState<Element>();
  useLayoutEffect(()=>{const bodies=root.current?.querySelectorAll('.companion-room-body:not([hidden])')??[];setStage(Array.from(bodies).map(body=>body.querySelector('.companion-room-scene,.manaverse-street,.manaverse-park-map,.district-interior')).find(Boolean)??undefined);},[area,root,visible]);
  if(!stage||!visible)return null;
- return createPortal(<>{workforceIds.filter(id=>actors[id].area===area).map(id=><StaffFigure key={id} actor={actors[id]} chat={chat(id)} drop={point=>drop(id,point)}/>)}</>,stage);
+ return createPortal(<>{workforceIds.filter(id=>actors[id].area===area).map(id=><StaffFigure key={id} actor={actors[id]} pause={value=>pause(id,value)} layout={layout} chat={chat(id)} drop={point=>drop(id,point)}/>)}</>,stage);
 }
-function StaffFigure({actor:a,chat,drop}:{actor:StaffActor;chat:StaffChat|undefined;drop:(point:{x:number;y:number})=>void}){
+function StaffFigure({actor:a,chat,drop,pause,layout}:{actor:StaffActor;pause:(value:boolean)=>void;layout?:OfficeLayout;chat:StaffChat|undefined;drop:(point:{x:number;y:number})=>void}){
  const [open,setOpen]=useState(false),p=residentProfiles[a.id],asleep=a.pose==='sleep';
+ const latestPause=useRef(pause);latestPause.current=pause;
+ useEffect(()=>{latestPause.current(open);return ()=>latestPause.current(false);},[open]);
+ useEffect(()=>{if(a.walking||asleep)setOpen(false);},[a.walking,asleep]);
  const frame=Math.floor(performance.now()/160)%2;
  const pose=asleep?'sleep':a.walking?`walk-${frame+1}`:a.pose==='read'||a.pose==='write'?'read':a.pose==='think'||a.pose==='sketch'?'think':Math.floor(performance.now()/150)%20===0?'blink':'idle';
  const point=asleep?p.sleep.point:a.point;
- const depth=a.area==='office'?officeActorDepth(point):a.area==='cafe'?cafeActorDepth(point):a.area==='meeting-room'?meetingRoomActorDepth(point):isWalkableOfficeRoom(a.area)?officeRoomActorDepth(a.area,point):Math.round(point.y);
- const line=useSceneLine(!open&&!a.walking&&!asleep?`You are in ${a.area}. ${a.status} Give one brief present-moment thought, without inventing completed work or other people’s presence. Activity session ${a.session}.`:undefined,a.id);
+ const depth=a.area==='office'?officeActorDepth(point,layout):a.area==='cafe'?cafeActorDepth(point):a.area==='meeting-room'?meetingRoomActorDepth(point):isWalkableOfficeRoom(a.area)?officeRoomActorDepth(a.area,point):Math.round(point.y);
+ const line=useSceneLine(!open&&!a.walking&&!asleep?a.companion?`NPC conversation: Shared-moment partner: ${a.companion}. You and ${residentProfiles[a.companion].name} are together by the park pond, ${a.pose==='sketch'?'sketching':'reading'}. Give one brief present-moment line directly to your companion. Aishi is not a participant.`:`You are in ${a.area}. ${a.status} Give one brief present-moment thought, without inventing completed work or other people’s presence. Activity session ${a.session}.`:undefined,a.id);
  const anchor={'--thought-x':`${point.x}%`,'--thought-y':`${point.y-20}%`} as CSSProperties;
  return <>
-  <CharacterGesture character={a.id} asleep={asleep} className={`companion-room-mana living-visitor workforce-actor ${asleep?'resident-in-bed':''}`} style={{left:`${point.x}%`,top:`${point.y}%`,zIndex:depth}} onDrop={!a.walking&&!asleep?point=>{if(manaverseWalkRoute(a.area,a.point,point).length)drop(point);}:undefined}>
-   <span style={{display:'block',transform:`scaleX(${a.facing})`}}><img className="visitor-idle" src={`./companion-room/workforce/${a.id}-${pose}.webp`} alt={p.name} draggable={false}/></span>
+  <CharacterGesture character={a.id} asleep={asleep} className={`companion-room-mana living-visitor workforce-actor ${asleep?'resident-in-bed':''}`} style={{left:`${point.x}%`,top:`${point.y}%`,zIndex:depth}} onDrop={!a.walking&&!asleep?point=>{if(manaverseWalkRoute(a.area,a.point,point,undefined,layout).length)drop(point);}:undefined}>
+   <span style={{display:'block',transform:`scaleX(${asleep?p.sleep.facing:a.facing})`}}><img className="visitor-idle" src={`./companion-room/workforce/${a.id}-${pose}.webp`} alt={p.name} draggable={false}/></span>
   </CharacterGesture>
   {!asleep&&!a.walking&&<button type="button" className="btn workforce-talk" aria-label={`Talk to ${p.name}`} style={{left:`${point.x}%`,top:`${point.y+1}%`,zIndex:depth+1}} onClick={()=>setOpen(v=>!v)}>•••</button>}
   {!open&&line&&<div className="companion-room-thought scene-ambient-line" role="status" style={anchor}><p>{line}</p></div>}
