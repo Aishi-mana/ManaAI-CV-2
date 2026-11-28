@@ -40,6 +40,7 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
  const tripFrame=useRef(0);
  const travelling=useRef(false);
  const lastGreeting=useRef<Partial<Record<Name,number>>>({});
+ const manualPan=useRef(false);
  const down=useRef<{id:number;x:number;y:number;scene:Element}|undefined>(undefined);
  useEffect(()=>()=>{cancelAnimationFrame(tripFrame.current);clearTimeout(joinTimer.current);},[]);
  useLayoutEffect(()=>{
@@ -51,7 +52,7 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
   if(stage)root.current?.focus({preventScroll:true});
  },[stage]);
  useLayoutEffect(()=>{
-  if(!player||!stage)return;
+  if(!player||!stage||manualPan.current)return;
   const viewport=stage.parentElement;
   if(!viewport?.matches('.interior-viewport,.manaverse-park-view,.scene-viewport'))return;
   if(player.area==='town-hall'&&Number(root.current?.style.getPropertyValue('--scene-zoom'))<=1)return;
@@ -100,6 +101,7 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
   return ()=>clearTimeout(timer);
  },[speech]);
  function diveIn(){
+  manualPan.current=false;
   setNotice('');
   setArea('living');
   setPlayer({area:'living',point:livingToStreet,facing:-1});
@@ -134,6 +136,7 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
    setSpeech(undefined);
    root.current?.focus({preventScroll:true});
   }
+  manualPan.current=false;
   setNotice('');travelling.current=true;setWalking(true);setFrame(0);
   let from=player.point,index=0,facing=player.facing;
   let leg:StreetTrip={from,to:route[0],started:performance.now()};
@@ -145,7 +148,7 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
    if(leg.to.x!==leg.from.x)facing=leg.to.x<leg.from.x?-1:1;
    if(done&&++index>=route.length){
     travelling.current=false;setWalking(false);setFrame(0);
-    if(destination&&entry){setSpeech(undefined);setPlayer({area:destination,point:entry,facing});setArea(destination);}
+    if(destination&&entry){manualPan.current=false;setSpeech(undefined);setPlayer({area:destination,point:entry,facing});setArea(destination);}
     else if(activity){
      const shared=sharedActivity??aishiActivities[activity];
      setPlayer({...player!,point,facing:shared.facing});
@@ -222,5 +225,5 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
  const greeting=speech&&greetingText&&stage?.contains(speech.speaker)?createPortal(
   <p className="manaverse-player-greeting scene-proximity-line" role="status" aria-label={`${speech.name}: ${greetingText}`}>{greetingText}</p>,speech.speaker
  ):null;
- return {active:!!player,playerArea:player?.area,playerPoint:player?.point,walking,diveIn,diveOut,go,joinActivity,stopJoining,avatar:<>{avatar}{greeting}{sharedDialogue}</>,notice,root,onPointerDown,onPointerUp,onKeyDown};
+ return {active:!!player,playerArea:player?.area,playerPoint:player?.point,walking,diveIn,diveOut,go,joinActivity,stopJoining,avatar:<>{avatar}{greeting}{sharedDialogue}</>,notice,root,onPan:()=>{manualPan.current=true;},onPointerDown,onPointerUp,onKeyDown};
 }

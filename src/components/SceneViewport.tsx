@@ -20,7 +20,8 @@ export default function SceneViewport({children,focus,disabled=false,className='
  children:ReactNode;focus?:StreetPoint;disabled?:boolean;className?:string;label?:string;
 }){
  const view=useRef<HTMLDivElement>(null);
- const drag=useRef<{id:number;x:number;y:number;left:number;top:number}|undefined>(undefined);
+ const drag=useRef<{id:number;x:number;y:number;left:number;top:number;moved:boolean}|undefined>(undefined);
+ const suppressClick=useRef(false);
  const onPan=useContext(ScenePanContext);
  useLayoutEffect(()=>{
   const viewport=view.current,stage=viewport?.firstElementChild as HTMLElement|undefined;
@@ -32,11 +33,13 @@ export default function SceneViewport({children,focus,disabled=false,className='
   const start=drag.current;
   if(!start||start.id!==event.pointerId)return;
   const dx=event.clientX-start.x,dy=event.clientY-start.y;
-  if(!event.currentTarget.hasPointerCapture(event.pointerId)){
+  if(!start.moved){
    if(Math.hypot(dx,dy)<6)return;
+   start.moved=true;suppressClick.current=true;
    event.currentTarget.setPointerCapture(event.pointerId);
    onPan();
   }
+  event.preventDefault();
   event.currentTarget.scrollLeft=start.left-dx;
   event.currentTarget.scrollTop=start.top-dy;
  }
@@ -45,14 +48,24 @@ export default function SceneViewport({children,focus,disabled=false,className='
   onKeyDown={event=>{
    if(!label||event.target!==event.currentTarget)return;
    const direction={ArrowLeft:[-60,0],ArrowRight:[60,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[event.key];
-   if(!direction)return;event.preventDefault();
+   if(!direction)return;event.preventDefault();event.stopPropagation();
    event.currentTarget.scrollLeft+=direction[0];event.currentTarget.scrollTop+=direction[1];
   }} className={`scene-viewport ${className}`} onPointerDown={event=>{
-  if(event.button!==0||(event.target as Element).closest('button,summary,a,input,select,textarea'))return;
+  suppressClick.current=false;
+  if(event.button!==0)return;
+  const control=(event.target as Element).closest('button,summary,a,input,select,textarea,[contenteditable="true"]');
+  // Doors and map pins accept both clicks and drags; character/furniture gestures keep their own controls.
+  if(control&&!control.matches('.manaverse-street-door,.map-transfer-arrow,.manaverse-map-pin,.manaverse-map-portrait'))return;
   const {scrollLeft,scrollTop,scrollWidth,scrollHeight,clientWidth,clientHeight}=event.currentTarget;
   if(scrollWidth<=clientWidth&&scrollHeight<=clientHeight)return;
-  drag.current={id:event.pointerId,x:event.clientX,y:event.clientY,left:scrollLeft,top:scrollTop};
- }} onPointerMove={pan} onPointerUp={()=>{drag.current=undefined;}} onPointerCancel={()=>{drag.current=undefined;}}
+  drag.current={id:event.pointerId,x:event.clientX,y:event.clientY,left:scrollLeft,top:scrollTop,moved:false};
+  if(!control){event.currentTarget.setPointerCapture(event.pointerId);event.preventDefault();}
+ }} onPointerMove={pan} onPointerUp={()=>{drag.current=undefined;}} onPointerCancel={()=>{drag.current=undefined;suppressClick.current=false;}}
+  onLostPointerCapture={()=>{drag.current=undefined;}}
+  onClickCapture={event=>{
+   if(!suppressClick.current||event.detail===0)return;
+   suppressClick.current=false;event.preventDefault();event.stopPropagation();
+  }} onDragStartCapture={event=>{if(drag.current)event.preventDefault();}}
   onPointerLeave={event=>{if(!event.currentTarget.hasPointerCapture(event.pointerId))drag.current=undefined;}}>
   {children}
  </div>;

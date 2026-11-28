@@ -1,4 +1,4 @@
-import {townMapLandmarks as mapLandmarks,townMapLandmark as mapLandmark,townMapRoads} from '../core/townMapLayout';
+import {townMapLandmarks as mapLandmarks,townMapLandmark as mapLandmark,townMapConnections} from '../core/townMapLayout';
 import {townActors,trackedTownIds,type TownCharacter} from '../core/townCharacters';
 import {useId,useRef,useState,type CSSProperties} from 'react';
 import SceneViewport,{ScenePanContext,SceneZoomControls} from './SceneViewport';
@@ -59,24 +59,20 @@ export default function ManaverseMap({area,characters,onChoose,diving}:{
  return <div className="manaverse-map">
    <p>{diving?'Use nearby doors to travel as Aishi.':'Choose a place to look around. Mana stays where she is.'}</p>
    <SceneZoomControls zoom={zoom} onZoom={setZoom}/>
-   <p className="manaverse-map-hint">Drag to explore · Roads follow the town’s doors</p>
+   <p className="manaverse-map-hint">Drag anywhere on the map to explore</p>
    <ScenePanContext.Provider value={()=>{}}><SceneViewport className="phone-map-viewport" focus={focus} label="Town map. Drag to pan, or focus here and use the arrow keys.">
    <div className="manaverse-town-art" style={{'--phone-map-zoom':zoom} as CSSProperties}>
-    <svg className="manaverse-map-roads" viewBox="0 0 1600 1000" aria-hidden="true">
-     {townMapRoads.map(road=><g key={road.key}>
-      <path className="manaverse-map-road-edge" d={road.path}/>
-      <path className="manaverse-map-road" d={road.path}/>
-      <path className="manaverse-map-road-detail" d={road.path}/>
-     </g>)}
-    </svg>
-    {mapLandmarks.map(pin=>{const {id,label,x,y}=pin;const crop='crop' in pin?pin.crop:undefined;
-     const artStyle=crop?{backgroundSize:`${10000/crop[2]}% ${10000/crop[3]}%`,backgroundPosition:`${100*crop[0]/(100-crop[2])}% ${100*crop[1]/(100-crop[3])}%`}:undefined;
-     return <button className={`btn manaverse-map-pin${crop?' manaverse-map-building':''}`} key={id} type="button"
-     style={{left:`${x}%`,top:`${y}%`}} title={manaversePlaces[id]} aria-label={manaversePlaces[id]} aria-current={area===id?'location':undefined}
-     onClick={()=>onChoose(id)}>{crop&&<span className="manaverse-map-building-art" style={artStyle} aria-hidden="true"/>}<span>{label}</span></button>;})}
+    <img className="manaverse-town-illustration" src="./companion-room/manaverse-town-map.webp" draggable={false}
+     alt="Illustrated Manaverse: park west of the main street, plaza and Second Street to the right, Garden Lane by the plaza stairs, and Workforce Lane joined to the park and the far end of Second Street."/>
+    {mapLandmarks.map(({id,label,x,y})=>{
+     const neighbors=townMapConnections.flatMap(road=>road.from===id?[road.to]:road.to===id?[road.from]:[]);
+     return <button className="btn manaverse-map-pin" key={id} type="button"
+     style={{left:`${x}%`,top:`${y}%`}} title={`${manaversePlaces[id]} · Connected to ${neighbors.map(next=>manaversePlaces[next]).join(', ')}`}
+     aria-label={manaversePlaces[id]} aria-current={mapLandmark(area)===id?'location':undefined}
+     onClick={()=>onChoose(id)}>{label}</button>;})}
     {mapLandmarks.map(pin=>{const {id,x,y}=pin;
      const group=tracked.filter(character=>mapLandmark(character.location)===id);
-     return group.length>0&&<div className="manaverse-map-characters" key={id} data-landmark={id} data-building={'crop' in pin||undefined} style={{left:`${x}%`,top:`${y}%`,maxWidth:`${Math.min(72,2*Math.min(x,100-x)-4)}%`}}>
+     return group.length>0&&<div className="manaverse-map-characters" key={id} data-landmark={id} style={{left:`${x}%`,top:`${y}%`,maxWidth:`${Math.min(72,2*Math.min(x,100-x)-4)}%`}}>
       {group.map(({id,name,image,location})=>{
        const label=`${name} · ${manaversePlaces[location]}`;
        return <button key={id} type="button" className={`manaverse-map-portrait manaverse-map-portrait-${id}`}

@@ -45,24 +45,21 @@ test('map labels follow the new left and right neighborhoods and retain fourteen
 });
 
 const key=(a,b)=>[a,b].sort().join(':');
-test('visible roads exactly match real doorway connections, with no illustrated shortcuts',()=>{
+test('illustrated map connection hints match actual doorways without hidden shortcuts',()=>{
  const expected=new Set(load('src/core/manaversePassage.ts').manaverseDoorways.flatMap(([a,,b])=>{
   const from=layout.townMapLandmark(a),to=layout.townMapLandmark(b);return from===to?[]:[key(from,to)];
  }));
- assert.deepEqual(new Set(layout.townMapRoads.map(road=>road.key)),expected);
- for(const road of layout.townMapRoads){
-  const start=layout.townMapLandmarks.find(pin=>pin.id===road.from),end=layout.townMapLandmarks.find(pin=>pin.id===road.to);
-  assert.equal(String(road.points[0]),`${start.x},${start.y}`);assert.equal(String(road.points.at(-1)),`${end.x},${end.y}`);
- }
+ assert.deepEqual(new Set(layout.townMapConnections.map(road=>road.key)),expected);
  assert.ok(!expected.has(key('square','park')));assert.ok(!expected.has(key('street','residential-lane')));
+ const pins=Object.fromEntries(layout.townMapLandmarks.map(pin=>[pin.id,pin]));
+ assert.ok(pins.park.x<pins.street.x&&pins.street.x<pins.square.x&&pins.square.x<pins.district.x);
+ assert.ok(pins.living.x<pins.library.x&&pins.library.x<pins['luna-home'].x);
+ assert.ok(pins.office.x<pins.cafe.x&&pins.cafe.x<pins.workshop.x);
 });
-test('unconnected roads never cross to suggest a nonexistent junction',()=>{
- const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
- const intersects=(a,b,c,d)=>cross(a,b,c)*cross(a,b,d)<0&&cross(c,d,a)*cross(c,d,b)<0;
- for(const a of layout.townMapRoads)for(const b of layout.townMapRoads){
-  if(a.key>=b.key||[a.from,a.to].some(id=>id===b.from||id===b.to))continue;
-  for(let i=1;i<a.points.length;i++)for(let j=1;j<b.points.length;j++)assert.ok(!intersects(a.points[i-1],a.points[i],b.points[j-1],b.points[j]),`${a.key} crosses ${b.key}`);
- }
+test('overview remains a single landscape illustration rather than thumbnail cards or a schematic',()=>{
+ const source=fs.readFileSync('src/components/ManaverseMap.tsx','utf8');
+ assert.match(source,/<img className="manaverse-town-illustration"/);assert.doesNotMatch(source,/manaverse-map-building|manaverse-map-roads|backgroundSize/);
+ const bytes=fs.readFileSync('public/companion-room/manaverse-town-map.webp');assert.equal(bytes.toString('ascii',8,12),'WEBP');
 });
 test('phone map can pan in both axes at default zoom and remains keyboard accessible',()=>{
  const jsx=(type,props)=>({type,props});const refs=[];
@@ -70,10 +67,47 @@ test('phone map can pan in both axes at default zoom and remains keyboard access
  const viewport=loader({react,'react/jsx-runtime':{jsx,jsxs:jsx}})('src/components/SceneViewport.tsx').default;
  const tree=viewport({children:'map',className:'phone-map-viewport',label:'Town map'});
  const surface={scrollLeft:100,scrollTop:100,scrollWidth:1200,scrollHeight:750,clientWidth:400,clientHeight:460,hasPointerCapture:()=>false,setPointerCapture(){}};
- tree.props.onPointerDown({button:0,target:{closest:()=>false},currentTarget:surface,pointerId:1,clientX:100,clientY:100});
- tree.props.onPointerMove({currentTarget:surface,pointerId:1,clientX:40,clientY:60});
+ tree.props.onPointerDown({button:0,target:{closest:()=>false},currentTarget:surface,pointerId:1,clientX:100,clientY:100,preventDefault(){}});
+ tree.props.onPointerMove({currentTarget:surface,pointerId:1,clientX:40,clientY:60,preventDefault(){}});
  assert.equal(surface.scrollLeft,160);assert.equal(surface.scrollTop,140);
  assert.equal(tree.props.tabIndex,0);assert.equal(tree.props.role,'region');
- tree.props.onKeyDown({key:'ArrowDown',target:surface,currentTarget:surface,preventDefault(){}});assert.equal(surface.scrollTop,200);
- const css=fs.readFileSync('src/styles.css','utf8');assert.match(css,/width: calc\(1200px \* var\(--phone-map-zoom, 1\)\)/);assert.match(css,/aspect-ratio: 8 \/ 5/);
+ tree.props.onKeyDown({key:'ArrowDown',target:surface,currentTarget:surface,preventDefault(){},stopPropagation(){}});assert.equal(surface.scrollTop,200);
+ const css=fs.readFileSync('src/styles.css','utf8');assert.match(css,/width: calc\(1200px \* var\(--phone-map-zoom, 1\)\)/);assert.match(css,/aspect-ratio: 3 \/ 2/);
+});
+
+test('Second Street doors and map pins allow dragging without accidentally entering, while taps still work',()=>{
+ const jsx=(type,props)=>({type,props});let pans=0;
+ const react={createContext:()=>({}),useContext:()=>()=>{pans++;},useLayoutEffect(){},useRef:current=>({current})};
+ const viewport=loader({react,'react/jsx-runtime':{jsx,jsxs:jsx}})('src/components/SceneViewport.tsx').default;
+ for(const selector of ['.manaverse-street-door','.manaverse-map-pin','.map-transfer-arrow']){
+  const tree=viewport({children:'scene'}),surface={scrollLeft:100,scrollTop:100,scrollWidth:1440,scrollHeight:960,clientWidth:600,clientHeight:460,setPointerCapture(){},hasPointerCapture:()=>true};
+  const control={matches:allowed=>allowed.includes(selector)},down={button:0,target:{closest:()=>control},currentTarget:surface,pointerId:1,clientX:100,clientY:100,preventDefault(){}};
+  let suppressed=0;
+  tree.props.onPointerDown(down);tree.props.onPointerUp();tree.props.onClickCapture({detail:1,preventDefault(){suppressed++;},stopPropagation(){}});assert.equal(suppressed,0,'a normal tap must enter');
+  tree.props.onPointerDown(down);tree.props.onPointerMove({...down,clientX:40,clientY:60});tree.props.onPointerUp();
+  tree.props.onClickCapture({detail:1,preventDefault(){suppressed++;},stopPropagation(){}});
+  assert.equal(surface.scrollLeft,160);assert.equal(surface.scrollTop,140);assert.equal(suppressed,1,'a drag must not enter');
+ }
+ assert.equal(pans,3,'manual pan turns off follow exactly once per gesture');
+ const tree=viewport({children:'scene'});let captures=0;
+ const actor={matches:()=>false};tree.props.onPointerDown({button:0,target:{closest:()=>actor},currentTarget:{setPointerCapture(){captures++;}}});assert.equal(captures,0,'character drags keep their own gesture');
+});
+
+test('manual panning stays put while Aishi walks and the next chosen move resumes camera following',()=>{
+ const viewport={scrollLeft:0,scrollTop:0,clientWidth:600,clientHeight:400,matches:()=>true,getBoundingClientRect:()=>({left:0,top:0})};
+ const stage={parentElement:viewport,getBoundingClientRect:()=>({left:0,top:0,width:1440,height:864})};
+ const states=[{area:'district',point:{x:20,y:80},facing:1},stage],refs=[];let state=0,ref=0,effects=[];
+ const react={useEffect(){},useLayoutEffect:fn=>effects.push(fn),useState:initial=>{
+  const index=state++;if(!(index in states))states[index]=initial;
+  return [states[index],value=>{states[index]=typeof value==='function'?value(states[index]):value;}];
+ },useRef:initial=>{const index=ref++;return refs[index]??(refs[index]={current:initial});}};
+ const jsx=(type,props)=>({type,props});
+ const mod=loader({react,'react/jsx-runtime':{jsx,jsxs:jsx},'react-dom':{createPortal:node=>node},'./SceneVoice':{useSceneLine:()=>undefined}},
+ {window:{matchMedia:()=>({matches:false})},performance:{now:()=>100},requestAnimationFrame:()=>1,cancelAnimationFrame(){},clearTimeout(){}})('src/components/useManaversePlayer.tsx');
+ const render=()=>{state=0;ref=0;effects=[];return mod.useManaversePlayer('district',()=>{},{},undefined,()=>{},()=>{});};
+ let player=render();effects[2]();assert.notEqual(viewport.scrollTop,0);
+ player.onPan();viewport.scrollLeft=400;viewport.scrollTop=300;states[0]={...states[0],point:{x:21,y:80}};
+ player=render();effects[2]();assert.equal(viewport.scrollLeft,400);assert.equal(viewport.scrollTop,300,'animation must not pull the view back');
+ player.onKeyDown({key:'ArrowRight',target:{closest:()=>false},preventDefault(){}});
+ effects[2]();assert.notEqual(viewport.scrollLeft,400,'the next deliberate move restores follow');
 });

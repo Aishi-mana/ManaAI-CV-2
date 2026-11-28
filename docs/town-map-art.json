@@ -2,22 +2,35 @@
   "tool": "built-in image_gen",
   "date": "2026-11-29",
   "saved_asset": "public/companion-room/manaverse-town-map.webp",
-  "final_source": "exec-86f23fa3-f906-4e77-81f9-102405278ce5.png",
+  "final_source": "exec-2ad93150-7b6e-45e8-8b0e-4fccc540cecb.png",
   "references": [
-    "public/companion-room/manaverse-town-map.webp (previous version)",
-    "public/companion-room/town-residents/garden-lane.webp",
-    "public/companion-room/workforce/residential-lane.webp"
+    "Technical road guide drawn from the actual doorway graph (coordinates below)",
+    "Previous town map: illustration and building identities only"
   ],
   "prompt_set": {
-    "overview": "Expanded portrait cozy painterly anime town overview with exactly fourteen buildings, fountain plaza and pond park. Office/café/workshop across the top; Town Hall and fountain below; three Garden Lane cottages left of the park and four Workforce Lane cottages right; original Mana/library/Luna row along bottom Main Street. No text, people, labels or UI. Preserve cottage identities and readable clear paths.",
-    "path_edit": "Preserve all fourteen buildings and positions. Close the park north entrance; route Main Street to plaza beside the park left edge, route park south gate around the library right side to Main Street. Connect park left gate to Garden Lane and park right gate to Workforce Lane. Garden Lane joins plaza left stairs. Workforce Lane joins far-right Second Street boundary road; remove the direct plaza-to-Workforce path. No paths through buildings. Keep front doors accessible, no labels or UI."
+    "landscape": "Wide 1536x1024 fully illustrated cozy anime town painting. Follow the technical road guide, exactly fourteen buildings, one pond park and one fountain plaza, no labels, UI, people, panels or thumbnails. Main route: park LEFT -> Mana/library/Luna main street -> Town Square -> Second Street RIGHT with office/cafe/workshop left-to-right. Garden Lane upper left: Edda/Bram/Tessa, connected to park left gate and square northwest stairs. Workforce Lane lower right: Orion/Atlas above Iris/Nova, connected only to park right gate and far-right end of Second Street. No extra streets or shortcuts. No direct park-square, square-Workforce, street-Workforce or Workforce-Garden route. Green woodland, flowers, warm sunny daylight, handpainted cozy anime architecture.",
+    "junction_correction": "Preserve all fourteen buildings and their positions. Correct only far-left Garden Lane / pond / main-street paths. Remove the Garden Lane/Main Street junction above the pond. Reroute Garden Lane below Tessa cottage around far-left forest margin to park LEFT gate, separated from main street by hedges. Main street ends in its own short curved path to park upper-right gate. Keep park RIGHT gate and long horizontal Workforce path. Remove unused south gate and dead-end path below pond; close boundary with continuous stone wall and flowers. Keep Garden Lane hilltop path and square stairway, all upper/right artwork unchanged. No labels or text."
   },
   "marker_coordinates": "src/core/townMapLayout.ts",
   "current_rendering": {
-    "format": "Landscape illustrated route atlas, 8:5, draggable at default zoom",
-    "art_usage": "The original illustration supplies bounded landmark thumbnails only. Its painted roads are not displayed as town connections.",
-    "roads": "SVG paths derived from src/core/manaversePassage.ts manaverseDoorways through src/core/townMapLayout.ts; internal rooms collapse into their parent landmark.",
-    "layout": "Park west of Manaverse Street, Garden Lane west of park, Workforce Lane east of park; plaza stairs and Second Street end follow actual transfers.",
-    "verification": "Road-set equality against the real doorway graph; no crossings between unconnected roads; mouse and keyboard panning tests."
-  }
+    "format": "Continuous landscape illustration, 3:2; wide draggable viewport with zoom",
+    "art_usage": "The complete illustration is rendered once. Labels and character positions are overlaid; no cropped cards or schematic road overlay.",
+    "roads": "Painted roads inspected against manaverseDoorways. Connection tooltips derive from that graph; collapsed interior rooms retain parent-building markers.",
+    "route_order": [
+      "park",
+      "street",
+      "square",
+      "district"
+    ],
+    "separate_park_connections": [
+      "garden-lane",
+      "street",
+      "residential-lane"
+    ],
+    "verification": "Inspected generated landscape and corrected Garden Lane junction and spurious south dead end. Tests cover all 20 landmarks, graph-backed connection hints, region ordering, two-axis panning, door drag versus click, and manual camera control."
+  },
+  "dimensions": [
+    1536,
+    1024
+  ]
 }
