@@ -15,7 +15,7 @@ import {manaversePassage} from '../core/manaversePassage';
 const sceneSelector='.companion-room-scene,.manaverse-street,.manaverse-park-map,.district-interior';
 
 const {livingToStreet}=homeThresholds;
-const sceneSpeakers={Mana:'mana',Luna:'luna',Lyra:'lyra',Orion:'orion',Atlas:'atlas',Iris:'iris',Nova:'nova'} as const;
+const sceneSpeakers={Mana:'mana',Luna:'luna',Lyra:'lyra',Orion:'orion',Atlas:'atlas',Iris:'iris',Nova:'nova',Edda:'edda',Bram:'bram',Tessa:'tessa'} as const;
 type Name=keyof typeof sceneSpeakers;
 type Player={area:ManaverseArea;point:StreetPoint;facing:number};
 export type JoinedActivityScene={area:ManaverseArea;point:StreetPoint;facing:number;speaker:Name;activity:string;context?:string;onComplete?:()=>void};

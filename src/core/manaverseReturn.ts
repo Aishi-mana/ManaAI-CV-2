@@ -5,17 +5,17 @@ import {roomSleepNight,type RoomState} from './companionRoom';
 import {manaRoutine,residentOutingSlot} from './manaverseRoutine';
 import {townWeather,weatherNeedsShelter,weatherShelterDestination,DEFAULT_TOWN_WEATHER} from './townWeather';
 import {workforcePlan} from './workforce';
-import {workforceIds,type WorkforceId,residentProfiles} from './residentProfiles';
+import {mobileResidentIds,type MobileResidentId,residentProfiles} from './residentProfiles';
 import {pendingVisitRequest,pendingHostVisit} from './roomPhone';
 import type {ManaverseArea} from '../components/ManaverseMap';
 
 export const MANAVERSE_CHECKPOINT_EVENT='mana:manaverse-checkpoint';
 export const MANAVERSE_RETURN_KEY='mana.manaverse-return.v1';
 export const MIN_MANAVERSE_AWAY_MS=5*60_000;
-export type ReturnTargets={mana:ManaverseArea;luna:ManaverseArea;lyra:ManaverseArea}&Partial<Record<WorkforceId,ManaverseArea>>;
+export type ReturnTargets={mana:ManaverseArea;luna:ManaverseArea;lyra:ManaverseArea}&Partial<Record<MobileResidentId,ManaverseArea>>;
 export type AwayReport={from:string;to:string;timeZone:string;energyAdded:number;missedGatherings:number;expiredVisits:number;targets:ReturnTargets;sleeping:boolean;zoneChanged:boolean;dismissed?:true};
 export type ManaverseReturnState={checkpoint?:{at:string;timeZone:string};report?:AwayReport};
-const areas=['bedroom','living','office','workshop','cafe','park','square','town-hall','library','lyra-room','luna-home',...workforceIds.map(id=>`${id}-home`)];
+const areas=['bedroom','living','office','workshop','cafe','park','square','town-hall','library','lyra-room','luna-home',...mobileResidentIds.map(id=>`${id}-home`)];
 const stamp=(value:unknown):value is string=>typeof value==='string'&&Number.isFinite(Date.parse(value));
 export function validateManaverseReturn(value:unknown):ManaverseReturnState{
  if(!isRecord(value))return {};
@@ -23,7 +23,7 @@ export function validateManaverseReturn(value:unknown):ManaverseReturnState{
  if(isRecord(value.checkpoint)&&stamp(value.checkpoint.at)&&validTimeZone(value.checkpoint.timeZone))result.checkpoint={at:value.checkpoint.at,timeZone:value.checkpoint.timeZone};
  const r=value.report;
  if(isRecord(r)&&stamp(r.from)&&stamp(r.to)&&Date.parse(r.to)>Date.parse(r.from)&&validTimeZone(r.timeZone)&&typeof r.sleeping==='boolean'&&typeof r.zoneChanged==='boolean'&&isRecord(r.targets)&&['mana','luna','lyra'].every(id=>typeof (r.targets as Record<string,unknown>)[id]==='string'&&areas.includes((r.targets as Record<string,string>)[id]))&&['energyAdded','missedGatherings','expiredVisits'].every(key=>typeof r[key]==='number'&&Number.isFinite(r[key])&&Number(r[key])>=0)&&Number(r.energyAdded)<=35){
-  result.report={from:r.from,to:r.to,timeZone:r.timeZone,energyAdded:r.energyAdded as number,missedGatherings:Math.floor(r.missedGatherings as number),expiredVisits:Math.floor(r.expiredVisits as number),targets:{...Object.fromEntries(workforceIds.flatMap(id=>isRecord(r.targets)&&typeof r.targets[id]==='string'&&areas.includes(r.targets[id] as string)?[[id,r.targets[id]]]:[])),mana:r.targets.mana as ManaverseArea,luna:r.targets.luna as ManaverseArea,lyra:r.targets.lyra as ManaverseArea},sleeping:r.sleeping,zoneChanged:r.zoneChanged,...(r.dismissed===true?{dismissed:true}:{})};
+  result.report={from:r.from,to:r.to,timeZone:r.timeZone,energyAdded:r.energyAdded as number,missedGatherings:Math.floor(r.missedGatherings as number),expiredVisits:Math.floor(r.expiredVisits as number),targets:{...Object.fromEntries(mobileResidentIds.flatMap(id=>isRecord(r.targets)&&typeof r.targets[id]==='string'&&areas.includes(r.targets[id] as string)?[[id,r.targets[id]]]:[])),mana:r.targets.mana as ManaverseArea,luna:r.targets.luna as ManaverseArea,lyra:r.targets.lyra as ManaverseArea},sleeping:r.sleeping,zoneChanged:r.zoneChanged,...(r.dismissed===true?{dismissed:true}:{})};
  }
  return result;
 }
@@ -48,7 +48,7 @@ export function currentReturnTargets(room:RoomState,timeZone:string,now=new Date
   const target=residentOutingSlot(id,clock)?.place;
   return shelter&&target==='park'||!target?residentProfiles[id].home:target;
  };
- return {...Object.fromEntries(workforceIds.map(id=>[id,workforcePlan(id,now,timeZone,shelter,room.officeLayout).area])),mana,luna:resident('luna'),lyra:resident('lyra')};
+ return {...Object.fromEntries(mobileResidentIds.map(id=>[id,workforcePlan(id,now,timeZone,shelter,room.officeLayout).area])),mana,luna:resident('luna'),lyra:resident('lyra')};
 }
 export function prepareManaverseReturn(room:RoomState,state:ManaverseReturnState,timeZone:string,now=new Date()){
  const checkpoint=state.checkpoint,elapsed=checkpoint?now.getTime()-Date.parse(checkpoint.at):0;

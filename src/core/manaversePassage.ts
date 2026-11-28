@@ -1,3 +1,4 @@
+import {neighborhoodConnections,neighborhoods} from './townNeighborhoods';
 import type {ManaverseArea} from '../components/ManaverseMap';
 import {parkStreetThreshold} from './manaversePark';
 import {libraryStairFoot,libraryStreetThreshold,lunaHomeThreshold,lyraRoomLanding} from './officeWalk';
@@ -7,8 +8,8 @@ type Doorway = readonly [ManaverseArea, StreetPoint, ManaverseArea, StreetPoint]
 
 // One point on each side of a doorway, shared by player and autonomous actors.
 export const manaverseDoorways:readonly Doorway[]=[
- ['street',{x:6,y:84},'residential-lane',{x:50,y:91}],
- ...(['orion','atlas','iris','nova'] as const).map((id,i):Doorway=>['residential-lane',{x:[14.2,37.8,63.3,88.1][i],y:60.5},`${id}-home`,lunaHomeThreshold]),
+ ...neighborhoodConnections,
+ ...Object.entries(neighborhoods).flatMap(([area,config])=>config.residents.map((id,i):Doorway=>[area as ManaverseArea,{x:config.doorX[i],y:config.doorY},`${id}-home`,lunaHomeThreshold])),
  ['bedroom',homeThresholds.bedroomToLiving,'living',homeThresholds.livingToBedroom],
  ['living',homeThresholds.livingToStreet,'street',streetDoors.living],
  ['street',streetDoors.library,'library',libraryStreetThreshold],

@@ -5,7 +5,8 @@ import {districtBuildings,officeRooms,townHall} from '../core/manaverseStreet';
 
 
 export const manaversePlaces={
- 'residential-lane':'Residential Lane',
+ 'garden-lane':'Garden Lane','edda-home':'Edda’s Home','bram-home':'Bram’s Home','tessa-home':'Tessa’s Home',
+ 'residential-lane':'Workforce Lane',
  'orion-home':'Orion’s Home','atlas-home':'Atlas’s Home','iris-home':'Iris’s Home','nova-home':'Nova’s Home',
  bedroom:'Mana’s Companion Room',
  living:'Mana’s Living Space',
@@ -34,6 +35,7 @@ type CharacterId=keyof typeof characterPortraits;
 export type MapCharacters=Partial<Record<CharacterId,MapCharacter>>;
 
 function mapLandmark(area:ManaverseArea){
+ if(area==='garden-lane'||['edda-home','bram-home','tessa-home'].includes(area))return 'garden-lane';
  if(area==='residential-lane'||['orion-home','atlas-home','iris-home','nova-home'].includes(area))return 'residential-lane';
  if(area==='bedroom')return 'living';
  if(area==='lyra-room')return 'library';
@@ -52,7 +54,8 @@ const mapLandmarks=[
  {id:'living',label:'Mana’s home',x:15,y:79},
  {id:'library',label:'Library',x:38,y:79},
  {id:'luna-home',label:'Luna’s home',x:61,y:79},
- {id:'residential-lane',label:'Homes',x:18,y:91},
+ {id:'garden-lane',label:'Garden Lane',x:14,y:64},
+ {id:'residential-lane',label:'Workforce Lane',x:83,y:91},
  {id:'street',label:'Manaverse Street',x:39,y:87},
 ] as const;
 
@@ -121,6 +124,7 @@ export default function ManaverseMap({area,characters,onChoose,diving}:{
     {place('lyra-room')}
     {place('luna-home')}
     {place('park','Park')}
+    {place('garden-lane')}{place('edda-home')}{place('bram-home')}{place('tessa-home')}
     {place('residential-lane')}{place('orion-home')}{place('atlas-home')}{place('iris-home')}{place('nova-home')}
     </div>
    </section>

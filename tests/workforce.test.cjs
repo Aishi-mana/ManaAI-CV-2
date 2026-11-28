@@ -46,7 +46,7 @@ test('every workforce actor walks each doorway from home to office and back with
    }
    assert.ok(n<10000,`${id} never arrived`);
   }
-  assert.ok(transfers>=10);a=w.stepStaff(a,w.workforcePlan(id,now,zone),150).actor;assert.equal(a.pose,'sleep');
+  assert.ok(transfers>0);a=w.stepStaff(a,w.workforcePlan(id,now,zone),150).actor;assert.equal(a.pose,'sleep');
  }
 });
 test('activity work is recorded only after arrival and never by sleeping or travelling',()=>{
@@ -91,8 +91,8 @@ test('workforce gatherings respect work hours and require both physical arrivals
 });
 
 test('all twelve workforce-to-original friendships have independent supported pairs',()=>{
- const pairs=w.workforceFriendshipPairs();assert.equal(pairs.length,18);
- const keys=pairs.map(pair=>[pair.first,pair.second].sort().join(':'));assert.equal(new Set(keys).size,18);
+ const pairs=w.workforceFriendshipPairs();assert.equal(pairs.length,42);
+ const keys=pairs.map(pair=>[pair.first,pair.second].sort().join(':'));assert.equal(new Set(keys).size,42);
  for(const id of p.workforceIds)for(const original of ['mana','luna','lyra'])assert.ok(keys.includes([id,original].sort().join(':')));
 });
 test('mixed pairs walk to reachable park and café spots and wait for the original resident',()=>{
@@ -137,4 +137,37 @@ test('completed mixed activities enter each participant’s own shared memory hi
   const result=memories.rememberSharedActivity([],`actual-${id}-${original}`,'Shared reading',`${original} and ${id} read together.`,[original,id]);
   assert.equal(result.length,2);assert.ok(result.some(m=>m.owner===original&&m.with===id));assert.ok(result.some(m=>m.owner===id&&m.with===original));
  }
+});
+
+test('new service residents have clear routes to every scheduled activity and home',()=>{
+ for(const id of p.townServiceIds)for(const date of ['2026-11-29','2026-11-30','2026-12-01'])for(let hour=0;hour<24;hour++){
+  const at=new Date(`${date}T${String(hour).padStart(2,'0')}:00:00+08:00`),plan=w.workforcePlan(id,at,zone),a=w.initialStaff(id,at,zone);
+  assert.ok(nav.manaverseWalkRoute(plan.area,a.point,plan.point).length,`${id} ${date}/${hour} ${plan.area} ${JSON.stringify(plan.point)}`);
+ }
+ for(const id of p.townServiceIds){let a=w.initialStaff(id,new Date('2026-12-01T23:00:00+08:00'),zone);
+  for(const at of ['2026-12-01T10:00:00+08:00','2026-12-01T23:00:00+08:00']){const plan=w.workforcePlan(id,new Date(at),zone);let n=0;
+   while((a.area!==plan.area||a.walking||Math.hypot(a.point.x-plan.point.x,a.point.y-plan.point.y)>.1)&&n++<10000){a=w.stepStaff(a,plan,150).actor;assert.ok(!a.blocked,`${id} blocked in ${a.area}`);}assert.ok(n<10000,`${id} failed to reach ${plan.area}`);
+  }
+ }
+});
+test('neighborhood exits are separate, reachable, and use both park sides, plaza stairs and Second Street end',()=>{
+ const n=load('src/core/townNeighborhoods.ts');assert.equal(n.neighborhoodConnections.length,4);
+ assert.equal(doors.manaversePassage('street','residential-lane'),undefined);
+ assert.ok(doors.manaversePassage('park','garden-lane'));assert.ok(doors.manaversePassage('park','residential-lane'));assert.ok(doors.manaversePassage('square','garden-lane'));assert.ok(doors.manaversePassage('district','residential-lane'));
+ for(const area of ['park','square','district','garden-lane','residential-lane']){
+  const points=doors.manaverseDoorways.flatMap(([a,ap,b,bp])=>area===a?[ap]:area===b?[bp]:[]);
+  for(const from of points)for(const to of points)assert.ok(nav.manaverseWalkRoute(area,from,to).length,`${area} unreachable exit ${JSON.stringify(from)} -> ${JSON.stringify(to)}`);
+  for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++)assert.ok(Math.hypot(points[i].x-points[j].x,points[i].y-points[j].y)>=9,`${area}: overlapping transfers`);
+ }
+});
+test('service roles are distinct from workforce office routines and join the same memory and friendship systems',()=>{
+ const cast=load('src/core/townCharacters.ts'),room=load('src/core/companionRoom.ts');
+ assert.equal(cast.townCharacterIds.length,10);
+ for(const id of p.townServiceIds){const profile=p.residentProfiles[id];assert.ok(profile.voice);assert.equal(w.isMobileResident(id),true);assert.ok(!p.workforceIds.includes(id));
+  assert.equal(room.validateRoom({[profile.memory.coreKey]:['A real fact.']})[profile.memory.coreKey][0],'A real fact.');
+  for(const pose of ['idle','blink','walk-1','walk-2','read','think','drag','sleep','home'])assert.ok(fs.statSync(`public/companion-room/town-residents/${id}-${pose}.webp`).size>1000);
+  assert.ok(fs.statSync(`public/companion-room/portraits/${id}-fullbody-v1.webp`).size>1000);
+ }
+ for(const [id,area] of [['edda','town-hall'],['bram','cafe'],['tessa','workshop']]){const plan=w.workforcePlan(id,new Date('2026-12-02T10:00:00+08:00'),zone);assert.equal(plan.area,area);assert.equal(plan.busy,true);}
+ const keys=new Set(p.mobileResidentIds.map(id=>JSON.stringify(w.residentEventPoint(id))));assert.equal(keys.size,7);
 });

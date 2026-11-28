@@ -47,13 +47,17 @@ const legacyResidentProfiles={
 
 export const workforceIds=['orion','atlas','iris','nova'] as const;
 export type WorkforceId=typeof workforceIds[number];
-const staffArt=(id:WorkforceId,pose:string)=>`${art}workforce/${id}-${pose}.webp`;
-const staff=(id:WorkforceId,name:string,description:string,voice:string,pose:string)=>({
- name,description,voice,home:`${id}-home` as `${WorkforceId}-home`,upstairs:undefined,
+export const townServiceIds=['edda','bram','tessa'] as const;
+export const mobileResidentIds=[...workforceIds,...townServiceIds] as const;
+export type MobileResidentId=typeof mobileResidentIds[number];
+export const residentArtRoot=(id:MobileResidentId)=>`${art}${(townServiceIds as readonly string[]).includes(id)?'town-residents':'workforce'}`;
+const staffArt=(id:MobileResidentId,pose:string)=>`${residentArtRoot(id)}/${id}-${pose}.webp`;
+const staff=(id:MobileResidentId,name:string,description:string,voice:string,pose:string)=>({
+ name,description,voice,home:`${id}-home` as `${MobileResidentId}-home`,upstairs:undefined,
  avatar:staffArt(id,'idle'),blink:staffArt(id,'blink'),step:staffArt(id,'walk-1'),drag:staffArt(id,'drag'),outings:[],
  activities:[{pose,position:{x:46,y:59},status:`${name} is ${pose==='read'?'reading':pose==='sketch'?'sketching':'working on a small idea'} at home.`},{pose:'window',position:{x:23,y:62},status:`${name} is taking a quiet window break.`,shortPause:true}],
  sleep:{activity:{pose:'sleep',position:{x:65,y:54},status:`${name} is asleep in bed.`},point:{x:69,y:38.5},facing:id==='atlas'?-1:1,beforeBed:undefined},
- memory:{coreKey:`${id}CoreMemories` as `${WorkforceId}CoreMemories`,visitKey:`${id}VisitMemories` as `${WorkforceId}VisitMemories`,limit:CORE_MEMORY_LIMIT},
+ memory:{coreKey:`${id}CoreMemories` as `${MobileResidentId}CoreMemories`,visitKey:`${id}VisitMemories` as `${MobileResidentId}VisitMemories`,limit:CORE_MEMORY_LIMIT},
 });
 export const workforceProfiles={
  orion:staff('orion','Orion','A quiet, methodical implementation engineer who reports to Lyra. Practical, humble and focused; fond of sweets and small gadgets.','Speak simply and thoughtfully, with gentle enthusiasm for useful little inventions.','think'),
@@ -61,7 +65,12 @@ export const workforceProfiles={
  iris:staff('iris','Iris','A patient, organized documentation writer who reports to Lyra. Loves books and stories, dreams of mountain climbing and travel.','Speak gently and clearly, with curiosity about stories and the wider world.','read'),
  nova:staff('nova','Nova','An observant, creative visual systems reviewer who reports to Lyra. Enjoys illustration, design and animation; thoughtful, expressive and detail-oriented.','Speak with quiet creative wit. It depends is an occasional thought, not a repeated catchphrase.','sketch'),
 } as const satisfies Record<WorkforceId,ResidentProfile>;
-export const residentProfiles={...legacyResidentProfiles,...workforceProfiles};
+export const townServiceProfiles={
+ edda:staff('edda','Edda','Manaverse’s welcoming town steward. Organized, fair-minded and quietly witty; she manages the Town Hall and enjoys pressing leaves and collecting little town stories. She helps people find their own answers without bossing them around.','Speak with calm practical warmth and a little dry humor. You are a steward, not an all-powerful mayor. Never invent rules, paperwork, fees or official decisions.','read'),
+ bram:staff('bram','Bram','A patient, observant café barista who enjoys baking and experimenting with coffee. Friendly and softly playful; happy to listen without prying. He only remembers a person’s order or preference when it is actually recorded.','Speak with relaxed warmth and gentle humor. Do not claim to have served an order, taken payment, baked something or delivered food without a recorded activity.','read'),
+ tessa:staff('tessa','Tessa','The practical, inventive workshop owner. Patient with beginners and happiest teaching small repairs; enjoys wooden mechanisms and giving old objects a second life. She values trying carefully over showing off.','Speak directly and cheerfully with a craftswoman’s practical curiosity. Do not invent finished repairs, working inventions, gifts or deliveries.','think'),
+} as const satisfies Record<typeof townServiceIds[number],ResidentProfile>;
+export const residentProfiles={...legacyResidentProfiles,...workforceProfiles,...townServiceProfiles};
 export type AllResidentId=keyof typeof residentProfiles;
 export const allResidentIds=Object.keys(residentProfiles) as AllResidentId[];
 

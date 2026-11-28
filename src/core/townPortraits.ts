@@ -7,4 +7,7 @@ export const townPortraits={
  atlas:{name:'Atlas',path:'./companion-room/portraits/atlas-fullbody-v1.webp',look:'adult man with black hair, amber eyes, rectangular glasses, charcoal suit and brown waistcoat'},
  iris:{name:'Iris',path:'./companion-room/portraits/iris-fullbody-v1.webp',look:'adult woman with long pink hair, side braid, round glasses, ivory blouse, burgundy vest, navy skirt and brown boots'},
  nova:{name:'Nova',path:'./companion-room/portraits/nova-fullbody-v1.webp',look:'adult woman with purple twin-drill ponytails, black bows and modest black and plum gothic dress'},
+ edda:{name:'Edda',path:'./companion-room/portraits/edda-fullbody-v1.webp',look:'adult woman with moss-green braided bun, hazel eyes, ivory blouse, green waistcoat, ochre skirt and brown boots'},
+ bram:{name:'Bram',path:'./companion-room/portraits/bram-fullbody-v1.webp',look:'adult man with warm brown skin, curly chestnut hair, amber eyes, ivory shirt, rust waistcoat, teal apron and brown boots'},
+ tessa:{name:'Tessa',path:'./companion-room/portraits/tessa-fullbody-v1.webp',look:'adult woman with short copper bob, green eyes and freckles, mustard shirt, indigo overalls, brown tool belt and work boots'},
 } as const;

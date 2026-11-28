@@ -7,7 +7,7 @@ export interface DiaryIllustration extends ImageAttachment {prompt:string}
 const diaryCharacters=Object.values(townPortraits);
 
 export function diaryArtworkRequest(entry:Pick<DiaryEntry,'content'|'mood'>):ChatPictureRequest {
- const firstGuest=/\b(?:Luna|Lyra|Aishi|Orion|Atlas|Iris|Nova)\b/i.exec(entry.content)?.index??0;
+ const firstGuest=/\b(?:Luna|Lyra|Aishi|Orion|Atlas|Iris|Nova|Edda|Bram|Tessa)\b/i.exec(entry.content)?.index??0;
  const excerptStart=firstGuest>=570?Math.max(0,firstGuest-150):0;
  const data={mood:entry.mood.slice(0,40),excerpt:entry.content.slice(excerptStart,excerptStart+650)};
  while(JSON.stringify(data).length>750)data.excerpt=data.excerpt.slice(0,-50);

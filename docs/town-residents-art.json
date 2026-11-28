@@ -1,0 +1,40 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-29",
+  "characters": {
+    "edda": {
+      "role": "Town Hall steward",
+      "personality": "Welcoming, organized, fair-minded, quietly witty; likes pressed leaves and town stories.",
+      "appearance": "Adult woman, moss-green braided bun, hazel eyes, ivory blouse, green waistcoat, ochre skirt, brown boots.",
+      "portrait_source": "exec-46a90770-0d4d-4b35-b58e-896c2f435443.png",
+      "sprite_source": "exec-195ad409-56a2-4ac0-8f28-f65cb82595d1.png",
+      "home_source": "exec-a03d54f9-c784-4c5c-8875-077c07fde4af.png"
+    },
+    "bram": {
+      "role": "Caf\u00e9 barista",
+      "personality": "Patient, observant, softly playful; enjoys baking and coffee. Only knows actually recorded orders or tastes.",
+      "appearance": "Adult man, warm brown skin, curly chestnut hair, amber eyes, ivory rolled sleeves, rust waistcoat, teal apron, charcoal trousers and brown boots.",
+      "portrait_source": "exec-d7aa3b56-be2f-43e6-8a38-8fe674ca4725.png",
+      "sprite_source": "exec-1a37d843-c70d-4cdf-94a6-ea5b696ccc3e.png",
+      "home_source": "exec-d7edc13a-40e7-415f-8e21-f132cdf6a973.png"
+    },
+    "tessa": {
+      "role": "Workshop owner",
+      "personality": "Practical and inventive, patient with beginners, likes teaching small repairs and giving old objects another life.",
+      "appearance": "Adult woman, short copper bob, green eyes, freckles, mustard shirt, indigo overalls, brown tool belt and work boots.",
+      "portrait_source": "exec-f12fb6be-0f71-427e-9804-b5d4353befb0.png",
+      "sprite_source": "exec-ff95790b-71f7-4a05-b056-623e42424c3d.png",
+      "home_source": "exec-befbee11-605e-4149-aa2e-8a7944fe9afc.png"
+    }
+  },
+  "prompt_set": {
+    "portrait": "Create the named full-body adult character with the supplied appearance in crisp 2D cel shaded anime: dark ink outlines, flat solid colors, hard-edged two-tone shadows and simple graphic hair highlights. Adult seven-head proportions, not chibi. Whole head and both shoes uncropped. Genuinely transparent background, no writing, glow or ground shadow.",
+    "sprites": "Use each portrait as identity/outfit reference and luna-visitor.webp as clean Manaverse chibi style. Eight independent sprites in a regular four-column two-row grid of equal square cells. Top: idle, blink, walk right left leg forward, walk right right leg forward. Bottom: read, individual job activity, picked-up pose with no extra hands, curled sleeping head left and feet right without Zzz. Same scale and baseline, transparent margins, no text or grid lines.",
+    "home": "Match luna-home-daylight.webp painterly anime isometric room camera, silhouette and furniture footprints: left daylight window, desk/stool center-left, right-wall bed with pillow upper-center-right, broad empty wooden diamond foreground. Personalize using the character appearance and interests. No characters, writing, moon/stars or UI. Full uncropped silhouette with genuine transparent background.",
+    "lane": "Three distinct cozy anime cottage facades: sage-green and ochre Edda home, terracotta/teal Bram home, indigo/ochre Tessa home. Visible front doors, open cobblestone foreground and left/right street exits. Blue daytime sky and gardens against the facades. No people, text, arrows or UI. Opaque landscape background."
+  },
+  "lane_source": "exec-0ca192db-b229-4b96-b8dd-7ac9c3d53e8a.png",
+  "saved_portraits": "public/companion-room/portraits/{id}-fullbody-v1.webp",
+  "saved_sprites_and_homes": "public/companion-room/town-residents/{id}-{pose|home}.webp",
+  "saved_lane": "public/companion-room/town-residents/garden-lane.webp"
+}

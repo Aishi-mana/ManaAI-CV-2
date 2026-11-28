@@ -1,5 +1,5 @@
 import WorkforcePhoneThread from './WorkforcePhoneThread';
-import {workforceIds,type WorkforceId} from '../core/residentProfiles';
+import {mobileResidentIds,type MobileResidentId} from '../core/residentProfiles';
 import type {WorkforceMessage} from '../core/workforcePhone';
 import {residentProfiles,type AllResidentId} from '../core/residentProfiles';
 import WhileAway from './WhileAway';
@@ -59,7 +59,7 @@ function PhoneAppIcon({app,unread}:{app:PhoneApp;unread:boolean}){
 }
 
 export default function RoomPhone({staffPhone={messages:[],busy:false,status:"",send:()=>{}},staffPhoneReady=false,awayReport,characterGatherings=[],activityKeepsakes=[],birthdayVisits=[],onStartTownProject,preferenceSummaries=[],backgroundActive,visible,sleeping,messages,onSend,readMessages,onReadMessages,timeZone,events,projects,meetup,meetupPlace,area,characters,onChooseArea,onMapOpenChange,diving,pondSketch,libraryStory,manaKeepsake,sharedKeepsake,coreMemories,onForgetMemory,sharedMemories,onForgetSharedMemory,petBotMemories,onForgetPetMemory,manaMemories,onForgetManaMemory,petBotFriends,onForgetPetFriend,personalGoals,today}:{
- staffPhone:{messages:WorkforceMessage[];busy:boolean;status:string;send:(id:WorkforceId)=>void};staffPhoneReady:boolean;
+ staffPhone:{messages:WorkforceMessage[];busy:boolean;status:string;send:(id:MobileResidentId)=>void};staffPhoneReady:boolean;
  backgroundActive?:boolean;activityKeepsakes?:ActivityKeepsake[];birthdayVisits?:TownGuestbookVisit[];
  onStartTownProject?:(owner:TownCharacter,choice:TownGoalId)=>boolean;
  preferenceSummaries?:{owner:TownCharacter;likes:string[];reason?:string;forNow?:string;choiceReason?:string}[];
@@ -110,7 +110,7 @@ export default function RoomPhone({staffPhone={messages:[],busy:false,status:"",
  const [historyShown,setHistoryShown]=useState(40);
  const [memoryOwner,setMemoryOwner]=useState<TownCharacter|'pet-bot'>('mana');
  useEffect(()=>{setHistoryShown(40);},[screen,memoryOwner]);
- const [staffContact,setStaffContact]=useState<WorkforceId>('orion');
+ const [staffContact,setStaffContact]=useState<MobileResidentId>('orion');
  const [contact,setContact]=useState<RoomContact>('luna');
  const profile=ROOM_CONTACTS[contact];
  const thread=messages.filter(message=>message.contact===contact);
@@ -296,7 +296,7 @@ export default function RoomPhone({staffPhone={messages:[],busy:false,status:"",
     </div>}
     {screen==='staff-thread'&&<WorkforcePhoneThread id={staffContact} messages={staffPhone.messages} busy={staffPhone.busy} status={staffPhone.status} ready={staffPhoneReady} onSend={staffPhone.send}/>}
     {(screen==='contacts'||screen==='messages')&&<div className="room-phone-list">
-     {workforceIds.map(id=><button key={id} className="room-phone-row" onClick={()=>{setStaffContact(id);setScreen('staff-thread');}}><img src={townActors[id].portrait} alt=""/><span><strong>{residentProfiles[id].name}</strong><small>{screen==='contacts'?residentProfiles[id].description:[...staffPhone.messages].reverse().find(m=>m.contact===id)?.text??'No messages yet'}</small></span></button>)}
+     {mobileResidentIds.map(id=><button key={id} className="room-phone-row" onClick={()=>{setStaffContact(id);setScreen('staff-thread');}}><img src={townActors[id].portrait} alt=""/><span><strong>{residentProfiles[id].name}</strong><small>{screen==='contacts'?residentProfiles[id].description:[...staffPhone.messages].reverse().find(m=>m.contact===id)?.text??'No messages yet'}</small></span></button>)}
      {screen==='messages'&&unread&&<button className="btn" type="button" onClick={()=>onReadMessages(Object.fromEntries(
       unreadContacts.map(id=>[id,phoneMessageReadKey(incoming[id]!)])))}>Mark all read</button>}
      {(Object.keys(ROOM_CONTACTS) as RoomContact[]).map(id=>{

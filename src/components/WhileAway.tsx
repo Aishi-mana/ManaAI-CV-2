@@ -1,4 +1,4 @@
-import {workforceIds,residentProfiles} from '../core/residentProfiles';
+import {mobileResidentIds,residentProfiles} from '../core/residentProfiles';
 import {manaversePlaces} from './ManaverseMap';
 import type {AwayReport} from '../core/manaverseReturn';
 export default function WhileAway({report,onDismiss}:{report?:AwayReport;onDismiss?:()=>void}){
@@ -10,7 +10,7 @@ export default function WhileAway({report,onDismiss}:{report?:AwayReport;onDismi
    <p>Routine update for {date.format(new Date(report.to))}.</p>
    <ul><li>Mana: {report.sleeping?'Resting in bed':`Current routine at ${manaversePlaces[report.targets.mana]}`}.</li>
     <li>Luna: Current routine at {manaversePlaces[report.targets.luna]}.</li><li>Lyra: Current routine at {manaversePlaces[report.targets.lyra]}.</li>
-    {workforceIds.map(id=>report.targets[id]&&<li key={id}>{residentProfiles[id].name}: Current routine at {manaversePlaces[report.targets[id]!] }.</li>)}
+    {mobileResidentIds.map(id=>report.targets[id]&&<li key={id}>{residentProfiles[id].name}: Current routine at {manaversePlaces[report.targets[id]!] }.</li>)}
     <li>Pet Bot: {report.sleeping?'Charging at home':'At home, ready to roam'}.</li></ul>
    {report.energyAdded>0&&<p>Scheduled night-rest allowance: +{report.energyAdded} energy for Mana.</p>}
    {report.missedGatherings>0&&<p>{report.missedGatherings} gathering {report.missedGatherings===1?'was':'were'} missed or interrupted.</p>}

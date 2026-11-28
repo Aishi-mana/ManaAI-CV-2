@@ -1,3 +1,5 @@
+import NeighborhoodTransfers from './NeighborhoodTransfers';
+import type {ManaverseArea} from './ManaverseMap';
 import CharacterGesture from './CharacterGesture';
 import WinterScenery from './WinterScenery';
 import AutumnScenery from './AutumnScenery';
@@ -18,7 +20,7 @@ import {parkActivities,type ParkChat} from './useParkChat';
 export type ParkWalker={point:ParkPoint;frame:number;facing:number;walking:boolean};
 type ParkResident={contact:RoomContact;walker:ParkWalker;drop?:(point:ParkPoint)=>void;bench?:{point:ParkPoint;pose:string;label:string}};
 
-export default function ManaversePark({friendActivity,aishiReading,petBot,walker,residents,chat,follow,onPan,exit,onManaDrop}:{friendActivity?:{owner:'mana'|'luna'|'lyra';kind:'read'|'sketch';point:ParkPoint};aishiReading?:'mana'|'luna'|'lyra';petBot?:OutdoorPetPosition;onManaDrop?:(point:ParkPoint)=>void;walker?:ParkWalker;residents:(ParkResident|undefined)[];chat?:ParkChat;follow:boolean;onPan:()=>void;exit:()=>void}){
+export default function ManaversePark({onNavigate,friendActivity,aishiReading,petBot,walker,residents,chat,follow,onPan,exit,onManaDrop}:{onNavigate?:(area:ManaverseArea)=>void;friendActivity?:{owner:'mana'|'luna'|'lyra';kind:'read'|'sketch';point:ParkPoint};aishiReading?:'mana'|'luna'|'lyra';petBot?:OutdoorPetPosition;onManaDrop?:(point:ParkPoint)=>void;walker?:ParkWalker;residents:(ParkResident|undefined)[];chat?:ParkChat;follow:boolean;onPan:()=>void;exit:()=>void}){
  const view=useRef<HTMLDivElement>(null);
  const map=useRef<HTMLDivElement>(null);
  const drag=useRef<{id:number;x:number;y:number;left:number;top:number;moved:boolean}|undefined>(undefined);
@@ -80,6 +82,7 @@ export default function ManaversePark({friendActivity,aishiReading,petBot,walker
     <SpringScenery area="park"/>
     <FlowerScenery season="summer" area="park"/>
     <div className="manaverse-park-lights" aria-hidden="true"/>
+    {onNavigate&&<NeighborhoodTransfers area="park" onGo={onNavigate}/>}
     <MapTransferArrow point={parkStreetThreshold} direction="down" label="Return to Manaverse Street" onClick={exit}/>
     {petBot&&<OutdoorPetBot point={petBot.point} facing={petBot.facing}/>}
     {residents.map(resident=>{
