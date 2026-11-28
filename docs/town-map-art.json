@@ -9,8 +9,15 @@
     "public/companion-room/workforce/residential-lane.webp"
   ],
   "prompt_set": {
-    "overview": "Expanded portrait cozy painterly anime town overview with exactly fourteen buildings, fountain plaza and pond park. Office/caf\u00e9/workshop across the top; Town Hall and fountain below; three Garden Lane cottages left of the park and four Workforce Lane cottages right; original Mana/library/Luna row along bottom Main Street. No text, people, labels or UI. Preserve cottage identities and readable clear paths.",
+    "overview": "Expanded portrait cozy painterly anime town overview with exactly fourteen buildings, fountain plaza and pond park. Office/café/workshop across the top; Town Hall and fountain below; three Garden Lane cottages left of the park and four Workforce Lane cottages right; original Mana/library/Luna row along bottom Main Street. No text, people, labels or UI. Preserve cottage identities and readable clear paths.",
     "path_edit": "Preserve all fourteen buildings and positions. Close the park north entrance; route Main Street to plaza beside the park left edge, route park south gate around the library right side to Main Street. Connect park left gate to Garden Lane and park right gate to Workforce Lane. Garden Lane joins plaza left stairs. Workforce Lane joins far-right Second Street boundary road; remove the direct plaza-to-Workforce path. No paths through buildings. Keep front doors accessible, no labels or UI."
   },
-  "marker_coordinates": "src/core/townMapLayout.ts"
+  "marker_coordinates": "src/core/townMapLayout.ts",
+  "current_rendering": {
+    "format": "Landscape illustrated route atlas, 8:5, draggable at default zoom",
+    "art_usage": "The original illustration supplies bounded landmark thumbnails only. Its painted roads are not displayed as town connections.",
+    "roads": "SVG paths derived from src/core/manaversePassage.ts manaverseDoorways through src/core/townMapLayout.ts; internal rooms collapse into their parent landmark.",
+    "layout": "Park west of Manaverse Street, Garden Lane west of park, Workforce Lane east of park; plaza stairs and Second Street end follow actual transfers.",
+    "verification": "Road-set equality against the real doorway graph; no crossings between unconnected roads; mouse and keyboard panning tests."
+  }
 }

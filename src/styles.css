@@ -1375,17 +1375,39 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding: 0 .85rem .5rem;
 }
 .manaverse-map p { margin: .6rem 0 1rem; }
-.manaverse-town-illustration { display: block; width: 100%; height: auto; border-radius: 12px; }
 .manaverse-town-art {
-  position: relative; width: calc(100% * var(--phone-map-zoom, 1)); margin-inline: auto; container-type: inline-size;
+  position: relative; width: calc(1200px * var(--phone-map-zoom, 1)); aspect-ratio: 8 / 5;
+  flex: none; container-type: inline-size; isolation: isolate;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 35% 70%, #e0edb6 0, transparent 35%),
+    radial-gradient(ellipse at 80% 25%, #d6e6b1 0, transparent 32%), #bcd49b;
+  box-shadow: inset 0 0 70px #507b4960;
 }
 .manaverse-map > .scene-zoom-controls { margin-bottom: 8px; }
-.phone-map-viewport { max-height: none; touch-action: pan-y; }
-.phone-map-zoomed { max-height: min(62vh, 460px); touch-action: none; }
+.manaverse-map .manaverse-map-hint { margin: 0 0 8px; font-size: .8rem; }
+.scene-viewport.phone-map-viewport {
+  height: min(62vh, 460px); max-height: min(62vh, 460px); min-height: 180px;
+  touch-action: none; border: 1px solid var(--mist-deep); border-radius: 12px;
+  background: #bcd49b;
+}
+.phone-map-viewport:focus-visible { outline: 2px solid var(--berry); outline-offset: 2px; }
+.manaverse-map-roads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.manaverse-map-roads path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.manaverse-map-road-edge { stroke: #8b9870; stroke-width: 20; }
+.manaverse-map-road { stroke: #f0dfb5; stroke-width: 16; }
+.manaverse-map-road-detail { stroke: #d8c69f; stroke-width: 2; stroke-dasharray: 3 9; }
 .manaverse-town-art .manaverse-map-pin {
-  position: absolute; translate: -50% -50%; white-space: nowrap;
-  min-height: 24px; padding: 2px 5px; border-width: 1px; border-radius: 6px;
-  font-size: clamp(.6rem, 3.6cqw, .76rem); background: #fff8eb;
+  position: absolute; translate: -50% -50%; white-space: nowrap; z-index: 1;
+  min-height: 28px; padding: 4px 8px; border-width: 1px; border-radius: 8px;
+  font-size: calc(.76rem * var(--phone-map-zoom, 1)); background: #fff8eb; box-shadow: 0 2px 5px #30452b30;
+}
+.manaverse-town-art .manaverse-map-building {
+  width: calc(112px * var(--phone-map-zoom, 1)); padding: 3px; display: grid; gap: 3px; white-space: normal;
+}
+.manaverse-map-building-art {
+  display: block; height: calc(65px * var(--phone-map-zoom, 1)); border-radius: 5px;
+  background-image: url('./companion-room/manaverse-town-map.webp');
+  background-repeat: no-repeat;
 }
 .manaverse-town-art .manaverse-map-pin[aria-current="location"] { border-color: var(--berry); background: #ffe2ee; }
 .manaverse-map-characters {
@@ -1394,6 +1416,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .manaverse-map-characters:is([data-landmark="street"],[data-landmark="district"],[data-landmark="garden-lane"],[data-landmark="residential-lane"]) {
   translate: -50% 13px;
 }
+.manaverse-map-characters[data-building="true"] { translate: -50% calc(-100% - 55px * var(--phone-map-zoom, 1)); }
 .manaverse-map-portrait {
   width: clamp(18px, 8cqw, 30px); aspect-ratio: 1; box-sizing: border-box;
   padding: 0; cursor: pointer;

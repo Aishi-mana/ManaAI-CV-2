@@ -16,8 +16,8 @@ export function SceneZoomControls({zoom,onZoom}:{zoom:number;onZoom:(zoom:number
  </div>;
 }
 
-export default function SceneViewport({children,focus,disabled=false,className=''}:{
- children:ReactNode;focus?:StreetPoint;disabled?:boolean;className?:string;
+export default function SceneViewport({children,focus,disabled=false,className='',label}:{
+ children:ReactNode;focus?:StreetPoint;disabled?:boolean;className?:string;label?:string;
 }){
  const view=useRef<HTMLDivElement>(null);
  const drag=useRef<{id:number;x:number;y:number;left:number;top:number}|undefined>(undefined);
@@ -41,7 +41,13 @@ export default function SceneViewport({children,focus,disabled=false,className='
   event.currentTarget.scrollTop=start.top-dy;
  }
  if(disabled)return <>{children}</>;
- return <div ref={view} className={`scene-viewport ${className}`} onPointerDown={event=>{
+ return <div ref={view} role={label?'region':undefined} aria-label={label} tabIndex={label?0:undefined}
+  onKeyDown={event=>{
+   if(!label||event.target!==event.currentTarget)return;
+   const direction={ArrowLeft:[-60,0],ArrowRight:[60,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[event.key];
+   if(!direction)return;event.preventDefault();
+   event.currentTarget.scrollLeft+=direction[0];event.currentTarget.scrollTop+=direction[1];
+  }} className={`scene-viewport ${className}`} onPointerDown={event=>{
   if(event.button!==0||(event.target as Element).closest('button,summary,a,input,select,textarea'))return;
   const {scrollLeft,scrollTop,scrollWidth,scrollHeight,clientWidth,clientHeight}=event.currentTarget;
   if(scrollWidth<=clientWidth&&scrollHeight<=clientHeight)return;
