@@ -1,8 +1,8 @@
 import {createContext,useContext,useEffect,useRef,useState} from 'react';
 
-import type {ResidentId} from '../core/residentProfiles';
+import type {AllResidentId} from '../core/residentProfiles';
 
-export type SceneSpeaker='mana'|ResidentId;
+export type SceneSpeaker='mana'|AllResidentId;
 export const SCENE_BUBBLE_MS=6000;
 export const SceneVoice=createContext<{
  ready:boolean;

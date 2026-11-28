@@ -1,3 +1,7 @@
+import WorkforcePhoneThread from './WorkforcePhoneThread';
+import {workforceIds,type WorkforceId} from '../core/residentProfiles';
+import type {WorkforceMessage} from '../core/workforcePhone';
+import {residentProfiles,type AllResidentId} from '../core/residentProfiles';
 import WhileAway from './WhileAway';
 import type {AwayReport} from '../core/manaverseReturn';
 import CharacterGatheringList from './CharacterGatheringList';
@@ -54,7 +58,8 @@ function PhoneAppIcon({app,unread}:{app:PhoneApp;unread:boolean}){
  </span>;
 }
 
-export default function RoomPhone({awayReport,characterGatherings=[],activityKeepsakes=[],birthdayVisits=[],onStartTownProject,preferenceSummaries=[],backgroundActive,visible,sleeping,messages,onSend,readMessages,onReadMessages,timeZone,events,projects,meetup,meetupPlace,area,characters,onChooseArea,onMapOpenChange,diving,pondSketch,libraryStory,manaKeepsake,sharedKeepsake,coreMemories,onForgetMemory,sharedMemories,onForgetSharedMemory,petBotMemories,onForgetPetMemory,manaMemories,onForgetManaMemory,petBotFriends,onForgetPetFriend,personalGoals,today}:{
+export default function RoomPhone({staffPhone={messages:[],busy:false,status:"",send:()=>{}},staffPhoneReady=false,awayReport,characterGatherings=[],activityKeepsakes=[],birthdayVisits=[],onStartTownProject,preferenceSummaries=[],backgroundActive,visible,sleeping,messages,onSend,readMessages,onReadMessages,timeZone,events,projects,meetup,meetupPlace,area,characters,onChooseArea,onMapOpenChange,diving,pondSketch,libraryStory,manaKeepsake,sharedKeepsake,coreMemories,onForgetMemory,sharedMemories,onForgetSharedMemory,petBotMemories,onForgetPetMemory,manaMemories,onForgetManaMemory,petBotFriends,onForgetPetFriend,personalGoals,today}:{
+ staffPhone:{messages:WorkforceMessage[];busy:boolean;status:string;send:(id:WorkforceId)=>void};staffPhoneReady:boolean;
  backgroundActive?:boolean;activityKeepsakes?:ActivityKeepsake[];birthdayVisits?:TownGuestbookVisit[];
  onStartTownProject?:(owner:TownCharacter,choice:TownGoalId)=>boolean;
  preferenceSummaries?:{owner:TownCharacter;likes:string[];reason?:string;forNow?:string;choiceReason?:string}[];
@@ -71,8 +76,8 @@ export default function RoomPhone({awayReport,characterGatherings=[],activityKee
  onForgetSharedMemory:(id:string)=>void;
  petBotMemories:string[];
  onForgetPetMemory:(fact:string)=>void;
- coreMemories:Partial<Record<RoomContact,string[]>>;
- onForgetMemory:(resident:RoomContact,fact:string)=>void;
+ coreMemories:Partial<Record<AllResidentId,string[]>>;
+ onForgetMemory:(resident:AllResidentId,fact:string)=>void;
  diving?:boolean;visible:boolean;sleeping:boolean;messages:PhoneMessage[];onSend:(message:PhoneMessage)=>void;
  timeZone:string;events:RecordedEvent[];projects:Parameters<typeof homeStoryDays>[1];
  meetup?:RoomContact;meetupPlace:'park'|'cafe';
@@ -81,7 +86,7 @@ export default function RoomPhone({awayReport,characterGatherings=[],activityKee
 }){
  const phoneActive=backgroundActive??visible;
  const [open,setOpen]=useState(false);
- const [screen,setScreen]=useState<'home'|'thread'|'memory-details'|'town-sketchbook-day'|'town-project-detail'|'keepsake-owner'|PhoneApp['id']>('home');
+ const [screen,setScreen]=useState<'home'|'thread'|'staff-thread'|'memory-details'|'town-sketchbook-day'|'town-project-detail'|'keepsake-owner'|PhoneApp['id']>('home');
  const [albumOwner,setAlbumOwner]=useState<TownCharacter>('mana');
  const album=useMemo(()=>open&&(screen==='keepsake-album'||screen==='keepsake-owner')?keepsakeAlbumEntries(activityKeepsakes,personalGoals,birthdayVisits,events,sharedMemories,timeZone):[],[open,screen,activityKeepsakes,personalGoals,birthdayVisits,events,sharedMemories,timeZone]);
  const [projectOwner,setProjectOwner]=useState<TownCharacter>('mana');
@@ -105,6 +110,7 @@ export default function RoomPhone({awayReport,characterGatherings=[],activityKee
  const [historyShown,setHistoryShown]=useState(40);
  const [memoryOwner,setMemoryOwner]=useState<TownCharacter|'pet-bot'>('mana');
  useEffect(()=>{setHistoryShown(40);},[screen,memoryOwner]);
+ const [staffContact,setStaffContact]=useState<WorkforceId>('orion');
  const [contact,setContact]=useState<RoomContact>('luna');
  const profile=ROOM_CONTACTS[contact];
  const thread=messages.filter(message=>message.contact===contact);
@@ -157,9 +163,9 @@ export default function RoomPhone({awayReport,characterGatherings=[],activityKee
  };
  const close=()=>{setOpen(false);launcher.current?.focus();};
  const room=open&&visible?button.current?.closest('.companion-room'):null;
- const back=()=>setScreen(screen==='thread'?'messages':screen==='memory-details'?'memories':screen==='town-sketchbook-day'?'town-sketchbook':screen==='town-project-detail'?'town-projects':screen==='keepsake-owner'?'keepsake-album':'home');
+ const back=()=>setScreen(screen==='thread'||screen==='staff-thread'?'messages':screen==='memory-details'?'memories':screen==='town-sketchbook-day'?'town-sketchbook':screen==='town-project-detail'?'town-projects':screen==='keepsake-owner'?'keepsake-album':'home');
  const memoryName=memoryCharacters.find(character=>character.id===memoryOwner)!.name;
- const title={home:'Mana’s phone','keepsake-album':'Keepsake Album','keepsake-owner':`${albumOwner==='mana'?'Mana':ROOM_CONTACTS[albumOwner].name}’s keepsakes`,weather:'Town weather',contacts:'Contacts',messages:'Messages',thread:profile.name,map:'Manaverse Map',stories:'Home Stories',plans:'Plans',today:'Today around town',memories:'Memories','memory-details':`${memoryName}’s memories`,'town-sketchbook':'Town Sketchbook','town-sketchbook-day':'A day in town','town-projects':'Little Projects','town-project-detail':`${projectOwner==='mana'?'Mana':ROOM_CONTACTS[projectOwner].name}’s projects`}[screen];
+ const title={home:'Mana’s phone','keepsake-album':'Keepsake Album','keepsake-owner':`${albumOwner==='mana'?'Mana':residentProfiles[albumOwner].name}’s keepsakes`,weather:'Town weather',contacts:'Contacts',messages:'Messages',thread:profile.name,'staff-thread':residentProfiles[staffContact].name,map:'Manaverse Map',stories:'Home Stories',plans:'Plans',today:'Today around town',memories:'Memories','memory-details':`${memoryName}’s memories`,'town-sketchbook':'Town Sketchbook','town-sketchbook-day':'A day in town','town-projects':'Little Projects','town-project-detail':`${projectOwner==='mana'?'Mana':residentProfiles[projectOwner].name}’s projects`}[screen];
  const visitStatus=(visit:PhoneMessage,confirmed=false)=>{
   if(!visit.scheduledFor)return sleeping?'Waiting until Mana wakes up':confirmed?'Confirmed':'Proposed';
   const time=clock.format(new Date(visit.scheduledFor));
@@ -240,7 +246,7 @@ export default function RoomPhone({awayReport,characterGatherings=[],activityKee
      <TownPersonalGoals goals={personalGoals}/>
      {!!preferenceSummaries.length&&<section aria-label="Free-time preferences"><h3>Free-time preferences</h3>
       {preferenceSummaries.map(preference=><article key={preference.owner}>
-       <strong>{preference.owner==='mana'?'Mana':ROOM_CONTACTS[preference.owner].name}</strong>
+       <strong>{preference.owner==='mana'?'Mana':residentProfiles[preference.owner].name}</strong>
        <p>Usually enjoys: {preference.likes.join(', ')}.</p>
        {preference.forNow&&<p><strong>For now: {preference.forNow}.</strong> {preference.choiceReason}</p>}
        <p>{preference.reason??'Her usual interests; saved memories may shape these over time.'}</p>
@@ -288,7 +294,9 @@ export default function RoomPhone({awayReport,characterGatherings=[],activityKee
      </article>}
      {!meetup&&!pendingVisit&&!hostVisit&&!personalGoals.length&&<p>No upcoming plans.</p>}
     </div>}
+    {screen==='staff-thread'&&<WorkforcePhoneThread id={staffContact} messages={staffPhone.messages} busy={staffPhone.busy} status={staffPhone.status} ready={staffPhoneReady} onSend={staffPhone.send}/>}
     {(screen==='contacts'||screen==='messages')&&<div className="room-phone-list">
+     {workforceIds.map(id=><button key={id} className="room-phone-row" onClick={()=>{setStaffContact(id);setScreen('staff-thread');}}><img src={townActors[id].portrait} alt=""/><span><strong>{residentProfiles[id].name}</strong><small>{screen==='contacts'?residentProfiles[id].description:[...staffPhone.messages].reverse().find(m=>m.contact===id)?.text??'No messages yet'}</small></span></button>)}
      {screen==='messages'&&unread&&<button className="btn" type="button" onClick={()=>onReadMessages(Object.fromEntries(
       unreadContacts.map(id=>[id,phoneMessageReadKey(incoming[id]!)])))}>Mark all read</button>}
      {(Object.keys(ROOM_CONTACTS) as RoomContact[]).map(id=>{

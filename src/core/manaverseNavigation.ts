@@ -18,6 +18,8 @@ export function manaverseWalkRoute(area:ManaverseArea,from:StreetPoint,to:Street
    return {x:x/7.99,y:y/6.98};
   })]:[];
  }
+ if(['orion-home','atlas-home','iris-home','nova-home'].includes(area))return residentFloorRoute('luna-home',from,to);
+ if(area==='residential-lane')return floorRoute(from,to,p=>p.x>=3&&p.x<=97&&p.y>=60.5&&p.y<=96);
  if(area==='library'||area==='lyra-room'||area==='luna-home')return residentFloorRoute(area,from,to);
  if(area==='office')return officeRoute(from,to,layout);
  if(area==='cafe')return cafeRoute(from,to);

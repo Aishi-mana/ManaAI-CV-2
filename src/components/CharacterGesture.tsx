@@ -2,9 +2,9 @@ import {createContext,useContext,useEffect,useRef,useState,type CSSProperties,ty
 import {createPortal} from 'react-dom';
 import {useSceneLine} from './SceneVoice';
 
-import {residentProfiles,type ResidentId} from '../core/residentProfiles';
+import {residentProfiles,type AllResidentId} from '../core/residentProfiles';
 
-type Character='mana'|ResidentId;
+type Character='mana'|AllResidentId;
 export const CharacterNightLighting=createContext(false);
 
 export default function CharacterGesture({character,className,style,children,onDrop,asleep=false}:{

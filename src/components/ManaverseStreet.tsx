@@ -89,7 +89,7 @@ function SquareFountainWater(){
  </svg>;
 }
 
-export default function ManaverseStreet({petBot,manaPosition,manaTrip,visitor,residents,encounter,door,onDrop,follow,eventTitle,activeEvents=[],decorations,calendarDate,square=false,onStreet,onDistrict,district=false,onBuilding}:{
+export default function ManaverseStreet({petBot,manaPosition,manaTrip,visitor,residents,encounter,door,onDrop,follow,eventTitle,activeEvents=[],decorations,calendarDate,square=false,onStreet,onDistrict,district=false,onBuilding,onResidential}:{
  decorations?:TownDecorationSettings;calendarDate?:string;
  activeEvents?:TownEventCalendar['active'];
  petBot?:OutdoorPetPosition;
@@ -98,7 +98,7 @@ export default function ManaverseStreet({petBot,manaPosition,manaTrip,visitor,re
  encounter?:Encounter;onDrop:(id:StreetCharacter,point:StreetPoint)=>void;
  door:(destination:StreetDoor)=>void;follow:boolean;eventTitle?:string;
  square?:boolean;onStreet?:()=>void;
- onDistrict?:()=>void;district?:boolean;onBuilding?:(building:TownBuilding)=>void;
+ onDistrict?:()=>void;district?:boolean;onResidential?:()=>void;onBuilding?:(building:TownBuilding)=>void;
 }){
  const plaza=square||district;
  const [showDecorations,setShowDecorations]=useState(false);
@@ -149,6 +149,7 @@ export default function ManaverseStreet({petBot,manaPosition,manaTrip,visitor,re
    {plaza?<><MapTransferArrow point={district?districtEntry:squareEntry} direction="left"
     label={district?'Return to Town Square':'Return to Manaverse Street'} onClick={onStreet}/>
     {square&&<MapTransferArrow point={squareDistrictExit} direction="right" label="Go to Second Street" onClick={onDistrict}/>}</>:<>
+    <MapTransferArrow point={{x:6,y:84}} direction="left" label="Go to Residential Lane" onClick={()=>onResidential?.()}/>
     <MapTransferArrow point={streetDoors.park} direction="left" label="Go to Park" onClick={()=>door('park')}/>
     <MapTransferArrow point={streetDoors.square} direction="right" label="Go to Town Square" onClick={()=>door('square')}/>
    </>}

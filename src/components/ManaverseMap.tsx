@@ -5,6 +5,8 @@ import {districtBuildings,officeRooms,townHall} from '../core/manaverseStreet';
 
 
 export const manaversePlaces={
+ 'residential-lane':'Residential Lane',
+ 'orion-home':'Orion’s Home','atlas-home':'Atlas’s Home','iris-home':'Iris’s Home','nova-home':'Nova’s Home',
  bedroom:'Mana’s Companion Room',
  living:'Mana’s Living Space',
  street:'Manaverse Street',
@@ -32,6 +34,7 @@ type CharacterId=keyof typeof characterPortraits;
 export type MapCharacters=Partial<Record<CharacterId,MapCharacter>>;
 
 function mapLandmark(area:ManaverseArea){
+ if(area==='residential-lane'||['orion-home','atlas-home','iris-home','nova-home'].includes(area))return 'residential-lane';
  if(area==='bedroom')return 'living';
  if(area==='lyra-room')return 'library';
  if(Object.prototype.hasOwnProperty.call(officeRooms,area))return 'office';
@@ -49,6 +52,7 @@ const mapLandmarks=[
  {id:'living',label:'Mana’s home',x:15,y:79},
  {id:'library',label:'Library',x:38,y:79},
  {id:'luna-home',label:'Luna’s home',x:61,y:79},
+ {id:'residential-lane',label:'Homes',x:18,y:91},
  {id:'street',label:'Manaverse Street',x:39,y:87},
 ] as const;
 
@@ -117,6 +121,7 @@ export default function ManaverseMap({area,characters,onChoose,diving}:{
     {place('lyra-room')}
     {place('luna-home')}
     {place('park','Park')}
+    {place('residential-lane')}{place('orion-home')}{place('atlas-home')}{place('iris-home')}{place('nova-home')}
     </div>
    </section>
    <section className="manaverse-map-district" aria-label="Town Square and nearby destinations">

@@ -5,6 +5,10 @@ import type {SharedMemory,TownCharacter} from './residentRelationships';
 import {journalClock} from './clock';
 
 export const townGoalChoices={
+ orion:[{id:'wind-up-collection',title:'Make three workshop trinkets',target:3,activity:'tinker'}],
+ atlas:[{id:'reading-notes',title:'Collect three review notes',target:3,activity:'read'}],
+ iris:[{id:'reading-notes',title:'Collect three reading notes',target:3,activity:'read'}],
+ nova:[{id:'sketch-collection',title:'Collect three sketches',target:3,activity:'sketch'}],
  luna:[{id:'sketch-collection',title:'Collect three sketches',target:3,activity:'sketch'},
   {id:'sketch-with-friends',title:'Share two sketching afternoons',target:2,activity:'shared-sketch'}],
  lyra:[{id:'reading-notes',title:'Make notes from three reading sessions',target:3,activity:'read'},

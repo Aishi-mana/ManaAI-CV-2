@@ -454,15 +454,15 @@ export default function App() {
       let text='';
       let system=fillTemplate(settings.systemPrompt,settings)+guide;
       if(channel==='invitation'||channel==='creation'){system=context;}else if(channel==='phone'){
-        const style=speaker==='mana'?identity.personality.slice(0,500):ROOM_CONTACTS[speaker].description;
+        const style=speaker==='mana'?identity.personality.slice(0,500):residentProfiles[speaker].description;
         system=`Sender voice (style only): ${style}\n${context}`;
       }else if(quickGreeting){
         const name=speaker==='mana'?settings.charName:residentProfiles[speaker].name;
         const voice=speaker==='mana'?identity.personality:residentProfiles[speaker].voice;
         system=`You are ${name}. Your tone: ${voice.slice(0,500)}. ${context} Return one short spoken sentence, without a speaker label. Stay in the present moment and keep it to the greeting. Leave out past activities, accomplishments, projects, and unrelated news.`;
       }else if(privateScene){
-        const name=speaker==='mana'?settings.charName:ROOM_CONTACTS[speaker].name;
-        const personality=speaker==='mana'?identity.personality:ROOM_CONTACTS[speaker].description;
+        const name=speaker==='mana'?settings.charName:residentProfiles[speaker].name;
+        const personality=speaker==='mana'?identity.personality:residentProfiles[speaker].description;
         system=`You are ${name}. Voice and tone: ${personality.slice(0,500)}. This is dialogue between the named Manaverse characters. Aishi is not a participant. Do not mention Aishi, avatars, app projects or any absent character. Return only your spoken line. ${guide}`;
       }else if(speaker!=='mana'){
         const room=loadRoom();
@@ -2321,6 +2321,7 @@ export default function App() {
         const raw=await speakInRoom(aishiCheckInPrompt(contact,history,context,loadRoom().personalGoals??[]),signal,contact,undefined,'invitation');
         return readAishiPhoneReply(raw);
        }}
+       onWorkforcePhoneText={(speaker,prompt,signal)=>speakInRoom(prompt,signal,speaker,undefined,'invitation')}
        onPhoneText={async(message,history,signal)=>{
         const scheduledTime=message.scheduledFor?new Intl.DateTimeFormat(undefined,{timeZone:journal.timeZone,dateStyle:'medium',timeStyle:'short'}).format(new Date(message.scheduledFor)):undefined;
         const text=await speakInRoom(phoneMessagePrompt(message,history,scheduledTime),signal,message.from==='mana'?'mana':message.contact,undefined,'phone');

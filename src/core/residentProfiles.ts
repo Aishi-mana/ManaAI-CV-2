@@ -15,7 +15,7 @@ type ResidentProfile={
 const art='./companion-room/';
 const lunaWindow={pose:'window',position:{x:23,y:59},status:'Luna is looking out the window.',shortPause:true};
 
-export const residentProfiles={
+const legacyResidentProfiles={
  luna:{
   name:'Luna',description:'Observant, quietly playful, and fond of stargazing, sketching, and collecting little stories.',
   voice:'Speak warmly with occasional quiet wit and a sketchbook artist’s eye for small details.',home:'luna-home',upstairs:undefined,
@@ -45,11 +45,31 @@ export const residentProfiles={
  },
 } as const satisfies Record<string,ResidentProfile>;
 
-export type ResidentId=keyof typeof residentProfiles;
-export type ResidentHome=(typeof residentProfiles)[ResidentId]['home'];
-export const residentIds=Object.keys(residentProfiles) as ResidentId[];
+export const workforceIds=['orion','atlas','iris','nova'] as const;
+export type WorkforceId=typeof workforceIds[number];
+const staffArt=(id:WorkforceId,pose:string)=>`${art}workforce/${id}-${pose}.webp`;
+const staff=(id:WorkforceId,name:string,description:string,voice:string,pose:string)=>({
+ name,description,voice,home:`${id}-home` as `${WorkforceId}-home`,upstairs:undefined,
+ avatar:staffArt(id,'idle'),blink:staffArt(id,'blink'),step:staffArt(id,'walk-1'),drag:staffArt(id,'drag'),outings:[],
+ activities:[{pose,position:{x:46,y:59},status:`${name} is ${pose==='read'?'reading':pose==='sketch'?'sketching':'working on a small idea'} at home.`},{pose:'window',position:{x:23,y:62},status:`${name} is taking a quiet window break.`,shortPause:true}],
+ sleep:{activity:{pose:'sleep',position:{x:65,y:54},status:`${name} is asleep in bed.`},point:{x:69,y:38.5},beforeBed:undefined},
+ memory:{coreKey:`${id}CoreMemories` as `${WorkforceId}CoreMemories`,visitKey:`${id}VisitMemories` as `${WorkforceId}VisitMemories`,limit:CORE_MEMORY_LIMIT},
+});
+export const workforceProfiles={
+ orion:staff('orion','Orion','A quiet, methodical implementation engineer who reports to Lyra. Practical, humble and focused; fond of sweets and small gadgets.','Speak simply and thoughtfully, with gentle enthusiasm for useful little inventions.','think'),
+ atlas:staff('atlas','Atlas','A calm, observant senior reviewer who reports to Lyra. Objective, patient and thoughtful; enjoys coffee, dark chocolate, cars and motorcycles.','Speak with measured warmth and a little dry humor, never an imperious tone.','read'),
+ iris:staff('iris','Iris','A patient, organized documentation writer who reports to Lyra. Loves books and stories, dreams of mountain climbing and travel.','Speak gently and clearly, with curiosity about stories and the wider world.','read'),
+ nova:staff('nova','Nova','An observant, creative visual systems reviewer who reports to Lyra. Enjoys illustration, design and animation; thoughtful, expressive and detail-oriented.','Speak with quiet creative wit. It depends is an occasional thought, not a repeated catchphrase.','sketch'),
+} as const satisfies Record<WorkforceId,ResidentProfile>;
+export const residentProfiles={...legacyResidentProfiles,...workforceProfiles};
+export type AllResidentId=keyof typeof residentProfiles;
+export const allResidentIds=Object.keys(residentProfiles) as AllResidentId[];
 
-export function residentPrompt(resident:ResidentId,context:string,visits:readonly string[],events:readonly {date:string;activity:string}[],coreMemories:readonly string[]=[],remembering=false){
+export type ResidentId=keyof typeof legacyResidentProfiles;
+export type ResidentHome=(typeof residentProfiles)[ResidentId]['home'];
+export const residentIds=Object.keys(legacyResidentProfiles) as ResidentId[];
+
+export function residentPrompt(resident:AllResidentId,context:string,visits:readonly string[],events:readonly {date:string;activity:string}[],coreMemories:readonly string[]=[],remembering=false){
  const profile=residentProfiles[resident];
  return residentScenePrompt(profile.name,`${profile.description} ${profile.voice}`,context,visits,events,coreMemories,remembering);
 }

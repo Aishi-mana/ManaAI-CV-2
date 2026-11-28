@@ -6,7 +6,7 @@ export type ProjectCreationKind='sketch'|'notes'|'catalogue'|'trinket';
 export type ProjectCreation={version:1;projectId:string;sessionIds:string[];createdAt:string;kind:ProjectCreationKind;title:string;lines:string[];design:string};
 const designs={sketch:['pond','flowers','trees'],notes:['book','bookmark'],catalogue:['bottles'],trinket:['star','flower','moon']} as const;
 export function projectCreationKind(goal:TownPersonalGoal):ProjectCreationKind{
- return goal.choice==='bottle-catalogue'?'catalogue':goal.choice.startsWith('reading-')?'notes':goal.owner==='luna'?'sketch':'trinket';
+ return goal.choice==='bottle-catalogue'?'catalogue':goal.choice.startsWith('reading-')?'notes':goal.choice.startsWith('sketch-')?'sketch':'trinket';
 }
 function completeEvidence(goal:TownPersonalGoal){return !!goal.completedAt&&!!goal.sessions?.length&&goal.sessions.length===goal.evidence.length&&goal.evidence.every(id=>goal.sessions!.some(session=>session.eventId===id));}
 export function validateProjectCreation(value:unknown,goal:TownPersonalGoal):ProjectCreation|undefined{

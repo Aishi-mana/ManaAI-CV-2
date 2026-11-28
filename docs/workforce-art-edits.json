@@ -1,0 +1,18 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-29",
+  "mode": "style-transfer / precise-object-edit",
+  "portrait_prompt_set": {
+    "shared": "Redraw the exact character as crisp 2D cel shaded anime animation production art: dark ink outlines, flat solid local colors, hard-edged two-tone shadows, simple graphic hair highlights. Remove soft gradients, airbrushing, painterly textures and glossy 3D rendering. Preserve face, hair, adult full-body proportions, costume and pose. Entire head and shoes uncropped. Genuinely transparent outside silhouette, no background, glow or text.",
+    "targets": {
+      "orion": "ce521d47-5e5b-4dea-86ce-9784c187d500",
+      "atlas": "f65a7667-c1c3-4ffd-9204-ff07dcdf980d",
+      "iris": "3cca4d45-3ef4-497f-a327-34a357dbb391",
+      "nova": "7f615624-1853-46da-bc16-d177da071992"
+    }
+  },
+  "sleep_prompt": "Remove ONLY the floating blue Z / zzz sleep letters above Orion\u2019s head and stray floating symbols. Replace removed letters with genuine transparent empty pixels. Preserve sleeping character, curled sideways pose, closed eyes, hair, hoodie, trousers, boots, sweets pouch, art style, position and scale. No text or new objects.",
+  "sleep_source": "exec-d62d0a32-dcaf-486b-917e-b058dbce84db.png",
+  "saved_portraits": "public/companion-room/portraits/{id}-fullbody-v1.webp",
+  "saved_sleep": "public/companion-room/workforce/orion-sleep.webp"
+}

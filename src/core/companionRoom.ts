@@ -1,3 +1,4 @@
+import {validateWorkforcePhone,type WorkforceMessage} from './workforcePhone';
 import {validateCharacterGatherings,type CharacterGathering} from './characterGatherings';
 import {freeTimeActivityWeight,type FreeTimeChoice} from './freeTimeChoices';
 import {validateAishiPhone,type AishiPhoneState} from './aishiPhone';
@@ -10,7 +11,7 @@ import {townGoalChoice,validateTownPersonalGoals,type TownPersonalGoal} from './
 import {validatePetBotFriends,type PetBotFriends} from './petBot';
 import {validateActivityKeepsakes,type ActivityKeepsake} from './activityKeepsakes';
 import {validateSharedMemories,type SharedMemory} from './residentRelationships';
-import {residentIds,residentProfiles,type ResidentId} from './residentProfiles';
+import {allResidentIds,residentProfiles,type AllResidentId} from './residentProfiles';
 import {validateTownGuestbook,type TownGuestbookVisit} from './townGuestbook';
 import {validateTownEvents,type CustomTownEvent} from './townEvents';
 import {validateOfficeLayout,type OfficeLayout} from './manaverseStreet';
@@ -38,10 +39,10 @@ export interface RoomFinishes {wall:typeof ROOM_WALL_FINISHES[number];floor:type
 export const DEFAULT_ROOM_FINISHES:RoomFinishes={wall:'Original',floor:'Original'};
 export const ROOM_PIECE_COLORS=['Original','Rose','Lavender','Sky blue','Sage','Warm cream','Slate'] as const;
 export type RoomPieceColors=Partial<Record<string,Exclude<typeof ROOM_PIECE_COLORS[number],'Original'>>>;
-type ResidentMemoryProfile=(typeof residentProfiles)[ResidentId]['memory'];
+type ResidentMemoryProfile=(typeof residentProfiles)[AllResidentId]['memory'];
 type ResidentMemoryFields=Partial<Record<ResidentMemoryProfile['coreKey'],string[]>>
  & Partial<Record<ResidentMemoryProfile['visitKey'],LunaVisitMemory[]>>;
-export interface RoomState extends ResidentMemoryFields {layout:2;characterGatherings?:CharacterGathering[];gatheringProposedAt?:string;aishiPhone?:AishiPhoneState;hangoutInvitedAt?:string;eveningWindDownDates?:EveningWindDownDates;activityPreferences?:ActivityPreferences;weather?:TownWeatherSettings;phoneReadMessages?:PhoneReadState;townDecorations?:TownDecorationSettings;personalGoals?:TownPersonalGoal[];petBotFriends?:PetBotFriends;activityKeepsakes?:ActivityKeepsake[];sharedMemories?:SharedMemory[];petBotMemory?:string[];officeLayout?:OfficeLayout;townEvents?:CustomTownEvent[];townGuestbook?:TownGuestbookVisit[];position:RoomPosition;wateredAt?:string;lastActivity?:RoomActivity;idleActivities?:boolean;activityCooldownUntil?:string;placements?:RoomPlacements;finishes?:RoomFinishes;pieceColors?:RoomPieceColors;energy?:number;sleep?:{night:string;startedAt:string};skipSleepNight?:string;furnitureUses?:Partial<Record<RoomActivity,number>>;shop?:RoomShop;background?:string;backgrounds?:string[];effectStats?:RoomEffectStats;livingPosition?:RoomPosition;phoneMessages?:PhoneMessage[];aiPhone?:true;pondSketch?:PondSketchGoal;libraryStory?:LibraryStory;manaKeepsake?:ManaKeepsake;sharedKeepsake?:ManaKeepsake}
+export interface RoomState extends ResidentMemoryFields {layout:2;workforcePhone?:WorkforceMessage[];characterGatherings?:CharacterGathering[];gatheringProposedAt?:string;aishiPhone?:AishiPhoneState;hangoutInvitedAt?:string;eveningWindDownDates?:EveningWindDownDates;activityPreferences?:ActivityPreferences;weather?:TownWeatherSettings;phoneReadMessages?:PhoneReadState;townDecorations?:TownDecorationSettings;personalGoals?:TownPersonalGoal[];petBotFriends?:PetBotFriends;activityKeepsakes?:ActivityKeepsake[];sharedMemories?:SharedMemory[];petBotMemory?:string[];officeLayout?:OfficeLayout;townEvents?:CustomTownEvent[];townGuestbook?:TownGuestbookVisit[];position:RoomPosition;wateredAt?:string;lastActivity?:RoomActivity;idleActivities?:boolean;activityCooldownUntil?:string;placements?:RoomPlacements;finishes?:RoomFinishes;pieceColors?:RoomPieceColors;energy?:number;sleep?:{night:string;startedAt:string};skipSleepNight?:string;furnitureUses?:Partial<Record<RoomActivity,number>>;shop?:RoomShop;background?:string;backgrounds?:string[];effectStats?:RoomEffectStats;livingPosition?:RoomPosition;phoneMessages?:PhoneMessage[];aiPhone?:true;pondSketch?:PondSketchGoal;libraryStory?:LibraryStory;manaKeepsake?:ManaKeepsake;sharedKeepsake?:ManaKeepsake}
 export const ROOM_TIMING={walk:20_000,idle:15_000,activity:120_000,cooldown:300_000,homePause:30_000,activityChance:.25} as const;
 export const ROOM_ACTIVITY_FURNITURE:Record<RoomActivity,string>={
  water:'Plant',read:'Bookshelf',play:'Game table',sleep:'Beanbag',bed:'Bed',think:'Desk',window:'Window',remember:'Photo board',
@@ -407,7 +408,7 @@ export function validateRoom(value:unknown):RoomState {
   ?[...new Set(value.backgrounds.slice(0,ROOM_BACKGROUND_LIMIT).filter(validRoomBackground))]:[];
  const residentMemories:ResidentMemoryFields={};
  const rawRoom=isRecord(value)?value:{};
- for(const resident of residentIds){
+ for(const resident of allResidentIds){
   const {coreKey,visitKey,limit}=residentProfiles[resident].memory;
   const core=validateCoreMemories(rawRoom[coreKey],limit);
   if(core.length)residentMemories[coreKey]=core;
@@ -421,6 +422,7 @@ export function validateRoom(value:unknown):RoomState {
  const sharedKeepsake=validateManaKeepsake(isRecord(value)?value.sharedKeepsake:undefined);
  const libraryStory=validateLibraryStory(isRecord(value)?value.libraryStory:undefined);
  const pondSketch=validatePondSketch(isRecord(value)?value.pondSketch:undefined);
+ const workforcePhone=validateWorkforcePhone(isRecord(value)?value.workforcePhone:undefined);
  const phoneMessages=validatePhone(isRecord(value)?value.phoneMessages:undefined);
  const living=isRecord(value)&&isRecord(value.livingPosition)?value.livingPosition:undefined;
  const livingPosition=living?{u:coordinate(living.u,.75),v:coordinate(living.v,.75)}:undefined;
@@ -462,6 +464,7 @@ export function validateRoom(value:unknown):RoomState {
   ...(sharedKeepsake?.shared?{sharedKeepsake}:{}),
   ...(libraryStory?{libraryStory}:{}),
   ...(pondSketch?{pondSketch}:{}),
+  ...(workforcePhone.length?{workforcePhone}:{}),
   ...(phoneMessages.length?{phoneMessages}:{}),
   ...(isRecord(value)&&value.aiPhone===true?{aiPhone:true as const}:{}),
   ...(petBotMemory.length?{petBotMemory}:{}),

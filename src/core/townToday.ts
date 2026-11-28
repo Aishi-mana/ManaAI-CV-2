@@ -12,7 +12,7 @@ export type TownTodayState={
  characters:MapCharacters;activeEvents:TownEventCalendar['active'];goals:TownPersonalGoal[];
  meetup?:{contact:ResidentId;place:'park'|'cafe'};
  friends?:{host:ResidentId;activity:'sketch'|'read';ready:boolean;joining:boolean};
- offer?:{owner:'mana'|ResidentId;activity:MemoryInvitation['activity'];text:string};
+ offer?:{owner:import('./townCharacters').TownCharacter;activity:MemoryInvitation['activity'];text:string};
 };
 export function townTodayCards(state:TownTodayState,pendingVisit:PhoneMessage|undefined,hostVisit:(PhoneMessage&{confirmed:boolean})|undefined,timeZone:string,now=new Date()):TownTodayCard[]{
  const cards:TownTodayCard[]=state.activeEvents.map(event=>({id:`event-${event.id}`,title:event.title,

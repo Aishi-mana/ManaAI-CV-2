@@ -1,8 +1,7 @@
 import {residentProfiles,type ResidentId} from './residentProfiles';
 import {journalClock} from './clock';
 
-export {residentProfiles as ROOM_CONTACTS};
-const ROOM_CONTACTS=residentProfiles;
+export const ROOM_CONTACTS={luna:residentProfiles.luna,lyra:residentProfiles.lyra};
 export type RoomContact=ResidentId;
 export type PhoneMessageKind='park-request'|'cafe-request'|'park-request-accepted'|'cafe-request-accepted'|'chat-followup'|'sleep-followup'|'check-in'|'reply-to-chat'|'reply-to-sleep'|'reply-to-mana'|'visit-request'|'beanbag-request'|'visit-accepted'|'host-invite'|'library-story-invite'|'host-accepted'|'host-completed'|'host-cancelled'|'home-invite'|'home-invite-accepted'|'home-visit-cancelled'|'cafe-invite'|'cafe-accepted'|'cafe-cancelled'|'cafe-completed'|'park-invite'|'park-accepted'|'park-cancelled'|'park-completed'|'sketch-invite'|'sketch-accepted'|'sketch-deferred'|'sketch-finished'|'keepsake-question'|'keepsake-reply';
 export interface PhoneMessage {
