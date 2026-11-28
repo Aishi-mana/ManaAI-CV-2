@@ -25,7 +25,7 @@ function presentation(action:string,text:string,people:Friend[]):Pick<TownSketch
  if(action==='aishi-read')return {kind:'read',area:'library'};
  if(action==='aishi-sketch')return {kind:'sketch',area:'park'};
  if(/^(?:aishi-group-(?:read|sketch)|(?:resident-)?park-meetup)$/.test(action))return {kind:action.includes('read')||/read together/.test(text)?'read':/sketch/.test(action+' '+text)?'sketch':'visit',area:'park'};
- if(action==='cafe-meetup')return {kind:'visit',area:'cafe'};
+ if(action==='cafe-meetup'||action.startsWith('cafe-group-'))return {kind:'visit',area:'cafe'};
  if(action==='library-founding-story'||action==='luna-library-visit')return {kind:'visit',area:'library'};
  if(action.startsWith('birthday-celebration-'))return {kind:'visit',area:'square'};
  if((action.startsWith('beanbag-chat-')||action.startsWith('quiet-company-')))return {kind:'visit',area:'living'};
@@ -34,6 +34,7 @@ function presentation(action:string,text:string,people:Friend[]):Pick<TownSketch
  return {kind:'visit'};
 }
 function eventPeople(action:string,text:string):Friend[]{
+ if(action.startsWith('cafe-group-'))return []; // Structured shared memories supply actual attendees.
  const invited=/^aishi-hangout-(?:park|read|cafe)-(mana|luna|lyra)-/.exec(action);if(invited)return ['aishi',invited[1] as SharedMemory['owner']];
  if(action.startsWith('town-project-')){const owner=townCharacterIds.find(owner=>action.startsWith(`town-project-${owner}-`));return owner?[owner]:[];}
  if(action==='aishi-group-read'||action==='aishi-group-sketch')return ['aishi','luna','lyra'];
@@ -54,7 +55,7 @@ function eventPeople(action:string,text:string):Friend[]{
  return ['mana'];
 }
 function includedEvent(action:string){
- return /^(?:aishi-(?:group-)?(?:read|sketch|tinker)|(?:resident-)?park-meetup|cafe-meetup|host-visit|library-founding-story|luna-library-visit|(?:beanbag-chat|quiet-company)-(?:luna|lyra)|workshop-tinkering|(?:mana|shared)-keepsake|small-favor-.+|evening-wind-down-.+|town-project-.+|aishi-hangout-(?:park|read|cafe)-(?:mana|luna|lyra)-.+)$/.test(action);
+ return /^(?:aishi-(?:group-)?(?:read|sketch|tinker)|(?:resident-)?park-meetup|cafe-meetup|cafe-group-.+|host-visit|library-founding-story|luna-library-visit|(?:beanbag-chat|quiet-company)-(?:luna|lyra)|workshop-tinkering|(?:mana|shared)-keepsake|small-favor-.+|evening-wind-down-.+|town-project-.+|aishi-hangout-(?:park|read|cafe)-(?:mana|luna|lyra)-.+)$/.test(action);
 }
 export function townSketchbookDays(events:readonly RecordedEvent[],memories:readonly SharedMemory[],timeZone:string,now=Date.now()):TownSketchDay[]{
  const moments=new Map<string,TownSketchMoment>();

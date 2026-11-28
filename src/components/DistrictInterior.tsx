@@ -1,3 +1,6 @@
+import CafeGatheringScene from './CafeGatheringScene';
+import {cafeGroupPoint} from '../core/cafeGatherings';
+import type {CharacterGathering} from '../core/characterGatherings';
 import {cafeActorDepth,isCafeFloor,isOfficeFloor,isOfficeHallwayFloor,isMeetingRoomFloor,isOfficeRoomFloor,isTownHallFloor,isWorkshopFloor,officeRoomActorDepth,isWalkableOfficeRoom,meetingRoomActorDepth,officeActorDepth} from '../core/officeWalk';
 import CharacterGesture from './CharacterGesture';
 import ManaSprite from './ManaSprite';
@@ -53,8 +56,9 @@ export function clearInteriorFloor(building:TownInterior,point:StreetPoint){
 }
 
 export default function DistrictInterior({
- building,shown=true,manaPresent,onCafePositions,socialFriend,cafeResidents,cafeLeaving,onCafeExit,cafeChat,cafeEncounter,exit,noticePlans,workshopWorking,officeWorking=false,follow,onPan,openOfficeRoom,officePosition,officeTrip,officeLayout,onSaveOfficeLayout,onManaDrop,onManaPosition,
+ cafeGroup,cafeGroupScene,building,shown=true,manaPresent,onCafePositions,socialFriend,cafeResidents,cafeLeaving,onCafeExit,cafeChat,cafeEncounter,exit,noticePlans,workshopWorking,officeWorking=false,follow,onPan,openOfficeRoom,officePosition,officeTrip,officeLayout,onSaveOfficeLayout,onManaDrop,onManaPosition,
 }:{
+ cafeGroup?:CharacterGathering;cafeGroupScene?:Parameters<typeof CafeGatheringScene>[0];
  socialFriend?:{owner:'mana'|RoomContact;point:StreetPoint};
  onCafePositions?:(actors:Record<'mana'|RoomContact,{point:StreetPoint;walking:boolean}>)=>void;
  officeWorking?:boolean;
@@ -127,11 +131,11 @@ export default function DistrictInterior({
  }
  const tableGuest=cafeChat??cafeEncounter;
  const cafeEntry=districtInteriorThresholds.cafe;
- const cafeManaTarget=tableGuest?cafeFloor.windowMana:cafeFloor.mana;
+ const cafeManaTarget=cafeGroupPoint(cafeGroup,'mana')??(tableGuest?cafeFloor.windowMana:cafeFloor.mana);
  const cafeMana=useEntranceWalk('cafe',building==='cafe'&&manaPresent,cafeEntry,officeTrip?undefined:cafeManaTarget);
- const cafeLuna=useEntranceWalk('cafe',building==='cafe'&&lunaPresent,cafeEntry,lunaLeaving?cafeEntry:tableGuest==='luna'?cafeFloor.windowGuest:cafeFloor.luna);
- const cafeLyra=useEntranceWalk('cafe',building==='cafe'&&lyraPresent,cafeEntry,lyraLeaving?cafeEntry:tableGuest==='lyra'?cafeFloor.windowGuest:cafeFloor.lyra);
- const friendFacing=(id:'mana'|RoomContact,point:StreetPoint,fallback:number)=>socialFriend?.owner===id?(socialFriend.point.x<point.x?-1:1):fallback;
+ const cafeLuna=useEntranceWalk('cafe',building==='cafe'&&lunaPresent,cafeEntry,lunaLeaving?cafeEntry:cafeGroupPoint(cafeGroup,'luna')??(tableGuest==='luna'?cafeFloor.windowGuest:cafeFloor.luna));
+ const cafeLyra=useEntranceWalk('cafe',building==='cafe'&&lyraPresent,cafeEntry,lyraLeaving?cafeEntry:cafeGroupPoint(cafeGroup,'lyra')??(tableGuest==='lyra'?cafeFloor.windowGuest:cafeFloor.lyra));
+ const friendFacing=(id:'mana'|RoomContact,point:StreetPoint,fallback:number)=>cafeGroupPoint(cafeGroup,id)?point.x<50?1:-1:socialFriend?.owner===id?(socialFriend.point.x<point.x?-1:1):fallback;
  const cafeActors={luna:cafeLuna,lyra:cafeLyra};
  const cafeObserver=useRef(onCafePositions);cafeObserver.current=onCafePositions;
  useEffect(()=>{if(building==='cafe')cafeObserver.current?.({mana:{point:cafeMana.point,walking:cafeMana.walking},luna:{point:cafeLuna.point,walking:cafeLuna.walking},lyra:{point:cafeLyra.point,walking:cafeLyra.walking}});},[building,cafeMana.point,cafeMana.walking,cafeLuna.point,cafeLuna.walking,cafeLyra.point,cafeLyra.walking]);
@@ -252,6 +256,7 @@ export default function DistrictInterior({
     style={{left:`${Math.min(speakerSpot.x,75)}%`,top:`${speakerSpot.y}%`}}>
     {cafeLine}
    </p>}
+   {building==='cafe'&&shown&&cafeGroupScene&&<CafeGatheringScene {...cafeGroupScene}/>}
    {building==='town-hall'&&noticePlans&&<TownNoticeBoard {...noticePlans}/>}
    {workshopWorking&&<p className="workshop-status" role="status">Mana is fitting the gears together.</p>}
    {building==='office'&&<>

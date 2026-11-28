@@ -444,7 +444,8 @@ Consolidated 2026-11-29 against the current implementation. Checked items descri
 - [x] Persistent world state
 - [x] Calendar-driven gatherings, birthdays, annual/custom events and seasonal weather.
 - [x] First resident-organized proposals and confirmed one-time calendar plans: AI host plus invited friend, existing park/café routes, decline/miss/interruption handling (2026-11-29).
-- [ ] Larger resident-organized gatherings and additional group venues.
+- [x] First larger resident-organized café gatherings: host plus 2–4 independently invited friends, shared door travel, real attendance, short AI conversation and optional Aishi participation (2026-11-29).
+- [ ] Additional group venues and activities beyond café gatherings.
 - [x] Multiple locations
 - [x] Social interactions
 - [x] Shared activities

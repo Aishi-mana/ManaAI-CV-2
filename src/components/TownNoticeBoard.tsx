@@ -85,7 +85,7 @@ export default function TownNoticeBoard({messages,meetup,meetupPlace,meetupStart
     events={townEventsForMonth(calendar.townEventClock.date.slice(0,7),calendar.customTownEvents,calendar.townEventClock).filter(event=>event.active)}/>:<>
    <h4>Town Square events</h4>
    {open&&<TownEventGrid {...calendar} gatheringTimeZone={timeZone}/>}
-   <CharacterGatheringList plans={calendar.characterGatherings??[]} timeZone={timeZone}/>
+   <CharacterGatheringList onCancel={calendar.onCancelCharacterGathering} plans={calendar.characterGatherings??[]} timeZone={timeZone}/>
    <h4>Meetups and visits</h4>
    {notices.length===0?<p>No upcoming meetups or visits.</p>:<ul>
     {notices.map(notice=><li key={notice.id}>

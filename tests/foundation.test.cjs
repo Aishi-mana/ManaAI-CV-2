@@ -7206,7 +7206,7 @@ test('accepted gathering reservations protect their time and own context never i
  const plan={id:'plan',host:'luna',guest:'lyra',kind:'read',title:'Reading circle',message:'Read together?',reply:'Yes.',createdAt:new Date(at-3600000).toISOString(),startsAt:new Date(at).toISOString(),endsAt:new Date(at+30*60000).toISOString(),status:'planned'};
  assert.equal(g.characterGatheringReserved([plan],at-16*60000),false);assert.equal(g.characterGatheringReserved([plan],at-15*60000),true);assert.equal(g.characterGatheringReserved([plan],at+31*60000),false);
  assert.equal(g.characterGatheringReserved([{...plan,status:'cancelled'}],at),false);assert.equal(g.characterGatheringContext([plan],'mana',at),'');
- assert.match(g.characterGatheringContext([plan],'luna',at),/Planned means both agreed, never that anyone arrived/);
+ assert.match(g.characterGatheringContext([plan],'luna',at),/Planned means the listed participants agreed, never that anyone arrived/);
  assert.equal(g.gatheringWindowAvailable('mana','luna','bad','bad','Asia/Singapore',[]),false);
 });
 

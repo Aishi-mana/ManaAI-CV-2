@@ -11,16 +11,16 @@ import {useSceneLine} from './SceneVoice';
 import {manaverseWalkRoute} from '../core/manaverseNavigation';
 import {cafeActorDepth,officeActorDepth,officeRoomActorDepth,isWalkableOfficeRoom,meetingRoomActorDepth} from '../core/officeWalk';
 export type StaffChat={ready:boolean;onSend:(message:string,context:string,onReply:(text:string)=>void,signal:AbortSignal)=>Promise<void>};
-export default function WorkforceActors({root,area,actors,drop,pause,layout,chat,visible,originals}:{originals?:()=>Partial<Record<import('../core/townCharacters').TownCharacter,GatheringPresence>>;layout?:OfficeLayout;pause:(id:MobileResidentId,value:boolean)=>void;root:RefObject<HTMLElement|null>;area:ManaverseArea;actors:Record<MobileResidentId,StaffActor>;drop:(id:MobileResidentId,point:{x:number;y:number})=>void;chat:(id:MobileResidentId)=>StaffChat|undefined;visible:boolean}){
+export default function WorkforceActors({root,area,actors,drop,pause,layout,chat,visible,originals,groupMembers=[]}:{groupMembers?:readonly import('../core/townCharacters').TownCharacter[];originals?:()=>Partial<Record<import('../core/townCharacters').TownCharacter,GatheringPresence>>;layout?:OfficeLayout;pause:(id:MobileResidentId,value:boolean)=>void;root:RefObject<HTMLElement|null>;area:ManaverseArea;actors:Record<MobileResidentId,StaffActor>;drop:(id:MobileResidentId,point:{x:number;y:number})=>void;chat:(id:MobileResidentId)=>StaffChat|undefined;visible:boolean}){
  const [stage,setStage]=useState<Element>();
  useLayoutEffect(()=>{const bodies=root.current?.querySelectorAll('.companion-room-body:not([hidden])')??[];setStage(Array.from(bodies).map(body=>body.querySelector('.companion-room-scene,.manaverse-street,.manaverse-park-map,.district-interior')).find(Boolean)??undefined);},[area,root,visible]);
  if(!stage||!visible)return null;
  const external=originals?.();
  const originalLine=mobileResidentIds.map(id=>actors[id]).find(actor=>actor.area===area&&actor.companion&&!mobileResidentIds.includes(actor.companion as MobileResidentId));
  return createPortal(<>{originalLine?.companion&&external?.[originalLine.companion]&&<OriginalFriendLine owner={originalLine.companion as 'mana'|'luna'|'lyra'} partner={originalLine.id} point={external[originalLine.companion]!.point} area={area} pose={originalLine.pose}/>}
- {mobileResidentIds.filter(id=>actors[id].area===area).map(id=><StaffFigure key={id} actor={actors[id]} pause={value=>pause(id,value)} layout={layout} chat={chat(id)} drop={point=>drop(id,point)}/>)}</>,stage);
+ {mobileResidentIds.filter(id=>actors[id].area===area).map(id=><StaffFigure key={id} actor={actors[id]} group={groupMembers.includes(id)} pause={value=>pause(id,value)} layout={layout} chat={chat(id)} drop={point=>drop(id,point)}/>)}</>,stage);
 }
-function StaffFigure({actor:a,chat,drop,pause,layout}:{actor:StaffActor;pause:(value:boolean)=>void;layout?:OfficeLayout;chat:StaffChat|undefined;drop:(point:{x:number;y:number})=>void}){
+function StaffFigure({actor:a,chat,drop,pause,layout,group}:{group?:boolean;actor:StaffActor;pause:(value:boolean)=>void;layout?:OfficeLayout;chat:StaffChat|undefined;drop:(point:{x:number;y:number})=>void}){
  const [open,setOpen]=useState(false),p=residentProfiles[a.id],asleep=a.pose==='sleep';
  const latestPause=useRef(pause);latestPause.current=pause;
  useEffect(()=>{latestPause.current(open);return ()=>latestPause.current(false);},[open]);
@@ -29,7 +29,7 @@ function StaffFigure({actor:a,chat,drop,pause,layout}:{actor:StaffActor;pause:(v
  const pose=asleep?'sleep':a.walking?`walk-${frame+1}`:a.pose==='read'||a.pose==='write'?'read':a.pose==='think'||a.pose==='sketch'?'think':Math.floor(performance.now()/150)%20===0?'blink':'idle';
  const point=asleep?p.sleep.point:a.point;
  const depth=a.area==='office'?officeActorDepth(point,layout):a.area==='cafe'?cafeActorDepth(point):a.area==='meeting-room'?meetingRoomActorDepth(point):isWalkableOfficeRoom(a.area)?officeRoomActorDepth(a.area,point):Math.round(point.y);
- const line=useSceneLine(!open&&!a.walking&&!asleep?a.companion?`NPC conversation: Shared-moment partner: ${a.companion}. You and ${townCharacterName(a.companion)} are together ${a.area==='cafe'?'taking a café break':a.pose==='sketch'?'sketching by the park pond':'reading by the park pond'}. Give one brief present-moment line directly to your companion. Aishi is not a participant.`:`You are in ${a.area}. ${a.status} Give one brief present-moment thought, without inventing completed work or other people’s presence. Activity session ${a.session}.`:undefined,a.id);
+ const line=useSceneLine(!group&&!open&&!a.walking&&!asleep?a.companion?`NPC conversation: Shared-moment partner: ${a.companion}. You and ${townCharacterName(a.companion)} are together ${a.area==='cafe'?'taking a café break':a.pose==='sketch'?'sketching by the park pond':'reading by the park pond'}. Give one brief present-moment line directly to your companion. Aishi is not a participant.`:`You are in ${a.area}. ${a.status} Give one brief present-moment thought, without inventing completed work or other people’s presence. Activity session ${a.session}.`:undefined,a.id);
  const anchor={'--thought-x':`${point.x}%`,'--thought-y':`${point.y-20}%`} as CSSProperties;
  return <>
   <CharacterGesture character={a.id} asleep={asleep} className={`companion-room-mana living-visitor workforce-actor ${asleep?'resident-in-bed':''}`} style={{left:`${point.x}%`,top:`${point.y}%`,zIndex:depth}} onDrop={!a.walking&&!asleep?point=>{if(manaverseWalkRoute(a.area,a.point,point,undefined,layout).length)drop(point);}:undefined}>

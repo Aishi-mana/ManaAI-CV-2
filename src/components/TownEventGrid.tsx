@@ -7,6 +7,8 @@ import {residentIds,residentProfiles} from '../core/residentProfiles';
 import type {TownCharacter} from '../core/residentRelationships';
 
 export type TownEventGridProps={
+ onCancelCharacterGathering?:(id:string)=>void;
+ gatheringSuggestion?:{request:()=>void;busy:boolean;status:string};
  characterGatherings?:readonly CharacterGathering[];gatheringTimeZone?:string;
  townEventClock:TownEventCalendar['clock'];
  customTownEvents:readonly CustomTownEvent[];
@@ -18,7 +20,7 @@ export type TownEventGridProps={
 const monthLabel=new Intl.DateTimeFormat(undefined,{month:'long',timeZone:'UTC'});
 const dateLabel=new Intl.DateTimeFormat(undefined,{month:'long',day:'numeric',timeZone:'UTC'});
 
-export default function TownEventGrid({characterGatherings=[],gatheringTimeZone='Asia/Singapore',townEventClock,customTownEvents,onAddTownEvent,onUpdateTownEvent,onDeleteTownEvent}:TownEventGridProps){
+export default function TownEventGrid({onCancelCharacterGathering,gatheringSuggestion,characterGatherings=[],gatheringTimeZone='Asia/Singapore',townEventClock,customTownEvents,onAddTownEvent,onUpdateTownEvent,onDeleteTownEvent}:TownEventGridProps){
  // A leap year supplies month lengths for this annual calendar.
  const [month,setMonth]=useState('2000-'+townEventClock.date.slice(5,7));
  const [draft,setDraft]=useState<TownEventDraft>();
@@ -42,6 +44,7 @@ export default function TownEventGrid({characterGatherings=[],gatheringTimeZone=
  }
 
  return <>
+  {gatheringSuggestion&&<section><button className="btn" disabled={gatheringSuggestion.busy} onClick={gatheringSuggestion.request}>{gatheringSuggestion.busy?'Considering invitations…':'Suggest a café gathering'}</button>{gatheringSuggestion.status&&<p role="status">{gatheringSuggestion.status}</p>}</section>}
   <div className="town-event-month">
    <button className="btn" type="button" aria-label="Previous month" onClick={()=>changeMonth(-1)}>‹</button>
    <strong aria-live="polite">{monthLabel.format(first)}</strong>
@@ -67,7 +70,7 @@ export default function TownEventGrid({characterGatherings=[],gatheringTimeZone=
   </div>
   {draft&&<section className="town-event-details" aria-label="Selected date">
    <h5>{dateLabel.format(new Date(draft.date+'T12:00:00Z'))}</h5>
-   {!!characterGatherings.length&&<CharacterGatheringList plans={datedGatherings.filter(plan=>journalClock(new Date(plan.startsAt),gatheringTimeZone).date.slice(5)===draft.date.slice(5))} timeZone={gatheringTimeZone}/>}
+   {!!characterGatherings.length&&<CharacterGatheringList onCancel={onCancelCharacterGathering} plans={datedGatherings.filter(plan=>journalClock(new Date(plan.startsAt),gatheringTimeZone).date.slice(5)===draft.date.slice(5))} timeZone={gatheringTimeZone}/>}
    {selected.length>0&&<ul>{selected.map(event=><li key={event.id}>
     <strong>{event.title}{event.active?' · Happening now':''}</strong> <time>{event.start}–{event.end}</time>
     {customTownEvents.some(saved=>saved.id===event.id)?<div className="town-event-actions">

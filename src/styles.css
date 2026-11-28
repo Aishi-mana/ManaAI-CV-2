@@ -2344,3 +2344,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .workforce-actor.resident-in-bed{width:calc(145px * var(--scene-zoom,1))}
 .companion-room[data-lighting="night"] .workforce-background{filter:brightness(.66) saturate(.82)}
 .companion-room[data-lighting="sunset"] .workforce-background{filter:sepia(.12) saturate(1.04)}
+
+.cafe-gathering-panel { position: absolute; z-index: 105; left: 2%; top: 2%; max-width: 300px; padding: .7rem; background: #fff8eff0; border: 1px solid var(--mist-deep); border-radius: 12px; }
+.cafe-gathering-panel p { margin: .3rem 0; font-size: .85rem; }
+.cafe-group-line { z-index: 106; }
+.district-interior:has(.cafe-group-line) :is(.scene-ambient-line,.cafe-chat) { display: none; }
