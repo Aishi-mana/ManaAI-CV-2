@@ -33,7 +33,7 @@ export function useCafeKitchen(options:Options){
   const s=latest.current;if(kind==='cook'&&s.cookingReserved)return false;if(!allowed()||!s.ready||jobRef.current||active.current||!bramAtKitchen(s.presence())||!external&&s.lease.current)return false;
   const g=garden(),k=validateCafeKitchen(g.kitchen,g.deliveries),source=kind==='cook'?availableCafeIngredients(g,new Date().toISOString()).find(d=>d.id===id):undefined,batch=kind==='eat'?k.batches.find(b=>b.id===id&&b.day===s.day&&b.remaining>0):undefined;
   if(kind==='cook'&&!source||kind==='eat'&&(!batch||!cafeDinerPresent(s.presence(),actor)||actor!=='aishi'&&!s.free(actor)))return false;
-  if(kind==='eat'&&spendableCoins(roomEconomy(s.room.current),s.room.current.personalGoals??[],actor)<CAFE_SERVING_PRICE){setMessage('Not enough available coins. Project savings stay protected.');return false;}
+  if(kind==='eat'&&spendableCoins(roomEconomy(s.room.current),s.room.current.personalGoals??[],actor,s.room.current.homeImprovements?.goals)<CAFE_SERVING_PRICE){setMessage('Not enough available coins. Project and home-improvement savings stay protected.');return false;}
   const recipe=(source?.crop??batch?.recipe) as CafeRecipe;
   const controller=new AbortController();active.current=controller;const abort=()=>controller.abort();external?.addEventListener('abort',abort,{once:true});if(external?.aborted)abort();if(!external)s.lease.current=controller;
   const timeout=window.setTimeout(abort,90_000);setPending(true);setMessage('');
@@ -41,7 +41,7 @@ export function useCafeKitchen(options:Options){
    const speaker=kind==='cook'||actor==='aishi'?'bram':actor as TownCharacter;
    const prompt=kind==='cook'?`You are Bram, at your café station. A real basket of ${source!.crop} was delivered by ${name(source!.owner)}, planted by ${name(source!.grower)}. Decide whether to prepare three servings of ${cafeRecipes[recipe].name}: ${cafeRecipes[recipe].description} Only this delivered crop and water are used. Preparation has NOT happened yet. Give a brief intention, not completed cooking.`:
     `A real batch of ${cafeRecipes[recipe].name} has been prepared at the café from ${name(batch!.source.grower)}'s garden crop, delivered by ${name(batch!.source.owner)}. ${actor==='aishi'?'Aishi asks for a serving. You are Bram; decide whether to serve it.':`You are ${name(actor)}, seated for a café break. Decide whether you want one serving.`} There are ${batch!.remaining} servings left. Nobody has eaten this serving yet. Do not invent companions, payments, ingredients, recipes or past meals.`;
-   const budget=kind==='eat'?` One serving costs ${CAFE_SERVING_PRICE} coins, charged only when served. Available coins: ${spendableCoins(roomEconomy(s.room.current),s.room.current.personalGoals??[],actor)}. Decide with this budget in mind.`:'';
+   const budget=kind==='eat'?` One serving costs ${CAFE_SERVING_PRICE} coins, charged only when served. Available coins: ${spendableCoins(roomEconomy(s.room.current),s.room.current.personalGoals??[],actor,s.room.current.homeImprovements?.goals)}. Decide with this budget in mind.`:'';
    const text=reply(await s.decide(speaker,`${prompt}${budget} Return ONLY JSON {"accepted":true or false,"text":"one brief in-character line"}.`,controller.signal));
    if(!text||controller.signal.aborted||!allowed()||latest.current.day!==s.day||!bramAtKitchen(latest.current.presence())||jobRef.current)return false;
    if(kind==='cook'){
@@ -94,7 +94,7 @@ export function useCafeKitchen(options:Options){
   if(!bramAtKitchen(s.presence()))return;
   const g=garden(),k=validateCafeKitchen(g.kitchen,g.deliveries),batch=k.batches.find(b=>b.day===s.day&&b.remaining>0);
   if(batch){
-   const id=townCharacterIds.find(id=>id!=='bram'&&spendableCoins(roomEconomy(s.room.current),s.room.current.personalGoals??[],id)>=CAFE_SERVING_PRICE&&s.free(id)&&cafeDinerPresent(s.presence(),id)&&!k.meals.some(m=>m.actor===id&&m.day===s.day)&&Date.now()-(attempted.current.get(`${s.day}:${id}`)??0)>10*60_000);
+   const id=townCharacterIds.find(id=>id!=='bram'&&spendableCoins(roomEconomy(s.room.current),s.room.current.personalGoals??[],id,s.room.current.homeImprovements?.goals)>=CAFE_SERVING_PRICE&&s.free(id)&&cafeDinerPresent(s.presence(),id)&&!k.meals.some(m=>m.actor===id&&m.day===s.day)&&Date.now()-(attempted.current.get(`${s.day}:${id}`)??0)>10*60_000);
    if(id){attempted.current.set(`${s.day}:${id}`,Date.now());await request('eat',batch.id,id,signal);}return;
   }
   if(s.cookingReserved)return;

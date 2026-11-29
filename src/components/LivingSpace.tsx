@@ -200,9 +200,9 @@ function useLivingVisitor(manaPresent:boolean,sleeping:boolean,memories:Partial<
 
 type LivingActivity='water'|'read'|'sleep';
 
-export default function LivingSpace({managed=false,onPresence,petBot,quietCompanyChance,renderSpeech,position,onPosition,onBedroom,onStreet,shown,present,returning,onReturn,sleeping,memories,onRemember,scheduledActivity,scheduledKind='water',onActivityDone,phoneVisit,onVisitAvailability,onManaIdle,onActivityStatus,onVisitorAway,onVisitorPresent,onVisitorPreparing,visitorAtDoor,onStreetGuest,streetExit}:{
+export default function LivingSpace({managedStatus,managed=false,onPresence,petBot,quietCompanyChance,renderSpeech,position,onPosition,onBedroom,onStreet,shown,present,returning,onReturn,sleeping,memories,onRemember,scheduledActivity,scheduledKind='water',onActivityDone,phoneVisit,onVisitAvailability,onManaIdle,onActivityStatus,onVisitorAway,onVisitorPresent,onVisitorPreparing,visitorAtDoor,onStreetGuest,streetExit}:{
  petBot?:ReactNode;quietCompanyChance?:(contact:RoomContact)=>number;
- managed?:boolean;onPresence?:(presence:import('../core/workforce').GatheringPresence)=>void;
+ managedStatus?:string;managed?:boolean;onPresence?:(presence:import('../core/workforce').GatheringPresence)=>void;
  renderSpeech?:(feet:{x:number;y:number},activity:string)=>ReactNode;
  position:RoomPosition;onPosition:(position:RoomPosition)=>void;onBedroom:()=>void;
  onStreet:()=>void;
@@ -408,7 +408,7 @@ export default function LivingSpace({managed=false,onPresence,petBot,quietCompan
    {present&&!managed&&renderSpeech?.(point,activityStatus)}
   </div>
   </SceneViewport>
-  <p role="status">{managed?'Mana has a home visit in progress.':!present?'Mana is in her bedroom.':activityStatus}</p>
+  <p role="status">{managed?(managedStatus??'Mana has a home visit in progress.'):!present?'Mana is in her bedroom.':activityStatus}</p>
   <div className="living-visit-controls">
    <span role="status">{visitor.phase==='visiting'?`${visitor.name} is visiting.`:visitor.phase==='arriving'?`${visitor.name} is on the way.`:visitor.phase==='leaving'||visitor.phase==='heading-home'?`${visitor.name} is heading home.`:''}</span>
   </div>
