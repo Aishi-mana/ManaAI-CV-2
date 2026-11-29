@@ -254,7 +254,7 @@ export default function RoomPhone({economyRoom,homeVisits,sharedEvents,staffPhon
      {gatheringSuggestion&&<section><button className="btn" disabled={gatheringSuggestion.busy} onClick={gatheringSuggestion.request}>{gatheringSuggestion.busy?'Considering invitations…':'Suggest a café gathering'}</button>{gatheringSuggestion.status&&<p role="status">{gatheringSuggestion.status}</p>}</section>}
      {homeVisits&&<HomeVisitList {...homeVisits}/>}
      {sharedEvents&&<SharedTownEventPanel {...sharedEvents}/>}<CharacterGatheringList onCancel={onCancelCharacterGathering} plans={characterGatherings} timeZone={timeZone}/>
-     <FriendshipHabits memories={sharedMemories} timeZone={timeZone}/>
+     <FriendshipHabits memories={sharedMemories} timeZone={timeZone} plans={characterGatherings}/>
      <TownPersonalGoals goals={personalGoals}/>
      {!!preferenceSummaries.length&&<section aria-label="Free-time preferences"><h3>Free-time preferences</h3>
       {preferenceSummaries.map(preference=><article key={preference.owner}>

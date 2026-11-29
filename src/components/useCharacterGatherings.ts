@@ -1,3 +1,4 @@
+import {townEconomyContext} from '../core/townEconomy';
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import {saveRoom,type RoomState} from '../core/companionRoom';
 import {journalClock} from '../core/clock';
@@ -23,18 +24,18 @@ export function useCharacterGatherings(options:Options){
   const s=latest.current,now=new Date(),clock=journalClock(now,s.timeZone),history=s.room.current.characterGatherings??[];
   if(!s.enabled||signal.aborted||s.busy||clock.time<'09:00'||clock.time>='19:00'||history.some(plan=>plan.status==='planned'||plan.status==='going')||!forceGroup&&(history.some(plan=>journalClock(new Date(plan.createdAt),s.timeZone).date===clock.date)||now.getTime()-Date.parse(s.room.current.gatheringProposedAt??'1970-01-01')<6*60*60_000))return;
   const candidates=[...availableFriendshipPairs(true,true),...(s.extraPairs??[])].filter(pair=>s.socialAllowed(pair.first)&&s.socialAllowed(pair.second)&&s.free(pair.first)&&s.free(pair.second));
-  const familiar=!forceGroup&&Math.random()<.5?friendshipRoutineOpportunities(s.room.current.sharedMemories??[],candidates,history,s.timeZone,s.events,now,s.sheltering):[];
+  const familiar=!forceGroup&&Math.random()<.5?friendshipRoutineOpportunities(s.room.current.sharedMemories??[],candidates,history,s.timeZone,s.events,now,s.sheltering,s.room.current.personalGoals??[]):[];
   if(familiar.length){
    const hosts=[...new Set(familiar.map(c=>c.host))],host=hosts[Math.floor(Math.random()*hosts.length)],choices=familiar.filter(c=>c.host===host);
    s.room.current={...s.room.current,gatheringProposedAt:now.toISOString()};saveRoom(s.room.current);
-   const proposal=readFriendshipRoutineProposal(await s.decide(host,friendshipRoutinePrompt(choices),signal),choices);
+   const proposal=readFriendshipRoutineProposal(await s.decide(host,friendshipRoutinePrompt(choices)+townEconomyContext(s.room.current,host),signal),choices);
    if(!proposal||signal.aborted)return;
    const {choice}=proposal,guest=choice.guest;
    const validNow=()=>{const o=latest.current;return o.enabled&&!o.busy&&o.socialAllowed(host)&&o.socialAllowed(guest)&&o.free(host)&&o.free(guest)&&!signal.aborted&&document.visibilityState==='visible'&&Date.parse(choice.slot.startsAt)-Date.now()>=15*60_000&&(!o.sheltering||choice.slot.kind==='cafe')&&gatheringWindowAvailable(host,guest,choice.slot.startsAt,choice.slot.endsAt,o.timeZone,o.events)&&!(o.room.current.characterGatherings??[]).some(p=>p.status==='planned'||p.status==='going');};
-   const plan:CharacterGathering={id:`friendship-${host}-${guest}-${now.toISOString()}`,host,guest,kind:choice.slot.kind,title:'',message:proposal.text,reply:'',createdAt:now.toISOString(),startsAt:choice.slot.startsAt,endsAt:choice.slot.endsAt,status:'planned',friendship:{basis:choice.basis,mode:choice.mode,sources:choice.sources,lastTogether:choice.lastTogether,reason:proposal.reason}};
-   if(!validNow()||!friendshipPlanStillGrounded(plan,latest.current.room.current.sharedMemories??[]))return;
-   const reply=readGatheringReply(await s.decide(guest,gatheringReplyPrompt(host,guest,choice.slot,proposal.text,s.timeZone)+' This is a one-time choice for free time, not a standing commitment. Familiar shared activities never imply acceptance. You may keep your ordinary routine instead.',signal));
-   if(!reply?.accepted||!validNow()||!friendshipPlanStillGrounded(plan,latest.current.room.current.sharedMemories??[]))return;
+   const plan:CharacterGathering={id:`friendship-${host}-${guest}-${now.toISOString()}`,host,guest,kind:choice.slot.kind,title:'',message:proposal.text,reply:'',createdAt:now.toISOString(),startsAt:choice.slot.startsAt,endsAt:choice.slot.endsAt,status:'planned',friendship:{basis:choice.basis,mode:choice.mode,sources:choice.sources,lastTogether:choice.lastTogether,reason:proposal.reason,...(choice.projects?{projects:choice.projects}:{}),...(choice.habit?{habit:choice.habit}:{})}};
+   if(!validNow()||!friendshipPlanStillGrounded(plan,latest.current.room.current.sharedMemories??[],Date.now(),latest.current.room.current.personalGoals??[],latest.current.room.current.characterGatherings??[],latest.current.timeZone))return;
+   const reply=readGatheringReply(await s.decide(guest,gatheringReplyPrompt(host,guest,choice.slot,proposal.text,s.timeZone)+(choice.projects?` Proposed project session (recorded data): ${JSON.stringify(choice.facts.slice(2))}. This is shared work on existing projects, not a promise to finish them.`:'')+townEconomyContext(latest.current.room.current,guest)+' This is a one-time choice for free time, not a standing commitment. Familiar shared activities never imply acceptance. You may keep your ordinary routine instead.',signal));
+   if(!reply?.accepted||!validNow()||!friendshipPlanStillGrounded(plan,latest.current.room.current.sharedMemories??[],Date.now(),latest.current.room.current.personalGoals??[],latest.current.room.current.characterGatherings??[],latest.current.timeZone))return;
    save(validateCharacterGatherings([...(latest.current.room.current.characterGatherings??[]),{...plan,reply:reply.text}]));return;
   }
   const pair=chooseFriendshipPair(s.room.current.sharedMemories??[],candidates);if(!pair)return;
@@ -81,7 +82,7 @@ export function useCharacterGatherings(options:Options){
    const s=latest.current,old=s.room.current.characterGatherings??[],now=Date.now();let changed=false;
    const next=old.map(plan=>{
     if(plan.status!=='planned'&&plan.status!=='going')return plan;
-    const windowOkay=gatheringPlanWindowAvailable(plan,s.timeZone,s.events),grounded=plan.status!=='planned'||friendshipPlanStillGrounded(plan,s.room.current.sharedMemories??[],now);
+    const windowOkay=gatheringPlanWindowAvailable(plan,s.timeZone,s.events),grounded=plan.status!=='planned'||friendshipPlanStillGrounded(plan,s.room.current.sharedMemories??[],now,s.room.current.personalGoals??[],old,s.timeZone);
     const expired=now>=Date.parse(plan.endsAt)||plan.status==='planned'&&now>Date.parse(plan.startsAt)+10*60_000;
     const stopped=plan.status==='going'&&!s.running(plan);
     if(stopped||expired||!windowOkay||!grounded||now>=Date.parse(plan.startsAt)&&s.sheltering&&plan.kind!=='cafe'){

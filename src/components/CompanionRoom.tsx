@@ -1741,7 +1741,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
  useEffect(()=>{if(!aishiJoining)setCafeOrdering(false);},[aishiJoining]);
  const cafeKitchen=useCafeKitchen({room:current,enabled:visible&&!editing,ready:manaSpeechReady,day:calendar.clock.date,
   busy:townGathering||!!aishiJoining&&!cafeOrdering,lease:invitationRequest,presence:harvestPresence,
-  free:id=>freeForAishiCheckIn(id)||cafeSession.arrived.includes(id),open:()=>!bedtime()&&calendar.clock.time>='07:00'&&calendar.clock.time<'21:00',decide:onGatheringDecision,
+  free:id=>freeForAishiCheckIn(id)||cafeSession.arrived.includes(id)||!!staffGathering&&staffGathering.kind==='cafe'&&[staffGathering.host,staffGathering.guest].includes(id),open:()=>!bedtime()&&calendar.clock.time>='07:00'&&calendar.clock.time<'21:00',decide:onGatheringDecision,
   onDone:(id,title,fact,people)=>onActivity(id,title,fact,people),
  });
  function orderCafeSpecial(id:string){

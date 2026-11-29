@@ -30,6 +30,21 @@ const memory=(id,owner,partner,at,activity='Café break')=>({id:`${id}:${owner}:
 const memories=[...['2026-11-20T04:00:00Z','2026-11-24T04:00:00Z'].flatMap((at,i)=>[memory('cafe-'+i,'mana','orion',at),memory('cafe-'+i,'orion','mana',at)])];
 const opportunities=(list=memories,people=pairs,history=[],events=[],shelter=false)=>routine.friendshipRoutineOpportunities(list,people,history,zone,events,now,shelter);
 const plan=(choice=opportunities()[0])=>({id:'friendship-plan',host:choice.host,guest:choice.guest,kind:choice.slot.kind,title:'',message:'Would you like a café break?',reply:'Yes, I would like to.',createdAt:now.toISOString(),startsAt:choice.slot.startsAt,endsAt:choice.slot.endsAt,status:'planned',friendship:{basis:choice.basis,mode:choice.mode,sources:choice.sources,lastTogether:choice.lastTogether,reason:'I would like to catch up over a quiet break.'}});
+test('close friends can choose existing projects without inventing progress or unsupported workshop trips',()=>{
+ const goals=load('src/core/townPersonalGoals.ts'),notes=goals.readTownGoal('{"choice":"reading-notes","reason":"Collect useful notes."}','atlas',new Date('2026-11-25T02:00:00Z'));
+ const own=memories.map(m=>({...m,id:m.id.replaceAll('orion','atlas'),owner:m.owner==='orion'?'atlas':m.owner,with:m.with==='orion'?'atlas':m.with}));
+ const choices=routine.friendshipRoutineOpportunities(own,[{first:'mana',second:'atlas'}],[],zone,[],now,false,[notes]),project=choices.find(c=>c.projects?.includes(notes.id));assert.ok(project);assert.equal(project.slot.kind,'read');assert.equal(project.basis,'company');assert.match(project.facts.join(' '),/unfinished project/);assert.equal(notes.evidence.length,0);
+ const saved={...plan(project),friendship:{...plan(project).friendship,projects:project.projects}};assert.equal(gather.validateCharacterGatherings([saved]).length,1);assert.ok(routine.friendshipPlanStillGrounded(saved,own,now.getTime(),[notes]));assert.equal(routine.friendshipPlanStillGrounded(saved,own,now.getTime(),[]),false);assert.equal(routine.friendshipPlanStillGrounded(saved,own,now.getTime(),[{...notes,completedAt:now.toISOString()}]),false);
+ assert.ok(!routine.friendshipRoutineOpportunities(own,[{first:'mana',second:'atlas'}],[],zone,[],now,true,[notes]).some(c=>c.projects));
+ assert.equal(gather.validateCharacterGatherings([{...saved,friendship:{...saved.friendship,projects:['same','same']}}]).length,0);
+});
+function completedOutings(){return ['2026-11-14','2026-11-17','2026-11-20'].map((day,i)=>({...plan(),id:'completed-'+i,friendship:undefined,createdAt:day+'T02:00:00Z',startsAt:day+'T04:00:00Z',endsAt:day+'T04:30:00Z',startedAt:day+'T04:00:00Z',completedAt:day+'T04:02:00Z',status:'completed'}));}
+test('recurring habits require distinct completed days and suggest a fresh optional agreement at the familiar time',()=>{
+ const core=load('src/core/recurringFriendships.ts'),history=completedOutings(),habits=core.recurringFriendshipHabits(history,zone,now.getTime());assert.equal(habits.length,1);assert.equal(habits[0].time,'12:00');assert.equal(habits[0].sessions,3);
+ assert.equal(core.recurringFriendshipHabits(history.map(p=>({...p,status:'cancelled'})),zone,now.getTime()).length,0);assert.equal(core.recurringFriendshipHabits([history[0],history[0],history[0]],zone,now.getTime()).length,0);assert.equal(core.recurringFriendshipHabits(history,zone,Date.parse('2026-12-31T00:00:00Z')).length,0);
+ const choices=opportunities(memories,pairs,history),choice=choices.find(c=>c.habit);assert.ok(choice);assert.equal(load('src/core/clock.ts').journalClock(new Date(choice.slot.startsAt),zone).time,'12:00');
+ const p={...plan(choice),friendship:{...plan(choice).friendship,habit:choice.habit}};assert.equal(gather.validateCharacterGatherings([p]).length,1);assert.ok(routine.friendshipPlanStillGrounded(p,memories,now.getTime(),[],history,zone));assert.equal(routine.friendshipPlanStillGrounded(p,memories,now.getTime(),[],history.slice(1),zone),false);assert.match(routine.friendshipRoutinePrompt([choice]),/fresh agreement/);
+});
 test('real separate shared sessions produce a timed one-time lunch choice with both identities and evidence',()=>{
  const choices=opportunities();assert.ok(choices.length);assert.ok(choices.length<=8);
  for(const c of choices){assert.equal(c.mode,'lunch');assert.equal(c.slot.kind,'cafe');assert.equal(c.sources.length,2);assert.equal(Date.parse(c.slot.endsAt)-Date.parse(c.slot.startsAt),1800000);assert.ok(Date.parse(c.slot.startsAt)>=now.getTime()+1800000);assert.ok(gather.gatheringWindowAvailable(c.host,c.guest,c.slot.startsAt,c.slot.endsAt,zone,[]));const time=load('src/core/clock.ts').journalClock(new Date(c.slot.startsAt),zone).time;assert.ok(time>='11:30'&&time<='13:00');assert.ok(c.sources.every(id=>memories.some(m=>m.id===id&&m.owner===c.host)));}
@@ -72,6 +87,14 @@ function organizer(decide){
  return {room,options,api,calls,run:(signal=new AbortController().signal)=>run(signal),due:()=>{at=Date.parse(room.current.characterGatherings[0].startsAt);tick();return started;},tick:()=>tick()};
 }
 function invitation(){const c=opportunities().find(c=>c.host==='mana');return JSON.stringify({id:c.id,text:'Would you like a café break together?',reason:'I would enjoy catching up after our café afternoons.'});}
+test('shared project invitations inform both characters and discard a goal completed during consent',async()=>{
+ const goals=load('src/core/townPersonalGoals.ts');
+ for(const stale of [false,true]){
+  let h;h=organizer(async(owner,prompt)=>{if(prompt.includes('Options (data):')){const choices=JSON.parse(prompt.match(/Options \(data\): (\[.*\])\./s)[1]),choice=choices.find(c=>c.unfinishedProjects);assert.ok(choice);return JSON.stringify({id:choice.id,text:'Shall we work on your reading notes together?',reason:'It would be nice to share this session.'});}assert.match(prompt,/Proposed project session/);if(stale)h.room.current.personalGoals[0].completedAt=now.toISOString();return '{"accepted":true,"text":"I would like to."}';});
+  h.options.free=id=>id==='mana'||id==='atlas';h.room.current.sharedMemories=memories.map(m=>({...m,id:m.id.replaceAll('orion','atlas'),owner:m.owner==='orion'?'atlas':m.owner,with:m.with==='orion'?'atlas':m.with}));h.options.extraPairs=[{first:'mana',second:'atlas'}];h.room.current.personalGoals=[goals.readTownGoal('{"choice":"reading-notes","reason":"Keep notes."}','atlas',new Date('2026-11-25T02:00:00Z'))];
+  await h.run();assert.equal(h.calls.length,2);if(stale)assert.equal(h.room.current.characterGatherings,undefined);else{assert.equal(h.room.current.characterGatherings[0].friendship.projects.length,1);assert.equal(h.room.current.personalGoals[0].evidence.length,0);}
+ }
+});
 test('the live organizer asks both models and changes a free-time destination only after agreement',async()=>{
  const h=organizer(async(_owner,prompt)=>prompt.includes('one-time change')?invitation():'{"accepted":true,"text":"I would like that."}');await h.run();
  assert.deepEqual(h.calls,['mana','orion']);assert.equal(h.room.current.characterGatherings.length,1);const p=h.room.current.characterGatherings[0];assert.ok(p.friendship);assert.equal(p.status,'planned');assert.equal(p.kind,'cafe');assert.equal(p.startedAt,undefined);assert.equal(p.completedAt,undefined);

@@ -25,7 +25,7 @@ export function useWorkforce(timeZone:string,shelter:boolean,layout:OfficeLayout
    const group=cafeGroupPlan(o.cafeGroup,id);
    if(group&&!plan.busy&&!o.eventActive)plan=group;
    const shared=o.gathering&&workforceGatheringPlan(o.gathering,id);
-   if(shared&&!plan.busy&&!o.shelter&&!o.eventActive)plan=shared;
+   if(shared&&!plan.busy&&(!o.shelter||shared.area==='cafe')&&!o.eventActive)plan=shared;
    if(o.eventActive&&!o.shelter&&plan.pose!=='sleep')plan={area:'square',point:residentEventPoint(id),pose:'idle',status:`${residentProfiles[id].name} is attending the town event.`,busy:true};
    if(o.hangout?.owner===id&&!plan.busy&&!o.shelter){const area=aishiHangoutKinds[o.hangout.kind].area;plan={area,point:area==='park'?{x:44,y:78}:{x:49,y:75},pose:o.hangout.kind==='read'?'read':'idle',status:`${residentProfiles[id].name} is meeting Aishi.`,busy:false} satisfies StaffPlan;}
    const eventPlan=o.eventPlans?.[id];if(eventPlan&&!(o.shelter&&eventPlan.area==='square')&&plan.pose!=='sleep'&&(!plan.busy||o.eventActive||plan.area===eventPlan.area))plan=eventPlan;
@@ -38,8 +38,8 @@ export function useWorkforce(timeZone:string,shelter:boolean,layout:OfficeLayout
   if(shared){
    if(gatheringTime.current.id!==shared.id)gatheringTime.current={id:shared.id,elapsed:0,done:false};
    const progress=gatheringTime.current;
-   const free=mobileResidentIds.filter(id=>id===shared.host||id===shared.guest).every(id=>!workforcePlan(id,new Date(),o.timeZone,o.shelter,o.layout).busy);
-   if(free&&!o.shelter&&!o.eventActive&&document.visibilityState==='visible'&&workforceGatheringArrived(shared,next,o.originals?.())){
+   const free=mobileResidentIds.filter(id=>id===shared.host||id===shared.guest).every(id=>!paused.current.has(id)&&!o.managed.includes(id)&&!workforcePlan(id,new Date(),o.timeZone,o.shelter,o.layout).busy);
+   if(free&&(!o.shelter||shared.kind==='cafe')&&!o.eventActive&&document.visibilityState==='visible'&&workforceGatheringArrived(shared,next,o.originals?.())){
     progress.elapsed+=dt;
     const originals=o.originals?.();
     for(const id of mobileResidentIds)if(id===shared.host||id===shared.guest){
@@ -47,7 +47,7 @@ export function useWorkforce(timeZone:string,shelter:boolean,layout:OfficeLayout
      next[id]={...next[id],companion,facing:partner?partner.point.x<next[id].point.x?-1:1:next[id].facing};
     }
    }else progress.elapsed=0;
-   if(!progress.done&&progress.elapsed>=40_000){progress.done=true;o.onGathered?.(shared);}
+   if(!progress.done&&progress.elapsed>=(shared.friendship?.mode==='lunch'?180_000:40_000)){progress.done=true;o.onGathered?.(shared);}
   }
   current.current=next;setActors(next);
  },150);return ()=>clearInterval(timer);},[]);

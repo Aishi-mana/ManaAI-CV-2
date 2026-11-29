@@ -138,6 +138,18 @@ test('completed mixed activities enter each participant’s own shared memory hi
   assert.equal(result.length,2);assert.ok(result.some(m=>m.owner===original&&m.with===id));assert.ok(result.some(m=>m.owner===id&&m.with===original));
  }
 });
+test('friendship lunches allow dining time indoors during rain and pause for conversations',()=>{
+ let now=0,tick,completed=0,actors;const effects=[];
+ class ClockDate extends Date{constructor(...args){super(...(args.length?args:['2026-11-29T12:00:00+08:00']));}}
+ const react={useRef:v=>({current:v}),useState:v=>[typeof v==='function'?v():v,value=>actors=value],useEffect:fn=>effects.push(fn)};
+ const controller=loader({react},{Date:ClockDate,clearInterval(){},performance:{now:()=>now},document:{visibilityState:'visible'},window:{setInterval:fn=>{tick=fn;return 1;},clearInterval(){}}})('src/components/useWorkforce.ts');
+ const plan={id:'lunch-live',host:'orion',guest:'atlas',kind:'cafe',friendship:{mode:'lunch'}};
+ const api=controller.useWorkforce(zone,true,undefined,undefined,false,()=>{},undefined,plan,()=>completed++);const cleanup=effects[0]();
+ let n=0;do{now+=150;tick();assert.ok(++n<3000,'both friends walk to the café');}while(!w.workforceGatheringArrived(plan,actors));
+ for(let i=0;i<300;i++){now+=150;tick();}assert.equal(completed,0,'a lunch does not end after the ordinary forty-second catch-up');
+ api.pause('orion',true);for(let i=0;i<1500;i++){now+=150;tick();}assert.equal(completed,0,'paused company is not completed dining');api.pause('orion',false);
+ for(let i=0;i<1201;i++){now+=150;tick();}assert.equal(completed,1);for(let i=0;i<1500;i++){now+=150;tick();}assert.equal(completed,1);cleanup();
+});
 
 test('new service residents have clear routes to every scheduled activity and home',()=>{
  for(const id of p.townServiceIds)for(const date of ['2026-11-29','2026-11-30','2026-12-01'])for(let hour=0;hour<24;hour++){
