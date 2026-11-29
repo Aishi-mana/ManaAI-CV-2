@@ -4,7 +4,7 @@ import type {SharedMemory} from '../core/residentRelationships';
 export default function FriendshipHabits({memories,timeZone='Asia/Singapore'}:{memories:SharedMemory[];timeZone?:string}){
  const habits=friendshipHabitSummaries(memories);
  return <details className="town-friendship-habits"><summary>Friendship habits</summary>
-  <p>Shared experiences gently influence optional meetups. Familiar activities can shape invitations, while recent meetups leave room for other company. These are shared habits, not friendship scores.</p>
+  <p>After sharing an activity on separate occasions, friends may agree to a lunchtime café break or revisit it during free time. These are one-time plans, not permanent schedule changes. Recent company leaves room for other friends, quiet time and rest.</p>
   {habits.length?habits.map(habit=><article key={`${habit.first}-${habit.second}`}>
    <strong>{friendName(habit.first)} &amp; {friendName(habit.second)}</strong>
    {!!habit.profile.filter(item=>item.sessions>=2).length&&<p>Often shared: {habit.profile.filter(item=>item.sessions>=2).map(item=>`${friendActivityLabels[item.activity]} (${item.sessions} sessions)`).join(', ')}.</p>}

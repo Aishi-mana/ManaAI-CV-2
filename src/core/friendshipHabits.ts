@@ -30,6 +30,10 @@ export function friendshipPairWeight(memories:readonly SharedMemory[],pair:{firs
  const catchingUp=1+Math.min(.12,apart*.024);
  return familiar*catchingUp*(last!==undefined&&now-last<30*60_000? .6:1);
 }
+/** In-person shared time, excluding news about projects and phone exchanges. */
+export function sharedFriendCompanyMoments(memories:readonly SharedMemory[],first:Friend,second:Friend,now=Date.now()){
+ return sharedFriendMoments(memories,first,second,now).filter(m=>!/project-update:|project-news:|phone|check-in|small-favor/i.test(`${m.id} ${m.activity}`));
+}
 export function chooseFriendshipPair(memories:readonly SharedMemory[],candidates:readonly FriendshipPair[],roll=Math.random(),now=Date.now()){
  if(!candidates.length)return;
  const weights=candidates.map(pair=>friendshipPairWeight(memories,pair,now));

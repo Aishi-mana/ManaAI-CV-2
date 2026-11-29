@@ -6,6 +6,7 @@ import {gatheringSlots,gatheringWindowAvailable,gatheringParticipants,gatheringP
 import type {TownCharacter} from '../core/townCharacters';
 import type {CustomTownEvent} from '../core/townEvents';
 import {useSceneTask} from './useSceneTask';
+import {friendshipRoutineOpportunities,friendshipRoutinePrompt,readFriendshipRoutineProposal,friendshipPlanStillGrounded} from '../core/friendshipRoutines';
 
 type Options={groupCafe?:boolean;extraPairs?:readonly import('../core/friendshipHabits').FriendshipPair[];room:RefObject<RoomState>;enabled:boolean;ready:boolean;busy:boolean;sheltering:boolean;timeZone:string;events:readonly CustomTownEvent[];lease:RefObject<AbortController|undefined>;socialAllowed:(owner:TownCharacter)=>boolean;free:(owner:TownCharacter)=>boolean;decide:(owner:TownCharacter,prompt:string,signal:AbortSignal)=>Promise<string>;start:(plan:CharacterGathering)=>boolean;running:(plan:CharacterGathering)=>boolean;cancel:(plan:CharacterGathering)=>void};
 export function useCharacterGatherings(options:Options){
@@ -20,8 +21,22 @@ export function useCharacterGatherings(options:Options){
  useEffect(()=>{if(!options.enabled)manualRequest.current?.abort();},[options.enabled]);
  async function organize(signal:AbortSignal,forceGroup=false){
   const s=latest.current,now=new Date(),clock=journalClock(now,s.timeZone),history=s.room.current.characterGatherings??[];
-  if(s.busy||clock.time<'09:00'||clock.time>='19:00'||history.some(plan=>plan.status==='planned'||plan.status==='going')||!forceGroup&&(history.some(plan=>journalClock(new Date(plan.createdAt),s.timeZone).date===clock.date)||now.getTime()-Date.parse(s.room.current.gatheringProposedAt??'1970-01-01')<6*60*60_000))return;
+  if(!s.enabled||signal.aborted||s.busy||clock.time<'09:00'||clock.time>='19:00'||history.some(plan=>plan.status==='planned'||plan.status==='going')||!forceGroup&&(history.some(plan=>journalClock(new Date(plan.createdAt),s.timeZone).date===clock.date)||now.getTime()-Date.parse(s.room.current.gatheringProposedAt??'1970-01-01')<6*60*60_000))return;
   const candidates=[...availableFriendshipPairs(true,true),...(s.extraPairs??[])].filter(pair=>s.socialAllowed(pair.first)&&s.socialAllowed(pair.second)&&s.free(pair.first)&&s.free(pair.second));
+  const familiar=!forceGroup&&Math.random()<.5?friendshipRoutineOpportunities(s.room.current.sharedMemories??[],candidates,history,s.timeZone,s.events,now,s.sheltering):[];
+  if(familiar.length){
+   const hosts=[...new Set(familiar.map(c=>c.host))],host=hosts[Math.floor(Math.random()*hosts.length)],choices=familiar.filter(c=>c.host===host);
+   s.room.current={...s.room.current,gatheringProposedAt:now.toISOString()};saveRoom(s.room.current);
+   const proposal=readFriendshipRoutineProposal(await s.decide(host,friendshipRoutinePrompt(choices),signal),choices);
+   if(!proposal||signal.aborted)return;
+   const {choice}=proposal,guest=choice.guest;
+   const validNow=()=>{const o=latest.current;return o.enabled&&!o.busy&&o.socialAllowed(host)&&o.socialAllowed(guest)&&o.free(host)&&o.free(guest)&&!signal.aborted&&document.visibilityState==='visible'&&Date.parse(choice.slot.startsAt)-Date.now()>=15*60_000&&(!o.sheltering||choice.slot.kind==='cafe')&&gatheringWindowAvailable(host,guest,choice.slot.startsAt,choice.slot.endsAt,o.timeZone,o.events)&&!(o.room.current.characterGatherings??[]).some(p=>p.status==='planned'||p.status==='going');};
+   const plan:CharacterGathering={id:`friendship-${host}-${guest}-${now.toISOString()}`,host,guest,kind:choice.slot.kind,title:'',message:proposal.text,reply:'',createdAt:now.toISOString(),startsAt:choice.slot.startsAt,endsAt:choice.slot.endsAt,status:'planned',friendship:{basis:choice.basis,mode:choice.mode,sources:choice.sources,lastTogether:choice.lastTogether,reason:proposal.reason}};
+   if(!validNow()||!friendshipPlanStillGrounded(plan,latest.current.room.current.sharedMemories??[]))return;
+   const reply=readGatheringReply(await s.decide(guest,gatheringReplyPrompt(host,guest,choice.slot,proposal.text,s.timeZone)+' This is a one-time choice for free time, not a standing commitment. Familiar shared activities never imply acceptance. You may keep your ordinary routine instead.',signal));
+   if(!reply?.accepted||!validNow()||!friendshipPlanStillGrounded(plan,latest.current.room.current.sharedMemories??[]))return;
+   save(validateCharacterGatherings([...(latest.current.room.current.characterGatherings??[]),{...plan,reply:reply.text}]));return;
+  }
   const pair=chooseFriendshipPair(s.room.current.sharedMemories??[],candidates);if(!pair)return;
   const host=Math.random()<.5?pair.first:pair.second,guest=host===pair.first?pair.second:pair.first;
   const slots=gatheringSlots(host,guest,s.timeZone,s.events,now);if(!slots.length)return;
@@ -66,12 +81,12 @@ export function useCharacterGatherings(options:Options){
    const s=latest.current,old=s.room.current.characterGatherings??[],now=Date.now();let changed=false;
    const next=old.map(plan=>{
     if(plan.status!=='planned'&&plan.status!=='going')return plan;
-    const windowOkay=gatheringPlanWindowAvailable(plan,s.timeZone,s.events);
+    const windowOkay=gatheringPlanWindowAvailable(plan,s.timeZone,s.events),grounded=plan.status!=='planned'||friendshipPlanStillGrounded(plan,s.room.current.sharedMemories??[],now);
     const expired=now>=Date.parse(plan.endsAt)||plan.status==='planned'&&now>Date.parse(plan.startsAt)+10*60_000;
     const stopped=plan.status==='going'&&!s.running(plan);
-    if(stopped||expired||!windowOkay||now>=Date.parse(plan.startsAt)&&s.sheltering&&plan.kind!=='cafe'){
+    if(stopped||expired||!windowOkay||!grounded||now>=Date.parse(plan.startsAt)&&s.sheltering&&plan.kind!=='cafe'){
      if(plan.status==='going')s.cancel(plan);changed=true;
-     return {...plan,status:'cancelled' as const,reason:stopped?'The shared activity ended before completion.':expired?'The available time passed.':!windowOkay?'Another town event or schedule now takes priority.':'Outdoor weather needs shelter.'};
+     return {...plan,status:'cancelled' as const,reason:!grounded?'The shared experiences behind this free-time choice are no longer available.':stopped?'The shared activity ended before completion.':expired?'The available time passed.':!windowOkay?'Another town event or schedule now takes priority.':'Outdoor weather needs shelter.'};
     }
     if(plan.status==='planned'&&now>=Date.parse(plan.startsAt)&&!s.busy&&gatheringParticipants(plan).every(id=>s.free(id))){
      const going={...plan,status:'going' as const,startedAt:new Date(now).toISOString()};
