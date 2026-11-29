@@ -63,7 +63,7 @@ export function useSharedTownEvents(room:RefObject<RoomState>,timeZone:string,ru
    if(result.completed){
     const attendees=result.attendees;
     replace({...event,status:'completed',completedAt:new Date().toISOString(),attendees});
-    s.done(`festival-${event.id}`,sharedEventDefinitions[event.definition].title,`${attendees.map(id=>id==='aishi'?'Aishi':id[0].toUpperCase()+id.slice(1)).join(', ')} shared the ${sharedEventDefinitions[event.definition].title} ${event.venue==='cafe'?'inside the Coffee Shop, sheltered from the weather':'in Town Square'}. ${event.supper?`They shared ${harvestSupperMenu(event.supper)} prepared from the recorded garden deliveries.`:'The prepared lanterns and warming refreshments were ready.'}`,attendees);
+    s.done(`festival-${event.id}`,sharedEventDefinitions[event.definition].title,`${attendees.map(id=>id==='aishi'?'Aishi':id[0].toUpperCase()+id.slice(1)).join(', ')} shared the ${sharedEventDefinitions[event.definition].title} ${event.venue==='cafe'?'inside the Coffee Shop, sheltered from the weather':'in Town Square'}. ${event.supper?`They shared ${harvestSupperMenu(event.supper)} prepared from the recorded garden deliveries.`:sharedEventDefinitions[event.definition].completionFact??'The prepared lanterns and warming refreshments were ready.'}`,attendees);
    }return;
   }
   if(!j)return;const task=availableEventTasks(event).find(t=>t.id===j.task)!;

@@ -1,18 +1,24 @@
+import SummerMusic from './SummerMusic';
+import {summerPerformanceReady} from '../core/summerMusic';
 import {harvestSupperMenu} from '../core/harvestSupper';
 import type {SharedTownEvent} from '../core/sharedTownEvents';
 import {festivalPoint,eventAttendees,sharedEventDefinitions} from '../core/sharedTownEvents';
 import type {TownCharacter} from '../core/townCharacters';
 import type {GatheringPresence} from '../core/workforce';
 import {useSceneLine} from './SceneVoice';
-export type LanternSceneProps={event:SharedTownEvent;area:'square'|'cafe';presence:Partial<Record<TownCharacter|'aishi',GatheringPresence>>};
+export type LanternSceneProps={event:SharedTownEvent;area:'square'|'cafe';presence:Partial<Record<TownCharacter|'aishi',GatheringPresence>>;active?:boolean};
 /** Decorative SVG stays separate from walking floors, transfer arrows and depth layers. */
-export default function LanternFestivalScene({event,area,presence}:LanternSceneProps){
- const attendees=eventAttendees(event,presence),speaker=attendees.length>=3&&attendees.includes('edda')?'edda':undefined,point=speaker?festivalPoint(speaker,area):undefined;
+export default function LanternFestivalScene({event,area,presence,active=true}:LanternSceneProps){
+ const music=event.definition==='summer-music',musicReady=summerPerformanceReady(event,presence);
+ const attendees=eventAttendees(event,presence),speaker=music?(musicReady?'nova':undefined):attendees.length>=3&&attendees.includes('edda')?'edda':undefined,point=speaker?festivalPoint(speaker,area):undefined;
  const harvest=event.definition==='autumn-harvest';
- const context=speaker?`${sharedEventDefinitions[event.definition].title} ${event.id} in ${area==='cafe'?'the Coffee Shop, sheltered from outdoor weather':'Town Square'}. Speak directly to these actually present friends: ${attendees.filter(id=>id!==speaker).join(', ')}. ${harvest?`Preparations are recorded complete: plan, table, place cards, and cooking. Actual supper menu: ${event.supper?harvestSupperMenu(event.supper):'no verified menu'}. Do not invent ingredients, tastes, harvesters or dishes.`:'All four preparations are recorded complete: plan, lantern frames, painted shades, warming refreshments.'} Give one brief natural line enjoying this shared evening in your own voice. No assistant framing, narration, unrecorded gifts or absent attendees. ${attendees.includes('aishi')?'Aishi is here.':'Aishi is not a participant in this conversation.'}`:undefined;
+ const context=speaker&&active?`${sharedEventDefinitions[event.definition].title} ${event.id} in ${area==='cafe'?'the Coffee Shop, sheltered from outdoor weather':'Town Square'}. Speak directly to these actually present friends: ${attendees.filter(id=>id!==speaker).join(', ')}. ${music?'The planning, tuned chimes, programmes and Nova’s rehearsal are complete. Nova is performing the supplied short instrumental town chime set; do not claim a singer, lyrics, an external song, a model-composed score or unrecorded instruments.':harvest?`Preparations are recorded complete: plan, table, place cards, and cooking. Actual supper menu: ${event.supper?harvestSupperMenu(event.supper):'no verified menu'}. Do not invent ingredients, tastes, harvesters or dishes.`:'All four preparations are recorded complete: plan, lantern frames, painted shades, warming refreshments.'} Give one brief natural line enjoying this shared evening in your own voice. No assistant framing, narration, unrecorded gifts or absent attendees. ${attendees.includes('aishi')?'Aishi is here.':'Aishi is not a participant in this conversation.'}`:undefined;
  const line=useSceneLine(context,speaker??'edda');
  return <>
-  {harvest?<svg className="lantern-festival-dressing harvest-supper-dressing" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+  {music?<><svg className="lantern-festival-dressing summer-music-dressing" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+   <path d="M60 60Q500 145 940 60" fill="none" stroke="#76837d" strokeWidth="3"/>{[150,290,430,570,710,850].map((x,i)=><path key={x} d={`M${x} 90l20 35 20-35z`} fill={i%2?'#7db5ba':'#e5c879'}/>)}
+   <g transform={`translate(${festivalPoint('nova',area).x*10-40} ${festivalPoint('nova',area).y*6-75})`}><path d="M0 0h80M8 0v95m64-95v95" fill="none" stroke="#8d6743" strokeWidth="5"/>{[0,1,2,3,4,5].map(i=><rect key={i} x={15+i*9} y="8" width="5" height={35+i*5} rx="2" fill="#d5bc79"/>)}{musicReady&&<text x="80" y="20" fontSize="28" fill="#bca0d5">♪ ♫</text>}</g>
+  </svg><SummerMusic ready={musicReady} active={active}/></>:harvest?<svg className="lantern-festival-dressing harvest-supper-dressing" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
    <path d="M100 70Q500 150 900 70" fill="none" stroke="#875c39" strokeWidth="3"/>
    {[180,300,420,540,660,780].map((x,i)=><path key={x} d={`M${x} 95l-20 30 22 12 16-30z`} fill={i%2?'#d8a245':'#b75b3d'}/>)}
    <g transform="translate(350 390)"><path d="M15 25v95m270-95v95" stroke="#69482e" strokeWidth="15"/><rect width="300" height="45" rx="12" fill="#ad7847" stroke="#755131" strokeWidth="4"/><path d="M25 0h250v45H25z" fill="#d7b172"/>{[65,150,235].map(x=><g key={x}><ellipse cx={x} cy="18" rx="28" ry="12" fill="#f4e8ca"/><ellipse cx={x} cy="16" rx="22" ry="8" fill="#de9a45"/></g>)}</g>
