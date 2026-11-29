@@ -26,7 +26,7 @@ export function useSharedTownEvents(room:RefObject<RoomState>,timeZone:string,ru
   const s=live.current.runtime(),clock=journalClock(new Date(),live.current.timeZone),event=nextSharedEvent((room.current.sharedTownEvents??[]).filter(e=>!['completed','missed'].includes(e.status)),clock.date);
   if(!event||!s.enabled||!s.ready||s.busy||clock.time<'09:00'||clock.time>='20:00'||live.current.job)return;
   if(!event.invitation){
-   const raw=await s.decide('edda',`You are Edda, organizing the ${sharedEventDefinitions[event.definition].title} for ${event.date}, 18:00–20:00 in Town Square, with the Coffee Shop as a weather shelter. Write Aishi a warm, optional phone invitation. Return ONLY JSON {"text":"direct invitation, max 240 characters"}. Preparations are planned, not completed. No claim of attendance, acceptance or completed work. He can RSVP in the town calendar.`,signal);
+   const raw=await s.decide('edda',`You are Edda, organizing the ${sharedEventDefinitions[event.definition].title} for ${event.date}, 18:00–20:00 in ${sharedEventDefinitions[event.definition].outdoorVenue==='park'?'the park':'Town Square'}, with the Coffee Shop as a weather shelter. Write Aishi a warm, optional phone invitation. Return ONLY JSON {"text":"direct invitation, max 240 characters"}. Preparations are planned, not completed. No claim of attendance, acceptance or completed work. He can RSVP in the town calendar.`,signal);
    let text='';try{const v:unknown=JSON.parse(raw.trim().replace(/^```(?:json)?\s*|\s*```$/gi,''));if(isRecord(v)&&typeof v.text==='string'&&v.text.trim().length<=240)text=v.text.trim();}catch{return;}
    if(!text||signal.aborted||!live.current.runtime().enabled)return;
    const current=room.current.sharedTownEvents?.find(e=>e.id===event.id);if(!current||current.invitation||current.date!==event.date)return;
@@ -34,19 +34,19 @@ export function useSharedTownEvents(room:RefObject<RoomState>,timeZone:string,ru
   }
   const daysLeft=(Date.parse(event.date+'T12:00:00Z')-Date.parse(clock.date+'T12:00:00Z'))/86400000;
   if(daysLeft>7)return;
-  const ingredients=harvestSupperIngredients(validateCommunityGarden(room.current.garden));
-  if(availableEventTasks(event).some(t=>t.id==='harvest-cook')&&ingredients.length<4){setFeedback('The supper needs four unused food baskets delivered to Bram, including carrots. Grow and bring more produce; unused food baskets are being saved for the supper.');return;}
+  const food=sharedEventDefinitions[event.definition].food,ingredients=harvestSupperIngredients(validateCommunityGarden(room.current.garden),new Date().toISOString(),food?.requiredCrop);
+  if(availableEventTasks(event).some(t=>t.id===food?.taskId)&&ingredients.length<4){setFeedback(`The shared meal needs four unused food baskets delivered to Bram, including ${food?.requiredCrop==='strawberry'?'strawberries':'carrots'}. Unused food baskets are being saved for this story.`);return;}
   const task=availableEventTasks(event).find(t=>eventTaskOpen(event,t,clock.date)&&s.free(t.owner)&&(event.tasks.find(saved=>saved.id===t.id)?.acceptedAt||(attempted.current.get(event.id+t.id)??0)<Date.now()-5*60_000));if(!task)return;
   const saved=event.tasks.find(t=>t.id===task.id)!;
   if(!saved.acceptedAt){
    attempted.current.set(event.id+task.id,Date.now());
-   const raw=await s.decide(task.owner,festivalTaskPrompt(event,task)+(task.id==='harvest-cook'?` Available real deliveries (data): ${JSON.stringify(ingredients.map(d=>({crop:d.crop,grower:d.grower,deliveredBy:d.owner})))}. These make twelve shared portions using garden produce and water only. Cooking has not happened yet.`:''),signal);let reply:string|undefined;
+   const raw=await s.decide(task.owner,festivalTaskPrompt(event,task)+(task.id===food?.taskId?` Available real deliveries (data): ${JSON.stringify(ingredients.map(d=>({crop:d.crop,grower:d.grower,deliveredBy:d.owner})))}. These make twelve shared portions using garden produce and water only. Cooking has not happened yet.`:''),signal);let reply:string|undefined;
    try{const v:unknown=JSON.parse(raw.trim().replace(/^```(?:json)?\s*|\s*```$/gi,''));if(isRecord(v)&&v.accepted===true&&typeof v.text==='string'&&v.text.trim().length<=160)reply=v.text.trim();}catch{return;}
    if(!reply||signal.aborted||!live.current.runtime().enabled||live.current.runtime().busy||!live.current.runtime().free(task.owner))return;
    const current=room.current.sharedTownEvents?.find(e=>e.id===event.id);if(!current||current.date!==event.date||!availableEventTasks(current).some(t=>t.id===task.id))return;
    replace({...current,tasks:current.tasks.map(t=>t.id===task.id?{...t,acceptedAt:new Date().toISOString(),reply}:t)});
   }
-  if(task.id==='harvest-cook'&&harvestSupperIngredients(validateCommunityGarden(room.current.garden)).length<4)return;
+  if(task.id===food?.taskId&&harvestSupperIngredients(validateCommunityGarden(room.current.garden),new Date().toISOString(),food?.requiredCrop).length<4)return;
   const cost=task.cost??festivalSupplyPrice[task.id]??0;
   if(cost){const paid=postCoins(roomEconomy(room.current),{id:`festival:${event.id}:${task.id}`,from:'festival',to:'supplies',amount:cost,note:task.title+' supplies',at:new Date().toISOString()});if(!paid){setFeedback('Festival preparations are waiting for the town fund. Contributions are available in Wallet.');return;}room.current={...room.current,...economyPatch(room.current,paid)};saveRoom(room.current);}
   setJob({event:event.id,task:task.id,date:event.date});
@@ -63,7 +63,7 @@ export function useSharedTownEvents(room:RefObject<RoomState>,timeZone:string,ru
    if(result.completed){
     const attendees=result.attendees;
     replace({...event,status:'completed',completedAt:new Date().toISOString(),attendees});
-    s.done(`festival-${event.id}`,sharedEventDefinitions[event.definition].title,`${attendees.map(id=>id==='aishi'?'Aishi':id[0].toUpperCase()+id.slice(1)).join(', ')} shared the ${sharedEventDefinitions[event.definition].title} ${event.venue==='cafe'?'inside the Coffee Shop, sheltered from the weather':'in Town Square'}. ${event.supper?`They shared ${harvestSupperMenu(event.supper)} prepared from the recorded garden deliveries.`:sharedEventDefinitions[event.definition].completionFact??'The prepared lanterns and warming refreshments were ready.'}`,attendees);
+    s.done(`festival-${event.id}`,sharedEventDefinitions[event.definition].title,`${attendees.map(id=>id==='aishi'?'Aishi':id[0].toUpperCase()+id.slice(1)).join(', ')} shared the ${sharedEventDefinitions[event.definition].title} ${event.venue==='cafe'?'inside the Coffee Shop, sheltered from the weather':event.venue==='park'?'in the park':'in Town Square'}. ${event.supper?`They shared ${harvestSupperMenu(event.supper)} prepared from the recorded garden deliveries.`:sharedEventDefinitions[event.definition].completionFact??'The prepared lanterns and warming refreshments were ready.'}`,attendees);
    }return;
   }
   if(!j)return;const task=availableEventTasks(event).find(t=>t.id===j.task)!;
@@ -73,8 +73,8 @@ export function useSharedTownEvents(room:RefObject<RoomState>,timeZone:string,ru
   progress.current.elapsed=at?progress.current.elapsed+dt:0;
   const helper=s.presence().aishi;progress.current.aishi=at&&helper?.area===task.area&&!helper.walking&&Math.hypot(helper.point.x-task.point.x,helper.point.y-task.point.y)<10?progress.current.aishi+dt:0;
   if(progress.current.elapsed>=40_000){
-   const at=new Date(),cooking=task.id==='harvest-cook'?prepareHarvestSupper(validateCommunityGarden(room.current.garden),at.toISOString()):undefined;
-   if(task.id==='harvest-cook'&&!cooking){setFeedback('The available produce changed. Cooking waits for four unused food baskets.');setJob(undefined);progress.current.elapsed=0;return;}
+   const food=sharedEventDefinitions[event.definition].food,at=new Date(),cooking=task.id===food?.taskId?prepareHarvestSupper(validateCommunityGarden(room.current.garden),at.toISOString(),food?.requiredCrop):undefined;
+   if(task.id===food?.taskId&&!cooking){setFeedback('The available produce changed. Cooking waits for four unused food baskets.');setJob(undefined);progress.current.elapsed=0;return;}
    const updated=completeEventTask(event,task.id,task.owner,actor,at,cooking?.supper);
    if(updated!==event){
     if(cooking)room.current={...room.current,garden:cooking.garden};
@@ -94,6 +94,6 @@ export function useSharedTownEvents(room:RefObject<RoomState>,timeZone:string,ru
   save([...old.filter(e=>e!==event),created]);setFeedback('Town story planned. Edda will send an invitation when the town is awake and the model is ready.');
  }
  function rsvp(id:string,value:SharedTownEvent['aishi']){const e=room.current.sharedTownEvents?.find(e=>e.id===id);if(e&&!['completed','missed'].includes(e.status))replace({...e,aishi:value});}
- return {events,active,cookingSupper:job?.task==='harvest-cook'||events.some(e=>e.definition==='autumn-harvest'&&e.status==='preparing'&&!e.supper&&e.date>=clock.date&&Date.parse(e.date+'T12:00:00Z')-Date.parse(clock.date+'T12:00:00Z')<=7*86400000),assignments:eventAssignments(active,job),schedule,rsvp,feedback};
+ return {events,active,cookingSupper:!!job&&job.task===sharedEventDefinitions[events.find(e=>e.id===job.event)?.definition??'']?.food?.taskId||events.some(e=>!!sharedEventDefinitions[e.definition].food&&e.status==='preparing'&&!e.supper&&e.date>=clock.date&&Date.parse(e.date+'T12:00:00Z')-Date.parse(clock.date+'T12:00:00Z')<=7*86400000),assignments:eventAssignments(active,job),schedule,rsvp,feedback};
 }
 

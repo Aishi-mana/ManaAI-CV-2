@@ -1,3 +1,4 @@
+import {parkStops,parkRoamStops} from './manaversePark';
 import {isRecord} from './validation';
 import {journalClock} from './clock';
 import {validateHarvestSupper,type HarvestSupper} from './harvestSupper';
@@ -5,14 +6,14 @@ import {townCharacterIds,townCharacterName,type TownCharacter} from './townChara
 import type {GatheringPresence,StaffPlan} from './workforce';
 
 export type EventTaskDefinition={id:string;owner:TownCharacter;title:string;area:StaffPlan['area'];point:{x:number;y:number};pose:string;after:readonly string[];daysBefore:number;fact:string;cost?:number};
-export type SharedEventDefinition={id:string;title:string;monthDay:string;tasks:readonly EventTaskDefinition[];durationMs?:number;requiredAttendees?:readonly TownCharacter[];completionFact?:string};
+export type SharedEventDefinition={id:string;title:string;monthDay:string;tasks:readonly EventTaskDefinition[];durationMs?:number;requiredAttendees?:readonly TownCharacter[];completionFact?:string;outdoorVenue?:'square'|'park';food?:{taskId:string;requiredCrop:'carrot'|'strawberry'}};
 export const winterLanternFestival:SharedEventDefinition={id:'winter-lantern',title:'Winter Lantern Festival',monthDay:'12-21',tasks:[
  {id:'plan',owner:'edda',title:'Plan the lantern evening',area:'town-hall',point:{x:39,y:65},pose:'think',after:[],daysBefore:7,fact:'Edda finished the lantern festival plan at Town Hall.'},
  {id:'frames',owner:'tessa',title:'Build the lantern frames',area:'workshop',point:{x:62,y:69},pose:'think',after:['plan'],daysBefore:5,fact:'Tessa assembled the festival lantern frames at the Workshop.'},
  {id:'paint',owner:'iris',title:'Paint the lantern shades',area:'workshop',point:{x:48,y:70},pose:'sketch',after:['frames'],daysBefore:3,fact:'Iris painted the lantern shades at the Workshop.'},
  {id:'refreshments',owner:'bram',title:'Prepare the warming refreshments',area:'cafe',point:{x:40,y:50},pose:'think',after:['plan'],daysBefore:1,fact:'Bram prepared warming refreshments for the lantern festival at the Coffee Shop.'},
 ]};
-export const autumnHarvestSupper:SharedEventDefinition={id:'autumn-harvest',title:'Autumn Harvest Supper',monthDay:'11-15',tasks:[
+export const autumnHarvestSupper:SharedEventDefinition={id:'autumn-harvest',title:'Autumn Harvest Supper',monthDay:'11-15',food:{taskId:'harvest-cook',requiredCrop:'carrot'},tasks:[
  {id:'harvest-plan',owner:'edda',title:'Plan the harvest supper',area:'town-hall',point:{x:39,y:65},pose:'think',after:[],daysBefore:7,cost:0,fact:'Edda finished the harvest supper plan at Town Hall.'},
  {id:'harvest-table',owner:'tessa',title:'Prepare the shared supper table',area:'workshop',point:{x:62,y:69},pose:'think',after:['harvest-plan'],daysBefore:5,cost:8,fact:'Tessa prepared the reusable harvest supper table at the Workshop.'},
  {id:'harvest-cards',owner:'iris',title:'Make autumn place cards',area:'workshop',point:{x:48,y:70},pose:'sketch',after:['harvest-plan'],daysBefore:3,cost:6,fact:'Iris made autumn place cards at the Workshop.'},
@@ -24,9 +25,15 @@ export const summerMusicEvening:SharedEventDefinition={id:'summer-music',title:'
  {id:'music-programme',owner:'iris',title:'Make the evening programmes',area:'workshop',point:{x:48,y:70},pose:'sketch',after:['music-plan'],daysBefore:3,cost:4,fact:'Iris made the programmes for the short town chime set at the Workshop.'},
  {id:'music-rehearsal',owner:'nova',title:'Rehearse the short chime melody',area:'workshop',point:{x:48,y:70},pose:'think',after:['music-chimes','music-programme'],daysBefore:1,cost:0,fact:'Nova rehearsed the supplied short town chime melody at the Workshop.'},
 ]};
-export const sharedEventDefinitions:Readonly<Record<string,SharedEventDefinition>>={'winter-lantern':winterLanternFestival,'autumn-harvest':autumnHarvestSupper,'summer-music':summerMusicEvening};
+export const springBlossomPicnic:SharedEventDefinition={id:'spring-picnic',title:'Spring Blossom Picnic',monthDay:'04-12',outdoorVenue:'park',durationMs:120_000,food:{taskId:'picnic-pack',requiredCrop:'strawberry'},tasks:[
+ {id:'picnic-plan',owner:'edda',title:'Plan the blossom picnic',area:'town-hall',point:{x:39,y:65},pose:'think',after:[],daysBefore:7,cost:0,fact:'Edda finished the blossom picnic plan at Town Hall.'},
+ {id:'picnic-baskets',owner:'tessa',title:'Prepare picnic baskets and blankets',area:'workshop',point:{x:62,y:69},pose:'think',after:['picnic-plan'],daysBefore:5,cost:8,fact:'Tessa prepared reusable picnic baskets and blankets at the Workshop.'},
+ {id:'picnic-sketches',owner:'iris',title:'Draw blossom sketch cards',area:'workshop',point:{x:48,y:70},pose:'sketch',after:['picnic-plan'],daysBefore:3,cost:4,fact:'Iris drew blossom sketch cards at the Workshop.'},
+ {id:'picnic-pack',owner:'bram',title:'Prepare and pack the garden picnic',area:'cafe',point:{x:40,y:50},pose:'think',after:['picnic-baskets','picnic-sketches'],daysBefore:0,cost:8,fact:'Bram prepared and packed the picnic food from four real garden baskets delivered to the Coffee Shop.'},
+]};
+export const sharedEventDefinitions:Readonly<Record<string,SharedEventDefinition>>={'winter-lantern':winterLanternFestival,'autumn-harvest':autumnHarvestSupper,'summer-music':summerMusicEvening,'spring-picnic':springBlossomPicnic};
 export type SharedEventTask={id:string;acceptedAt?:string;completedAt?:string;reply?:string};
-export type SharedTownEvent={id:string;definition:string;date:string;createdAt:string;status:'preparing'|'ready'|'gathering'|'completed'|'missed';tasks:SharedEventTask[];venue?:'square'|'cafe';attendees?:(TownCharacter|'aishi')[];completedAt?:string;invitation?:string;invitedAt?:string;postponements:number;aishi:'undecided'|'going'|'declined';supper?:HarvestSupper};
+export type SharedTownEvent={id:string;definition:string;date:string;createdAt:string;status:'preparing'|'ready'|'gathering'|'completed'|'missed';tasks:SharedEventTask[];venue?:'square'|'cafe'|'park';attendees?:(TownCharacter|'aishi')[];completedAt?:string;invitation?:string;invitedAt?:string;postponements:number;aishi:'undecided'|'going'|'declined';supper?:HarvestSupper};
 export function validEventDate(date:unknown):date is string{return typeof date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(date)&&Number.isFinite(Date.parse(date+'T12:00:00Z'))&&new Date(date+'T12:00:00Z').toISOString().slice(0,10)===date;}
 export function eventNextDay(date:string){return new Date(Date.parse(date+'T12:00:00Z')+86400000).toISOString().slice(0,10);}
 export function createSharedTownEvent(definition:string,date:string,now=new Date()):SharedTownEvent|undefined{
@@ -39,24 +46,24 @@ export function validateSharedTownEvents(raw:unknown):SharedTownEvent[]{
   if(!isRecord(v)||typeof v.id!=='string'||!v.id||v.id.length>100||seen.has(v.id)||typeof v.definition!=='string'||!Object.prototype.hasOwnProperty.call(sharedEventDefinitions,v.definition)||!validEventDate(v.date)||typeof v.createdAt!=='string'||!Number.isFinite(Date.parse(v.createdAt))||!['preparing','ready','gathering','completed','missed'].includes(String(v.status))||!Array.isArray(v.tasks))return [];
   const stamp=(x:unknown):x is string=>typeof x==='string'&&Number.isFinite(Date.parse(x))&&Date.parse(x)>=Date.parse(v.createdAt as string);
   const tasks=sharedEventDefinitions[v.definition].tasks.map(d=>{const t=v.tasks instanceof Array?v.tasks.find(t=>isRecord(t)&&t.id===d.id):undefined;return {id:d.id,...(t&&stamp(t.acceptedAt)?{acceptedAt:t.acceptedAt,...(stamp(t.completedAt)&&Date.parse(t.completedAt)>=Date.parse(String(t.acceptedAt))?{completedAt:t.completedAt}:{}),...(typeof t.reply==='string'?{reply:t.reply.slice(0,200)}:{})}:{})};});
-  const supper=v.definition==='autumn-harvest'?validateHarvestSupper(v.supper):undefined;
-  if(v.definition==='autumn-harvest'&&tasks.some(t=>t.id==='harvest-cook'&&t.completedAt)&&(!supper||Date.parse(supper.preparedAt)!==Date.parse(tasks.find(t=>t.id==='harvest-cook')!.completedAt!)))return [];
+  const food=sharedEventDefinitions[v.definition].food,supper=food?validateHarvestSupper(v.supper,food.requiredCrop):undefined;
+  if(food&&tasks.some(t=>t.id===food.taskId&&t.completedAt)&&(!supper||Date.parse(supper.preparedAt)!==Date.parse(tasks.find(t=>t.id===food!.taskId)!.completedAt!)))return [];
   const done=tasks.every(t=>t.completedAt);if(['ready','gathering','completed'].includes(String(v.status))&&!done)return [];
   const attendees=Array.isArray(v.attendees)?[...new Set(v.attendees)].filter((id):id is TownCharacter|'aishi'=>id==='aishi'||townCharacterIds.includes(id as TownCharacter)):[];
-  if(['gathering','completed'].includes(String(v.status))&&v.venue!=='square'&&v.venue!=='cafe')return [];
+  if(['gathering','completed'].includes(String(v.status))&&v.venue!=='square'&&v.venue!=='cafe'&&!(v.venue==='park'&&sharedEventDefinitions[v.definition].outdoorVenue==='park'))return [];
   if(v.status==='completed'&&(!stamp(v.completedAt)||attendees.filter(id=>id!=='aishi').length<3||!(sharedEventDefinitions[v.definition].requiredAttendees??['edda']).every(id=>attendees.includes(id))))return [];
-  seen.add(v.id);return [{id:v.id,definition:v.definition,date:v.date,createdAt:v.createdAt,status:v.status as SharedTownEvent['status'],tasks,...(supper?{supper}:{}),postponements:typeof v.postponements==='number'&&Number.isFinite(v.postponements)?Math.max(0,Math.min(7,Math.floor(v.postponements))):0,aishi:v.aishi==='going'||v.aishi==='declined'?v.aishi:'undecided',...(v.venue==='square'||v.venue==='cafe'?{venue:v.venue}:{}),...(typeof v.invitation==='string'?{invitation:v.invitation.slice(0,240)}:{}),...(stamp(v.invitedAt)?{invitedAt:v.invitedAt}:{}),...(v.status==='completed'?{completedAt:v.completedAt as string,attendees}:{})} as SharedTownEvent];
+  seen.add(v.id);return [{id:v.id,definition:v.definition,date:v.date,createdAt:v.createdAt,status:v.status as SharedTownEvent['status'],tasks,...(supper?{supper}:{}),postponements:typeof v.postponements==='number'&&Number.isFinite(v.postponements)?Math.max(0,Math.min(7,Math.floor(v.postponements))):0,aishi:v.aishi==='going'||v.aishi==='declined'?v.aishi:'undecided',...(v.venue==='square'||v.venue==='cafe'||v.venue==='park'?{venue:v.venue}:{}),...(typeof v.invitation==='string'?{invitation:v.invitation.slice(0,240)}:{}),...(stamp(v.invitedAt)?{invitedAt:v.invitedAt}:{}),...(v.status==='completed'?{completedAt:v.completedAt as string,attendees}:{})} as SharedTownEvent];
  });
 }
 /** A closed app never fabricates completed preparations or festival attendance. */
 export function advanceSharedTownEvent(event:SharedTownEvent,clock:{date:string;time:string},shelter:boolean):SharedTownEvent{
  if(event.status==='completed'||event.status==='missed')return event;
  if(clock.date>event.date||clock.date===event.date&&clock.time>='20:00')return {...event,status:'missed'};
- const ready=event.tasks.every(t=>t.completedAt)&&(event.definition!=='autumn-harvest'||!!validateHarvestSupper(event.supper));
+ const ready=event.tasks.every(t=>t.completedAt)&&(!sharedEventDefinitions[event.definition].food||!!validateHarvestSupper(event.supper,sharedEventDefinitions[event.definition].food!.requiredCrop));
  if(clock.date===event.date&&clock.time>='18:00'){
   if(!ready)return event.postponements>=7?{...event,status:'missed'}:{...event,date:eventNextDay(event.date),postponements:event.postponements+1,status:'preparing',venue:undefined,invitation:undefined,invitedAt:undefined};
-  if(event.status!=='gathering')return {...event,status:'gathering',venue:shelter?'cafe':'square'};
-  if(shelter&&event.venue==='square')return {...event,venue:'cafe'};
+  if(event.status!=='gathering')return {...event,status:'gathering',venue:shelter?'cafe':sharedEventDefinitions[event.definition].outdoorVenue??'square'};
+  if(shelter&&event.venue!=='cafe')return {...event,venue:'cafe'};
   return event;
  }
  return event.status===(ready?'ready':'preparing')?event:{...event,status:ready?'ready':'preparing'};
@@ -66,10 +73,12 @@ export function eventTaskOpen(event:SharedTownEvent,task:EventTaskDefinition,dat
 export function completeEventTask(event:SharedTownEvent,id:string,actor:TownCharacter,presence:GatheringPresence|undefined,now=new Date(),supper?:HarvestSupper):SharedTownEvent{
  const task=availableEventTasks(event).find(t=>t.id===id&&t.owner===actor),saved=event.tasks.find(t=>t.id===id);
  if(!task||!saved?.acceptedAt||!presence||presence.area!==task.area||presence.walking||presence.blocked||Math.hypot(presence.point.x-task.point.x,presence.point.y-task.point.y)>.4||now.getTime()<Date.parse(saved.acceptedAt))return event;
- if(id==='harvest-cook'&&(!validateHarvestSupper(supper)||Date.parse(supper!.preparedAt)!==now.getTime()))return event;
- return {...event,...(id==='harvest-cook'?{supper}:{}),tasks:event.tasks.map(t=>t.id===id?{...t,completedAt:now.toISOString()}:t)};
+ const food=sharedEventDefinitions[event.definition].food;
+ if(id===food?.taskId&&(!validateHarvestSupper(supper,food.requiredCrop)||Date.parse(supper!.preparedAt)!==now.getTime()))return event;
+ return {...event,...(id===food?.taskId?{supper}:{}),tasks:event.tasks.map(t=>t.id===id?{...t,completedAt:now.toISOString()}:t)};
 }
-export function festivalPoint(id:TownCharacter|'aishi',venue:'square'|'cafe'){
+export function festivalPoint(id:TownCharacter|'aishi',venue:'square'|'cafe'|'park'){
+ if(venue==='park'){const stops=[parkRoamStops[1],27,45,1,2,3,4,20,21,22,23];return parkStops[stops[id==='aishi'?10:townCharacterIds.indexOf(id)]];}
  if(id==='mana')return venue==='cafe'?{x:50,y:73}:{x:51,y:69};
  if(id==='luna')return venue==='cafe'?{x:31,y:65}:{x:37,y:71};
  if(id==='lyra')return venue==='cafe'?{x:78,y:65}:{x:65,y:77};

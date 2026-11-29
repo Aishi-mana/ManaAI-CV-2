@@ -102,5 +102,5 @@ export function useCafeKitchen(options:Options){
   if(Date.now()-(attempted.current.get(source.id)??0)<10*60_000)return;
   attempted.current.set(source.id,Date.now());if(attempted.current.size>256)attempted.current.delete(attempted.current.keys().next().value!);await request('cook',source.id,'bram',signal);
  });
- return {job,pending,line,message:message||(options.cookingReserved?'Unused garden produce is being saved for the harvest supper. Already-prepared servings can still be ordered.':''),state:validateCafeKitchen(options.room.current.garden?.kitchen,options.room.current.garden?.deliveries),ingredients:options.cookingReserved?[]:availableCafeIngredients(garden(),new Date().toISOString()),cook:(id:string)=>request('cook',id),order:(id:string)=>request('eat',id)};
+ return {job,pending,line,message:message||(options.cookingReserved?'Unused garden produce is being saved for a shared town picnic or supper. Already-prepared servings can still be ordered.':''),state:validateCafeKitchen(options.room.current.garden?.kitchen,options.room.current.garden?.deliveries),ingredients:options.cookingReserved?[]:availableCafeIngredients(garden(),new Date().toISOString()),cook:(id:string)=>request('cook',id),order:(id:string)=>request('eat',id)};
 }

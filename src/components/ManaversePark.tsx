@@ -1,3 +1,4 @@
+import LanternFestivalScene,{type LanternSceneProps} from './LanternFestivalScene';
 import NeighborhoodTransfers from './NeighborhoodTransfers';
 import type {ManaverseArea} from './ManaverseMap';
 import CharacterGesture from './CharacterGesture';
@@ -20,7 +21,7 @@ import {parkActivities,type ParkChat} from './useParkChat';
 export type ParkWalker={point:ParkPoint;frame:number;facing:number;walking:boolean};
 type ParkResident={contact:RoomContact;walker:ParkWalker;drop?:(point:ParkPoint)=>void;bench?:{point:ParkPoint;pose:string;label:string}};
 
-export default function ManaversePark({onNavigate,friendActivity,aishiReading,petBot,walker,residents,chat,follow,onPan,exit,onManaDrop}:{onNavigate?:(area:ManaverseArea)=>void;friendActivity?:{owner:'mana'|'luna'|'lyra';kind:'read'|'sketch';point:ParkPoint};aishiReading?:'mana'|'luna'|'lyra';petBot?:OutdoorPetPosition;onManaDrop?:(point:ParkPoint)=>void;walker?:ParkWalker;residents:(ParkResident|undefined)[];chat?:ParkChat;follow:boolean;onPan:()=>void;exit:()=>void}){
+export default function ManaversePark({lanternScene,onNavigate,friendActivity,aishiReading,petBot,walker,residents,chat,follow,onPan,exit,onManaDrop}:{onNavigate?:(area:ManaverseArea)=>void;friendActivity?:{owner:'mana'|'luna'|'lyra';kind:'read'|'sketch';point:ParkPoint};aishiReading?:'mana'|'luna'|'lyra';petBot?:OutdoorPetPosition;lanternScene?:LanternSceneProps;onManaDrop?:(point:ParkPoint)=>void;walker?:ParkWalker;residents:(ParkResident|undefined)[];chat?:ParkChat;follow:boolean;onPan:()=>void;exit:()=>void}){
  const view=useRef<HTMLDivElement>(null);
  const map=useRef<HTMLDivElement>(null);
  const drag=useRef<{id:number;x:number;y:number;left:number;top:number;moved:boolean}|undefined>(undefined);
@@ -34,6 +35,8 @@ export default function ManaversePark({onNavigate,friendActivity,aishiReading,pe
   return ()=>clearTimeout(timer);
  },[chat]);
  const facingPartner=(id:ParkChat['first'],point:ParkPoint,fallback:number)=>{
+  const actor=id==='mana'?walker:residents.find(person=>person?.contact===id)?.walker;
+  if(lanternScene&&!actor?.walking)return point.x<50?1:-1;
   if(friendActivity?.owner===id)return friendActivity.point.x<point.x?-1:1;
   if(!chat||(chat.first!==id&&chat.second!==id))return fallback;
   if(doingActivity)return point.x<50?1:-1;
@@ -76,6 +79,7 @@ export default function ManaversePark({onNavigate,friendActivity,aishiReading,pe
    onPointerUp={()=>{drag.current=undefined;}}>
    <div className="manaverse-park-map" ref={map}>
     <TownWeatherEffects/>
+    {lanternScene&&<LanternFestivalScene {...lanternScene}/>}
     <img className="manaverse-street-art" src="./companion-room/manaverse-park-small-pond.webp" alt="" draggable={false}/>
     <WinterScenery area="park"/>
     <AutumnScenery area="park"/>
