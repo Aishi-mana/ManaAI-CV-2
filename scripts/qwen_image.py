@@ -11,6 +11,18 @@ def avatar_reference(value):
             raise ValueError('Avatar reference must be a JPEG up to 1280 pixels per edge.')
         return image.convert('RGB')
 
+def guest_references(request):
+    values=request.get('referenceImages') or []
+    if not isinstance(values,list) or len(values)>2 or (values and (not request.get('reference') or request.get('qwenReference'))):
+        raise ValueError('Use up to two guest references with a primary avatar.')
+    images=[]
+    try:
+        for value in values:images.append(avatar_reference(value))
+        return images
+    except Exception:
+        for image in images:image.close()
+        raise
+
 def generate_qwen(request,directory,status):
     if request['cpu']:raise ValueError('Qwen currently requires the NVIDIA GPU. Turn off Use CPU.')
     output=Path(directory);started=time.monotonic()
@@ -22,6 +34,8 @@ def generate_qwen(request,directory,status):
     if request.get('reference') and reference is not None:raise ValueError('Choose one Qwen character reference.')
     current_avatar=avatar_reference(request['reference']) if request.get('reference') else None
     if current_avatar is not None:current_avatar.save(output/'reference.jpg',quality=92)
+    guests=guest_references(request)
+    for i,image in enumerate(guests):image.save(output/('reference-guest-'+str(i+1)+'.jpg'),quality=92)
     prompt=request['prompt'];negative=request['negative']
     for path in [*files.values(),*([reference] if reference else [])]:
         if not path.is_file():raise FileNotFoundError('A required Qwen model or character sheet is missing: '+str(path))
@@ -60,13 +74,17 @@ def generate_qwen(request,directory,status):
         elif current_avatar is not None:
             pixels=torch.from_numpy(np.array(current_avatar,copy=True)).float().div(255).unsqueeze(0)
             current_avatar.close()
+        references={'image1':pixels}
+        for i,image in enumerate(guests):
+            references['image'+str(i+2)]=torch.from_numpy(np.array(image,copy=True)).float().div(255).unsqueeze(0)
+            image.close()
         mark('encoding_reference')
-        positive=TextEncodeQwenImageEditPlus.execute(clip,prompt,vae,image1=pixels)[0]
-        negative_cond=TextEncodeQwenImageEditPlus.execute(clip,negative,vae,image1=pixels)[0]
+        positive=TextEncodeQwenImageEditPlus.execute(clip,prompt,vae,**references)[0]
+        negative_cond=TextEncodeQwenImageEditPlus.execute(clip,negative,vae,**references)[0]
         positive=node_helpers.conditioning_set_values(positive,{'reference_latents_method':'index_timestep_zero'})
         negative_cond=node_helpers.conditioning_set_values(negative_cond,{'reference_latents_method':'index_timestep_zero'})
         # Release the large visual text encoder before loading diffusion weights.
-        mm.unload_all_models();del clip,pixels;gc.collect();mm.soft_empty_cache()
+        mm.unload_all_models();del clip,pixels,references;gc.collect();mm.soft_empty_cache()
         mark('loading_diffusion')
         model=comfy.sd.load_diffusion_model(str(files['model']))
         lora=comfy.utils.load_torch_file(str(files['lora']),safe_load=True)
@@ -88,7 +106,7 @@ def generate_qwen(request,directory,status):
         image=(decoded[0].detach().cpu().clamp(0,1)*255).to(torch.uint8).numpy()
         Image.fromarray(image).save(output/'image.png')
         Image.fromarray(image).save(output/'image.jpg',quality=92)
-        metadata={key:value for key,value in request.items() if key!='reference'}
-        metadata.update(sampler='res_multistep',scheduler='simple',shift=3.1,cfg_norm=1.25,pre_cfg=True,lora_strength=1,reference_method='index_timestep_zero',denoise=1,reference_used=reference is not None or current_avatar is not None,reference_source='avatar' if current_avatar is not None else 'sheet' if reference is not None else 'none',elapsed_seconds=round(time.monotonic()-started,2))
+        metadata={key:value for key,value in request.items() if key not in ('reference','referenceImages')}
+        metadata.update(sampler='res_multistep',scheduler='simple',shift=3.1,cfg_norm=1.25,pre_cfg=True,lora_strength=1,reference_method='index_timestep_zero',denoise=1,reference_used=reference is not None or current_avatar is not None,reference_count=len(guests)+(1 if reference is not None or current_avatar is not None else 0),reference_source='avatar' if current_avatar is not None else 'sheet' if reference is not None else 'none',elapsed_seconds=round(time.monotonic()-started,2))
         (output/'generation.json').write_text(json.dumps(metadata,indent=2))
         mark('ready')

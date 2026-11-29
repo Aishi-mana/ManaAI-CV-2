@@ -13,9 +13,9 @@ interface Model{name:string;kind:string}
 
 interface Discovery{models:Model[];engineReady:boolean;netaReady:boolean;qwenReady?:boolean;qwenReferenceReady?:boolean;folder:string}
 
-interface Props{objectDimensions?:{width:number;height:number};prepareObjectReference?:(signal:AbortSignal)=>Promise<string>;showSave?:boolean;onStopped?:()=>void;onFailure?:(error:string)=>void;embedded?:boolean;onPrototype?:(image:ImageAttachment)=>void;beforeGenerate?:(cpu:boolean,signal:AbortSignal)=>Promise<()=>Promise<void>>;prepareClothingMask?:(signal:AbortSignal,keepAccessories?:boolean)=>Promise<string>;prepareReference?:(signal:AbortSignal,clothingEdit?:boolean,keepAccessories?:boolean,garmentPrompt?:string)=>Promise<string>;autoGenerate?:boolean;inline?:boolean;initialRequest?:ChatPictureRequest;onGenerated?:(image:ImageAttachment)=>void;available:boolean;onClose:()=>void;onSave:(image:ImageAttachment)=>void|Promise<void>}
+interface Props{prepareReferences?:(signal:AbortSignal)=>Promise<{reference:string;referenceImages:string[]}>;objectDimensions?:{width:number;height:number};prepareObjectReference?:(signal:AbortSignal)=>Promise<string>;showSave?:boolean;onStopped?:()=>void;onFailure?:(error:string)=>void;embedded?:boolean;onPrototype?:(image:ImageAttachment)=>void;beforeGenerate?:(cpu:boolean,signal:AbortSignal)=>Promise<()=>Promise<void>>;prepareClothingMask?:(signal:AbortSignal,keepAccessories?:boolean)=>Promise<string>;prepareReference?:(signal:AbortSignal,clothingEdit?:boolean,keepAccessories?:boolean,garmentPrompt?:string)=>Promise<string>;autoGenerate?:boolean;inline?:boolean;initialRequest?:ChatPictureRequest;onGenerated?:(image:ImageAttachment)=>void;available:boolean;onClose:()=>void;onSave:(image:ImageAttachment)=>void|Promise<void>}
 
-export default function ImageGenerationDrawer({objectDimensions,prepareObjectReference,showSave=true,onStopped,onFailure,available,onClose,onSave,initialRequest,onGenerated,inline=false,embedded=false,prepareReference,prepareClothingMask,beforeGenerate,onPrototype,autoGenerate=true}:Props){
+export default function ImageGenerationDrawer({prepareReferences,objectDimensions,prepareObjectReference,showSave=true,onStopped,onFailure,available,onClose,onSave,initialRequest,onGenerated,inline=false,embedded=false,prepareReference,prepareClothingMask,beforeGenerate,onPrototype,autoGenerate=true}:Props){
 
  const [discovery,setDiscovery]=useState<Discovery>(),[request,setRequest]=useState<ImageGenerationRequest>({model:'',prompt:initialRequest?.prompt??'',negative:initialRequest?.negative??'blurry, low quality, watermark',width:512,height:512,steps:20,cfg:7,seed:42,cpu:false,referenceStrength:isClothingChange(initialRequest?.prompt??'')?.8:.45}),[running,setRunning]=useState(false),[status,setStatus]=useState('Finding local checkpoints…'),[error,setError]=useState(''),[result,setResult]=useState<ImageAttachment>(),[path,setPath]=useState(''),[saved,setSaved]=useState(false);
 
@@ -53,15 +53,15 @@ export default function ImageGenerationDrawer({objectDimensions,prepareObjectRef
       clean=imageGenerationRequest({...clean,reference});
     }
     else if(isQwenModel(clean.model)){
-      const referenced=referenceEnabled&&!clothingOnly;let reference:string|undefined;
+      const referenced=referenceEnabled&&!clothingOnly;let reference:string|undefined;let referenceImages:string[]|undefined;
       if(referenced&&qwenReferenceSource==='sheet'&&!discovery?.qwenReferenceReady)throw Error('Mana’s turnaround sheet is missing. Choose her current avatar or restore the sheet.');
       if(referenced&&qwenReferenceSource==='avatar'){
-        if(!prepareReference)throw Error('Mana’s current avatar is unavailable. Open her avatar first or choose the turnaround sheet.');
+        if(!prepareReference&&!prepareReferences)throw Error('Mana’s current avatar is unavailable. Open her avatar first or choose the turnaround sheet.');
         const controller=new AbortController();referenceController.current=controller;
-        reference=await prepareReference(controller.signal,false,true);
+        if(prepareReferences){const pack=await prepareReferences(controller.signal);reference=pack.reference;referenceImages=pack.referenceImages;}else reference=await prepareReference!(controller.signal,false,true);
         if(!alive.current||run!==token.current||controller.signal.aborted)return;
       }
-      clean=imageGenerationRequest({...clean,characterReference:referenced&&qwenReferenceSource==='sheet',...(reference?{reference}:{}),prompt:clothingOnly?clothingOnlyPrompt(clean.prompt,clean.model):qwenArtworkPrompt(clean.prompt,referenced,qwenReferenceSource,initialRequest?.referenceCast),negative:clothingOnly?clothingOnlyNegative(clean.negative):clean.negative});
+      clean=imageGenerationRequest({...clean,characterReference:referenced&&qwenReferenceSource==='sheet',...(reference?{reference}:{}),...(referenceImages?.length?{referenceImages}:{}),prompt:clothingOnly?clothingOnlyPrompt(clean.prompt,clean.model):qwenArtworkPrompt(clean.prompt,referenced,qwenReferenceSource,initialRequest?.referenceCast,initialRequest?.referenceMode==='separate-cast'&&!!referenceImages?.length),negative:clothingOnly?clothingOnlyNegative(clean.negative):clean.negative});
     }
 
     else if(clothingOnly){clean=imageGenerationRequest({...clean,prompt:clothingOnlyPrompt(clean.prompt,clean.model),negative:clothingOnlyNegative(clean.negative)});}

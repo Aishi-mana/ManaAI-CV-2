@@ -11,4 +11,18 @@ class AvatarInput(unittest.TestCase):
             with self.assertRaises(Exception):avatar_reference(value)
         data=io.BytesIO();Image.new('RGB',(1296,16)).save(data,format='JPEG')
         with self.assertRaises(ValueError):avatar_reference('data:image/jpeg;base64,'+base64.b64encode(data.getvalue()).decode())
+
+class SeparateGuestInputs(unittest.TestCase):
+    def test_two_guests_decode_as_separate_inputs(self):
+        from qwen_image import guest_references
+        data=io.BytesIO();Image.new('RGB',(32,48),(50,90,120)).save(data,format='JPEG')
+        encoded='data:image/jpeg;base64,'+base64.b64encode(data.getvalue()).decode()
+        images=guest_references({'reference':encoded,'referenceImages':[encoded,encoded]})
+        self.assertEqual(len(images),2)
+        for image in images:self.assertEqual(image.size,(32,48));image.close()
+    def test_invalid_guests_fail_before_loading_models(self):
+        from qwen_image import guest_references
+        for request in [{'referenceImages':['x']},{'reference':'x','referenceImages':['x']*3},{'reference':'x','referenceImages':['file:///private']},{'reference':'x','qwenReference':'sheet','referenceImages':['x']}]:
+            with self.assertRaises(Exception):guest_references(request)
+
 if __name__=='__main__':unittest.main()
