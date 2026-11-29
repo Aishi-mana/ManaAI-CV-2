@@ -1,3 +1,4 @@
+import TownNoticing from './TownNoticing';
 import CafeSpecials from './CafeSpecials';
 import {useCafeKitchen} from './useCafeKitchen';
 import {bramAtKitchen,cafeMealSeat} from '../core/cafeKitchen';
@@ -1844,6 +1845,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
     const updated=recordBirthdayWish(previous,event,speaker);if(updated===previous)return;
     current.current={...current.current,townGuestbook:updated};saveRoom(current.current);setGuestbookVisits(updated);
    }}/>} 
+  <TownNoticing root={dive.root} room={current} area={area} day={calendar.clock.date} timeZone={timeZone} presence={harvestPresence} lease={invitationRequest} active={visible&&!editing&&!mapOpen&&!townGathering&&!meetup&&!friendMeetup&&!hostMeeting&&!petBotListening&&!aishiJoining&&!aishiHangout&&!nearbyHangoutOffer&&!harvestSharing.pending&&!harvestSharing.exchange&&!cafeKitchen.pending&&!cafeKitchen.job&&!manaSpeechRoom&&!sceneLine}/>
   <WeatherReactions root={dive.root} area={area} characters={mapCharacters} timeZone={timeZone}
    active={visible&&!nearbyHangoutOffer&&!editing&&!mapOpen&&!manaSpeechRoom&&!sceneLine&&!meetup&&!friendMeetup&&!hostMeeting&&!petBotListening}/>
   {characterInvitationSpeaker&&nearbyHangoutOffer&&createPortal(<p className="manaverse-player-greeting scene-invitation-line" role="status">{nearbyHangoutOffer.text}</p>,characterInvitationSpeaker)}

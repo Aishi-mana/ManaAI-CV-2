@@ -550,3 +550,5 @@ User rejects approval-gated dependencies; JASCO access/download plan canceled. N
 - Garden harvest sharing: saved crop baskets with planter/collector provenance, accepted physical café deliveries and home lavender gifts, AI offers and replies, home display and factual shared memories. NPC offers happen when normal routines bring characters together; no offline handoffs or invented recipes.
 
 - Garden café specials: tracked three-serving batches, AI preparation/order choices, Bram’s physical counter, Aishi table approach, live eating time, completed-meal reactions and factual shared dining memories. Original schedules remain authoritative; no offline cooking/eating or imagined ingredients.
+
+- Nearby world observations: quiet AI comments about visible garden growth, home lavender and real available café specials, with camera/proximity checks, persistent repeat prevention, knowledge boundaries and no automatic core-memory writes.
