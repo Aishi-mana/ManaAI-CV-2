@@ -1,3 +1,4 @@
+import {useEventHomeDisplays} from './useEventHomeDisplays';
 import EventRecollections from './EventRecollections';
 import {useTownEconomy} from './useTownEconomy';
 import {roomEconomy,chargeActor,economyPatch,spendableCoins} from '../core/townEconomy';
@@ -620,7 +621,8 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
    setProjectReaction({area,owner:goal.owner,context});
   }
  }});
- const displayKeepsakes=homeDisplayKeepsakes(activityKeepsakes,personalGoals.goals,Date.now(),guestbookVisits,timeZone);
+ const eventHome=useEventHomeDisplays({busy:()=>!!dive.root.current?.querySelector('[role="dialog"]'),room:current,enabled:visible&&!editing,ready:manaSpeechReady,timeZone,lease:invitationRequest,presence:homeVisitPresence,free:freeForAishiCheckIn,decide:onGatheringDecision});
+ const displayKeepsakes=[...homeDisplayKeepsakes(activityKeepsakes,personalGoals.goals,Date.now(),guestbookVisits,timeZone).filter(k=>!eventHome.displayed.some(e=>e.owner===k.owner)),...eventHome.displayed];
  const coreForPreferences=(owner:SharedMemory['owner'])=>owner==='mana'?manaPreferenceMemories(memories):current.current[residentProfiles[owner].memory.coreKey]??[];
  const freeTimePreferences=useActivityPreferences(current,visible&&!editing&&!sleeping,manaSpeechReady,timeZone,invitationRequest,coreForPreferences,onChooseActivityPreference);
  const freeTime=useFreeTimeChoices({room:current,enabled:visible&&!cafeGroup&&!editing&&!sleeping&&!townGathering&&!meetup&&!friendMeetup&&!hostVisit&&!hostPlan&&!visitorPreparing&&!awayVisitor&&!aishiJoining&&!aishiHangout&&!pendingVisitRequest(phoneMessages),ready:manaSpeechReady,timeZone,lease:invitationRequest,core:coreForPreferences,choose:onChooseFreeTime,
@@ -1937,7 +1939,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
    <AishiPhone economyRoom={current} awayReport={returnSummary.report} onInvite={aishiPhone.invite} invitingId={aishiPhone.invitingId} inviteReady={hangouts.canInvitePhone()} facts={phoneFacts} onForgetFact={aishiPhone.forgetFact} visible={visible&&!editing&&dive.active} state={aishiPhone.state} ready={manaSpeechReady&&phoneCanSend(new Date(),timeZone)} busy={aishiPhone.busy} status={aishiPhone.status} timeZone={timeZone}
     characters={mapCharacters} area={dive.playerArea??area} calendar={{homeVisits:homeVisitControls,sharedEvents:festivalControls,onCancelCharacterGathering:gatherings.cancelPlan,gatheringSuggestion:gatherings.suggestion,characterGatherings:gatherings.plans,gatheringTimeZone:timeZone,townEventClock:calendar.clock,customTownEvents,onAddTownEvent:addTownEvent,onUpdateTownEvent:editTownEvent,onDeleteTownEvent:removeTownEvent}} memories={sharedMemories}
     offer={nearbyHangoutOffer} hangout={aishiHangout} onAccept={acceptCharacterInvitation} onDecline={declineCharacterInvitation} onEnd={()=>hangouts.cancel()} onMapOpenChange={setMapOpen} onChooseArea={enterView} onSend={aishiPhone.send} onRead={aishiPhone.markRead}/>
-   <RoomPhone economyRoom={current} homeVisits={homeVisitControls} sharedEvents={festivalControls} onCancelCharacterGathering={gatherings.cancelPlan} gatheringSuggestion={gatherings.suggestion} staffPhone={staffPhone} staffPhoneReady={manaSpeechReady&&!sleeping} awayReport={returnSummary.report} characterGatherings={gatherings.plans} activityKeepsakes={activityKeepsakes} birthdayVisits={guestbookVisits} onStartTownProject={personalGoals.start} preferenceSummaries={freeTimePreferences.summaries.map(summary=>{const choice=freeTime.get(summary.owner);return {...summary,...(choice?{forNow:freeTimeLabels[choice.mode],choiceReason:choice.reason}:{})};})} today={{
+   <RoomPhone eventKeepsakes={eventHome.collection} economyRoom={current} homeVisits={homeVisitControls} sharedEvents={festivalControls} onCancelCharacterGathering={gatherings.cancelPlan} gatheringSuggestion={gatherings.suggestion} staffPhone={staffPhone} staffPhoneReady={manaSpeechReady&&!sleeping} awayReport={returnSummary.report} characterGatherings={gatherings.plans} activityKeepsakes={activityKeepsakes} birthdayVisits={guestbookVisits} onStartTownProject={personalGoals.start} preferenceSummaries={freeTimePreferences.summaries.map(summary=>{const choice=freeTime.get(summary.owner);return {...summary,...(choice?{forNow:freeTimeLabels[choice.mode],choiceReason:choice.reason}:{})};})} today={{
     characters:mapCharacters,activeEvents:calendar.active,goals:personalGoals.goals,
     meetup:meetup?{contact:meetup,place:meetupPlace}:undefined,
     friends:friendMeetup?{host:friendMeetup.host,activity:friendMeetup.activity,ready:!!friendChat,joining:!!groupJoining}:undefined,
@@ -2146,7 +2148,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
    }}
    onPosition={livingPosition=>{current.current={...current.current,livingPosition};saveRoom(current.current);}}/>
   <CommunityGarden shown={area==='community-garden'} state={garden.state} day={calendar.clock.date} job={gardenJob} original={gardenInside} diving={dive.active} busy={sheltering||!!aishiJoining} working={gardenAishiTask} onAction={startAishiGardening} onExit={()=>enterView('park')} onOriginalPresence={(id,p)=>{gardenOriginal.current[id]=p;}} onOriginalExit={id=>{setGardenInside(undefined);if(id==='mana')setManaArea('park');}} petBot={botRoom==='outside'&&outdoorPet.area==='community-garden'?outdoorPet:undefined}/>
-  <WorkforceHomes area={area} onGo={enterView}/>
+  <WorkforceHomes area={area} onGo={enterView} timeZone={timeZone} keepsake={displayKeepsakes.find(k=>isMobileResident(k.owner)&&residentProfiles[k.owner].home===area)} reflect={visible&&!editing&&!sleeping&&mobileResidentIds.some(id=>{const p=homeVisitPresence()[id];return residentProfiles[id].home===area&&p?.area===area&&!p.walking;})}/>
   <HomeVisitActors root={dive.root} area={area} visit={activeVisit} journey={homeVisits.journey} visible={visible&&!editing} joined={homeVisitJoined}/>
   <WorkforceActors managed={visitManaged} groupMembers={cafeGroup?gatheringParticipants(cafeGroup):[]} root={dive.root} area={area} actors={workforce.actors} originals={originalGatheringPresence} layout={officeLayout} pause={workforce.pause} drop={workforce.drop} chat={residentChat} visible={visible&&!editing}/>
   {area==='street'&&<ManaverseStreet onNavigate={enterView} petBot={botRoom==='outside'&&outdoorPet.area===area?outdoorPet:undefined} follow={followMana&&!dive.active} onDrop={(id,point)=>dropOutdoor('street',id,point)} manaPosition={manaArea==='street'?manaStreetPosition:undefined}

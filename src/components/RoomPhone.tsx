@@ -64,8 +64,8 @@ function PhoneAppIcon({app,unread}:{app:PhoneApp;unread:boolean}){
  </span>;
 }
 
-export default function RoomPhone({economyRoom,homeVisits,sharedEvents,staffPhone={messages:[],busy:false,status:"",send:()=>{}},staffPhoneReady=false,awayReport,gatheringSuggestion,onCancelCharacterGathering,characterGatherings=[],activityKeepsakes=[],birthdayVisits=[],onStartTownProject,preferenceSummaries=[],backgroundActive,visible,sleeping,messages,onSend,readMessages,onReadMessages,timeZone,events,projects,meetup,meetupPlace,area,characters,onChooseArea,onMapOpenChange,diving,pondSketch,libraryStory,manaKeepsake,sharedKeepsake,coreMemories,onForgetMemory,sharedMemories,onForgetSharedMemory,petBotMemories,onForgetPetMemory,manaMemories,onForgetManaMemory,petBotFriends,onForgetPetFriend,personalGoals,today}:{
- economyRoom?:React.RefObject<RoomState>;homeVisits?:HomeVisitControls;sharedEvents?:SharedEventControls;
+export default function RoomPhone({eventKeepsakes=[],economyRoom,homeVisits,sharedEvents,staffPhone={messages:[],busy:false,status:"",send:()=>{}},staffPhoneReady=false,awayReport,gatheringSuggestion,onCancelCharacterGathering,characterGatherings=[],activityKeepsakes=[],birthdayVisits=[],onStartTownProject,preferenceSummaries=[],backgroundActive,visible,sleeping,messages,onSend,readMessages,onReadMessages,timeZone,events,projects,meetup,meetupPlace,area,characters,onChooseArea,onMapOpenChange,diving,pondSketch,libraryStory,manaKeepsake,sharedKeepsake,coreMemories,onForgetMemory,sharedMemories,onForgetSharedMemory,petBotMemories,onForgetPetMemory,manaMemories,onForgetManaMemory,petBotFriends,onForgetPetFriend,personalGoals,today}:{
+ eventKeepsakes?:ActivityKeepsake[];economyRoom?:React.RefObject<RoomState>;homeVisits?:HomeVisitControls;sharedEvents?:SharedEventControls;
  staffPhone:{messages:WorkforceMessage[];busy:boolean;status:string;send:(id:MobileResidentId)=>void};staffPhoneReady:boolean;
  backgroundActive?:boolean;activityKeepsakes?:ActivityKeepsake[];birthdayVisits?:TownGuestbookVisit[];
  onStartTownProject?:(owner:TownCharacter,choice:TownGoalId)=>boolean;
@@ -97,7 +97,7 @@ export default function RoomPhone({economyRoom,homeVisits,sharedEvents,staffPhon
  const [open,setOpen]=useState(false);
  const [screen,setScreen]=useState<'home'|'thread'|'staff-thread'|'memory-details'|'town-sketchbook-day'|'town-project-detail'|'keepsake-owner'|PhoneApp['id']>('home');
  const [albumOwner,setAlbumOwner]=useState<TownCharacter>('mana');
- const album=useMemo(()=>open&&(screen==='keepsake-album'||screen==='keepsake-owner')?keepsakeAlbumEntries(activityKeepsakes,personalGoals,birthdayVisits,events,sharedMemories,timeZone):[],[open,screen,activityKeepsakes,personalGoals,birthdayVisits,events,sharedMemories,timeZone]);
+ const album=useMemo(()=>open&&(screen==='keepsake-album'||screen==='keepsake-owner')?keepsakeAlbumEntries(activityKeepsakes,personalGoals,birthdayVisits,events,sharedMemories,timeZone,Date.now(),eventKeepsakes):[],[open,screen,activityKeepsakes,personalGoals,birthdayVisits,events,sharedMemories,timeZone,eventKeepsakes]);
  const [projectOwner,setProjectOwner]=useState<TownCharacter>('mana');
  const [sketchbookDay,setSketchbookDay]=useState<string>();
  const [shortcutsOpen,setShortcutsOpen]=useState(false);
