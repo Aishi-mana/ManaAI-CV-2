@@ -1,3 +1,4 @@
+import PhonePortrait from './PhonePortrait';
 import WorkforcePhoneThread from './WorkforcePhoneThread';
 import {mobileResidentIds,type MobileResidentId} from '../core/residentProfiles';
 import type {WorkforceMessage} from '../core/workforcePhone';
@@ -50,7 +51,7 @@ const phoneApps=[
 ] as const;
 
 type PhoneApp=typeof phoneApps[number];
-const memoryCharacters=townActorIds.filter(id=>id!=='aishi').map(id=>({id,name:townActors[id].name,avatar:townActors[id].portrait}));
+const memoryCharacters=townActorIds.filter(id=>id!=='aishi').map(id=>({id,name:townActors[id].name}));
 
 function PhoneAppIcon({app,unread}:{app:PhoneApp;unread:boolean}){
  return <span className="room-phone-app-icon" data-app={app.id} data-unread={app.id==='messages'&&unread} aria-hidden="true">
@@ -299,7 +300,7 @@ export default function RoomPhone({staffPhone={messages:[],busy:false,status:"",
     </div>}
     {screen==='staff-thread'&&<WorkforcePhoneThread id={staffContact} messages={staffPhone.messages} busy={staffPhone.busy} status={staffPhone.status} ready={staffPhoneReady} onSend={staffPhone.send}/>}
     {(screen==='contacts'||screen==='messages')&&<div className="room-phone-list">
-     {mobileResidentIds.map(id=><button key={id} className="room-phone-row" onClick={()=>{setStaffContact(id);setScreen('staff-thread');}}><img src={townActors[id].portrait} alt=""/><span><strong>{residentProfiles[id].name}</strong><small>{screen==='contacts'?residentProfiles[id].description:[...staffPhone.messages].reverse().find(m=>m.contact===id)?.text??'No messages yet'}</small></span></button>)}
+     {mobileResidentIds.map(id=><button key={id} className="room-phone-row" onClick={()=>{setStaffContact(id);setScreen('staff-thread');}}><PhonePortrait character={id}/><span><strong>{residentProfiles[id].name}</strong><small>{screen==='contacts'?residentProfiles[id].description:[...staffPhone.messages].reverse().find(m=>m.contact===id)?.text??'No messages yet'}</small></span></button>)}
      {screen==='messages'&&unread&&<button className="btn" type="button" onClick={()=>onReadMessages(Object.fromEntries(
       unreadContacts.map(id=>[id,phoneMessageReadKey(incoming[id]!)])))}>Mark all read</button>}
      {(Object.keys(ROOM_CONTACTS) as RoomContact[]).map(id=>{
@@ -307,7 +308,7 @@ export default function RoomPhone({staffPhone={messages:[],busy:false,status:"",
       const preview=[...messages].reverse().find(message=>message.contact===id);
       const newMessage=unreadContacts.includes(id);
       return <button key={id} className="room-phone-row" onClick={()=>{setContact(id);setScreen('thread');}}>
-       <img src={townActors[id].portrait} alt=""/>
+       <PhonePortrait character={id}/>
        <span><strong>{person.name}</strong><small>{screen==='contacts'?person.description:preview?(preview.text??'Waiting for AI message…'):'No messages yet'}</small></span>
        {screen==='messages'&&newMessage&&<span className="room-phone-new" aria-label="Unread"/>}
       </button>;
@@ -317,7 +318,7 @@ export default function RoomPhone({staffPhone={messages:[],busy:false,status:"",
      <div className="room-phone-memory-characters" role="group" aria-label="Whose memories?">
       {memoryCharacters.map(character=><button key={character.id} type="button" className="btn"
        onClick={()=>{setMemoryOwner(character.id);setScreen('memory-details');}}>
-       <img src={character.avatar} alt="" draggable={false}/>
+       <PhonePortrait character={character.id}/>
        <span>{character.name}</span>
       </button>)}
      </div>

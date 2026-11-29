@@ -436,3 +436,10 @@ Characters can make occasional one-sentence AI observations about the current ap
 The character must be in the viewed map, visible in the camera, awake, not dragged, stationary for four seconds and physically close to the subject. The feature waits 45 seconds after starting and ten seconds after entering a map, yields to chats, activities, phone screens and other speech, and shows its bubble for six seconds. Attempts are limited to once every three minutes globally and once every ten minutes per character. Unchanged subjects stay quiet across reloads; visible growth or a genuinely different subject can become eligible later. Stale or failed AI replies do not create observations.
 
 Only bounded perception signatures and cooldowns are stored in townNoticing, including in backups. They do not create activity events, shared experiences, core memories, preferences, orders, gifts or schedule changes. Offline catch-up does not generate observations.
+
+
+### Diary action scenes and phone portraits
+
+Diary art selects one concrete activity sentence before choosing its cast. Incidental preferences and future wishes in other sentences do not add characters. Compact identity instructions leave room for the action excerpt; garden, sketching, reading, watering, cooking and walking prompts specify engaged hands and appropriate poses. Reference panels establish identity and each character’s proportions, not a standing lineup or the reference background. Mana keeps her current-avatar proportions. Existing illustrations remain intact until Draw another illustration generates a replacement.
+
+Phone contacts, message lists and memory character grids use shared render-only head crops that adapt to the source image dimensions, including Mana and Pet Bot. Full-body reference files and their diary/map uses are unchanged.
