@@ -6,15 +6,15 @@ import {initialStaff,stepStaff,workforcePlan,residentEventPoint,workforceGatheri
 import type {OfficeLayout} from '../core/manaverseStreet';
 import type {AishiHangout} from '../core/aishiHangouts';
 import {aishiHangoutKinds} from '../core/aishiHangouts';
-export function useWorkforce(timeZone:string,shelter:boolean,layout:OfficeLayout|undefined,hangout:AishiHangout|undefined,eventActive:boolean,onDone:(id:MobileResidentId,pose:string,area:import('./ManaverseMap').ManaverseArea)=>void,chooseHome?:(id:MobileResidentId,previous?:string)=>ResidentActivity,gathering?:import('../core/characterGatherings').CharacterGathering,onGathered?:(plan:import('../core/characterGatherings').CharacterGathering)=>void,originals?:()=>Partial<Record<import('../core/townCharacters').TownCharacter,GatheringPresence>>,cafeGroup?:import('../core/characterGatherings').CharacterGathering,gardenJob?:GardenJob,eventPlans?:Partial<Record<import('../core/townCharacters').TownCharacter,StaffPlan>>){
+export function useWorkforce(timeZone:string,shelter:boolean,layout:OfficeLayout|undefined,hangout:AishiHangout|undefined,eventActive:boolean,onDone:(id:MobileResidentId,pose:string,area:import('./ManaverseMap').ManaverseArea)=>void,chooseHome?:(id:MobileResidentId,previous?:string)=>ResidentActivity,gathering?:import('../core/characterGatherings').CharacterGathering,onGathered?:(plan:import('../core/characterGatherings').CharacterGathering)=>void,originals?:()=>Partial<Record<import('../core/townCharacters').TownCharacter,GatheringPresence>>,cafeGroup?:import('../core/characterGatherings').CharacterGathering,gardenJob?:GardenJob,eventPlans?:Partial<Record<import('../core/townCharacters').TownCharacter,StaffPlan>>,managed:readonly import('../core/townCharacters').TownCharacter[]=[]){
  const [actors,setActors]=useState(()=>Object.fromEntries(mobileResidentIds.map(id=>[id,initialStaff(id,new Date(),timeZone)])) as Record<MobileResidentId,StaffActor>);
  const homeChoices=useRef<Partial<Record<MobileResidentId,{session:number;activity:ResidentActivity}>>>({});
  const gatheringTime=useRef({id:'',elapsed:0,done:false});
  const paused=useRef(new Set<MobileResidentId>());
- const current=useRef(actors),latest=useRef({timeZone,shelter,layout,hangout,eventActive,onDone,chooseHome,gathering,onGathered,originals,cafeGroup,gardenJob,eventPlans});latest.current={timeZone,shelter,layout,hangout,eventActive,onDone,chooseHome,gathering,onGathered,originals,cafeGroup,gardenJob,eventPlans};
+ const current=useRef(actors),latest=useRef({timeZone,shelter,layout,hangout,eventActive,onDone,chooseHome,gathering,onGathered,originals,cafeGroup,gardenJob,eventPlans,managed});latest.current={timeZone,shelter,layout,hangout,eventActive,onDone,chooseHome,gathering,onGathered,originals,cafeGroup,gardenJob,eventPlans,managed};
  useEffect(()=>{let last=performance.now();const timer=window.setInterval(()=>{
   const now=performance.now(),dt=Math.min(250,now-last);last=now;const o=latest.current,next={...current.current};
-  for(const id of mobileResidentIds){next[id]={...next[id],companion:undefined};let plan=workforcePlan(id,new Date(),o.timeZone,o.shelter,o.layout,next[id].session);
+  for(const id of mobileResidentIds){if(o.managed.includes(id))continue;next[id]={...next[id],companion:undefined};let plan=workforcePlan(id,new Date(),o.timeZone,o.shelter,o.layout,next[id].session);
    if(plan.area===residentProfiles[id].home&&!plan.busy&&o.chooseHome){
     const old=homeChoices.current[id];
     const choice=old?.session===next[id].session?old:{session:next[id].session,activity:o.chooseHome(id,old?.activity.pose)};

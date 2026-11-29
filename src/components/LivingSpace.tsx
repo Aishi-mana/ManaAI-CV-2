@@ -200,8 +200,9 @@ function useLivingVisitor(manaPresent:boolean,sleeping:boolean,memories:Partial<
 
 type LivingActivity='water'|'read'|'sleep';
 
-export default function LivingSpace({petBot,quietCompanyChance,renderSpeech,position,onPosition,onBedroom,onStreet,shown,present,returning,onReturn,sleeping,memories,onRemember,scheduledActivity,scheduledKind='water',onActivityDone,phoneVisit,onVisitAvailability,onManaIdle,onActivityStatus,onVisitorAway,onVisitorPresent,onVisitorPreparing,visitorAtDoor,onStreetGuest,streetExit}:{
+export default function LivingSpace({managed=false,onPresence,petBot,quietCompanyChance,renderSpeech,position,onPosition,onBedroom,onStreet,shown,present,returning,onReturn,sleeping,memories,onRemember,scheduledActivity,scheduledKind='water',onActivityDone,phoneVisit,onVisitAvailability,onManaIdle,onActivityStatus,onVisitorAway,onVisitorPresent,onVisitorPreparing,visitorAtDoor,onStreetGuest,streetExit}:{
  petBot?:ReactNode;quietCompanyChance?:(contact:RoomContact)=>number;
+ managed?:boolean;onPresence?:(presence:import('../core/workforce').GatheringPresence)=>void;
  renderSpeech?:(feet:{x:number;y:number},activity:string)=>ReactNode;
  position:RoomPosition;onPosition:(position:RoomPosition)=>void;onBedroom:()=>void;
  onStreet:()=>void;
@@ -214,7 +215,7 @@ export default function LivingSpace({petBot,quietCompanyChance,renderSpeech,posi
  onVisitorPreparing:(contact:RoomContact|null)=>void;visitorAtDoor:RoomContact|null;
  onStreetGuest:(guest:{contact:RoomContact;trip:StreetTrip}|undefined)=>void;
 }){
- const visitor=useLivingVisitor(present&&!returning,sleeping,memories,onRemember);
+ const visitor=useLivingVisitor(present&&!returning&&!managed,sleeping,memories,onRemember);
  const [feet,setFeet]=useState(position);
  const [walking,setWalking]=useState(false);
  const [facing,setFacing]=useState(1);
@@ -288,7 +289,7 @@ export default function LivingSpace({petBot,quietCompanyChance,renderSpeech,posi
  },[present]);
  useEffect(()=>()=>cancelAnimationFrame(animation.current),[]);
  useEffect(()=>{
-  if(!present||sleeping||walking||meeting||returning)return;
+  if(managed||!present||sleeping||walking||meeting||returning)return;
   if(activity){
    const timeout=window.setTimeout(()=>{
     const id=activity===interactions.plant?'water':activity===interactions.bookshelf?'read':'sleep';
@@ -304,10 +305,11 @@ export default function LivingSpace({petBot,quietCompanyChance,renderSpeech,posi
   if(!piece?.footprint)return;
   lastScheduledActivity.current=scheduledActivity;
   walk(piece.x+piece.width/2,piece.footprint.bottom+14,interactions[id]);
- },[activity,present,sleeping,walking,meeting,returning,scheduledActivity,scheduledKind]);
+ },[managed,activity,present,sleeping,walking,meeting,returning,scheduledActivity,scheduledKind]);
 
+ useEffect(()=>{const p=roomPoint(feet);onPresence?.({area:"living",point:{x:p.x/7.99,y:p.y/6.98},walking});},[feet,walking,onPresence]);
  function walk(x:number,y:number,interaction?:Interaction,onArrival?:(arrived:boolean)=>void){
-  if(!present)return;
+  if(managed||!present)return;
   const target=roomPosition(x,y,livingFurnishings);
   const route=roomRoute(current.current,target,livingFurnishings);
   if(!route.length){onArrival?.(false);return;}
@@ -394,7 +396,7 @@ export default function LivingSpace({petBot,quietCompanyChance,renderSpeech,posi
     '--thought-x':`${speaker.x/799*100}%`,
     '--thought-y':`${speaker.y/698*100-20}%`,
    } as CSSProperties}><p>{speech}</p></div>}
-   {present&&<CharacterGesture character="mana" onDrop={!walking&&!returning&&!meeting&&!activity&&!sleeping?point=>{
+   {present&&!managed&&<CharacterGesture character="mana" onDrop={!walking&&!returning&&!meeting&&!activity&&!sleeping?point=>{
     const target=roomDropPosition(point,livingFurnishings);
     if(!target)return;
     current.current=target;
@@ -403,10 +405,10 @@ export default function LivingSpace({petBot,quietCompanyChance,renderSpeech,posi
    }:undefined} className="companion-room-mana" style={{left:`${point.x/799*100}%`,top:`${point.y/698*100}%`,zIndex:sharedRoomActorDepth(point),transform:'translate(-50%, -98%)'}}>
     <ManaSprite walking={walking} pose={activity?.pose??'idle'} facing={facing} visible={shown}/>
    </CharacterGesture>}
-   {present&&renderSpeech?.(point,activityStatus)}
+   {present&&!managed&&renderSpeech?.(point,activityStatus)}
   </div>
   </SceneViewport>
-  <p role="status">{!present?'Mana is in her bedroom.':activityStatus}</p>
+  <p role="status">{managed?'Mana has a home visit in progress.':!present?'Mana is in her bedroom.':activityStatus}</p>
   <div className="living-visit-controls">
    <span role="status">{visitor.phase==='visiting'?`${visitor.name} is visiting.`:visitor.phase==='arriving'?`${visitor.name} is on the way.`:visitor.phase==='leaving'||visitor.phase==='heading-home'?`${visitor.name} is heading home.`:''}</span>
   </div>

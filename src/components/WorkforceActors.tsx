@@ -11,14 +11,14 @@ import {useSceneLine} from './SceneVoice';
 import {manaverseWalkRoute} from '../core/manaverseNavigation';
 import {cafeActorDepth,officeActorDepth,officeRoomActorDepth,isWalkableOfficeRoom,meetingRoomActorDepth} from '../core/officeWalk';
 export type StaffChat={ready:boolean;onSend:(message:string,context:string,onReply:(text:string)=>void,signal:AbortSignal)=>Promise<void>};
-export default function WorkforceActors({root,area,actors,drop,pause,layout,chat,visible,originals,groupMembers=[]}:{groupMembers?:readonly import('../core/townCharacters').TownCharacter[];originals?:()=>Partial<Record<import('../core/townCharacters').TownCharacter,GatheringPresence>>;layout?:OfficeLayout;pause:(id:MobileResidentId,value:boolean)=>void;root:RefObject<HTMLElement|null>;area:ManaverseArea;actors:Record<MobileResidentId,StaffActor>;drop:(id:MobileResidentId,point:{x:number;y:number})=>void;chat:(id:MobileResidentId)=>StaffChat|undefined;visible:boolean}){
+export default function WorkforceActors({root,area,actors,drop,pause,layout,chat,visible,originals,groupMembers=[],managed=[]}:{managed?:readonly import('../core/townCharacters').TownCharacter[];groupMembers?:readonly import('../core/townCharacters').TownCharacter[];originals?:()=>Partial<Record<import('../core/townCharacters').TownCharacter,GatheringPresence>>;layout?:OfficeLayout;pause:(id:MobileResidentId,value:boolean)=>void;root:RefObject<HTMLElement|null>;area:ManaverseArea;actors:Record<MobileResidentId,StaffActor>;drop:(id:MobileResidentId,point:{x:number;y:number})=>void;chat:(id:MobileResidentId)=>StaffChat|undefined;visible:boolean}){
  const [stage,setStage]=useState<Element>();
  useLayoutEffect(()=>{const bodies=root.current?.querySelectorAll('.companion-room-body:not([hidden])')??[];setStage(Array.from(bodies).map(body=>body.querySelector('.companion-room-scene,.manaverse-street,.manaverse-park-map,.district-interior')).find(Boolean)??undefined);},[area,root,visible]);
  if(!stage||!visible)return null;
  const external=originals?.();
  const originalLine=mobileResidentIds.map(id=>actors[id]).find(actor=>actor.area===area&&actor.companion&&!mobileResidentIds.includes(actor.companion as MobileResidentId));
  return createPortal(<>{originalLine?.companion&&external?.[originalLine.companion]&&<OriginalFriendLine owner={originalLine.companion as 'mana'|'luna'|'lyra'} partner={originalLine.id} point={external[originalLine.companion]!.point} area={area} pose={originalLine.pose}/>}
- {mobileResidentIds.filter(id=>actors[id].area===area).map(id=><StaffFigure key={id} actor={actors[id]} group={groupMembers.includes(id)} pause={value=>pause(id,value)} layout={layout} chat={chat(id)} drop={point=>drop(id,point)}/>)}</>,stage);
+ {mobileResidentIds.filter(id=>actors[id].area===area&&!managed.includes(id)).map(id=><StaffFigure key={id} actor={actors[id]} group={groupMembers.includes(id)} pause={value=>pause(id,value)} layout={layout} chat={chat(id)} drop={point=>drop(id,point)}/>)}</>,stage);
 }
 function StaffFigure({actor:a,chat,drop,pause,layout,group}:{group?:boolean;actor:StaffActor;pause:(value:boolean)=>void;layout?:OfficeLayout;chat:StaffChat|undefined;drop:(point:{x:number;y:number})=>void}){
  const [open,setOpen]=useState(false),p=residentProfiles[a.id],asleep=a.pose==='sleep';

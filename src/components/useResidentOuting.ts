@@ -15,7 +15,7 @@ const cafeDoor=manaversePassage('district','cafe')!;
 const libraryDoor=manaversePassage('street','library')!;
 const parkDoor=manaversePassage('street','park')!;
 
-export function useResidentOuting(resident:ResidentId,away:boolean,timeZone:string,clock:{date:string;time:string},pauseUntil?:number,meetup=false,expectingGuest=false,libraryOpen=false,cafeMeetup=false,townGathering=false,cafePause=false,sheltering=false,initialArea?:ManaverseArea){
+export function useResidentOuting(resident:ResidentId,away:boolean,timeZone:string,clock:{date:string;time:string},pauseUntil?:number,meetup=false,expectingGuest=false,libraryOpen=false,cafeMeetup=false,townGathering=false,cafePause=false,sheltering=false,initialArea?:ManaverseArea,managed=false){
  const {home}=residentProfiles[resident];
  const [outing,setOuting]=useState<Outing|undefined>(()=>initialArea==='park'?{position:parkDoor.entry,inPark:true}:initialArea==='cafe'?{position:cafeDoor.entry,cafeStage:'inside'}:initialArea==='library'&&home!=='library'?{position:libraryDoor.entry,inLibrary:true}:initialArea==='square'?{position:squareDoor.entry,squareStops:0}:undefined);
  const entrance=manaversePassage(home,'street')!.entry;
@@ -29,6 +29,7 @@ export function useResidentOuting(resident:ResidentId,away:boolean,timeZone:stri
  const plan=slot?.place;
  const planKey=slot?.key??'';
  useEffect(()=>{
+  if(managed)return;
   if(away){
    setOuting(undefined);
    return;
@@ -126,7 +127,7 @@ export function useResidentOuting(resident:ResidentId,away:boolean,timeZone:stri
    setOuting({position,returning,goingToPark,goingToLibrary,goingToSquare,...(outing?{trip}:{homeExit:trip})});
   },meetup||cafeMeetup?700:1800);
   return ()=>clearTimeout(timer);
- },[away,entrance,outing,timeZone,pauseUntil,meetup,expectingGuest,libraryOpen,cafeMeetup,townGathering,cafePause,plan,planKey,sheltering]);
+ },[managed,away,entrance,outing,timeZone,pauseUntil,meetup,expectingGuest,libraryOpen,cafeMeetup,townGathering,cafePause,plan,planKey,sheltering]);
  const resume=(pausedMs:number)=>setOuting(current=>current?.trip
   ?{...current,trip:{...current.trip,started:current.trip.started+pausedMs}}
   :current);

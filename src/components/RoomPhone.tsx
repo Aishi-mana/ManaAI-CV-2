@@ -1,3 +1,4 @@
+import HomeVisitList,{type HomeVisitControls} from './HomeVisitList';
 import SharedTownEventPanel,{type SharedEventControls} from './SharedTownEventPanel';
 import PhonePortrait from './PhonePortrait';
 import WorkforcePhoneThread from './WorkforcePhoneThread';
@@ -60,8 +61,8 @@ function PhoneAppIcon({app,unread}:{app:PhoneApp;unread:boolean}){
  </span>;
 }
 
-export default function RoomPhone({sharedEvents,staffPhone={messages:[],busy:false,status:"",send:()=>{}},staffPhoneReady=false,awayReport,gatheringSuggestion,onCancelCharacterGathering,characterGatherings=[],activityKeepsakes=[],birthdayVisits=[],onStartTownProject,preferenceSummaries=[],backgroundActive,visible,sleeping,messages,onSend,readMessages,onReadMessages,timeZone,events,projects,meetup,meetupPlace,area,characters,onChooseArea,onMapOpenChange,diving,pondSketch,libraryStory,manaKeepsake,sharedKeepsake,coreMemories,onForgetMemory,sharedMemories,onForgetSharedMemory,petBotMemories,onForgetPetMemory,manaMemories,onForgetManaMemory,petBotFriends,onForgetPetFriend,personalGoals,today}:{
- sharedEvents?:SharedEventControls;
+export default function RoomPhone({homeVisits,sharedEvents,staffPhone={messages:[],busy:false,status:"",send:()=>{}},staffPhoneReady=false,awayReport,gatheringSuggestion,onCancelCharacterGathering,characterGatherings=[],activityKeepsakes=[],birthdayVisits=[],onStartTownProject,preferenceSummaries=[],backgroundActive,visible,sleeping,messages,onSend,readMessages,onReadMessages,timeZone,events,projects,meetup,meetupPlace,area,characters,onChooseArea,onMapOpenChange,diving,pondSketch,libraryStory,manaKeepsake,sharedKeepsake,coreMemories,onForgetMemory,sharedMemories,onForgetSharedMemory,petBotMemories,onForgetPetMemory,manaMemories,onForgetManaMemory,petBotFriends,onForgetPetFriend,personalGoals,today}:{
+ homeVisits?:HomeVisitControls;sharedEvents?:SharedEventControls;
  staffPhone:{messages:WorkforceMessage[];busy:boolean;status:string;send:(id:MobileResidentId)=>void};staffPhoneReady:boolean;
  backgroundActive?:boolean;activityKeepsakes?:ActivityKeepsake[];birthdayVisits?:TownGuestbookVisit[];
  onStartTownProject?:(owner:TownCharacter,choice:TownGoalId)=>boolean;
@@ -247,6 +248,7 @@ export default function RoomPhone({sharedEvents,staffPhone={messages:[],busy:fal
      <TownDailyIntentions goals={personalGoals} timeZone={timeZone} now={now}/>
      <WhileAway report={awayReport}/>
      {gatheringSuggestion&&<section><button className="btn" disabled={gatheringSuggestion.busy} onClick={gatheringSuggestion.request}>{gatheringSuggestion.busy?'Considering invitations…':'Suggest a café gathering'}</button>{gatheringSuggestion.status&&<p role="status">{gatheringSuggestion.status}</p>}</section>}
+     {homeVisits&&<HomeVisitList {...homeVisits}/>}
      {sharedEvents&&<SharedTownEventPanel {...sharedEvents}/>}<CharacterGatheringList onCancel={onCancelCharacterGathering} plans={characterGatherings} timeZone={timeZone}/>
      <FriendshipHabits memories={sharedMemories} timeZone={timeZone}/>
      <TownPersonalGoals goals={personalGoals}/>

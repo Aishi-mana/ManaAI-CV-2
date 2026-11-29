@@ -5,7 +5,7 @@ import type {StreetPoint} from '../core/manaverseStreet';
 type Target={area:ManaverseArea;point:StreetPoint;activity:string};
 type Player={active:boolean;playerArea?:ManaverseArea;playerPoint?:StreetPoint;walking:boolean;go:(area:ManaverseArea)=>void;walkToPoint:(point:StreetPoint)=>unknown};
 /** An explicit player request uses exactly the same doors and walking as other outings. */
-export function useFestivalWalk(player:Player,enabled:boolean){
+export function useTownActivityWalk(player:Player,enabled:boolean){
  const [target,setTarget]=useState<Target>();const latest=useRef({player,enabled});latest.current={player,enabled};
  useEffect(()=>{
   if(!target)return;

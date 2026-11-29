@@ -1,3 +1,4 @@
+import HomeVisitList,{type HomeVisitControls} from './HomeVisitList';
 import SharedTownEventPanel,{type SharedEventControls} from './SharedTownEventPanel';
 import CharacterGatheringList from './CharacterGatheringList';
 import type {CharacterGathering} from '../core/characterGatherings';
@@ -7,7 +8,7 @@ import {townEventsForMonth,validTownEvent,birthdayTitle,birthdayOwner,type Custo
 import {residentIds,residentProfiles} from '../core/residentProfiles';
 import type {TownCharacter} from '../core/residentRelationships';
 
-export type TownEventGridProps={sharedEvents?:SharedEventControls;
+export type TownEventGridProps={homeVisits?:HomeVisitControls;sharedEvents?:SharedEventControls;
  onCancelCharacterGathering?:(id:string)=>void;
  gatheringSuggestion?:{request:()=>void;busy:boolean;status:string};
  characterGatherings?:readonly CharacterGathering[];gatheringTimeZone?:string;
@@ -21,7 +22,7 @@ export type TownEventGridProps={sharedEvents?:SharedEventControls;
 const monthLabel=new Intl.DateTimeFormat(undefined,{month:'long',timeZone:'UTC'});
 const dateLabel=new Intl.DateTimeFormat(undefined,{month:'long',day:'numeric',timeZone:'UTC'});
 
-export default function TownEventGrid({sharedEvents,onCancelCharacterGathering,gatheringSuggestion,characterGatherings=[],gatheringTimeZone='Asia/Singapore',townEventClock,customTownEvents,onAddTownEvent,onUpdateTownEvent,onDeleteTownEvent}:TownEventGridProps){
+export default function TownEventGrid({homeVisits,sharedEvents,onCancelCharacterGathering,gatheringSuggestion,characterGatherings=[],gatheringTimeZone='Asia/Singapore',townEventClock,customTownEvents,onAddTownEvent,onUpdateTownEvent,onDeleteTownEvent}:TownEventGridProps){
  // A leap year supplies month lengths for this annual calendar.
  const [month,setMonth]=useState('2000-'+townEventClock.date.slice(5,7));
  const [draft,setDraft]=useState<TownEventDraft>();
@@ -45,6 +46,7 @@ export default function TownEventGrid({sharedEvents,onCancelCharacterGathering,g
  }
 
  return <>
+  {homeVisits&&<HomeVisitList {...homeVisits}/>}
   {sharedEvents&&<SharedTownEventPanel {...sharedEvents}/>}
   {gatheringSuggestion&&<section><button className="btn" disabled={gatheringSuggestion.busy} onClick={gatheringSuggestion.request}>{gatheringSuggestion.busy?'Considering invitations…':'Suggest a café gathering'}</button>{gatheringSuggestion.status&&<p role="status">{gatheringSuggestion.status}</p>}</section>}
   <div className="town-event-month">

@@ -12,7 +12,8 @@ import type {OfficeLayout,StreetPoint} from './manaverseStreet';
 export const isMobileResident=(id:string):id is MobileResidentId=>(mobileResidentIds as readonly string[]).includes(id);
 export function residentEventPoint(id:MobileResidentId){return [{x:18,y:65},{x:30,y:60},{x:44,y:66},{x:58,y:60},{x:18,y:86},{x:44,y:88},{x:78,y:86}][mobileResidentIds.indexOf(id)];}
 export type StaffPlan={area:ManaverseArea;point:StreetPoint;pose:string;status:string;busy:boolean};
-export type StaffActor={id:MobileResidentId;area:ManaverseArea;point:StreetPoint;facing:number;walking:boolean;pose:string;status:string;route?:StreetPoint[];transfer?:ManaverseArea;elapsed:number;from?:StreetPoint;hold:number;session:number;planKey?:string;blocked?:boolean;companion?:TownCharacter};
+export type TownWalkActor={id:TownCharacter;area:ManaverseArea;point:StreetPoint;facing:number;walking:boolean;pose:string;status:string;route?:StreetPoint[];transfer?:ManaverseArea;elapsed:number;from?:StreetPoint;hold:number;session:number;planKey?:string;blocked?:boolean;companion?:TownCharacter};
+export type StaffActor=TownWalkActor&{id:MobileResidentId};
 // Office geometry changes only when its saved layout changes. Avoid a path search
 // for every actor on every animation tick.
 const officeSpots=new WeakMap<OfficeLayout,StreetPoint[]>();
@@ -51,7 +52,7 @@ export function initialStaff(id:MobileResidentId,now:Date,timeZone:string):Staff
  const point=plan.pose==='sleep'?plan.point:entry;
  return {id,area:plan.area,point,facing:1,walking:false,pose:plan.pose==='sleep'?'sleep':'idle',status:plan.pose==='sleep'?plan.status:`${residentProfiles[id].name} is arriving.`,elapsed:0,hold:0,session:0};
 }
-export function stepStaff(actor:StaffActor,plan:StaffPlan,dt:number,layout?:OfficeLayout):{actor:StaffActor;completed?:string}{
+export function stepStaff<T extends TownWalkActor>(actor:T,plan:StaffPlan,dt:number,layout?:OfficeLayout,furniture?:readonly import('./companionRoom').RoomObject[]):{actor:T;completed?:string}{
  let a={...actor,point:{...actor.point}};
  if(a.route?.length&&a.from){
   const to=a.route[0],duration=sceneTravelMs(a.area,a.from,to);a.elapsed+=dt;
@@ -65,15 +66,15 @@ export function stepStaff(actor:StaffActor,plan:StaffPlan,dt:number,layout?:Offi
  if(a.area!==plan.area){
   const next=hangoutNextDoor(a.area,plan.area),door=next&&manaversePassage(a.area,next);
   if(!door)return {actor:{...a,blocked:true,status:'Waiting for a clear route.'}};
-  const route=manaverseWalkRoute(a.area,a.point,door.exit,undefined,layout);
+  const route=manaverseWalkRoute(a.area,a.point,door.exit,furniture,layout);
   if(!route.length)return {actor:{...a,blocked:true,status:'Waiting for a clear route.'}};
   if(route.length===1||Math.hypot(a.point.x-door.exit.x,a.point.y-door.exit.y)<.001){a.area=next!;a.point={...door.entry};return {actor:a};}
-  return {actor:{...a,walking:true,pose:'idle',route:route.slice(1),from:a.point,elapsed:0,transfer:next,hold:0,blocked:false,status:`${residentProfiles[a.id].name} is walking to ${plan.area.replaceAll('-',' ')}.`}};
+  return {actor:{...a,walking:true,pose:'idle',route:route.slice(1),from:a.point,elapsed:0,transfer:next,hold:0,blocked:false,status:`${townCharacterName(a.id)} is walking to ${plan.area.replaceAll('-',' ')}.`}};
  }
  if(Math.hypot(a.point.x-plan.point.x,a.point.y-plan.point.y)>.1){
-  const route=manaverseWalkRoute(a.area,a.point,plan.point,undefined,layout);
+  const route=manaverseWalkRoute(a.area,a.point,plan.point,furniture,layout);
   if(!route.length)return {actor:{...a,blocked:true,status:'Waiting for a clear activity spot.'}};
-  return {actor:{...a,walking:true,pose:'idle',route:route.slice(1),from:a.point,elapsed:0,hold:0,blocked:false,status:`${residentProfiles[a.id].name} is walking to an activity.`}};
+  return {actor:{...a,walking:true,pose:'idle',route:route.slice(1),from:a.point,elapsed:0,hold:0,blocked:false,status:`${townCharacterName(a.id)} is walking to an activity.`}};
  }
  a.walking=false;a.pose=plan.pose;a.status=plan.status;a.blocked=false;
  a.hold=a.planKey===key?a.hold+dt:0;a.planKey=key;

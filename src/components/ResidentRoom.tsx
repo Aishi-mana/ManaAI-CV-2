@@ -22,7 +22,7 @@ import {residentProfiles,type ResidentActivity,type ResidentId} from '../core/re
 import {chooseResidentFreeActivity,type ActivityPreferences} from '../core/activityPreferences';
 import {eveningWindDown,residentEveningActivity,eveningGoodnightPrompt,EVENING_TIDY_MS} from '../core/eveningWindDown';
 
-export default function ResidentRoom({restoreRoutine=false,eveningCompleted,onEveningComplete,preferences={},coreMemories=[],preferredPose,freeTimeMode,onActivityDone,keepsake,resident,shown,away,outdoors,leavingHome=false,onResidentExit,onStreet,timeZone,manaPresent,manaLeaving=false,onManaExit,lunaVisiting=false,lunaLeaving=false,onLunaExit,storyLine,upstairs=false,onStairs,onActivityStatus,sharingActivity=false,chat}:{restoreRoutine?:boolean;eveningCompleted?:string;onEveningComplete?:(resident:ResidentId,key:string,outcome:string)=>void;preferences?:ActivityPreferences;coreMemories?:string[];preferredPose?:string;freeTimeMode?:FreeTimeMode;onActivityDone:(resident:ResidentId,pose:string)=>void;keepsake?:Keepsake;resident:ResidentId;shown:boolean;away:boolean;outdoors:boolean;leavingHome?:boolean;onResidentExit?:()=>void;onStreet:()=>void;timeZone:string;manaPresent:boolean;manaLeaving?:boolean;onManaExit?:()=>void;lunaVisiting?:boolean;lunaLeaving?:boolean;onLunaExit?:()=>void;storyLine?:string;upstairs?:boolean;onStairs?:()=>void;onActivityStatus:(status:string)=>void;sharingActivity?:boolean;
+export default function ResidentRoom({managed=false,onPresence,restoreRoutine=false,eveningCompleted,onEveningComplete,preferences={},coreMemories=[],preferredPose,freeTimeMode,onActivityDone,keepsake,resident,shown,away,outdoors,leavingHome=false,onResidentExit,onStreet,timeZone,manaPresent,manaLeaving=false,onManaExit,lunaVisiting=false,lunaLeaving=false,onLunaExit,storyLine,upstairs=false,onStairs,onActivityStatus,sharingActivity=false,chat}:{managed?:boolean;onPresence?:(presence:import('../core/workforce').GatheringPresence)=>void;restoreRoutine?:boolean;eveningCompleted?:string;onEveningComplete?:(resident:ResidentId,key:string,outcome:string)=>void;preferences?:ActivityPreferences;coreMemories?:string[];preferredPose?:string;freeTimeMode?:FreeTimeMode;onActivityDone:(resident:ResidentId,pose:string)=>void;keepsake?:Keepsake;resident:ResidentId;shown:boolean;away:boolean;outdoors:boolean;leavingHome?:boolean;onResidentExit?:()=>void;onStreet:()=>void;timeZone:string;manaPresent:boolean;manaLeaving?:boolean;onManaExit?:()=>void;lunaVisiting?:boolean;lunaLeaving?:boolean;onLunaExit?:()=>void;storyLine?:string;upstairs?:boolean;onStairs?:()=>void;onActivityStatus:(status:string)=>void;sharingActivity?:boolean;
  chat?:{ready:boolean;onSend:(message:string,context:string,onReply:(reply:string)=>void,signal:AbortSignal)=>Promise<void>};
 }){
  const goalActivity=useRef({preferredPose,onActivityDone,preferences,coreMemories,freeTimeMode});
@@ -68,6 +68,7 @@ export default function ResidentRoom({restoreRoutine=false,eveningCompleted,onEv
  },[timeZone]);
 
  useEffect(()=>{
+  if(managed)return;
   if(away||outdoors){
    locationFloor.current=home;
    location.current=entrance;
@@ -164,18 +165,19 @@ export default function ResidentRoom({restoreRoutine=false,eveningCompleted,onEv
   }
   timer=window.setTimeout(start,leavingHome?0:1800);
   return ()=>{moving.current=false;cancelAnimationFrame(frame);clearTimeout(timer);};
- },[away,outdoors,night,resident,isLyra,home,activities,entrance,nightActivity,sleep,bedroom,placementRevision,leavingHome]);
+ },[managed,away,outdoors,night,resident,isLyra,home,activities,entrance,nightActivity,sleep,bedroom,placementRevision,leavingHome]);
 
 
+ useEffect(()=>{onPresence?.({area:residentFloor,point:feet,walking,blocked:chatOpen});},[residentFloor,feet,walking,chatOpen,onPresence]);
  const inBed=activity===nightActivity;
  const floor=upstairs&&bedroom?bedroom:home;
  const point=inBed?sleep.point:isResidentFloor(floor,feet)?feet:upstairs?lyraRoomLanding:entrance;
- const activityStatus=activity?.status??(walking?`${name} is walking around ${place}.`:`${name} is in ${place}.`);
+ const activityStatus=managed?`${name} has a home visit in progress.`:activity?.status??(walking?`${name} is walking around ${place}.`:`${name} is in ${place}.`);
  useEffect(()=>{onActivityStatus(activityStatus);},[activityStatus,onActivityStatus]);
  const artwork=isLyra?(upstairs?'lyra-upstairs':'lyra-library'):'luna-home-interior';
- const canChat=shown&&!away&&!outdoors&&!upstairs&&!night&&!leavingHome&&residentFloor===floor&&!!chat;
+ const canChat=!managed&&shown&&!away&&!outdoors&&!upstairs&&!night&&!leavingHome&&residentFloor===floor&&!!chat;
  useEffect(()=>{if(!canChat)setChatOpen(false);},[canChat]);
- const line=useSceneLine(shown&&!away&&!outdoors&&!upstairs&&!night&&!leavingHome&&residentFloor===floor&&!chatOpen&&(storyLine||eveningLine||activity)?
+ const line=useSceneLine(!managed&&shown&&!away&&!outdoors&&!upstairs&&!night&&!leavingHome&&residentFloor===floor&&!chatOpen&&(storyLine||eveningLine||activity)?
   storyLine?`You are looking at the library’s framed note with Mana. The note reads: ${storyLine}. Give a short reaction.`:
    eveningLine??`You are in ${place}. Current activity: ${activity?.status} Say a short thought about what you are doing.`:undefined,resident);
  return <div className="companion-room-body manaverse-outside" hidden={!shown}>
@@ -185,7 +187,7 @@ export default function ResidentRoom({restoreRoutine=false,eveningCompleted,onEv
    <img className="district-interior-shell" src={ROOM_ART+(isLyra?artwork:'luna-home-daylight')+'.webp'} alt="" draggable={false}/>
    {keepsake&&shown&&!upstairs&&<ActivityKeepsake key={keepsake.id} keepsake={keepsake} timeZone={timeZone} reflect={!night&&!away&&!outdoors&&!leavingHome}
     style={{left:isLyra?'16%':'49%',top:isLyra?'58%':'49%',width:isLyra?'2.5%':'4%',zIndex:60}}/>}
-   {!away&&!outdoors&&residentFloor===floor&&<CharacterGesture character={resident} asleep={inBed} onDrop={!activity&&(!isLyra||!walking)?point=>{
+   {!managed&&!away&&!outdoors&&residentFloor===floor&&<CharacterGesture character={resident} asleep={inBed} onDrop={!activity&&(!isLyra||!walking)?point=>{
     if(!isResidentFloor(floor,point)||isLyra&&moving.current)return;
     const interrupted=moving.current;
     moving.current=false;
