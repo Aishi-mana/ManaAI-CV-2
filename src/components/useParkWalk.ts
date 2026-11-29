@@ -1,14 +1,16 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
-import {PARK_ENTRY,parkStops,parkRoute,parkStep,nearestParkStop,type ParkPoint} from '../core/manaversePark';
+import {PARK_ENTRY,PARK_GARDEN_EXIT,parkStops,parkRoute,parkStep,nearestParkStop,type ParkPoint} from '../core/manaversePark';
 import {sceneTravelMs,travelPoint} from '../core/manaverseMovement';
 import {manaverseWalkRoute} from '../core/manaverseNavigation';
 
-export function useParkWalk(active:boolean,onExit:()=>void,paused=false){
+export function useParkWalk(active:boolean,onExit:()=>void,paused=false,entryStop=PARK_ENTRY){
  const pause=useRef(paused);
  pause.current=paused;
  const [stop,setStop]=useState(PARK_ENTRY);
  const [route,setRoute]=useState<number[]>([]);
  const [leaving,setLeaving]=useState(false);
+ const [exitStop,setExitStop]=useState(PARK_ENTRY);
+ const exitCallback=useRef<(()=>void)|undefined>(undefined);
  const [motion,setMotion]=useState<{point:ParkPoint;facing:number}>();
  const lastFacing=useRef(1);
  const next=route[0];
@@ -17,9 +19,9 @@ export function useParkWalk(active:boolean,onExit:()=>void,paused=false){
  const legs=useMemo(()=>next===undefined?[]:manaverseWalkRoute('park',from,to).slice(1),[from,to,next]);
  useEffect(()=>{
   if(!active){
-   setStop(PARK_ENTRY);
+   setStop(entryStop);
    setRoute([]);
-   setLeaving(false);
+   setLeaving(false);exitCallback.current=undefined;
    setMotion(undefined);
    lastFacing.current=1;
    return;
@@ -56,14 +58,15 @@ export function useParkWalk(active:boolean,onExit:()=>void,paused=false){
   };
   frame=requestAnimationFrame(animate);
   return ()=>cancelAnimationFrame(frame);
- },[active,next,from,legs]);
+ },[active,next,from,legs,active?undefined:entryStop]);
  useEffect(()=>{
-  if(active&&leaving&&stop===PARK_ENTRY&&next===undefined)onExit();
- },[active,leaving,stop,next,onExit]);
+  if(active&&leaving&&stop===exitStop&&next===undefined){const done=exitCallback.current??onExit;exitCallback.current=undefined;setLeaving(false);done();}
+ },[active,leaving,stop,next,onExit,exitStop]);
  const walk=(destination:number)=>{
   if(!leaving&&next===undefined)setRoute(parkRoute(stop,destination));
  };
  const leave=()=>{
+  setExitStop(PARK_ENTRY);exitCallback.current=undefined;
   setLeaving(true);
   setRoute(next===undefined?parkRoute(stop,PARK_ENTRY):[next,...parkRoute(next,PARK_ENTRY)]);
  };
@@ -82,6 +85,8 @@ export function useParkWalk(active:boolean,onExit:()=>void,paused=false){
   walk,
   step:(dx:number,dy:number)=>walk(parkStep(stop,dx,dy)),
   leave,
+  goGarden:(onArrival:()=>void)=>{if(leaving)return;setExitStop(PARK_GARDEN_EXIT);exitCallback.current=onArrival;setLeaving(true);setRoute(next===undefined?parkRoute(stop,PARK_GARDEN_EXIT):[next,...parkRoute(next,PARK_GARDEN_EXIT)]);},
+  releaseExit:()=>{setLeaving(false);exitCallback.current=undefined;},
   stop,
   moving:next!==undefined,
  };

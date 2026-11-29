@@ -398,3 +398,12 @@ The group waits for expected guests during a ten-minute arrival grace period. Th
 While dived in at the café, Aishi can choose **Ask to join**. The host can accept or decline. An accepted request uses the normal café walking route to Aishi’s own spot. His attendance requires actual stationary presence for at least 15 seconds during the group’s shared stay, and he must still be present at completion. Leaving the café or a cancelled request cannot apply a stale acceptance. **Leave the gathering** releases his participation.
 
 Plans and both calendars retain the individual replies and completed attendee list. Cancel gathering stops a planned or running group without adding attendance memories; actors resume their normal walking routines. Only actual attendees receive pairwise shared memories; declined or absent invitees do not. The completion uses a unique gathering event in the Town Sketchbook. Saved groups reuse the existing room/backup format, while old pair plans retain their previous behavior. This is the first café group activity, not arbitrary multi-location events or a closed-app social simulation.
+
+
+### Community Garden
+
+The park north gate leads to a separate Community Garden with three shared raised beds. This is separate from residential Garden Lane. All characters use the shared gate, floor routes, speed, and weather rules. During existing park free time, a character may choose one short gardening task per day; work, sleep and accepted plans retain priority. Work is credited only after arrival and twelve visible seconds at the bed.
+
+Dive in as Aishi, select a bed, then plant strawberries, carrots or lavender, water, tend, or gather mature plants. Aishi walks to the selected bed before working. Completed care appears in the town sketchbook; only actual recently participating gardeners receive shared memories. The harvest count is a communal ledger, not inventory.
+
+Saved plants grow across calendar days, with automatic seasonal weather and slower dry-weather growth. Winter pauses strawberries and carrots; lavender grows slowly. Southern seasons are supported. Scenery previews do not affect growth. Reopening advances natural growth only: it never invents NPC labor, harvests or memories. Interrupted work earns nothing.

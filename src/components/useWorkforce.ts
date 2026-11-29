@@ -1,3 +1,4 @@
+import {gardenJobPlan,type GardenJob} from '../core/communityGarden';
 import {cafeGroupPlan} from '../core/cafeGatherings';
 import {useEffect,useRef,useState} from 'react';
 import {mobileResidentIds,residentProfiles,type MobileResidentId,type ResidentActivity} from '../core/residentProfiles';
@@ -5,12 +6,12 @@ import {initialStaff,stepStaff,workforcePlan,residentEventPoint,workforceGatheri
 import type {OfficeLayout} from '../core/manaverseStreet';
 import type {AishiHangout} from '../core/aishiHangouts';
 import {aishiHangoutKinds} from '../core/aishiHangouts';
-export function useWorkforce(timeZone:string,shelter:boolean,layout:OfficeLayout|undefined,hangout:AishiHangout|undefined,eventActive:boolean,onDone:(id:MobileResidentId,pose:string,area:import('./ManaverseMap').ManaverseArea)=>void,chooseHome?:(id:MobileResidentId,previous?:string)=>ResidentActivity,gathering?:import('../core/characterGatherings').CharacterGathering,onGathered?:(plan:import('../core/characterGatherings').CharacterGathering)=>void,originals?:()=>Partial<Record<import('../core/townCharacters').TownCharacter,GatheringPresence>>,cafeGroup?:import('../core/characterGatherings').CharacterGathering){
+export function useWorkforce(timeZone:string,shelter:boolean,layout:OfficeLayout|undefined,hangout:AishiHangout|undefined,eventActive:boolean,onDone:(id:MobileResidentId,pose:string,area:import('./ManaverseMap').ManaverseArea)=>void,chooseHome?:(id:MobileResidentId,previous?:string)=>ResidentActivity,gathering?:import('../core/characterGatherings').CharacterGathering,onGathered?:(plan:import('../core/characterGatherings').CharacterGathering)=>void,originals?:()=>Partial<Record<import('../core/townCharacters').TownCharacter,GatheringPresence>>,cafeGroup?:import('../core/characterGatherings').CharacterGathering,gardenJob?:GardenJob){
  const [actors,setActors]=useState(()=>Object.fromEntries(mobileResidentIds.map(id=>[id,initialStaff(id,new Date(),timeZone)])) as Record<MobileResidentId,StaffActor>);
  const homeChoices=useRef<Partial<Record<MobileResidentId,{session:number;activity:ResidentActivity}>>>({});
  const gatheringTime=useRef({id:'',elapsed:0,done:false});
  const paused=useRef(new Set<MobileResidentId>());
- const current=useRef(actors),latest=useRef({timeZone,shelter,layout,hangout,eventActive,onDone,chooseHome,gathering,onGathered,originals,cafeGroup});latest.current={timeZone,shelter,layout,hangout,eventActive,onDone,chooseHome,gathering,onGathered,originals,cafeGroup};
+ const current=useRef(actors),latest=useRef({timeZone,shelter,layout,hangout,eventActive,onDone,chooseHome,gathering,onGathered,originals,cafeGroup,gardenJob});latest.current={timeZone,shelter,layout,hangout,eventActive,onDone,chooseHome,gathering,onGathered,originals,cafeGroup,gardenJob};
  useEffect(()=>{let last=performance.now();const timer=window.setInterval(()=>{
   const now=performance.now(),dt=Math.min(250,now-last);last=now;const o=latest.current,next={...current.current};
   for(const id of mobileResidentIds){next[id]={...next[id],companion:undefined};let plan=workforcePlan(id,new Date(),o.timeZone,o.shelter,o.layout,next[id].session);
@@ -19,6 +20,8 @@ export function useWorkforce(timeZone:string,shelter:boolean,layout:OfficeLayout
     const choice=old?.session===next[id].session?old:{session:next[id].session,activity:o.chooseHome(id,old?.activity.pose)};
     homeChoices.current[id]=choice;plan={...plan,...choice.activity,point:choice.activity.position};
    }
+   const gardening=gardenJobPlan(o.gardenJob,id);
+   if(gardening&&!plan.busy&&!o.eventActive&&!o.shelter)plan=gardening;
    const group=cafeGroupPlan(o.cafeGroup,id);
    if(group&&!plan.busy&&!o.eventActive)plan=group;
    const shared=o.gathering&&workforceGatheringPlan(o.gathering,id);
@@ -28,7 +31,7 @@ export function useWorkforce(timeZone:string,shelter:boolean,layout:OfficeLayout
    if(paused.current.has(id)&&!plan.busy&&!o.shelter&&!o.eventActive&&!next[id].walking)continue;
    const result=stepStaff(next[id],plan,dt,o.layout);next[id]=result.actor;
    if(group&&next[id].area==='cafe'&&!next[id].walking&&Math.hypot(next[id].point.x-group.point.x,next[id].point.y-group.point.y)<.3)next[id].facing=group.point.x<50?1:-1;
-   if(result.completed&&!(o.hangout?.owner===id)&&!shared&&!group&&!o.eventActive)o.onDone(id,result.completed,next[id].area);
+   if(result.completed&&!(o.hangout?.owner===id)&&!shared&&!group&&!gardening&&!o.eventActive)o.onDone(id,result.completed,next[id].area);
   }
   const shared=o.gathering;
   if(shared){

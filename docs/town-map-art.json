@@ -2,7 +2,7 @@
   "tool": "built-in image_gen",
   "date": "2026-11-29",
   "saved_asset": "public/companion-room/manaverse-town-map.webp",
-  "final_source": "exec-2ad93150-7b6e-45e8-8b0e-4fccc540cecb.png",
+  "final_source": "exec-f95e0bcd-edcb-4b69-a058-693357ca2903.png",
   "references": [
     "Technical road guide drawn from the actual doorway graph (coordinates below)",
     "Previous town map: illustration and building identities only"
@@ -32,5 +32,9 @@
   "dimensions": [
     1536,
     1024
-  ]
+  ],
+  "community_garden": {
+    "spec": "Preserve all fourteen buildings and actual roads. Add small fenced three-bed garden above the pond at 12.5%,51%, with only one short path to park north gate. Keep Garden Lane and all three old park connections distinct. No labels or extra shortcuts.",
+    "details": "docs/community-garden-art.json"
+  }
 }

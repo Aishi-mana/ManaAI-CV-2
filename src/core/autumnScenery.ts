@@ -6,6 +6,7 @@ type AutumnScene={foliage:Foliage[];piles:LeafPile[]};
 const foliage=(values:number[][])=>values.map(([x,y,rx,ry])=>({x,y,rx,ry}));
 const piles=(values:number[][])=>values.map(([x,y,spread,count])=>({x,y,spread,count}));
 export const AUTUMN_SCENERY:Record<OutdoorArea,AutumnScene>={
+ 'community-garden':{foliage:foliage([[5,5,17,12],[95,5,17,12],[5,92,10,9],[95,92,10,9]]),piles:piles([[3,68,2,10],[97,68,2,10]])},
  street:{foliage:foliage([[5,4,15,13],[98,7,7,15],[28.5,18,3.2,6],[2,92,10,10],[98,92,8,12],[38.5,60,3.3,2.5],[62,57,3.2,2.3],[75,45,3,2]]),
   piles:piles([[4,74,3,14],[14,76,2.5,12],[34,71,2.6,12],[66,64,2.2,10],[94,58,2.3,10],[7,95,5,22],[95,93,4.2,20],[9,43.8,4.5,12],[60,18,3.5,8]])},
  square:{foliage:foliage([[5,5,12,8],[26,4,12,12],[35,24,5,7],[43,17,6,10],[53,20,4,7],[6,36,4,3],[17,38,4,3],[33,32,4,3],[95,37,3.6,3]]),

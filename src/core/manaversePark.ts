@@ -1,3 +1,4 @@
+import {parkGardenGate} from './communityGarden';
 import {floorRoute} from './officeWalk';
 
 export type ParkPoint={x:number;y:number};
@@ -13,8 +14,9 @@ const ring=(xRadius:number,yRadius:number,centerY:number)=>parkLoop.map((_,index
 });
 const ringSize=parkLoop.length;
 export const parkStreetThreshold={x:50,y:93};
-export const parkStops=[...parkLoop,...ring(26,23,50),...ring(16,16,49),parkStreetThreshold];
-export const PARK_ENTRY=parkStops.length-1;
+export const parkStops=[...parkLoop,...ring(26,23,50),...ring(16,16,49),parkStreetThreshold,parkGardenGate];
+export const PARK_ENTRY=parkStops.length-2;
+export const PARK_GARDEN_EXIT=parkStops.length-1;
 export const parkRoamStops=[12,ringSize+6];
 const distance=(a:ParkPoint,b:ParkPoint)=>Math.hypot(a.x-b.x,(a.y-b.y)*.58);
 export function isParkPond({x,y}:ParkPoint){
@@ -24,20 +26,22 @@ export function isParkFloor(point:ParkPoint){
  const {x,y}=point;
  const grounds=Math.hypot((x-50)/44.5,(y-54.4)/36.4)<=1;
  const sidePath=(x>=1&&x<=8||x>=92&&x<=99)&&y>=46&&y<=54.5;
+ const northPath=x>=45&&x<=55&&y>=2&&y<=22;
  const southPath=x>=44.5&&x<=56.5&&y>=86&&y<=99;
  const bench=(x>=24&&x<=31&&y>=21&&y<=26)||(x>=69&&x<=76&&y>=21&&y<=26)||
   (x>=20&&x<=29&&y>=77&&y<=86)||(x>=71&&x<=81&&y>=77&&y<=86);
- return (grounds||sidePath||southPath)&&!bench&&!isParkPond(point);
+ return (grounds||sidePath||southPath||northPath)&&!bench&&!isParkPond(point);
 }
 export function parkFloorRoute(from:ParkPoint,to:ParkPoint){
  return floorRoute(from,to,isParkFloor);
 }
 function neighbors(stop:number){
  if(stop===PARK_ENTRY)return [0];
+ if(stop===PARK_GARDEN_EXIT)return [12];
  const index=stop%ringSize;
  const base=stop-index;
  return [base+(index+1)%ringSize,base+(index+ringSize-1)%ringSize,stop-ringSize,stop+ringSize]
-  .filter(next=>next>=0&&next<PARK_ENTRY).concat(stop===0?[PARK_ENTRY]:[]);
+  .filter(next=>next>=0&&next<PARK_ENTRY).concat(stop===0?[PARK_ENTRY]:stop===12?[PARK_GARDEN_EXIT]:[]);
 }
 export const parkBenches={
  luna:{stop:14,meetupStop:15,point:{x:72,y:25},pose:'sketch',label:'Luna is sketching the pond.'},

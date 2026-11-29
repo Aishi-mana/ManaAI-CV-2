@@ -26,8 +26,8 @@ function loader(mocks = {}, globals = {}) {
 }
 
 const load=loader(),layout=load('src/core/townMapLayout.ts'),map=load('src/components/ManaverseMap.tsx');
-test('expanded town overview has twenty distinct labels and a marker for every navigable area',()=>{
- assert.equal(layout.townMapLandmarks.length,20);const ids=layout.townMapLandmarks.map(pin=>pin.id);assert.equal(new Set(ids).size,ids.length);
+test('expanded town overview has twenty-one distinct labels and a marker for every navigable area',()=>{
+ assert.equal(layout.townMapLandmarks.length,21);const ids=layout.townMapLandmarks.map(pin=>pin.id);assert.equal(new Set(ids).size,ids.length);
  for(const area of Object.keys(map.manaversePlaces))assert.ok(ids.includes(layout.townMapLandmark(area)),`${area} has no visible landmark`);
  for(const pin of layout.townMapLandmarks){assert.ok(pin.x>0&&pin.x<100&&pin.y>0&&pin.y<100);assert.ok(map.manaversePlaces[pin.id]);}
 });
@@ -124,7 +124,7 @@ test('every actual doorway has a shared arrow at the same entry and exit used by
 test('outdoor return arrows reverse one another and match the illustrated roads rather than button positions',()=>{
  const arrows=load('src/core/manaverseArrows.ts'),weather=load('src/core/townWeather.ts');
  const opposite={left:'right',right:'left',up:'down',down:'up','up-left':'down-right','down-right':'up-left','up-right':'down-left','down-left':'up-right'};
- const expected=[['park','street','up-right'],['street','square','up-right'],['square','district','right'],['square','garden-lane','up-left'],['park','garden-lane','up'],['park','residential-lane','right'],['district','residential-lane','down']];
+ const expected=[['park','community-garden','up'],['park','street','up-right'],['street','square','up-right'],['square','district','right'],['square','garden-lane','up-left'],['park','garden-lane','up'],['park','residential-lane','right'],['district','residential-lane','down']];
  for(const [from,to,direction] of expected){assert.equal(arrows.manaverseTransferArrow(from,to).direction,direction);assert.equal(arrows.manaverseTransferArrow(to,from).direction,opposite[direction]);}
  const actual=load('src/core/manaversePassage.ts').manaverseDoorways.filter(([a,,b])=>weather.isOutdoorMap(a)&&weather.isOutdoorMap(b));
  assert.equal(actual.length,expected.length,'new outdoor links need an explicit map direction');

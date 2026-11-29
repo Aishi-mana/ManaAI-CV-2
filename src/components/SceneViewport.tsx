@@ -55,7 +55,7 @@ export default function SceneViewport({children,focus,disabled=false,className='
   if(event.button!==0)return;
   const control=(event.target as Element).closest('button,summary,a,input,select,textarea,[contenteditable="true"]');
   // Doors and map pins accept both clicks and drags; character/furniture gestures keep their own controls.
-  if(control&&!control.matches('.manaverse-street-door,.map-transfer-arrow,.manaverse-map-pin,.manaverse-map-portrait'))return;
+  if(control&&!control.matches('.manaverse-street-door,.map-transfer-arrow,.manaverse-map-pin,.manaverse-map-portrait,.garden-bed-button'))return;
   const {scrollLeft,scrollTop,scrollWidth,scrollHeight,clientWidth,clientHeight}=event.currentTarget;
   if(scrollWidth<=clientWidth&&scrollHeight<=clientHeight)return;
   drag.current={id:event.pointerId,x:event.clientX,y:event.clientY,left:scrollLeft,top:scrollTop,moved:false};

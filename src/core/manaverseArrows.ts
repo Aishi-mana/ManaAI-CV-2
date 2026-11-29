@@ -7,6 +7,7 @@ const opposite:Record<TransferDirection,TransferDirection>={left:'right',right:'
 // Read from the illustrated overview: main route runs east, stairs northwest,
 // Garden Lane north of the pond, Workforce Lane east of it and south of Second Street.
 export const outdoorArrowRoutes:readonly (readonly [ManaverseArea,ManaverseArea,TransferDirection])[]=[
+ ['park','community-garden','up'],
  ['park','street','up-right'],
  ['street','square','up-right'],
  ['square','district','right'],

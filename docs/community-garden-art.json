@@ -1,0 +1,22 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-29",
+  "assets": [
+    {
+      "saved_asset": "public/companion-room/manaverse-community-garden.webp",
+      "source": "exec-224976ad-c2a3-40b0-8e32-5c074228c3ea.png",
+      "spec": "Wide 1536x1024 painterly cozy anime garden. Exactly three empty raised beds centered at 22%, 50%, 78%, front edges around 58%. Clear stone walking paths below and between beds, south gate at 50%,93%. Bench upper left, tool shelf upper right. No characters, labels or crops; saved-state plants are rendered separately."
+    },
+    {
+      "saved_asset": "public/companion-room/manaverse-park-small-pond.webp",
+      "source": "exec-7c7ce84a-d528-4683-b80d-d52233766d22.png",
+      "spec": "Preserve pond, benches and all old entrances. Add only a narrow north-center cobblestone path and garden gate at 50%,8%, joining the oval path at 20%."
+    },
+    {
+      "saved_asset": "public/companion-room/manaverse-town-map.webp",
+      "source": "exec-f95e0bcd-edcb-4b69-a058-693357ca2903.png",
+      "spec": "Preserve all fourteen buildings and actual roads. Add small fenced three-bed garden above the pond at 12.5%,51%, with only one short path to park north gate. Keep Garden Lane and all three old park connections distinct. No labels or extra shortcuts."
+    }
+  ],
+  "encoding": "Generated PNGs encoded to WebP with Pillow; no visual edits during encoding."
+}

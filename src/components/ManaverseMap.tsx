@@ -6,6 +6,7 @@ import {districtBuildings,officeRooms,townHall} from '../core/manaverseStreet';
 
 
 export const manaversePlaces={
+ 'community-garden':'Community Garden',
  'garden-lane':'Garden Lane','edda-home':'Edda’s Home','bram-home':'Bram’s Home','tessa-home':'Tessa’s Home',
  'residential-lane':'Workforce Lane',
  'orion-home':'Orion’s Home','atlas-home':'Atlas’s Home','iris-home':'Iris’s Home','nova-home':'Nova’s Home',
@@ -104,7 +105,7 @@ export default function ManaverseMap({area,characters,onChoose,diving}:{
     {place('library')}
     {place('lyra-room')}
     {place('luna-home')}
-    {place('park','Park')}
+    {place('park','Park')}{place('community-garden')}
     {place('garden-lane')}{place('edda-home')}{place('bram-home')}{place('tessa-home')}
     {place('residential-lane')}{place('orion-home')}{place('atlas-home')}{place('iris-home')}{place('nova-home')}
     </div>

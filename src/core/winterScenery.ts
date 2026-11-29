@@ -9,6 +9,7 @@ const shrubs=(points:readonly (readonly number[])[]):SnowCap[]=>points.map(([x,y
 // Coordinates follow the existing artwork in percentages. These are thin
 // surface accents, not replacement maps or new navigation obstacles.
 export const WINTER_SCENERY:Record<OutdoorArea,WinterScene>={
+ 'community-garden':{caps:['M10 58H34','M38 58H62','M66 58H90','M10 22H90'],shrubs:shrubs([[24,27,4,1],[50,27,4,1],[75,27,4,1],[8,88,4,1.5],[90,88,4,1.5]]),edges:['M5 75L8 75','M92 75L95 75']},
  street:{
   caps:['M12.7 17.6L24.6 14.3Q25.6 13.5 26.1 15.3','M26.2 16L34 41.6','M.5 43Q7 44.4 15 43.6','M16.6 48.2Q24.5 36 32.4 48.2',
    'M31 20.8Q35 9 40.5 5.3L46 4.8','M57.7 5Q62 9 66.9 16.4','M34.5 17.6L44.4 17.5','M58.4 17.5L67.4 17.5',

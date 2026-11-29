@@ -14,6 +14,8 @@ const districtPath=['street','square','district'] as const;
 
 export function nextOutdoorArea(from:OutdoorArea,to:OutdoorArea):OutdoorArea{
  if(from===to)return from;
+ if(from==='community-garden')return 'park';
+ if(to==='community-garden')return from==='park'?'community-garden':nextOutdoorArea(from,'park');
  if(from==='park')return 'street';
  if(to==='park')return from==='street'?'park':from==='district'?'square':'street';
  const index=districtPath.indexOf(from);

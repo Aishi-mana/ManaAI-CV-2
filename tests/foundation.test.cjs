@@ -80,7 +80,7 @@ test('The shared walker connects every arrival point to the other exits in its m
   links.set(a,[...(links.get(a)??[]),{to:b,point:at}]);
   links.set(b,[...(links.get(b)??[]),{to:a,point:bt}]);
  }
- assert.equal(links.size,27);
+ assert.equal(links.size,28);
  for(const [area,doors] of links){
   for(const entrance of doors){
    for(const exit of doors){

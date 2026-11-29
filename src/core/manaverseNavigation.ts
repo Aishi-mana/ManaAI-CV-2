@@ -1,3 +1,4 @@
+import {isGardenFloor} from './communityGarden';
 import {neighborhoods,type Neighborhood} from './townNeighborhoods';
 import type {ManaverseArea} from '../components/ManaverseMap';
 import {livingFurnishings,ROOM_OBJECTS,roomDropPosition,roomPoint,roomRoute,type RoomObject} from './companionRoom';
@@ -6,7 +7,7 @@ import {cafeRoute,floorRoute,isOfficeHallwayFloor,isWalkableOfficeRoom,meetingRo
 import {isDistrictFloor,isSquareFloor,isStreetFloor,type OfficeLayout,type StreetPoint,type StreetTrip} from './manaverseStreet';
 import {manaversePassage} from './manaversePassage';
 
-export type OutdoorArea='street'|'square'|'district'|'park';
+export type OutdoorArea='street'|'square'|'district'|'park'|'community-garden';
 
 export function manaverseWalkRoute(area:ManaverseArea,from:StreetPoint,to:StreetPoint,furniture?:readonly RoomObject[],layout?:OfficeLayout):StreetPoint[]{
  furniture??=area==='bedroom'?ROOM_OBJECTS:area==='living'?livingFurnishings:undefined;
@@ -28,6 +29,7 @@ export function manaverseWalkRoute(area:ManaverseArea,from:StreetPoint,to:Street
  if(area==='town-hall')return townHallRoute(from,to);
  if(area==='meeting-room')return meetingRoomRoute(from,to);
  if(isWalkableOfficeRoom(area))return officeRoomRoute(area,from,to);
+ if(area==='community-garden')return floorRoute(from,to,isGardenFloor);
  if(area==='park')return parkFloorRoute(from,to);
  if(area==='office-hallway')return floorRoute(from,to,isOfficeHallwayFloor);
  if(area==='street'||area==='square'||area==='district')return floorRoute(from,to,

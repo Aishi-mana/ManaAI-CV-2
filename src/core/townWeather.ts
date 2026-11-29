@@ -39,14 +39,14 @@ export function townWeatherLabel(weather:Pick<TownWeather,'kind'|'intensity'>){
  if(weather.kind==='breeze')return weather.intensity==='gentle'?'Gentle breeze':'Breezy';
  return weather.kind==='clear'?'Clear skies':`${weather.intensity==='gentle'?'Gentle':'Steady'} ${weather.kind}`;
 }
-export function isOutdoorMap(area:ManaverseArea){return area==='garden-lane'||area==='residential-lane'||area==='street'||area==='square'||area==='district'||area==='park';}
+export function isOutdoorMap(area:ManaverseArea){return area==='community-garden'||area==='garden-lane'||area==='residential-lane'||area==='street'||area==='square'||area==='district'||area==='park';}
 export function weatherShelterDestination(target:ManaverseArea,current:ManaverseArea,sheltering:boolean,petAlong=false):ManaverseArea{
  if(!sheltering)return target;
  if(petAlong&&target!=='bedroom')return 'living';
  if(!isOutdoorMap(target))return target;
  if(current==='square')return 'town-hall';
  if(current==='district')return 'cafe';
- if(current==='street'||current==='park')return 'living';
+ if(current==='street'||current==='park'||current==='community-garden')return 'living';
  return current;
 }
 export const rainShelterDestination=weatherShelterDestination;

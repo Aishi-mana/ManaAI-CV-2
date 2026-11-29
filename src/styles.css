@@ -2349,3 +2349,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .cafe-gathering-panel p { margin: .3rem 0; font-size: .85rem; }
 .cafe-group-line { z-index: 106; }
 .district-interior:has(.cafe-group-line) :is(.scene-ambient-line,.cafe-chat) { display: none; }
+
+.garden-controls { padding: .7rem; margin-bottom: .6rem; background: var(--cream, #fff8ee); border: 1px solid var(--mist-deep); border-radius: 12px; }
+.garden-controls p { margin: .3rem 0; }.garden-controls .btn { margin: .2rem; }
+.garden-viewport { width: min(100%, 1200px); max-height: min(65vh, 600px); border-radius: 14px; }
+.community-garden-scene { width: calc(max(100%, 1440px) * var(--scene-zoom, 1)); aspect-ratio: 3 / 2; position: relative; overflow: hidden; isolation: isolate; }
+.garden-bed-button { position: absolute; top: 38%; width: 24%; height: 21%; translate: -50% 0; z-index: 3; border: 2px solid transparent; border-radius: 8px; background: transparent; padding: 0; cursor: pointer; }
+.garden-bed-button:is([aria-pressed="true"],:hover,:focus-visible) { border-color: #b78ac9; outline: none; }.garden-plants { width: 100%; height: 100%; pointer-events: none; }
+.garden-actor { width: calc(84px * var(--scene-zoom, 1)); }.garden-working { display: block; transform-origin: center bottom; animation: garden-care 1.3s ease-in-out infinite alternate; }
+@keyframes garden-care { to { rotate: -3deg; translate: 0 2px; } }
+@media (prefers-reduced-motion: reduce) { .garden-working { animation: none; } }
