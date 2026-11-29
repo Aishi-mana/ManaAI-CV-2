@@ -57,7 +57,7 @@ test('follow-up plans require both model agreements and retain their source thro
  const h=organizer(async id=>id==='mana'?propose():'{"accepted":true,"text":"Yes, let’s."}');await h.run();assert.equal(h.calls.length,2);assert.match(h.calls[1].prompt,/both actually attended/);const p=h.room.current.characterGatherings[0];assert.equal(p.afterEvent.eventId,event().id);assert.equal(p.status,'planned');assert.equal(p.completedAt,undefined);assert.equal(load('src/core/companionRoom.ts').validateRoom(h.room.current).characterGatherings[0].afterEvent.definition,'winter-lantern');assert.equal(h.due(),1);
 });
 test('declines and removed attendance after model consent leave normal routines unchanged',async()=>{
- const denied=organizer(async id=>id==='mana'?propose():'{"accepted":false,"text":"I will rest."}');await denied.run();assert.equal(denied.room.current.characterGatherings,undefined);
+ const denied=organizer(async id=>id==='mana'?propose():'{"accepted":false,"text":"I will rest."}');await denied.run();assert.equal(denied.room.current.characterGatherings[0].status,'cancelled');assert.equal(denied.room.current.characterGatherings[0].startedAt,undefined);
  let stale;stale=organizer(async id=>{if(id==='mana')return propose();stale.room.current.sharedTownEvents=[];return '{"accepted":true,"text":"Yes."}';});await stale.run();assert.equal(stale.room.current.characterGatherings,undefined);
  const later=organizer(async id=>id==='mana'?propose():'{"accepted":true,"text":"Yes."}');await later.run();later.room.current.sharedTownEvents=[];assert.equal(later.due(),0);assert.equal(later.room.current.characterGatherings[0].status,'cancelled');
 });

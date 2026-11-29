@@ -7197,7 +7197,7 @@ test('organized gatherings need both AI decisions, travel at the due time and ne
  now=Date.parse(room.current.characterGatherings[0].startsAt);options.socialAllowed=()=>false;timers[0]();assert.equal(started,1,'a later free-time preference does not cancel an accepted plan');assert.equal(room.current.characterGatherings[0].status,'going');
  api.record('park-meetup','Mana and Luna sketched together.',['mana','luna']);assert.equal(room.current.characterGatherings[0].status,'completed');timers[0]();assert.equal(started,1);
  const going={...room.current.characterGatherings[0],status:'going',completedAt:undefined};room.current={characterGatherings:[going]};effects=[];tasks=[];timers=[];hook(options);effects[0]();assert.equal(room.current.characterGatherings[0].status,'cancelled');assert.equal(started,1,'loaded travel is not restarted');
- for(const decline of [true,false]){room.current={};effects=[];tasks=[];timers=[];options.socialAllowed=()=>true;options.decide=async(_owner,prompt)=>{if(prompt.includes('organize a small')){const slot=core.gatheringSlots('mana','luna','Asia/Singapore',[],new Date(now))[0];return JSON.stringify({id:slot.id,text:'Join me?'});}return decline?'{"accepted":false,"text":"I will rest."}':'not json';};hook(options);await tasks[0](new AbortController().signal);assert.equal(room.current.characterGatherings,undefined,'declines and malformed responses never post a plan');assert.ok(room.current.gatheringProposedAt,'attempt cooldown survives reopening');}
+ for(const decline of [true,false]){room.current={};effects=[];tasks=[];timers=[];options.socialAllowed=()=>true;options.decide=async(_owner,prompt)=>{if(prompt.includes('organize a small')){const slot=core.gatheringSlots('mana','luna','Asia/Singapore',[],new Date(now))[0];return JSON.stringify({id:slot.id,text:'Join me?'});}return decline?'{"accepted":false,"text":"I will rest."}':'not json';};hook(options);await tasks[0](new AbortController().signal);if(decline){assert.equal(room.current.characterGatherings[0].status,'cancelled','a decline is retained without an agreed plan');assert.equal(room.current.characterGatherings[0].reply,'I will rest.');assert.equal(room.current.characterGatherings[0].startedAt,undefined);}else assert.equal(room.current.characterGatherings,undefined,'malformed responses never post a plan');assert.ok(room.current.gatheringProposedAt,'attempt cooldown survives reopening');}
 });
 
 
@@ -7210,7 +7210,7 @@ test('accepted gathering reservations protect their time and own context never i
  assert.equal(g.gatheringWindowAvailable('mana','luna','bad','bad','Asia/Singapore',[]),false);
 });
 
-test('gathering execution waits while busy, honours visibility and cancels missed plans without completion',()=>{
+test('gathering execution waits while busy, honours visibility and reopens missed plans without completion',()=>{
  let now=Date.parse('2026-11-29T04:00:00Z'),effects=[],timer,starts=0;
  class ClockDate extends Date{constructor(...args){super(...(args.length?args:[now]));}static now(){return now;}}
  const doc={visibilityState:'visible'},react={useRef:current=>({current}),useState:initial=>[typeof initial==='function'?initial():initial,()=>{}],useEffect:effect=>effects.push(effect)};
@@ -7219,7 +7219,7 @@ test('gathering execution waits while busy, honours visibility and cancels misse
  const options={room,enabled:true,ready:true,busy:true,sheltering:false,timeZone:'Asia/Singapore',events:[],lease:{current:undefined},socialAllowed:()=>true,free:()=>true,decide:async()=>'',start:()=>{starts++;return true;},running:()=>true,cancel(){}};
  load('src/components/useCharacterGatherings.ts').useCharacterGatherings(options);effects.forEach(effect=>effect());assert.equal(starts,0);
  options.busy=false;options.free=()=>false;timer();assert.equal(starts,0,'current walking or work must finish before departure');options.free=()=>true;doc.visibilityState='hidden';timer();assert.equal(starts,0);
- now+=11*60000;doc.visibilityState='visible';timer();assert.equal(starts,0);assert.equal(room.current.characterGatherings[0].status,'cancelled');assert.equal(room.current.characterGatherings[0].completedAt,undefined);
+ now+=11*60000;doc.visibilityState='visible';timer();assert.equal(starts,0);assert.equal(room.current.characterGatherings[0].status,'pending');assert.equal(room.current.characterGatherings[0].change.reason,'schedule');assert.equal(room.current.characterGatherings[0].completedAt,undefined);
 });
 
 test('Manaverse return updates only routine state and a bounded scheduled-rest allowance, never completed history',()=>{
