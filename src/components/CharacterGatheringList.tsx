@@ -1,3 +1,4 @@
+import {sharedEventDefinitions} from '../core/sharedTownEvents';
 import {journalClock} from '../core/clock';
 import {townCharacterName} from '../core/townCharacters';
 import {gatheringParticipants,type CharacterGathering} from '../core/characterGatherings';
@@ -8,10 +9,11 @@ export default function CharacterGatheringList({plans,timeZone,date,onCancel}:{o
   {selected.length?selected.map(plan=><article className="town-project-card" key={plan.id}>
    <strong>{plan.title}</strong><p>Hosted by {townCharacterName(plan.host)} · With {gatheringParticipants(plan).filter(id=>id!==plan.host).map(townCharacterName).join(', ')||'No accepted guests'} · {plan.kind==='cafe'?'Coffee Shop':'Park'}</p>
    <time dateTime={plan.startsAt}>{format.format(new Date(plan.startsAt))}</time>
+   {plan.afterEvent&&<aside><strong>After {sharedEventDefinitions[plan.afterEvent.definition].title}</strong><p>A new plan agreed by two recorded attendees. The original event is not being repeated.</p></aside>}
    {plan.friendship&&<aside aria-label="Friendship routine choice"><strong>{plan.friendship.mode==='lunch'?'Making time for a lunchtime café break':'Revisiting a familiar shared activity'}</strong><p>{townCharacterName(plan.host)}: {plan.friendship.reason}</p>{plan.friendship.projects&&<p>Returning to unfinished projects together · progress is recorded only after the activity finishes.</p>}{plan.friendship.habit&&<p>A familiar {plan.friendship.habit.time} outing · {plan.friendship.habit.sessions} completed occasions. Each new occasion is optional.</p>}<small>A one-time free-time choice based on remembered experiences; both friends agreed. Work and sleep keep priority.</small></aside>}
    <p>{plan.status==='planned'?'Agreed · Waiting for the time':plan.status==='going'?'Walking to meet / spending time together':plan.status==='completed'?'Shared activity completed':'Cancelled / missed'}{plan.reason?` · ${plan.reason}`:''}</p>
    {plan.group&&plan.status==='completed'&&<p>Attended: {plan.attendees?.map(id=>id==='aishi'?'Aishi':townCharacterName(id)).join(', ')}</p>}
-   {(plan.group||plan.friendship)&&onCancel&&(plan.status==='planned'||plan.status==='going')&&<button className="btn" onClick={()=>onCancel(plan.id)}>Cancel gathering</button>}
+   {(plan.group||plan.friendship||plan.afterEvent)&&onCancel&&(plan.status==='planned'||plan.status==='going')&&<button className="btn" onClick={()=>onCancel(plan.id)}>Cancel gathering</button>}
    <details><summary>{plan.group?'Invitations and replies':'Invitation and reply'}</summary><p>{townCharacterName(plan.host)}: {plan.message}</p>{plan.group?plan.invitations?.map(reply=><p key={reply.guest}>{townCharacterName(reply.guest)} · {reply.accepted?'Accepted':'Declined'}: {reply.reply}</p>):<p>{townCharacterName(plan.guest)}: {plan.reply}</p>}</details>
   </article>):<p>No character-organized gatherings{date?' on this date':' yet'}.</p>}
  </section>;

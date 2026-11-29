@@ -10,7 +10,7 @@ import type {GatheringPresence} from '../core/workforce';
 import type {ManaverseArea} from './ManaverseMap';
 
 const speechSelector='.manaverse-player-greeting,.manaverse-street-speech,.scene-ambient-line,.scene-conversation-line,.scene-pet-line,.scene-open-chat,[role="dialog"],.room-speech';
-export function noticingSpeechBusy(root:HTMLElement){return [...root.querySelectorAll(speechSelector)].some(node=>!node.closest('[hidden]')&&!node.classList.contains('scene-noticing-line'));}
+export function noticingSpeechBusy(root:HTMLElement,ignoreClass='scene-noticing-line'){return [...root.querySelectorAll(speechSelector)].some(node=>!node.closest('[hidden]')&&!node.classList.contains(ignoreClass));}
 export function noticingActor(root:HTMLElement,id:TownCharacter){
  return [...root.querySelectorAll<HTMLElement>('.character-gesture')].find(node=>{
   const hit=node.querySelector(`button[aria-label="Interact with ${townCharacterName(id)}"]`);
