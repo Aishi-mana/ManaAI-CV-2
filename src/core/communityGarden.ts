@@ -1,3 +1,4 @@
+import {validateHarvestStock,type HarvestLot,type HarvestDelivery} from './gardenHarvest';
 import type {StreetPoint} from './manaverseStreet';
 import {isRecord} from './validation';
 import {isTownCharacter,type TownCharacter} from './townCharacters';
@@ -13,7 +14,7 @@ export type GardenAction='plant'|'water'|'tend'|'harvest';
 export type GardenTask={bed:GardenBedId;action:GardenAction;crop?:GardenCrop};
 export type GardenJob={id:string;actor:TownCharacter;task:GardenTask;day:string;phase:'going'|'working'|'returning'};
 export type GardenBed={id:GardenBedId;crop?:GardenCrop;plantedAt?:string;plantedBy?:Gardener;growth:number;grownThrough?:string;wateredOn?:string;tendedOn?:string};
-export type CommunityGardenState={beds:GardenBed[];lastWorked:Partial<Record<Gardener,string>>;harvests:number};
+export type CommunityGardenState={beds:GardenBed[];lastWorked:Partial<Record<Gardener,string>>;harvests:number;stock?:HarvestLot[];deliveries?:HarvestDelivery[]};
 const validDay=(s:unknown):s is string=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T12:00:00Z'))&&new Date(s+'T12:00:00Z').toISOString().slice(0,10)===s;
 export function validateCommunityGarden(raw:unknown):CommunityGardenState{
  const value=isRecord(raw)?raw:{};
@@ -24,7 +25,7 @@ export function validateCommunityGarden(raw:unknown):CommunityGardenState{
  });
  const lastWorked:CommunityGardenState['lastWorked']={};
  if(isRecord(value.lastWorked))for(const [id,day] of Object.entries(value.lastWorked))if((id==='aishi'||isTownCharacter(id))&&validDay(day))lastWorked[id as Gardener]=day;
- return {beds,lastWorked,harvests:typeof value.harvests==='number'&&Number.isFinite(value.harvests)?Math.max(0,Math.min(100000,Math.floor(value.harvests))):0};
+ return {beds,lastWorked,...validateHarvestStock(value),harvests:typeof value.harvests==='number'&&Number.isFinite(value.harvests)?Math.max(0,Math.min(100000,Math.floor(value.harvests))):0};
 }
 export function gardenApproach(bed:GardenBedId):StreetPoint{return {x:gardenBeds.find(b=>b.id===bed)!.x,y:64};}
 export function isGardenFloor({x,y}:StreetPoint){
@@ -53,15 +54,16 @@ export function advanceCommunityGarden(state:CommunityGardenState,day:string,set
 }
 export function availableGardenTasks(state:CommunityGardenState,day:string,actor:Gardener):GardenTask[]{
  if(actor!=='aishi'&&(state.lastWorked[actor]??'')>=day)return [];
- return state.beds.flatMap((b):GardenTask[]=>!b.crop?[{bed:b.id,action:'plant',crop:'strawberry'},{bed:b.id,action:'plant',crop:'carrot'},{bed:b.id,action:'plant',crop:'lavender'}]:gardenReady(b)?[{bed:b.id,action:'harvest'}]:[...((b.wateredOn??'')<day?[{bed:b.id,action:'water' as const}]:[]),...((b.tendedOn??'')<day?[{bed:b.id,action:'tend' as const}]:[])]);
+ return state.beds.flatMap((b):GardenTask[]=>!b.crop?[{bed:b.id,action:'plant',crop:'strawberry'},{bed:b.id,action:'plant',crop:'carrot'},{bed:b.id,action:'plant',crop:'lavender'}]:gardenReady(b)?(state.stock?.length??0)<64?[{bed:b.id,action:'harvest'}]:[]:[...((b.wateredOn??'')<day?[{bed:b.id,action:'water' as const}]:[]),...((b.tendedOn??'')<day?[{bed:b.id,action:'tend' as const}]:[])]);
 }
 export function completeGardenTask(state:CommunityGardenState,task:GardenTask,actor:Gardener,at:string,day:string){
  if(!(actor==='aishi'||isTownCharacter(actor))||!Number.isFinite(Date.parse(at))||!validDay(day)||!availableGardenTasks(state,day,actor).some(t=>t.bed===task.bed&&t.action===task.action&&t.crop===task.crop))return;
+ if(task.action==='harvest'&&(state.stock?.length??0)>=64)return;
  const bed=state.beds.find(b=>b.id===task.bed)!;
  const next:GardenBed=task.action==='plant'?{id:bed.id,crop:task.crop,plantedAt:at,plantedBy:actor,growth:0,grownThrough:day,wateredOn:day}:task.action==='harvest'?{id:bed.id,growth:0}:task.action==='water'?{...bed,wateredOn:day}:{...bed,tendedOn:day};
  const label=gardenBeds.find(b=>b.id===bed.id)!.name,crop=gardenCrops[(task.crop??bed.crop)!].name;
  const fact=task.action==='plant'?`planted ${crop.toLowerCase()} in the ${label.toLowerCase()}`:task.action==='water'?`watered the ${crop.toLowerCase()} in the ${label.toLowerCase()}`:task.action==='tend'?`tended the soil around the ${crop.toLowerCase()} in the ${label.toLowerCase()}`:`gathered mature ${crop.toLowerCase()} from the ${label.toLowerCase()}`;
- return {state:{...state,beds:state.beds.map(b=>b.id===bed.id?next:b),lastWorked:{...state.lastWorked,[actor]:day},harvests:state.harvests+(task.action==='harvest'?1:0)},fact};
+ return {state:{...state,...(task.action==='harvest'?{stock:[...(state.stock??[]),{id:`harvest-${actor}-${bed.id}-${at}`,crop:bed.crop!,grower:bed.plantedBy!,owner:actor,at}]}:{}),beds:state.beds.map(b=>b.id===bed.id?next:b),lastWorked:{...state.lastWorked,[actor]:day},harvests:state.harvests+(task.action==='harvest'?1:0)},fact};
 }
 export function gardenTaskLabel(t:GardenTask){return t.action==='plant'?`Plant ${gardenCrops[t.crop!].name.toLowerCase()}`:t.action==='water'?'Water':t.action==='tend'?'Tend the soil':'Gather mature plants';}
 export function gardenJobPlan(job:GardenJob|undefined,actor:TownCharacter){

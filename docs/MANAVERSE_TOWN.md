@@ -404,6 +404,17 @@ Plans and both calendars retain the individual replies and completed attendee li
 
 The park north gate leads to a separate Community Garden with three shared raised beds. This is separate from residential Garden Lane. All characters use the shared gate, floor routes, speed, and weather rules. During existing park free time, a character may choose one short gardening task per day; work, sleep and accepted plans retain priority. Work is credited only after arrival and twelve visible seconds at the bed.
 
-Dive in as Aishi, select a bed, then plant strawberries, carrots or lavender, water, tend, or gather mature plants. Aishi walks to the selected bed before working. Completed care appears in the town sketchbook; only actual recently participating gardeners receive shared memories. The harvest count is a communal ledger, not inventory.
+Dive in as Aishi, select a bed, then plant strawberries, carrots or lavender, water, tend, or gather mature plants. Aishi walks to the selected bed before working. Completed care appears in the town sketchbook; only actual recently participating gardeners receive shared memories. The harvest counter is a lifetime ledger; each newly gathered crop also creates a carried basket for sharing.
 
 Saved plants grow across calendar days, with automatic seasonal weather and slower dry-weather growth. Winter pauses strawberries and carrots; lavender grows slowly. Southern seasons are supported. Scenery previews do not affect growth. Reopening advances natural growth only: it never invents NPC labor, harvests or memories. Interrupted work earns nothing.
+
+
+### Sharing garden harvests
+
+Each newly gathered mature bed creates one carried basket, recording its crop, original planter and collector. Earlier harvest counters do not create retroactive stock. The shelf holds 64 baskets; a full shelf leaves mature crops in the bed. Stock and the latest 64 delivery receipts survive saves and backups.
+
+Open Garden baskets while dived in. Bring food to Bram at the café, or lavender to a friend at home, and choose Offer. Aishi walks beside the recipient before offering. The recipient decides with their AI; NPC collectors can offer when their normal routines bring them alongside a recipient, and both NPCs decide independently. Busy/sleeping/absent/moving characters, interrupted offers and model failures do not consume stock. NPC sharing never reroutes work or sleep.
+
+Only accepted, physically verified handoffs consume a basket and record a shared memory for the giver and recipient. The original planter stays named as provenance without gaining attendance credit. Lavender accepted at home has a small vase display (Mana uses her current desk). Café receipts describe supplies, not invented meals or recipes. No sharing is simulated during offline catch-up.
+
+Garden plants and selection outlines use individually measured wood/soil polygons from the illustrated background. All nine planting points project onto each soil surface, with roots and shadows inset from the front boards at every growth stage and zoom.

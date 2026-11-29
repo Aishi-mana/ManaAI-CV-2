@@ -29,5 +29,5 @@ export default function ResidentSprite({walking,facing,visible,resident='lyra'}:
   motion.addEventListener('change',schedule);
   return ()=>{clearInterval(timer);clearTimeout(blinkEnd);motion.removeEventListener('change',schedule);};
  },[walking,visible,idle,step,blink]);
- return <img src={frame} style={{scale:`${facing} 1`}} alt={name}/>;
+ return <img data-walking={walking||undefined} src={frame} style={{scale:`${facing} 1`}} alt={name}/>;
 }

@@ -1,3 +1,4 @@
+import {gardenPlotGeometry,gardenPlotStyle,gardenPlotOutline,gardenPlantSpots} from '../core/gardenPlantLayout';
 import {useEffect,useRef,useState} from 'react';
 import SceneViewport from './SceneViewport';
 import MapTransferArrow from './MapTransferArrow';
@@ -26,6 +27,7 @@ export default function CommunityGarden({shown,state,day,job,original,diving,bus
    {!diving&&<p>Dive in to plant, water, tend, or gather. Friends may help during their park breaks.</p>}
    {reserved&&<p>A friend is caring for this bed.</p>}
    {diving&&tasks.map(t=><button className="btn" key={`${t.action}-${t.crop??''}`} disabled={busy||!!working||reserved} onClick={()=>onAction(t)}>{gardenTaskLabel(t)}</button>)}
+   {(state.stock?.length??0)>=64&&<p>The basket shelf is full. Share a harvest before gathering more.</p>}
    {working&&<p role="status">Walking over and {gardenTaskLabel(working).toLowerCase()}…</p>}
   </section>
   <SceneViewport className="garden-viewport" label="Community Garden. Drag to look around.">
@@ -33,7 +35,7 @@ export default function CommunityGarden({shown,state,day,job,original,diving,bus
     <img className="manaverse-street-art" src="./companion-room/manaverse-community-garden.webp" alt="Three raised planting beds surrounded by stone paths, with the park gate to the south" draggable={false}/>
     <WinterScenery area="community-garden"/><AutumnScenery area="community-garden"/>
     <FlowerScenery season="spring" area="community-garden"/><FlowerScenery season="summer" area="community-garden"/><TownWeatherEffects/>
-    {state.beds.map(b=><button key={b.id} className="garden-bed-button" style={{left:`${gardenBeds.find(p=>p.id===b.id)!.x}%`}} aria-label={`${gardenBeds.find(p=>p.id===b.id)!.name}: ${b.crop?gardenCrops[b.crop].name:'empty'}, ${gardenStage(b)}`} aria-pressed={b.id===selected} onClick={()=>setSelected(b.id)}><GardenPlants bed={b}/></button>)}
+    {state.beds.map(b=><button key={b.id} className="garden-bed-button" style={gardenPlotStyle(b.id)} aria-label={`${gardenBeds.find(p=>p.id===b.id)!.name}: ${b.crop?gardenCrops[b.crop].name:'empty'}, ${gardenStage(b)}`} aria-pressed={b.id===selected} onClick={()=>setSelected(b.id)}><GardenPlants bed={b}/><svg className="garden-bed-outline" viewBox={`0 0 ${gardenPlotGeometry[b.id].width} ${gardenPlotGeometry[b.id].height}`} aria-hidden="true"><polygon points={gardenPlotOutline(b.id)}/></svg></button>)}
     {original&&job&&<OriginalGardener actor={original} job={job} shown={shown} onPresence={onOriginalPresence} onExit={onOriginalExit}/>}
     {petBot&&<OutdoorPetBot point={petBot.point} facing={petBot.facing}/>}
     <MapTransferArrow from="community-garden" to="park" label="Return to the park" onClick={onExit}/>
@@ -54,12 +56,13 @@ function OriginalGardener({actor,job,shown,onPresence,onExit}:{actor:Original;jo
   {line&&<p className="manaverse-player-greeting" role="status" style={{left:`${walk.point.x}%`,top:`${walk.point.y-20}%`}}>{line}</p>}
  </>;
 }
-function GardenPlants({bed}:{bed:GardenBed}){
+export function GardenPlants({bed}:{bed:GardenBed}){
  if(!bed.crop)return null;
- const ready=gardenReady(bed),scale=bed.growth<.5?.25:bed.growth<1.5?.5:ready?1:.75,color=gardenCrops[bed.crop].color;
- return <svg className="garden-plants" viewBox="0 0 100 70" aria-hidden="true">{[0,1,2].flatMap(row=>[0,1,2].map(col=><g key={`${row}-${col}`} transform={`translate(${18+col*30},${20+row*19}) scale(${scale})`}>
-  <ellipse cy="7" rx="12" ry="4" fill="#251d1733"/><path d="M0 7V-17" stroke="#487d35" strokeWidth="2.8"/>
-  <path d="M0 0Q-20-20-10-20Q4-16 0 0M0-5Q21-24 14-25Q1-22 0-5" fill="#5f9844" stroke="#376b32"/>
-  {ready&&(bed.crop==='lavender'?<path d="M0-18v-12m-3 4h6m-7 4h8m-7 4h6" stroke={color} strokeWidth="4" strokeLinecap="round"/>:bed.crop==='strawberry'?<path d="M-6-4Q0-10 6-4Q6 2 0 6Q-6 2-6-4" fill={color} stroke="#a23a52"/>:<path d="M-5 3L0 15L5 3Z" fill={color} stroke="#bc7137"/>)}
- </g>))}</svg>;
+ const ready=gardenReady(bed),scale=(bed.growth<.5?.25:bed.growth<1.5?.5:ready?1:.75)*1.3,color=gardenCrops[bed.crop].color;
+ const geometry=gardenPlotGeometry[bed.id];
+ return <svg className="garden-plants" viewBox={`0 0 ${geometry.width} ${geometry.height}`} aria-hidden="true">{gardenPlantSpots(bed.id).map(p=><g key={`${p.row}-${p.col}`} transform={`translate(${p.x},${p.y}) scale(${scale*p.perspective})`}>
+  <ellipse cy="0" rx="12" ry="4" fill="#251d1733"/><path d="M0 0V-24" stroke="#487d35" strokeWidth="2.8"/>
+  <path d="M0-7Q-20-27-10-27Q4-23 0-7M0-12Q21-31 14-32Q1-29 0-12" fill="#5f9844" stroke="#376b32"/>
+  {ready&&(bed.crop==='lavender'?<path d="M0-25v-12m-3 4h6m-7 4h8m-7 4h6" stroke={color} strokeWidth="4" strokeLinecap="round"/>:bed.crop==='strawberry'?<path d="M-6-11Q0-17 6-11Q6-5 0-1Q-6-5-6-11" fill={color} stroke="#a23a52"/>:<path d="M-5-8L0 0L5-8Z" fill={color} stroke="#bc7137"/>)}
+ </g>)}</svg>;
 }

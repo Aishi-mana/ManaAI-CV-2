@@ -1,10 +1,14 @@
+import HarvestBasket from './HarvestBasket';
+import {useHarvestSharing} from './useHarvestSharing';
+import {harvestDestination} from '../core/gardenHarvest';
+import {manaverseWalkRoute} from '../core/manaverseNavigation';
 import {frameScenePoint,visibleScene} from '../core/sceneCamera';
 import {manaversePassage} from '../core/manaversePassage';
 import CommunityGarden from './CommunityGarden';
 import {useCommunityGarden} from './useCommunityGarden';
 import {gardenApproach,gardenEntry,gardenTaskLabel,type GardenJob,type GardenTask} from '../core/communityGarden';
 import type {GatheringPresence} from '../core/workforce';
-import type {TownCharacter} from '../core/townCharacters';
+import {townCharacterName,type TownCharacter} from '../core/townCharacters';
 import {useCafeGroupSession} from './useCafeGroupSession';
 import {cafeGroupPoint,cafeGroupAishiPoint} from '../core/cafeGatherings';
 import {gatheringParticipants,readGatheringReply,type CharacterGathering} from '../core/characterGatherings';
@@ -17,7 +21,6 @@ import {loadManaverseReturn,prepareManaverseReturn} from '../core/manaverseRetur
 import {useManaverseReturn} from './useManaverseReturn';
 import WhileAway from './WhileAway';
 import {characterGatheringReserved} from '../core/characterGatherings';
-import {townCharacterName} from '../core/townCharacters';
 import {useCharacterGatherings} from './useCharacterGatherings';
 import {useFreeTimeChoices} from './useFreeTimeChoices';
 import {freeTimeLabels,type FreeTimeContext,type FreeTimeChoice} from '../core/freeTimeChoices';
@@ -60,7 +63,7 @@ import {aishiActivities,type AishiActivity} from '../core/aishiActivities';
 import {createPortal} from 'react-dom';
 import {useSceneLine} from './SceneVoice';
 import {useOutdoorPetWalk,type OutdoorArea} from './useOutdoorPetWalk';
-import {useManaversePlayer} from './useManaversePlayer';
+import {useManaversePlayer,type JoinedActivityScene} from './useManaversePlayer';
 import CharacterGesture,{CharacterNightLighting} from './CharacterGesture';
 import ManaSprite from './ManaSprite';
 import {walkTravelMs} from '../core/manaverseMovement';
@@ -1564,6 +1567,34 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
   if(dive.playerArea!=='community-garden'||sheltering||aishiJoining||gardenJob?.task.bed===task.bed&&gardenJob.phase!=='returning')return;
   if(dive.joinActivity('read',{area:'community-garden',point:gardenApproach(task.bed),facing:1,speaker:'Mana',activity:`Aishi is ${gardenTaskLabel(task).toLowerCase()} at the Community Garden.`,onComplete:()=>{garden.completeAsAishi(task);setGardenAishiTask(undefined);}}))setGardenAishiTask(task);
  }
+ function harvestPresence(){
+  const people=gardenPresence(),stage=visibleScene(dive.root.current);
+  for(const id of ['mana','luna','lyra'] as const){
+   const person=people[id];if(!person)continue;
+   const actor=person.area===area?stage?.querySelector<HTMLElement>(`.character-gesture:has(button[aria-label="Interact with ${townCharacterName(id)}"])`):undefined;
+   if(actor){
+    if(actor.dataset.asleep==='true'){delete people[id];continue;}
+    const x=parseFloat(actor.style.left),y=parseFloat(actor.style.top);
+    if(Number.isFinite(x)&&Number.isFinite(y))people[id]={area:person.area,point:{x,y},walking:!!actor.querySelector('[data-walking="true"]')||id==='mana'&&manaArea==='bedroom'&&active};
+    else delete people[id];
+   }else if(person.area!=='park'&&person.area!=='cafe'&&person.area!=='community-garden')delete people[id];
+  }
+  return people;
+ }
+ const [harvestOffering,setHarvestOffering]=useState(false);
+ useEffect(()=>{if(!aishiJoining)setHarvestOffering(false);},[aishiJoining]);
+ const harvestSharing=useHarvestSharing({room:current,enabled:visible&&!editing,ready:manaSpeechReady,
+  busy:!!gardenJob||!!cafeGroup||!!staffGathering||!!meetup||!!friendMeetup||!!hostVisit||!!aishiHangout||townGathering||!!aishiJoining&&!harvestOffering,
+  lease:invitationRequest,presence:harvestPresence,free:freeForAishiCheckIn,awake:id=>!bedtime()&&(id!=='mana'||!sleeping),decide:onGatheringDecision,
+  onDone:(id,fact,people)=>onActivity(id,'Sharing the garden harvest',fact,people),
+ });
+ function giveHarvest(id:string,to:TownCharacter){
+  const b=current.current.garden?.stock?.find(b=>b.id===id),p=harvestPresence()[to],from=dive.playerPoint;
+  if(!b||b.owner!=='aishi'||!p||p.walking||p.blocked||!from||dive.playerArea!==p.area||harvestDestination(b.crop,to)!==p.area||aishiJoining||harvestSharing.pending||bedtime())return;
+  const target=[{x:p.point.x-3,y:p.point.y},{x:p.point.x+3,y:p.point.y},{x:p.point.x,y:p.point.y+3},{x:p.point.x-6,y:p.point.y},{x:p.point.x+6,y:p.point.y},{x:p.point.x,y:p.point.y+6},{x:p.point.x,y:p.point.y-6}].find(point=>manaverseWalkRoute(p.area,from,point,p.area==='bedroom'?objects:p.area==='living'?livingFurnishings:undefined,officeLayout).length);
+  if(!target)return;
+  if(dive.joinActivity('read',{area:p.area,point:target,facing:target.x<p.point.x?1:-1,speaker:townCharacterName(to) as JoinedActivityScene['speaker'],activity:'Aishi is offering a garden basket.',onComplete:()=>{void harvestSharing.share(id,to);}}))setHarvestOffering(true);
+ }
  function rememberPhoneFact(fact:PhoneFact){
   if(fact.contact==='mana'){onRememberManaPhoneFact(fact.fact,fact.sourceId);return;}
   const {coreKey,limit}=residentProfiles[fact.contact].memory;
@@ -1726,7 +1757,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
   mana:{location:manaArea,activity:manaActivity,next:manaNext},
   luna:residentMapActivity('luna',lunaOuting),
   lyra:residentMapActivity('lyra',lyraOuting),
-  aishi:dive.playerArea?{location:dive.playerArea,activity:gardenAishiTask?`Aishi is ${gardenTaskLabel(gardenAishiTask).toLowerCase()} at the Community Garden.`:groupJoining?`Aishi is ${groupJoining.activity==='sketch'?'sketching':'reading'} with Luna and Lyra by the park pond.`:aishiJoining?aishiActivities[aishiJoining].activity:'You’re exploring Manaverse.'}:undefined,
+  aishi:dive.playerArea?{location:dive.playerArea,activity:gardenAishiTask?`Aishi is ${gardenTaskLabel(gardenAishiTask).toLowerCase()} at the Community Garden.`:harvestOffering?'Aishi is offering a garden basket.':groupJoining?`Aishi is ${groupJoining.activity==='sketch'?'sketching':'reading'} with Luna and Lyra by the park pond.`:aishiJoining?aishiActivities[aishiJoining].activity:'You’re exploring Manaverse.'}:undefined,
  };
  const canSpeakHere=visible&&!editing&&!sleeping&&area===manaArea;
  function saveResidentMemories(resident:AllResidentId,memories:string[]){
@@ -1757,6 +1788,8 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
   open={manaSpeechRoom===place} onClose={()=>setManaSpeechRoom(undefined)} ready={manaSpeechReady}
   anchor={{'--thought-x':`${x/799*100}%`,'--thought-y':`${y/698*100}%`} as CSSProperties}
   context={`${townWeatherContext(weather)}\n${context}`} fallback={fallback} onThought={onManaThought} onChat={onManaRoomChat}/>;
+ const lavenderDesk=area==='bedroom'?objects.find(object=>object.id==='desk'):undefined;
+ const lavenderSpot=lavenderDesk?{left:`${(lavenderDesk.x+lavenderDesk.width*.5)/799*100}%`,top:`${(lavenderDesk.y+lavenderDesk.width*.45)/698*100}%`,zIndex:sharedRoomFurnitureDepth(lavenderDesk)+1}:undefined;
  const interiors:TownInterior[]=area!=='cafe'&&(isTownBuilding(area)||isOfficeRoom(area))?['cafe',area]:['cafe'];
  return <TownWeatherProvider weather={weather} settings={weatherSettings} onChange={changeWeather} active={visible&&!editing} indoors={!isOutdoorMap(area)}><CharacterNightLighting.Provider value={lighting==='night'}><ScenePanContext.Provider value={()=>{setFollowMana(false);dive.onPan();}}><section ref={dive.root} className="companion-room" tabIndex={dive.active?0:undefined}
   onPointerDownCapture={event=>{if(!(event.target as Element).closest('[data-scene-editor]'))dive.onPointerDown(event);}}
@@ -1784,6 +1817,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
     setSelected('');setEditMessage('');setStation(null);
    }}>Edit room</button>}
   </header>
+  {!editing&&<HarvestBasket lavenderSpot={lavenderSpot} root={dive.root} area={area} stock={harvestSharing.stock} deliveries={harvestSharing.deliveries} people={harvestPresence()} diving={dive.active} busy={!!aishiJoining||!!gardenJob||!!cafeGroup||!!staffGathering||!!meetup||!!aishiHangout} pending={harvestSharing.pending} message={harvestSharing.message} exchange={harvestSharing.exchange} onGive={giveHarvest}/>}
   {!editing&&<WhileAway report={returnSummary.report} onDismiss={returnSummary.dismiss}/>}
   {dive.avatar}
   {!nearbyHangoutOffer&&!projectLine&&activitySpeaker&&createPortal(<p className="manaverse-player-greeting scene-activity-line" role="status">{sceneLine}</p>,activitySpeaker)}

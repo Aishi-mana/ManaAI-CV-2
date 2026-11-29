@@ -80,3 +80,17 @@ test('NPC care requires actual stationary arrival and visible work time, and cre
  tick(10);assert.equal(done,0);options.sheltering=true;tick(1);assert.equal(job.phase,'returning');assert.equal(done,0,'weather interruption awards nothing');
  options.sheltering=false;job={...job,phase:'going'};options.job=job;render();tick(24);assert.equal(done,1);assert.equal(job.phase,'returning');tick(24);assert.equal(done,1,'return cannot duplicate work');
 });
+
+test('all three plant grids follow the painted soil perspective with roots and shadows clear of wood at every zoom',()=>{
+ const layout=load('src/core/gardenPlantLayout.ts');
+ const inside=(polygon,x,y)=>{let sign=0;for(let i=0;i<4;i++){const a=polygon[i],b=polygon[(i+1)%4],cross=(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]);if(Math.abs(cross)<.0001)continue;if(sign&&Math.sign(cross)!==sign)return false;sign=Math.sign(cross);}return true;};
+ for(const id of ['west','middle','east']){
+  const shape=layout.gardenPlotGeometry[id],spots=layout.gardenPlantSpots(id);assert.equal(spots.length,9);
+  for(const p of spots)for(const zoom of [.5,1,1.5,2]){
+   const x=(shape.left+p.x)*zoom,y=(shape.top+p.y)*zoom,soil=shape.soil.map(([x,y])=>[x*zoom,y*zoom]);
+   for(const [dx,dy] of [[-16,0],[16,0],[0,-6],[0,6]])assert.ok(inside(soil,x+dx*zoom,y+dy*zoom),id+' roots or shadows touch the wooden rim');
+   assert.ok(p.y-37*1.3*p.perspective>0,'mature plants cannot clip against their SVG top');
+  }
+ }
+ const west=layout.gardenPlantSpots('west'),east=layout.gardenPlantSpots('east');assert.ok(west[6].x<west[0].x);assert.ok(east[6].x>east[0].x,'each slanted bed needs its own projection');
+});

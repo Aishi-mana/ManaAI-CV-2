@@ -2354,8 +2354,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .garden-controls p { margin: .3rem 0; }.garden-controls .btn { margin: .2rem; }
 .garden-viewport { width: min(100%, 1200px); max-height: min(65vh, 600px); border-radius: 14px; }
 .community-garden-scene { width: calc(max(100%, 1440px) * var(--scene-zoom, 1)); aspect-ratio: 3 / 2; position: relative; overflow: hidden; isolation: isolate; }
-.garden-bed-button { position: absolute; top: 38%; width: 24%; height: 21%; translate: -50% 0; z-index: 3; border: 2px solid transparent; border-radius: 8px; background: transparent; padding: 0; cursor: pointer; }
-.garden-bed-button:is([aria-pressed="true"],:hover,:focus-visible) { border-color: #b78ac9; outline: none; }.garden-plants { width: 100%; height: 100%; pointer-events: none; }
+.garden-bed-button { display: block; line-height: 0; position: absolute; z-index: 3; border: 0; border-radius: 8px; background: transparent; padding: 0; cursor: pointer; }
+.garden-bed-button:focus-visible { outline: 2px solid #b78ac9; outline-offset: 3px; }.garden-bed-outline { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }.garden-bed-outline polygon { fill: none; stroke: transparent; stroke-width: 3; vector-effect: non-scaling-stroke; }.garden-bed-button:is([aria-pressed="true"],:hover,:focus-visible) .garden-bed-outline polygon { stroke: #b78ac9; }.garden-plants { display: block; width: 100%; height: 100%; pointer-events: none; }
 .garden-actor { width: calc(84px * var(--scene-zoom, 1)); }.garden-working { display: block; transform-origin: center bottom; animation: garden-care 1.3s ease-in-out infinite alternate; }
 @keyframes garden-care { to { rotate: -3deg; translate: 0 2px; } }
 @media (prefers-reduced-motion: reduce) { .garden-working { animation: none; } }
+
+.harvest-basket { margin: .5rem 1rem; padding: .6rem; background: #fff8ee; border: 1px solid var(--mist-deep); border-radius: 12px; }
+.harvest-basket-row { margin: .5rem 0; padding: .5rem; border-top: 1px solid var(--mist-deep); }.harvest-basket-row span { display: block; font-size: .85rem; }.harvest-basket-row p { margin: .25rem 0; }
+.garden-lavender-display { position: absolute; left: 37%; top: 45%; width: 4%; z-index: 4; pointer-events: none; }.garden-lavender-display svg { width: 100%; height: auto; }.garden-handoff-line { z-index: 108; }
