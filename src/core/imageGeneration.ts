@@ -1,3 +1,4 @@
+import {townPortraits} from './townPortraits';
 export interface ImageGenerationRequest{model:string;prompt:string;negative:string;width:number;height:number;steps:number;cfg:number;seed:number;cpu:boolean;reference?:string;referenceImages?:string[];referenceStrength?:number;referenceMask?:string;characterReference?:boolean}
 
 export function imageGenerationRequest(value:ImageGenerationRequest):ImageGenerationRequest{
@@ -142,8 +143,10 @@ export function isQwenModel(model:string){return model==='Qwen-Rapid-AIO-SFW-v23
 export function qwenArtworkPrompt(prompt:string,reference:boolean,source:'sheet'|'avatar'='sheet',cast?:readonly string[],separate=false){
  if(!reference)return prompt;
  if(source==='avatar'&&cast&&cast.length>1&&separate){
+  const castLayout=cast.map((name,i)=>{const identity=Object.values(townPortraits).find(person=>person.name===name);return `${i+1}. ${name}${identity?' ('+identity.look+')':''}`;}).join('; ');
+  const composition=`Show exactly ${cast.length} distinct people together: ${castLayout}. Arrange them left to right in that order within one shared activity, with space for every person. Use a wide enough view to keep all ${cast.length} faces, bodies and engaged hands visible. Nobody is absent, merged, hidden behind another person or cropped out. These positions are scene blocking, not a standing lineup.`;
   const guests=cast.slice(1),mapping=guests.length<=2?guests.map((name,i)=>`Picture ${i+2} identifies only ${name}.`).join(' '):`Picture 2 identifies ${guests[0]}. Picture 3 identifies ${guests.slice(1).join(' and ')} left to right.`;
-  return `Picture 1 is Mana's current avatar alone, the primary anatomy reference. Mana must look like a 7–8-year-old child, with a round child face, small shoulders, compact torso and short limbs. Preserve her face and head-to-body ratio from Picture 1. No adolescent or adult anatomy for Mana. ${mapping} Each guest keeps their own appearance and anatomy. Do not average bodies across pictures or give Mana the guests' taller anatomy. These are separate identity/anatomy inputs, not a shared pose or layout. Draw each character once doing the requested activity. Change joint angles and pose, never Mana's bone lengths or relative head size. No reference panels, labels, caption, subtitles, letters or writing in the result. Requested scene: ${prompt}`;
+  return `Picture 1 is Mana's current avatar alone, the primary anatomy reference. ${composition} Mana must look like a 7–8-year-old child, with a round child face, small shoulders, compact torso and short limbs. Preserve her face and head-to-body ratio from Picture 1. No adolescent or adult anatomy for Mana. ${mapping} Each guest keeps their own appearance and anatomy. Do not average bodies across pictures or give Mana the guests' taller anatomy. These are separate identity/anatomy inputs, not a shared pose or layout. Draw each character once doing the requested activity. Change joint angles and pose, never Mana's bone lengths or relative head size. No reference panels, labels, caption, subtitles, letters or writing in the result. Requested scene: ${prompt}`;
  }
 
  if(source==='avatar'&&cast&&cast.length>1){

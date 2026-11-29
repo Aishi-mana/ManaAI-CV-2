@@ -72,3 +72,12 @@ test('guest image payloads reject invalid images, missing primary, unsupported m
  const api=load('src/core/imageGeneration.ts'),base={model:'Qwen-Rapid-AIO-SFW-v23.safetensors',prompt:'garden',negative:'',width:1280,height:720,steps:4,cfg:1,seed:1,cpu:false,reference:'data:image/jpeg;base64,/9j/AA==',referenceImages:['data:image/jpeg;base64,/9j/AA==','data:image/jpeg;base64,/9j/AA==']};assert.equal(api.imageGenerationRequest(base).referenceImages.length,2);
  for(const patch of [{reference:undefined},{referenceImages:base.referenceImages.concat(base.referenceImages)},{model:'photon_v1.safetensors'},{referenceImages:['file:///private']},{characterReference:true}])assert.throws(()=>api.imageGenerationRequest({...base,...patch}));
 });
+
+test('separate cast scenes reserve visible space and visual identities for every participant',()=>{
+ const api=load('src/core/imageGeneration.ts');
+ const prompt=api.qwenArtworkPrompt('Planting strawberries.',true,'avatar',['Mana','Atlas','Iris'],true);
+ assert.match(prompt,/exactly 3 distinct people/);assert.match(prompt,/1\. Mana; 2\. Atlas \(adult man with black hair/);assert.match(prompt,/3\. Iris \(adult woman with long pink hair/);
+ assert.match(prompt,/left to right in that order/);assert.match(prompt,/all 3 faces, bodies and engaged hands visible/);assert.match(prompt,/Nobody is absent, merged, hidden/);assert.match(prompt,/7–8-year-old child/);
+ const group=api.qwenArtworkPrompt('Sketching.',true,'avatar',['Mana','Atlas','Iris','Nova'],true);
+ assert.match(group,/exactly 4 distinct people/);assert.match(group,/4\. Nova/);assert.match(group,/Picture 3 identifies Iris and Nova left to right/);assert.ok(group.length<6000);
+});
