@@ -1,3 +1,4 @@
+import {validateCafeKitchen,type CafeKitchenState} from './cafeKitchen';
 import {validateHarvestStock,type HarvestLot,type HarvestDelivery} from './gardenHarvest';
 import type {StreetPoint} from './manaverseStreet';
 import {isRecord} from './validation';
@@ -14,7 +15,7 @@ export type GardenAction='plant'|'water'|'tend'|'harvest';
 export type GardenTask={bed:GardenBedId;action:GardenAction;crop?:GardenCrop};
 export type GardenJob={id:string;actor:TownCharacter;task:GardenTask;day:string;phase:'going'|'working'|'returning'};
 export type GardenBed={id:GardenBedId;crop?:GardenCrop;plantedAt?:string;plantedBy?:Gardener;growth:number;grownThrough?:string;wateredOn?:string;tendedOn?:string};
-export type CommunityGardenState={beds:GardenBed[];lastWorked:Partial<Record<Gardener,string>>;harvests:number;stock?:HarvestLot[];deliveries?:HarvestDelivery[]};
+export type CommunityGardenState={beds:GardenBed[];lastWorked:Partial<Record<Gardener,string>>;harvests:number;stock?:HarvestLot[];deliveries?:HarvestDelivery[];kitchen?:CafeKitchenState};
 const validDay=(s:unknown):s is string=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T12:00:00Z'))&&new Date(s+'T12:00:00Z').toISOString().slice(0,10)===s;
 export function validateCommunityGarden(raw:unknown):CommunityGardenState{
  const value=isRecord(raw)?raw:{};
@@ -25,7 +26,8 @@ export function validateCommunityGarden(raw:unknown):CommunityGardenState{
  });
  const lastWorked:CommunityGardenState['lastWorked']={};
  if(isRecord(value.lastWorked))for(const [id,day] of Object.entries(value.lastWorked))if((id==='aishi'||isTownCharacter(id))&&validDay(day))lastWorked[id as Gardener]=day;
- return {beds,lastWorked,...validateHarvestStock(value),harvests:typeof value.harvests==='number'&&Number.isFinite(value.harvests)?Math.max(0,Math.min(100000,Math.floor(value.harvests))):0};
+ const stock=validateHarvestStock(value);
+ return {beds,lastWorked,...stock,...(value.kitchen?{kitchen:validateCafeKitchen(value.kitchen,stock.deliveries)}:{}),harvests:typeof value.harvests==='number'&&Number.isFinite(value.harvests)?Math.max(0,Math.min(100000,Math.floor(value.harvests))):0};
 }
 export function gardenApproach(bed:GardenBedId):StreetPoint{return {x:gardenBeds.find(b=>b.id===bed)!.x,y:64};}
 export function isGardenFloor({x,y}:StreetPoint){

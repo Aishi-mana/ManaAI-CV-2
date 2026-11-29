@@ -418,3 +418,12 @@ Open Garden baskets while dived in. Bring food to Bram at the café, or lavender
 Only accepted, physically verified handoffs consume a basket and record a shared memory for the giver and recipient. The original planter stays named as provenance without gaining attendance credit. Lavender accepted at home has a small vase display (Mana uses her current desk). Café receipts describe supplies, not invented meals or recipes. No sharing is simulated during offline catch-up.
 
 Garden plants and selection outlines use individually measured wood/soil polygons from the illustrated background. All nine planting points project onto each soil surface, with roots and shadows inset from the front boards at every growth stage and zoom.
+
+
+### Garden café specials
+
+Bram can prepare garden strawberry compote or carrot soup using accepted produce deliveries and café water. One basket makes three servings. No purchase, milk, sugar, cream or other ingredient is inferred. Cooking requires Bram to be physically stationary at the café counter and twenty seconds of live, visible-app preparation; stopping early leaves the basket unused. His original work hours and days off still apply, and shared movement takes him to the illustrated counter.
+
+At the café, open Garden café specials. Dive in to ask Bram to prepare an available basket, or choose Take a seat and order from a prepared batch. Aishi walks to the window-table approach first. The AI can decline. NPCs independently choose a serving during existing café breaks, at most once per day. Ordering spends one serving; staying stationary for twenty seconds records a finished meal. Walking away, closing the app or a priority change leaves it unfinished without a finished-meal memory. A served portion is not refunded. Specials are offered only on the day prepared; no cooking, eating, reactions or shared memories are created during offline catch-up.
+
+Bram remembers actual preparation; only diners who finished a portion receive dining credit. A shared meal requires recent completed servings from the same batch, actual continued presence and nearby positions. The planter, collector and cook are named as provenance without being credited as diners. NPC reactions come from their own model after factual completion. Remaining servings, basket use, batch provenance and meal receipts survive saves and backups.

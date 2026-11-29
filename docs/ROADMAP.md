@@ -548,3 +548,5 @@ User rejects approval-gated dependencies; JASCO access/download plan canceled. N
 - Community Garden first version: park north gate, persistent shared beds, seasonal natural growth, Aishi planting/care/harvesting, optional AI-selected park-break tasks, and factual sketchbook records. Future scope: crop inventory and gifts, larger organized gardening days.
 
 - Garden harvest sharing: saved crop baskets with planter/collector provenance, accepted physical café deliveries and home lavender gifts, AI offers and replies, home display and factual shared memories. NPC offers happen when normal routines bring characters together; no offline handoffs or invented recipes.
+
+- Garden café specials: tracked three-serving batches, AI preparation/order choices, Bram’s physical counter, Aishi table approach, live eating time, completed-meal reactions and factual shared dining memories. Original schedules remain authoritative; no offline cooking/eating or imagined ingredients.

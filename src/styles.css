@@ -2363,3 +2363,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .harvest-basket { margin: .5rem 1rem; padding: .6rem; background: #fff8ee; border: 1px solid var(--mist-deep); border-radius: 12px; }
 .harvest-basket-row { margin: .5rem 0; padding: .5rem; border-top: 1px solid var(--mist-deep); }.harvest-basket-row span { display: block; font-size: .85rem; }.harvest-basket-row p { margin: .25rem 0; }
 .garden-lavender-display { position: absolute; left: 37%; top: 45%; width: 4%; z-index: 4; pointer-events: none; }.garden-lavender-display svg { width: 100%; height: auto; }.garden-handoff-line { z-index: 108; }
+
+.cafe-specials { margin: .5rem 1rem; padding: .7rem; border: 1px solid var(--mist-deep); border-radius: 12px; background: #fff8ee; }.cafe-special-row { padding: .5rem 0; border-top: 1px solid var(--mist-deep); }.cafe-special-row p { margin: .3rem 0; }.cafe-food-line { z-index: 108; }
+
+.cafe-food-dish { position: absolute; width: 4.5%; pointer-events: none; }.cafe-food-dish svg { width: 100%; display: block; }.district-interior:has(.cafe-food-line) :is(.scene-ambient-line,.scene-proximity-line,.cafe-chat) { display: none; }
+
+.cafe-specials[open] { max-height: 18rem; overflow: auto; }.cafe-specials summary { position: sticky; top: 0; background: #fff8ee; z-index: 1; }

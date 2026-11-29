@@ -1,3 +1,6 @@
+import CafeSpecials from './CafeSpecials';
+import {useCafeKitchen} from './useCafeKitchen';
+import {bramAtKitchen,cafeMealSeat} from '../core/cafeKitchen';
 import HarvestBasket from './HarvestBasket';
 import {useHarvestSharing} from './useHarvestSharing';
 import {harvestDestination} from '../core/gardenHarvest';
@@ -1668,6 +1671,17 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
   onActivity(`cafe-group-${plan.id}`,'A café gathering with friends',`${names.join(', ')} spent time together at the Coffee Shop.`,attendees);
   if(cafeGroupJoined===plan.id)dive.stopJoining();setCafeGroup(undefined);
  }});
+ const [cafeOrdering,setCafeOrdering]=useState(false);
+ useEffect(()=>{if(!aishiJoining)setCafeOrdering(false);},[aishiJoining]);
+ const cafeKitchen=useCafeKitchen({room:current,enabled:visible&&!editing,ready:manaSpeechReady,day:calendar.clock.date,
+  busy:townGathering||!!aishiJoining&&!cafeOrdering,lease:invitationRequest,presence:harvestPresence,
+  free:id=>freeForAishiCheckIn(id)||cafeSession.arrived.includes(id),open:()=>!bedtime()&&calendar.clock.time>='07:00'&&calendar.clock.time<'21:00',decide:onGatheringDecision,
+  onDone:(id,title,fact,people)=>onActivity(id,title,fact,people),
+ });
+ function orderCafeSpecial(id:string){
+  if(dive.playerArea!=='cafe'||aishiJoining||cafeKitchen.pending||cafeKitchen.job||!bramAtKitchen(harvestPresence()))return;
+  if(dive.joinActivity('read',{area:'cafe',point:cafeMealSeat,facing:1,speaker:'Bram',activity:'Aishi is taking a seat to order a garden café special.',onComplete:()=>{void cafeKitchen.order(id);}}))setCafeOrdering(true);
+ }
  const cafeGroupLive=useRef({plan:cafeGroup,dive,together:cafeSession.together});cafeGroupLive.current={plan:cafeGroup,dive,together:cafeSession.together};
  useEffect(()=>{if(dive.playerArea!=='cafe')cafeGroupRequest.current?.abort();},[dive.playerArea]);
  async function askToJoinCafeGroup(){
@@ -1757,7 +1771,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
   mana:{location:manaArea,activity:manaActivity,next:manaNext},
   luna:residentMapActivity('luna',lunaOuting),
   lyra:residentMapActivity('lyra',lyraOuting),
-  aishi:dive.playerArea?{location:dive.playerArea,activity:gardenAishiTask?`Aishi is ${gardenTaskLabel(gardenAishiTask).toLowerCase()} at the Community Garden.`:harvestOffering?'Aishi is offering a garden basket.':groupJoining?`Aishi is ${groupJoining.activity==='sketch'?'sketching':'reading'} with Luna and Lyra by the park pond.`:aishiJoining?aishiActivities[aishiJoining].activity:'You’re exploring Manaverse.'}:undefined,
+  aishi:dive.playerArea?{location:dive.playerArea,activity:gardenAishiTask?`Aishi is ${gardenTaskLabel(gardenAishiTask).toLowerCase()} at the Community Garden.`:cafeOrdering||cafeKitchen.job?.kind==='eat'&&cafeKitchen.job.actor==='aishi'?'Aishi is seated for a garden café special.':harvestOffering?'Aishi is offering a garden basket.':groupJoining?`Aishi is ${groupJoining.activity==='sketch'?'sketching':'reading'} with Luna and Lyra by the park pond.`:aishiJoining?aishiActivities[aishiJoining].activity:'You’re exploring Manaverse.'}:undefined,
  };
  const canSpeakHere=visible&&!editing&&!sleeping&&area===manaArea;
  function saveResidentMemories(resident:AllResidentId,memories:string[]){
@@ -1817,6 +1831,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
     setSelected('');setEditMessage('');setStation(null);
    }}>Edit room</button>}
   </header>
+  {!editing&&<CafeSpecials dinerPoint={cafeKitchen.job?.kind==='eat'?harvestPresence()[cafeKitchen.job.actor]?.point:undefined} root={dive.root} area={area} day={calendar.clock.date} diving={dive.active} aiReady={manaSpeechReady} ready={bramAtKitchen(harvestPresence())&&!bedtime()} busy={!!aishiJoining} pending={cafeKitchen.pending} working={cafeKitchen.job} state={cafeKitchen.state} ingredients={cafeKitchen.ingredients} message={cafeKitchen.message} line={cafeKitchen.line} onCook={id=>{void cafeKitchen.cook(id);}} onOrder={orderCafeSpecial}/>}
   {!editing&&<HarvestBasket lavenderSpot={lavenderSpot} root={dive.root} area={area} stock={harvestSharing.stock} deliveries={harvestSharing.deliveries} people={harvestPresence()} diving={dive.active} busy={!!aishiJoining||!!gardenJob||!!cafeGroup||!!staffGathering||!!meetup||!!aishiHangout} pending={harvestSharing.pending} message={harvestSharing.message} exchange={harvestSharing.exchange} onGive={giveHarvest}/>}
   {!editing&&<WhileAway report={returnSummary.report} onDismiss={returnSummary.dismiss}/>}
   {dive.avatar}
