@@ -1,4 +1,5 @@
 import {validateProjectCreation,type ProjectCreation} from '../core/projectCreations';
+import {roomEconomy,economyPatch,postCoins,projectSupplyKey,projectSupplyPrice,townEconomyContext} from '../core/townEconomy';
 import {townCharacterIds} from '../core/townCharacters';
 import {useRef,useState,type RefObject} from 'react';
 import {saveRoom,roomSleepNight,type RoomState} from '../core/companionRoom';
@@ -8,7 +9,7 @@ import type {SharedMemory,TownCharacter} from '../core/residentRelationships';
 import {useSceneTask} from './useSceneTask';
 
 export function useTownPersonalGoals(room:RefObject<RoomState>,enabled:boolean,ready:boolean,lease:RefObject<AbortController|undefined>,
- choose:(owner:TownCharacter,memories:SharedMemory[],signal:AbortSignal)=>Promise<TownPersonalGoal|undefined>,options:{timeZone?:string;onMilestone?:(milestone:ReturnType<typeof townProjectMilestone>)=>void;onCompleted?:(goal:TownPersonalGoal)=>void;onCreated?:(goal:TownPersonalGoal)=>void;create?:(goal:TownPersonalGoal,signal:AbortSignal)=>Promise<ProjectCreation|undefined>}={}){
+ choose:(owner:TownCharacter,memories:SharedMemory[],signal:AbortSignal,budget:string)=>Promise<TownPersonalGoal|undefined>,options:{timeZone?:string;onMilestone?:(milestone:ReturnType<typeof townProjectMilestone>)=>void;onCompleted?:(goal:TownPersonalGoal)=>void;onCreated?:(goal:TownPersonalGoal)=>void;create?:(goal:TownPersonalGoal,signal:AbortSignal)=>Promise<ProjectCreation|undefined>}={}){
  const [goals,setGoals]=useState(()=>room.current.personalGoals??[]);
  const attempts=useRef<Partial<Record<TownCharacter,number>>>({});
  const current=useRef({enabled,options});current.current={enabled,options};
@@ -18,7 +19,7 @@ export function useTownPersonalGoals(room:RefObject<RoomState>,enabled:boolean,r
   const owner=[...townCharacterIds.filter(id=>id!=='mana'),'mana' as const].find(owner=>canChooseTownGoal(room.current.personalGoals??[],owner)&&Date.now()-(attempts.current[owner]??0)>30*60_000);
   if(!owner)return;
   attempts.current[owner]=Date.now();
-  const goal=await choose(owner,room.current.sharedMemories??[],signal);
+  const goal=await choose(owner,room.current.sharedMemories??[],signal,townEconomyContext(room.current,owner)+' Project supply budgets: reading notes 5 coins, sketches 6, bottle labels 4, workshop parts 12. Choose an affordable goal or deliberately save toward it. Supplies are charged only when work advances.');
   if(signal.aborted||!goal||!current.current.enabled||roomSleepNight(new Date(),current.current.options.timeZone??'Asia/Singapore')||eveningWindDown(new Date(),current.current.options.timeZone??'Asia/Singapore')||goal.owner!==owner||!canChooseTownGoal(room.current.personalGoals??[],owner))return;
   const next=validateTownPersonalGoals([...(room.current.personalGoals??[]),goal]);
   room.current={...room.current,personalGoals:next};
@@ -44,9 +45,13 @@ export function useTownPersonalGoals(room:RefObject<RoomState>,enabled:boolean,r
  });
  function record(eventId:string,action:string,outcome:string,participants:readonly SharedMemory['with'][]){
   const previous=room.current.personalGoals??[];
-  const next=progressTownGoals(previous,eventId,action,outcome,participants,new Date(),options.timeZone??'Asia/Singapore');
+  let next=progressTownGoals(previous,eventId,action,outcome,participants,new Date(),options.timeZone??'Asia/Singapore');
   if(next===previous)return [];
-  room.current={...room.current,personalGoals:next};
+  let wallet=roomEconomy(room.current);
+  next=next.map(goal=>{const old=previous.find(g=>g.id===goal.id);if(!old||goal.evidence.length<=old.evidence.length)return goal;
+   if(old.evidence.length===0){const paid=postCoins(wallet,{id:projectSupplyKey(goal),from:goal.owner,to:'supplies',amount:projectSupplyPrice(goal),note:'Supplies used for a personal project',at:new Date().toISOString()});if(!paid)return old;wallet=paid;}
+   if(goal.completedAt&&!old.completedAt)wallet=postCoins(wallet,{id:`project-award:${goal.id}`,from:'earnings',to:goal.owner,amount:20,note:'Town award for a finished personal project',at:new Date().toISOString()})??wallet;return goal;});
+  room.current={...room.current,...economyPatch(room.current,wallet),personalGoals:next};
   saveRoom(room.current);
   setGoals(next);
   const advanced=next.filter(goal=>goal.evidence.length>(previous.find(old=>old.id===goal.id)?.evidence.length??0));

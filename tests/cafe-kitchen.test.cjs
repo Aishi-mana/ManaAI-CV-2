@@ -66,6 +66,14 @@ function harness(state=pantry(),decision=async()=>'{"accepted":true,"text":"I wo
  const hook=loader({react:{useRef:v=>({current:v}),useState:v=>[typeof v==='function'?v():v,()=>{}],useEffect:fn=>effects.push(fn)},'../core/companionRoom':{saveRoom(){}},'./useSceneTask':{useSceneTask:(enabled,ready,ms,lease,run)=>auto=run}},{Date:Clock,document:{visibilityState:'visible'},performance:{now:()=>now},window:{setTimeout,clearTimeout,setInterval:fn=>{tick=fn;return 1;},clearInterval(){}},clearTimeout})('src/components/useCafeKitchen.ts');
  const api=hook.useCafeKitchen(options);effects.forEach(fn=>fn());return {api,options,p,events,auto:signal=>auto(signal),step:n=>{for(let i=0;i<n;i++){now+=250;tick();}}};
 }
+test('café payments are atomic, protect savings, and recheck funds after AI consent',async()=>{
+ const economy=load('src/core/townEconomy.ts'),t=harness(cooked()),id=t.options.room.current.garden.kitchen.batches[0].id;
+ t.options.room.current.economy=economy.validateTownEconomy(undefined);t.options.room.current.economy.balances.aishi=3;
+ assert.equal(await t.api.order(id),false);assert.equal(t.options.room.current.garden.kitchen.batches[0].remaining,3);assert.equal(t.options.room.current.economy.receipts.length,0);
+ t.options.room.current.economy.balances.aishi=4;assert.equal(await t.api.order(id),true);assert.equal(t.options.room.current.economy.balances.aishi,0);assert.equal(t.options.room.current.economy.balances['cafe-till'],84);assert.equal(t.options.room.current.garden.kitchen.batches[0].remaining,2);
+ t.p.aishi.walking=true;t.step(1);assert.equal(t.options.room.current.economy.receipts.length,1);assert.equal(t.options.room.current.economy.balances.aishi,0);
+ let release;const late=harness(cooked(),()=>new Promise(r=>release=r));late.options.room.current.economy=economy.validateTownEconomy(undefined);const pending=late.api.order(late.options.room.current.garden.kitchen.batches[0].id);late.options.room.current.economy.balances.aishi=0;release('{"accepted":true,"text":"Yes."}');assert.equal(await pending,false);assert.equal(late.options.room.current.garden.kitchen.batches[0].remaining,3);assert.equal(late.options.room.current.economy.receipts.length,0);
+});
 test('cooking waits for real visible work, consumes only on completion, and interruptions preserve ingredients',async()=>{
  const t=harness();assert.equal(await t.api.cook('crop-1'),true);t.step(79);assert.equal(t.options.room.current.garden.kitchen,undefined);t.step(1);assert.equal(t.options.room.current.garden.kitchen.batches[0].remaining,3);assert.equal(t.events.length,1);assert.equal(JSON.stringify(t.events[0][3]),'["bram"]');
  const stopped=harness();await stopped.api.cook('crop-1');stopped.step(40);stopped.p.bram.walking=true;stopped.step(1);assert.equal(stopped.options.room.current.garden.kitchen,undefined);assert.equal(stopped.events.length,0);assert.equal(k.availableCafeIngredients(stopped.options.room.current.garden,at).length,1);

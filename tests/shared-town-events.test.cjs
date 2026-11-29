@@ -136,3 +136,9 @@ test('festival invitations use the character model once, survive reopening and d
  let stale;stale=festivalHarness(async()=>{stale.runtime.enabled=false;return '{"text":"Come along."}';});await stale.run();assert.equal(stale.notifications.length,0);
  const controller=new AbortController();let cancelled=festivalHarness(async()=>{controller.abort();return '{"text":"Come along."}';});await cancelled.run(controller.signal);assert.equal(cancelled.notifications.length,0);
 });
+test('accepted festival preparations wait for funding and reuse paid supplies on retry',async()=>{
+ const economy=load('src/core/townEconomy.ts'),h=festivalHarness(async()=>'{"accepted":true,"text":"I will make the frames."}');
+ const event=e.createSharedTownEvent('winter-lantern','2026-12-05',new Date('2026-11-29T10:00:00Z'));event.invitation='Join us';event.invitedAt='2026-11-29T10:00:00Z';event.tasks=event.tasks.map(t=>t.id==='plan'?{...t,acceptedAt:'2026-11-29T10:00:00Z',completedAt:'2026-11-29T10:01:00Z'}:t);h.room.current.sharedTownEvents=[event];h.room.current.economy=economy.validateTownEconomy(undefined);h.room.current.economy.balances.festival=0;
+ await h.run();assert.equal(h.room.current.economy.receipts.length,0);assert.ok(h.room.current.sharedTownEvents[0].tasks.find(t=>t.id==='frames').acceptedAt);assert.equal(h.room.current.sharedTownEvents[0].tasks.find(t=>t.id==='frames').completedAt,undefined);
+ h.room.current.economy.balances.festival=12;await h.run();assert.equal(h.room.current.economy.balances.festival,0);assert.equal(h.room.current.economy.balances.supplies,12);await h.run();assert.equal(h.room.current.economy.receipts.length,1);
+});

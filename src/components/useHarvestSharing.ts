@@ -1,4 +1,5 @@
 import {useEffect,useRef,useState,type RefObject} from 'react';
+import {GIFT_WRAP_PRICE,HARVEST_PRICE,chargeActor,economyPatch,postCoins,roomEconomy} from '../core/townEconomy';
 import {saveRoom,type RoomState} from '../core/companionRoom';
 import {gardenCrops,validateCommunityGarden,type Gardener} from '../core/communityGarden';
 import {canShareHarvest,deliverHarvest,harvestDestination,type HarvestLot,type HarvestDelivery} from '../core/gardenHarvest';
@@ -30,7 +31,7 @@ export function useHarvestSharing(options:Options){
   const timer=window.setTimeout(abort,90_000);setPending(true);setMessage('');
   try{
    const crop=gardenCrops[b.crop].name.toLowerCase(),kind=b.crop==='lavender'?'a lavender gift to display here at home':'garden produce for the café';
-   const fact=`${name(b.owner)} is offering ${crop} to ${name(to)} as ${kind}. Planted by ${name(b.grower)}, harvested by ${name(b.owner)} at ${b.at}. Both are physically together in ${harvestDestination(b.crop,to)}. This is only an offer; nothing has changed hands yet. Do not invent recipes, meals, prior gifts, or anyone else's presence.`;
+   const fact=`${name(b.owner)} is offering ${crop} to ${name(to)} as ${kind}. Planted by ${name(b.grower)}, harvested by ${name(b.owner)} at ${b.at}. ${b.crop==='lavender'?'The giver pays 2 coins for wrapping only if accepted.':'The café pays the grower 6 coins only if accepted.'} Both are physically together in ${harvestDestination(b.crop,to)}. This is only an offer; nothing has changed hands yet. Do not invent recipes, meals, prior gifts, or anyone else's presence.`;
    const lines:HarvestExchange['lines']=[];
    if(b.owner!=='aishi'){
     const offer=decision(await s.decide(b.owner,`${fact} Decide for yourself whether to offer it. Return ONLY JSON {"offer":true or false,"reply":"one short in-character line to the recipient"}.`,controller.signal),'offer');
@@ -41,7 +42,9 @@ export function useHarvestSharing(options:Options){
    if(!reply||controller.signal.aborted||!valid(b,to)){setMessage('The basket was not shared. It stays with its owner.');return false;}
    const now=latest.current,result=deliverHarvest(validateCommunityGarden(now.room.current.garden),id,to,now.presence(),new Date().toISOString());
    if(!result)return false;
-   now.room.current={...now.room.current,garden:result.state};saveRoom(now.room.current);changed(v=>v+1);
+   const wallet=b.crop==='lavender'?chargeActor(now.room.current,b.owner,'supplies',GIFT_WRAP_PRICE,`gift:${id}`,'Lavender gift wrapping'):postCoins(roomEconomy(now.room.current),{id:`harvest:${id}`,from:'cafe-till',to:b.grower,amount:HARVEST_PRICE,note:'Garden produce sold to the café',at:new Date().toISOString()});
+   if(!wallet){setMessage('The payment could not be covered. The basket stays with its owner.');return false;}
+   now.room.current={...now.room.current,...economyPatch(now.room.current,wallet),garden:result.state};saveRoom(now.room.current);changed(v=>v+1);
    lines.push({actor:to,text:reply});setExchange({delivery:result.delivery,lines});
    const outcome=`${name(b.owner)} handed ${crop} to ${name(to)} ${b.crop==='lavender'?'at home, where it was placed on display':'at the Coffee Shop for the café'}. The crop was planted by ${name(b.grower)} and harvested by ${name(b.owner)}.`;
    now.onDone(`garden-share-${result.delivery.area}-${id}`,outcome,[b.owner,to]);setMessage(`Shared ${crop} with ${name(to)}.`);return true;

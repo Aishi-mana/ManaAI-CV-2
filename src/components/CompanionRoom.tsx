@@ -1,3 +1,5 @@
+import {useTownEconomy} from './useTownEconomy';
+import {roomEconomy,chargeActor,economyPatch,spendableCoins} from '../core/townEconomy';
 import {homeVisitSpot} from '../core/homeVisits';
 import {useHomeVisits} from './useHomeVisits';
 import HomeVisitActors from './HomeVisitActors';
@@ -168,7 +170,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
  onGatheringDecision:(owner:TownPersonalGoal['owner'],prompt:string,signal:AbortSignal)=>Promise<string>;
  onChooseFreeTime:(owner:TownPersonalGoal['owner'],context:FreeTimeContext,signal:AbortSignal)=>Promise<FreeTimeChoice|undefined>;
  onCreateProject:(goal:TownPersonalGoal,signal:AbortSignal)=>Promise<ProjectCreation|undefined>;
- onChoosePersonalGoal:(owner:MemoryInvitation['owner'],memories:SharedMemory[],signal:AbortSignal)=>Promise<TownPersonalGoal|undefined>;
+ onChoosePersonalGoal:(owner:MemoryInvitation['owner'],memories:SharedMemory[],signal:AbortSignal,budget:string)=>Promise<TownPersonalGoal|undefined>;
  onAskAishiHangout:(owner:SharedMemory['owner'],kind:AishiHangoutKind,context:string,signal:AbortSignal,remote?:boolean)=>Promise<{accepted:boolean;text:string}|undefined>;
  onAskGroupToJoin:(host:RoomContact,activity:'sketch'|'read',memories:SharedMemory[],signal:AbortSignal)=>Promise<{accepted:boolean;text:string}|undefined>;
  onChooseInvitation:(owner:MemoryInvitation['owner'],choices:MemoryInvitation[],signal:AbortSignal)=>Promise<{choice:MemoryInvitation;text:string}|undefined>;
@@ -1257,7 +1259,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
     }
     const {energy:updatedEnergy,stats,changes}=completeRoomActivity(current.current,activity.id);
     const wallet=current.current.shop??emptyRoomShop();
-    const updatedShop={...wallet,coins:Math.min(9999,wallet.coins+5)};
+    const updatedShop={...wallet,coins:Math.min(9999,roomEconomy(current.current).balances.mana)};
     current.current={...recordFurnitureUse(current.current,activity.id),lastActivity:activity.id,energy:updatedEnergy,
      shop:updatedShop,effectStats:stats,
      activityCooldownUntil:new Date(Date.now()+ROOM_TIMING.homePause).toISOString(),
@@ -1440,9 +1442,15 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
  }
 
  function saveShop(next:RoomShop){
-  current.current={...current.current,shop:next};
+  const old=current.current.shop??emptyRoomShop();
+  const bought=next.pieces.find(p=>p.owned&&!old.pieces.some(o=>o.id===p.id&&o.owned));
+  const paid=bought?chargeActor(current.current,'mana','furniture',ROOM_SHOP_PRICE,'furniture:'+bought.id,'Furniture: '+bought.name):roomEconomy(current.current);
+  if(!paid){setShopStatus('Not enough available coins. Project savings stay protected.');return false;}
+  next={...next,coins:Math.min(9999,paid.balances.mana)};
+  current.current={...current.current,...economyPatch(current.current,paid),shop:next};
   saveRoom(current.current);
   setShop(next);
+  return true;
  }
  async function stockFurniture(request:RoomDesign,image:ImageAttachment){
   const run=generation.current;
@@ -1549,6 +1557,13 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
   !meetup&&!hostVisit?nextManaStop(calendar.clock.time,manaArea,calendar.clock.date):undefined;
  const officeWorking=manaArea==='office'&&!officeTrip&&!!officeWorkTarget&&
   Math.hypot(officePosition.x-officeWorkTarget.x,officePosition.y-officeWorkTarget.y)<.1;
+ useTownEconomy(current,visible&&!editing,timeZone,id=>{
+  if(id==='aishi'||id==='luna'||id==='lyra'||homeVisits.managed(id)||festival.assignments[id]||cafeGroupHas(id))return false;
+  if(id==='mana')return !manaStreetTrip&&!officeTrip&&!active&&!manaSpeechRoom&&(routine.place==='office'&&officeWorking||routine.place==='workshop'&&workshopWorking);
+  if(!isMobileResident(id)||workforce.isPaused(id))return false;
+  const actor=workforce.actors[id],plan=workforcePlan(id,new Date(),timeZone,sheltering,officeLayout);
+  return plan.busy&&plan.pose!=='sleep'&&actor.area===plan.area&&!actor.walking&&!actor.blocked&&actor.pose===plan.pose&&Math.hypot(actor.point.x-plan.point.x,actor.point.y-plan.point.y)<.5;
+ });
  const manaActivity=homeVisits.managed('mana')?homeVisits.journey!.actors.mana!.status:sleeping?'Mana is asleep.':festivalGathering?`Mana is joining the Winter Lantern Festival at ${festivalGathering.venue==='cafe'?'the Coffee Shop':'Town Square'}.`:gardenJob?.actor==='mana'?`Mana is ${gardenJob.phase==='returning'?'returning from the Community Garden':gardenTaskLabel(gardenJob.task).toLowerCase()+' at the Community Garden'}.`:cafeGroupHas('mana')?'Mana is joining a café gathering with friends.':connectedOwner==='mana'&&staffGathering?`Mana is meeting ${townCharacterName(staffGathering.host==='mana'?staffGathering.guest:staffGathering.host)} for ${staffGathering.kind==='cafe'?'a café break':staffGathering.kind==='sketch'?'sketching':'reading'}.`:aishiHangout?.owner==='mana'?`Mana is ${aishiHangout.phase==='sharing'?'spending time with Aishi':'on the way to meet Aishi'}.`:manaStreetTrip||officeTrip?'Mana is walking.':
   sheltering&&weatherTarget===manaArea?`Mana is staying indoors during ${weather.kind==='snow'?'steady snowfall':'the rain'}.`:
   cafeEncounter?`Mana is sharing the window table with ${ROOM_CONTACTS[cafeEncounter].name}.`:
@@ -1914,10 +1929,10 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
   </div>}
   <div className="companion-room-status-bar" hidden={editing}>
    {statsPanel}
-   <AishiPhone awayReport={returnSummary.report} onInvite={aishiPhone.invite} invitingId={aishiPhone.invitingId} inviteReady={hangouts.canInvitePhone()} facts={phoneFacts} onForgetFact={aishiPhone.forgetFact} visible={visible&&!editing&&dive.active} state={aishiPhone.state} ready={manaSpeechReady&&phoneCanSend(new Date(),timeZone)} busy={aishiPhone.busy} status={aishiPhone.status} timeZone={timeZone}
+   <AishiPhone economyRoom={current} awayReport={returnSummary.report} onInvite={aishiPhone.invite} invitingId={aishiPhone.invitingId} inviteReady={hangouts.canInvitePhone()} facts={phoneFacts} onForgetFact={aishiPhone.forgetFact} visible={visible&&!editing&&dive.active} state={aishiPhone.state} ready={manaSpeechReady&&phoneCanSend(new Date(),timeZone)} busy={aishiPhone.busy} status={aishiPhone.status} timeZone={timeZone}
     characters={mapCharacters} area={dive.playerArea??area} calendar={{homeVisits:homeVisitControls,sharedEvents:festivalControls,onCancelCharacterGathering:gatherings.cancelPlan,gatheringSuggestion:gatherings.suggestion,characterGatherings:gatherings.plans,gatheringTimeZone:timeZone,townEventClock:calendar.clock,customTownEvents,onAddTownEvent:addTownEvent,onUpdateTownEvent:editTownEvent,onDeleteTownEvent:removeTownEvent}} memories={sharedMemories}
     offer={nearbyHangoutOffer} hangout={aishiHangout} onAccept={acceptCharacterInvitation} onDecline={declineCharacterInvitation} onEnd={()=>hangouts.cancel()} onMapOpenChange={setMapOpen} onChooseArea={enterView} onSend={aishiPhone.send} onRead={aishiPhone.markRead}/>
-   <RoomPhone homeVisits={homeVisitControls} sharedEvents={festivalControls} onCancelCharacterGathering={gatherings.cancelPlan} gatheringSuggestion={gatherings.suggestion} staffPhone={staffPhone} staffPhoneReady={manaSpeechReady&&!sleeping} awayReport={returnSummary.report} characterGatherings={gatherings.plans} activityKeepsakes={activityKeepsakes} birthdayVisits={guestbookVisits} onStartTownProject={personalGoals.start} preferenceSummaries={freeTimePreferences.summaries.map(summary=>{const choice=freeTime.get(summary.owner);return {...summary,...(choice?{forNow:freeTimeLabels[choice.mode],choiceReason:choice.reason}:{})};})} today={{
+   <RoomPhone economyRoom={current} homeVisits={homeVisitControls} sharedEvents={festivalControls} onCancelCharacterGathering={gatherings.cancelPlan} gatheringSuggestion={gatherings.suggestion} staffPhone={staffPhone} staffPhoneReady={manaSpeechReady&&!sleeping} awayReport={returnSummary.report} characterGatherings={gatherings.plans} activityKeepsakes={activityKeepsakes} birthdayVisits={guestbookVisits} onStartTownProject={personalGoals.start} preferenceSummaries={freeTimePreferences.summaries.map(summary=>{const choice=freeTime.get(summary.owner);return {...summary,...(choice?{forNow:freeTimeLabels[choice.mode],choiceReason:choice.reason}:{})};})} today={{
     characters:mapCharacters,activeEvents:calendar.active,goals:personalGoals.goals,
     meetup:meetup?{contact:meetup,place:meetupPlace}:undefined,
     friends:friendMeetup?{host:friendMeetup.host,activity:friendMeetup.activity,ready:!!friendChat,joining:!!groupJoining}:undefined,
@@ -2014,7 +2029,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
     <button className="btn" aria-pressed={shopOpen} onClick={()=>setShopOpen(true)}>Furniture shop</button>
    </nav>
    {shopOpen?<section className="companion-room-catalog" aria-label="Furniture shop">
-    <p><strong>Mana’s coins · {shop.coins}</strong></p>
+    <p><strong>Mana’s coins · {roomEconomy(current.current).balances.mana} · {spendableCoins(roomEconomy(current.current),current.current.personalGoals??[],'mana')} available</strong></p>
     <p className="hint-soft">Mana earns 5 coins for each completed furniture activity.</p>
     <label>Generation category
      <select value={shopCategory} disabled={!!design} onChange={event=>{
@@ -2042,10 +2057,10 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
     <div className="companion-room-catalog-grid">
      {shop.pieces.filter(piece=>!piece.owned).map(piece=><div className="companion-room-catalog-piece" key={piece.id}>
       <img src={piece.image} alt=""/><strong>{piece.name}</strong>
-      <button className="btn" disabled={shop.coins<ROOM_SHOP_PRICE} onClick={()=>{
-       const latest=current.current.shop??emptyRoomShop();
+      <button className="btn" disabled={spendableCoins(roomEconomy(current.current),current.current.personalGoals??[],'mana')<ROOM_SHOP_PRICE} onClick={()=>{
+       const latest={...(current.current.shop??emptyRoomShop()),coins:Math.min(9999,roomEconomy(current.current).balances.mana)};
        const next=buyRoomPiece(latest,piece.id);
-       if(next!==latest){saveShop(next);setShopStatus(`${piece.name} is now in the room catalog.`);}
+       if(next!==latest&&saveShop(next))setShopStatus(`${piece.name} is now in the room catalog.`);
       }}>Buy · {ROOM_SHOP_PRICE} coins</button>
       <button className="btn" onClick={()=>{
        const latest=current.current.shop??emptyRoomShop();
@@ -2085,7 +2100,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
    scheduledActivity={livingHomeCycle} scheduledKind={livingHomeChoice==='water'?'water':livingHomeChoice==='read'?'read':'sleep'} onActivityDone={(id,label)=>{
     const {energy:updatedEnergy,stats,changes}=completeRoomActivity(current.current,id);
     const wallet=current.current.shop??emptyRoomShop();
-    const updatedShop={...wallet,coins:Math.min(9999,wallet.coins+5)};
+    const updatedShop={...wallet,coins:Math.min(9999,roomEconomy(current.current).balances.mana)};
     current.current={...recordFurnitureUse(current.current,id),lastActivity:id,energy:updatedEnergy,
      shop:updatedShop,effectStats:stats,
      activityCooldownUntil:new Date(Date.now()+ROOM_TIMING.homePause).toISOString(),

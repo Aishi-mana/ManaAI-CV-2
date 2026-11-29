@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import {saveRoom,type RoomState} from '../core/companionRoom';
 import {journalClock} from '../core/clock';
+import {roomEconomy,economyPatch,postCoins,festivalSupplyPrice} from '../core/townEconomy';
 import {isRecord} from '../core/validation';
 import {advanceSharedTownEvent,availableEventTasks,completeEventTask,createSharedTownEvent,defaultLanternDate,eventAssignments,advanceFestivalSession,eventTaskOpen,festivalTaskPrompt,sharedEventDefinitions,validateSharedTownEvents,type SharedTownEvent} from '../core/sharedTownEvents';
 import type {TownCharacter} from '../core/townCharacters';
@@ -31,7 +32,7 @@ export function useSharedTownEvents(room:RefObject<RoomState>,timeZone:string,ru
   }
   const daysLeft=(Date.parse(event.date+'T12:00:00Z')-Date.parse(clock.date+'T12:00:00Z'))/86400000;
   if(daysLeft>7)return;
-  const task=availableEventTasks(event).find(t=>eventTaskOpen(event,t,clock.date)&&s.free(t.owner)&&(attempted.current.get(event.id+t.id)??0)<Date.now()-5*60_000);if(!task)return;
+  const task=availableEventTasks(event).find(t=>eventTaskOpen(event,t,clock.date)&&s.free(t.owner)&&(event.tasks.find(saved=>saved.id===t.id)?.acceptedAt||(attempted.current.get(event.id+t.id)??0)<Date.now()-5*60_000));if(!task)return;
   const saved=event.tasks.find(t=>t.id===task.id)!;
   if(!saved.acceptedAt){
    attempted.current.set(event.id+task.id,Date.now());
@@ -41,6 +42,8 @@ export function useSharedTownEvents(room:RefObject<RoomState>,timeZone:string,ru
    const current=room.current.sharedTownEvents?.find(e=>e.id===event.id);if(!current||current.date!==event.date||!availableEventTasks(current).some(t=>t.id===task.id))return;
    replace({...current,tasks:current.tasks.map(t=>t.id===task.id?{...t,acceptedAt:new Date().toISOString(),reply}:t)});
   }
+  const cost=festivalSupplyPrice[task.id]??0;
+  if(cost){const paid=postCoins(roomEconomy(room.current),{id:`festival:${event.id}:${task.id}`,from:'festival',to:'supplies',amount:cost,note:task.title+' supplies',at:new Date().toISOString()});if(!paid){setFeedback('Festival preparations are waiting for the town fund. Contributions are available in Wallet.');return;}room.current={...room.current,...economyPatch(room.current,paid)};saveRoom(room.current);}
   setJob({event:event.id,task:task.id});
  });
  useEffect(()=>{let previous=performance.now();const timer=window.setInterval(()=>{

@@ -1,3 +1,4 @@
+import {townEconomyContext} from './core/townEconomy';
 import {homeVisitContext} from './core/homeVisits';
 import {sharedEventContext} from './core/sharedTownEvents';
 import {MANAVERSE_CHECKPOINT_EVENT} from './core/manaverseReturn';
@@ -475,7 +476,7 @@ export default function App() {
       if(!quickGreeting&&channel!=='invitation'&&channel!=='creation'){
         const room=loadRoom();
         const preferenceCore=speaker==='mana'?manaPreferenceMemories(memories):room[residentProfiles[speaker].memory.coreKey]??[];
-        system+=(privateScene?'':sharedMemoryContext(room.sharedMemories??[],speaker))+townGoalContext(room.personalGoals??[],speaker,new Date(),journalRef.current.timeZone)+characterGatheringContext(room.characterGatherings??[],speaker)+sharedEventContext(room.sharedTownEvents??[],speaker)+homeVisitContext(room.homeVisits??[],speaker)+activityPreferenceContext(speaker,room.activityPreferences??{},preferenceCore)+friendshipHabitContext(speaker,room.sharedMemories??[]);
+        system+=(privateScene?'':sharedMemoryContext(room.sharedMemories??[],speaker))+townGoalContext(room.personalGoals??[],speaker,new Date(),journalRef.current.timeZone)+characterGatheringContext(room.characterGatherings??[],speaker)+sharedEventContext(room.sharedTownEvents??[],speaker)+homeVisitContext(room.homeVisits??[],speaker)+townEconomyContext(room,speaker)+activityPreferenceContext(speaker,room.activityPreferences??{},preferenceCore)+friendshipHabitContext(speaker,room.sharedMemories??[]);
       }
       if(replyProject&&pending)system+=projectFollowupReplyPrompt(pending.line,replyProject);
       else if(followup)system+=projectFollowupPrompt(followup,recall);
@@ -2043,7 +2044,7 @@ export default function App() {
       + clockContext(new Date(now), journalRef.current.timeZone, history, companion.state.lastConversationAt)
       + internalStateContext(stateForReply)
       + memoryContext(memories, text, recentUserText, settings.charName, settings.userName, replyMemories)
-      + (lessonFocus||social?'':episodeContext(episodes,text)+roomEventContext(events,journalRef.current.timeZone,text,!!room)+sharedMemoryContext(loadRoom().sharedMemories??[],'mana')+townGoalContext(loadRoom().personalGoals??[],'mana',new Date(),journalRef.current.timeZone)+characterGatheringContext(loadRoom().characterGatherings??[],'mana')+sharedEventContext(loadRoom().sharedTownEvents??[],'mana')+homeVisitContext(loadRoom().homeVisits??[],'mana'))
+      + (lessonFocus||social?'':episodeContext(episodes,text)+roomEventContext(events,journalRef.current.timeZone,text,!!room)+sharedMemoryContext(loadRoom().sharedMemories??[],'mana')+townGoalContext(loadRoom().personalGoals??[],'mana',new Date(),journalRef.current.timeZone)+characterGatheringContext(loadRoom().characterGatherings??[],'mana')+sharedEventContext(loadRoom().sharedTownEvents??[],'mana')+homeVisitContext(loadRoom().homeVisits??[],'mana')+townEconomyContext(loadRoom(),'mana'))
       + narrativeGuide
       + (social?socialReplyContext(social):'')
       + (room?`\nThe user is speaking to your mini avatar in Manaverse. Current scene: ${room.context}. Answer in one or two short sentences for a speech bubble. Use your normal shared memories and do not invent what happened in the room.`:'')
@@ -2287,8 +2288,8 @@ export default function App() {
         const raw=await speakInRoom(projectCreationPrompt(goal),signal,goal.owner,undefined,'creation');
         return readProjectCreation(raw,goal);
        }}
-       onChoosePersonalGoal={async(owner,memories,signal)=>{
-        const raw=await speakInRoom(townGoalPrompt(owner,memories),signal,owner,undefined,'invitation');
+       onChoosePersonalGoal={async(owner,memories,signal,budget)=>{
+        const raw=await speakInRoom(townGoalPrompt(owner,memories)+budget,signal,owner,undefined,'invitation');
         return readTownGoal(raw,owner);
        }}
        onChooseActivityPreference={async(owner,memories,signal)=>{

@@ -52,5 +52,5 @@ export function useWorkforce(timeZone:string,shelter:boolean,layout:OfficeLayout
   current.current=next;setActors(next);
  },150);return ()=>clearInterval(timer);},[]);
  function drop(id:MobileResidentId,point:{x:number;y:number}){const a=current.current[id];if(a.walking||a.pose==='sleep')return;current.current={...current.current,[id]:{...a,point,route:undefined,from:undefined,hold:0}};setActors(current.current);}
- return {actors,drop,pause:(id:MobileResidentId,value:boolean)=>{if(value)paused.current.add(id);else paused.current.delete(id);},free:(id:MobileResidentId)=>!paused.current.has(id)&&!workforcePlan(id,new Date(),timeZone,shelter,layout).busy&&!actors[id].walking};
+ return {actors,drop,isPaused:(id:MobileResidentId)=>paused.current.has(id),pause:(id:MobileResidentId,value:boolean)=>{if(value)paused.current.add(id);else paused.current.delete(id);},free:(id:MobileResidentId)=>!paused.current.has(id)&&!workforcePlan(id,new Date(),timeZone,shelter,layout).busy&&!actors[id].walking};
 }

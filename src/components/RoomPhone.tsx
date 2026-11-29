@@ -1,3 +1,5 @@
+import TownWallet from './TownWallet';
+import type {RoomState} from '../core/companionRoom';
 import HomeVisitList,{type HomeVisitControls} from './HomeVisitList';
 import SharedTownEventPanel,{type SharedEventControls} from './SharedTownEventPanel';
 import PhonePortrait from './PhonePortrait';
@@ -39,6 +41,7 @@ import ManaverseMap,{type ManaverseArea,type MapCharacters} from './ManaverseMap
 import {ROOM_CONTACTS,pendingHostVisit,pendingVisitRequest,phoneMessage,phoneReply,visitIsDue,phoneCanSend,type PhoneMessage,type RoomContact} from '../core/roomPhone';
 
 const phoneApps=[
+ {id:'wallet',label:'Wallet',art:<><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M16 10h5v6h-5z"/></>},
  {id:'weather',label:'Weather',art:<><path d="M6 15a4 4 0 1 1 1-8 5 5 0 0 1 10-1 4.5 4.5 0 0 1 0 9H6"/><path d="m7 18-1 3m6-3-1 3m6-3-1 3"/></>},
  {id:'contacts',label:'Contacts',art:<><circle cx="12" cy="8" r="3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></>},
  {id:'messages',label:'Messages',art:<><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8m-8 3h6"/></>},
@@ -61,8 +64,8 @@ function PhoneAppIcon({app,unread}:{app:PhoneApp;unread:boolean}){
  </span>;
 }
 
-export default function RoomPhone({homeVisits,sharedEvents,staffPhone={messages:[],busy:false,status:"",send:()=>{}},staffPhoneReady=false,awayReport,gatheringSuggestion,onCancelCharacterGathering,characterGatherings=[],activityKeepsakes=[],birthdayVisits=[],onStartTownProject,preferenceSummaries=[],backgroundActive,visible,sleeping,messages,onSend,readMessages,onReadMessages,timeZone,events,projects,meetup,meetupPlace,area,characters,onChooseArea,onMapOpenChange,diving,pondSketch,libraryStory,manaKeepsake,sharedKeepsake,coreMemories,onForgetMemory,sharedMemories,onForgetSharedMemory,petBotMemories,onForgetPetMemory,manaMemories,onForgetManaMemory,petBotFriends,onForgetPetFriend,personalGoals,today}:{
- homeVisits?:HomeVisitControls;sharedEvents?:SharedEventControls;
+export default function RoomPhone({economyRoom,homeVisits,sharedEvents,staffPhone={messages:[],busy:false,status:"",send:()=>{}},staffPhoneReady=false,awayReport,gatheringSuggestion,onCancelCharacterGathering,characterGatherings=[],activityKeepsakes=[],birthdayVisits=[],onStartTownProject,preferenceSummaries=[],backgroundActive,visible,sleeping,messages,onSend,readMessages,onReadMessages,timeZone,events,projects,meetup,meetupPlace,area,characters,onChooseArea,onMapOpenChange,diving,pondSketch,libraryStory,manaKeepsake,sharedKeepsake,coreMemories,onForgetMemory,sharedMemories,onForgetSharedMemory,petBotMemories,onForgetPetMemory,manaMemories,onForgetManaMemory,petBotFriends,onForgetPetFriend,personalGoals,today}:{
+ economyRoom?:React.RefObject<RoomState>;homeVisits?:HomeVisitControls;sharedEvents?:SharedEventControls;
  staffPhone:{messages:WorkforceMessage[];busy:boolean;status:string;send:(id:MobileResidentId)=>void};staffPhoneReady:boolean;
  backgroundActive?:boolean;activityKeepsakes?:ActivityKeepsake[];birthdayVisits?:TownGuestbookVisit[];
  onStartTownProject?:(owner:TownCharacter,choice:TownGoalId)=>boolean;
@@ -171,7 +174,7 @@ export default function RoomPhone({homeVisits,sharedEvents,staffPhone={messages:
  const room=open&&visible?button.current?.closest('.companion-room'):null;
  const back=()=>setScreen(screen==='thread'||screen==='staff-thread'?'messages':screen==='memory-details'?'memories':screen==='town-sketchbook-day'?'town-sketchbook':screen==='town-project-detail'?'town-projects':screen==='keepsake-owner'?'keepsake-album':'home');
  const memoryName=memoryCharacters.find(character=>character.id===memoryOwner)!.name;
- const title={home:'Mana’s phone','keepsake-album':'Keepsake Album','keepsake-owner':`${albumOwner==='mana'?'Mana':residentProfiles[albumOwner].name}’s keepsakes`,weather:'Town weather',contacts:'Contacts',messages:'Messages',thread:profile.name,'staff-thread':residentProfiles[staffContact].name,map:'Manaverse Map',stories:'Home Stories',plans:'Plans',today:'Today around town',memories:'Memories','memory-details':`${memoryName}’s memories`,'town-sketchbook':'Town Sketchbook','town-sketchbook-day':'A day in town','town-projects':'Little Projects','town-project-detail':`${projectOwner==='mana'?'Mana':residentProfiles[projectOwner].name}’s projects`}[screen];
+ const title={wallet:'Wallet',home:'Mana’s phone','keepsake-album':'Keepsake Album','keepsake-owner':`${albumOwner==='mana'?'Mana':residentProfiles[albumOwner].name}’s keepsakes`,weather:'Town weather',contacts:'Contacts',messages:'Messages',thread:profile.name,'staff-thread':residentProfiles[staffContact].name,map:'Manaverse Map',stories:'Home Stories',plans:'Plans',today:'Today around town',memories:'Memories','memory-details':`${memoryName}’s memories`,'town-sketchbook':'Town Sketchbook','town-sketchbook-day':'A day in town','town-projects':'Little Projects','town-project-detail':`${projectOwner==='mana'?'Mana':residentProfiles[projectOwner].name}’s projects`}[screen];
  const visitStatus=(visit:PhoneMessage,confirmed=false)=>{
   if(!visit.scheduledFor)return sleeping?'Waiting until Mana wakes up':confirmed?'Confirmed':'Proposed';
   const time=clock.format(new Date(visit.scheduledFor));
@@ -241,6 +244,7 @@ export default function RoomPhone({homeVisits,sharedEvents,staffPhone={messages:
      onOpenOwner={owner=>{setProjectOwner(owner);setScreen('town-project-detail');}} onStart={onStartTownProject}/>}
     {screen==='map'&&<ManaverseMap diving={diving} area={area} characters={characters}
      onChoose={destination=>{onChooseArea(destination);close();}}/>}
+    {screen==='wallet'&&economyRoom&&<TownWallet room={economyRoom} owner="mana"/>}
     {screen==='weather'&&<div className="room-phone-list"><TownWeatherControls/></div>}
     {screen==='today'&&<TownToday state={today} pendingVisit={pendingVisit} hostVisit={hostVisit} timeZone={timeZone} now={now}
      onView={destination=>{onChooseArea(destination);close();}}/>}

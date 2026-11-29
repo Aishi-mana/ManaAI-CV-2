@@ -21,7 +21,7 @@ export default function HarvestBasket({root,area,stock,deliveries,people,diving,
   <details className="harvest-basket"><summary>Garden baskets{held.length?` · ${held.length}`:''}</summary>
    {!held.length&&<p>No baskets to carry yet. Gather a mature crop in the Community Garden.</p>}
    {held.map(b=><div key={b.id} className="harvest-basket-row"><strong>{gardenCrops[b.crop].name}</strong><span>Planted by {name(b.grower)} · gathered by {name(b.owner)}</span>
-    {diving&&<p>{b.crop==='lavender'?'Visit a friend at home to offer this lavender.':'Bring this basket to Bram at the café.'}</p>}
+    {diving&&<p>{b.crop==='lavender'?'Visit a friend at home to offer this lavender · wrapping costs 2 coins.':'Bring this basket to Bram at the café · the grower receives 6 coins.'}</p>}
     {diving&&townCharacterIds.filter(to=>to!==b.owner&&people[to]?.area===area&&!people[to]?.walking&&!people[to]?.blocked&&harvestDestination(b.crop,to)===area).map(to=><button className="btn" key={to} disabled={busy||pending} onClick={()=>onGive(b.id,to)}>{pending?'Offering…':`Offer to ${name(to)}`}</button>)}
    </div>)}
    {!!cafe.length&&<p>Café garden deliveries: {cafe.length} recorded baskets. Latest: {gardenCrops[cafe[cafe.length-1].crop].name.toLowerCase()} from {name(cafe[cafe.length-1].owner)}. These are supplies, not proof a meal was made.</p>}

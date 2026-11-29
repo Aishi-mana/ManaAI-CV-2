@@ -67,6 +67,12 @@ test('Aishi shares only after recipient AI acceptance and records actual partici
  const t=harness();assert.equal(await t.api.share(t.id,'bram'),true);assert.equal(t.options.room.current.garden.stock.length,0);assert.equal(t.calls.length,1);assert.equal(t.calls[0].id,'bram');assert.ok(t.calls[0].prompt.includes('Planted by Luna'));assert.equal(JSON.stringify(t.done[0][2]),'["aishi","bram"]');
  assert.equal(await t.api.share(t.id,'bram'),false);assert.equal(t.done.length,1);assert.equal(t.options.lease.current,undefined);
 });
+test('produce handoffs pay the real grower once and insufficient café funds preserve the basket',async()=>{
+ const e=load('src/core/townEconomy.ts'),t=harness();t.options.room.current.economy=e.validateTownEconomy(undefined);
+ assert.equal(await t.api.share(t.id,'bram'),true);assert.equal(t.options.room.current.economy.balances.luna,66);assert.equal(t.options.room.current.economy.balances.aishi,100);assert.equal(t.options.room.current.economy.balances['cafe-till'],74);
+ assert.equal(await t.api.share(t.id,'bram'),false);assert.equal(t.options.room.current.economy.receipts.length,1);
+ const poor=harness();poor.options.room.current.economy=e.validateTownEconomy(undefined);poor.options.room.current.economy.balances['cafe-till']=5;assert.equal(await poor.api.share(poor.id,'bram'),false);assert.equal(poor.options.room.current.garden.stock.length,1);assert.equal(poor.options.room.current.economy.receipts.length,0);
+});
 test('declined, failed, sleeping and moved-away offers never consume the basket or create memories',async()=>{
  const declined=harness('aishi',async()=>'{"accept":false,"reply":"Not right now."}');assert.equal(await declined.api.share(declined.id,'bram'),false);assert.equal(declined.done.length,0);assert.equal(declined.options.room.current.garden.stock.length,1);
  const failed=harness('aishi',async()=>{throw Error('model offline');});assert.equal(await failed.api.share(failed.id,'bram'),false);assert.equal(failed.options.room.current.garden.stock.length,1);assert.equal(failed.options.lease.current,undefined);

@@ -1,3 +1,5 @@
+import TownWallet from './TownWallet';
+import type {RoomState} from '../core/companionRoom';
 import PhonePortrait from './PhonePortrait';
 import WhileAway from './WhileAway';
 import type {AwayReport} from '../core/manaverseReturn';
@@ -13,6 +15,7 @@ import TownWeatherControls from './TownWeather';
 import type {PhoneFact} from '../core/aishiPhoneMemories';
 
 const apps=[
+ ['wallet','Wallet',<><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M16 10h5v6h-5z"/></>],
  ['messages','Messages',<path d="M4 5h16v11H9l-5 4zM8 9h8m-8 3h6"/>],
  ['contacts','Contacts',<><circle cx="12" cy="8" r="3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></>],
  ['plans','My plans',<path d="M5 4h14v17H5zM8 11l3 3 5-6M8 18h8"/>],
@@ -23,7 +26,7 @@ const apps=[
  ['weather','Weather',<><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2"/></>],
 ] as const;
 type Screen='home'|'thread'|'memory-details'|typeof apps[number][0];
-type Props={awayReport?:AwayReport;inviteReady?:boolean;invitingId?:string;onInvite?:(contact:TownCharacter,kind:AishiHangoutKind)=>Promise<void>;facts?:PhoneFact[];onForgetFact?:(sourceId:string)=>void;visible:boolean;state:AishiPhoneState;ready:boolean;busy:boolean;status:string;timeZone:string;characters:MapCharacters;area:ManaverseArea;calendar:TownEventGridProps;memories:SharedMemory[];offer?:CharacterHangoutOffer;hangout?:AishiHangout;onAccept:()=>void;onDecline:()=>void;onEnd:()=>void;onMapOpenChange:(open:boolean)=>void;onChooseArea:(area:ManaverseArea)=>void;onSend:(contact:TownCharacter,text?:string,replyTo?:string)=>Promise<void>;onRead:(contact:TownCharacter,id:string)=>void};
+type Props={economyRoom?:React.RefObject<RoomState>;awayReport?:AwayReport;inviteReady?:boolean;invitingId?:string;onInvite?:(contact:TownCharacter,kind:AishiHangoutKind)=>Promise<void>;facts?:PhoneFact[];onForgetFact?:(sourceId:string)=>void;visible:boolean;state:AishiPhoneState;ready:boolean;busy:boolean;status:string;timeZone:string;characters:MapCharacters;area:ManaverseArea;calendar:TownEventGridProps;memories:SharedMemory[];offer?:CharacterHangoutOffer;hangout?:AishiHangout;onAccept:()=>void;onDecline:()=>void;onEnd:()=>void;onMapOpenChange:(open:boolean)=>void;onChooseArea:(area:ManaverseArea)=>void;onSend:(contact:TownCharacter,text?:string,replyTo?:string)=>Promise<void>;onRead:(contact:TownCharacter,id:string)=>void};
 export default function AishiPhone(props:Props){
  const {visible,state,ready,busy,status,timeZone}=props;
  const [open,setOpen]=useState(false),[screen,setScreen]=useState<Screen>('home'),[contact,setContact]=useState<TownCharacter>('mana'),[draft,setDraft]=useState('');
@@ -59,6 +62,7 @@ export default function AishiPhone(props:Props){
    {screen==='plans'&&<div className="room-phone-list"><WhileAway report={props.awayReport}/>{props.offer&&<article><strong>Invitation from {hangoutName(props.offer.owner)}</strong><p>{props.offer.text}</p><button type="button" className="btn" onClick={accept}>Accept</button><button type="button" className="btn" onClick={props.onDecline}>Not now</button></article>}{props.hangout&&<article><strong>{aishiHangoutKinds[props.hangout.kind].label} with {hangoutName(props.hangout.owner)}</strong><p>{props.hangout.phase==='sharing'?'Spending time together':'Walking to meet each other'}</p>{props.hangout.expires&&<small>Plan expires {clock.format(new Date(props.hangout.expires))}</small>}<button type="button" className="btn" onClick={props.onEnd}>End hangout</button></article>}{!props.offer&&!props.hangout&&<p>No active hangout plans. Invite a friend from Messages or while exploring.</p>}</div>}
    {screen==='map'&&<ManaverseMap diving area={props.area} characters={props.characters} onChoose={area=>{props.onChooseArea(area);close();}}/>}
    {screen==='calendar'&&<div className="room-phone-list"><TownEventGrid {...props.calendar}/></div>}
+   {screen==='wallet'&&props.economyRoom&&<TownWallet room={props.economyRoom} owner="aishi"/>}
    {screen==='weather'&&<div className="room-phone-list"><TownWeatherControls/></div>}
    {screen==='memories'&&<div className="room-phone-list"><p>What they remember about you from phone chats.</p><div className="room-phone-memory-characters" role="group" aria-label="Whose phone memories?">{aishiContacts.map(owner=><button type="button" className="btn" key={owner} onClick={()=>{setContact(owner);setScreen('memory-details');}}><PhonePortrait character={owner}/><span>{hangoutName(owner)}</span><small>{factCount(owner)}</small></button>)}</div></div>}
    {screen==='memory-details'&&<div className="room-phone-list aishi-phone-facts"><p>Facts you shared in phone chats, kept in {hangoutName(contact)}’s existing memory.</p>{(props.facts??[]).filter(fact=>fact.contact===contact).map(fact=><article key={fact.sourceId}><p>{fact.fact}</p><details><summary>What you told them</summary><p>{state.messages.find(message=>message.id===fact.sourceId)?.text}</p></details><button type="button" className="btn" onClick={()=>props.onForgetFact?.(fact.sourceId)}>Forget</button></article>)}{!props.facts?.some(fact=>fact.contact===contact)&&<p>No saved phone facts yet. Clear preferences and current projects can be remembered after a reply.</p>}</div>}

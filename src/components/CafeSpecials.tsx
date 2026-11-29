@@ -23,7 +23,7 @@ export default function CafeSpecials({root,area,day,diving,ready,aiReady=true,bu
     {diving&&<button className="btn" disabled={!ready||!aiReady||busy||pending||!!working} onClick={()=>onCook(d.id)}>Ask Bram to prepare</button>}
    </div>)}
    {menu.map(b=><div key={b.id} className="cafe-special-row"><strong>{cafeRecipes[b.recipe].name}</strong><p>{cafeRecipes[b.recipe].description} {b.remaining} serving{b.remaining===1?'':'s'} left.</p><p>Garden crop from {name(b.source.grower)}, delivered by {name(b.source.owner)}.</p>
-    {diving?<button className="btn" disabled={!ready||!aiReady||busy||pending||!!working} onClick={()=>onOrder(b.id)}>Take a seat and order</button>:<p>Dive in to order a serving. Friends can choose one during their café breaks.</p>}
+    {diving?<button className="btn" disabled={!ready||!aiReady||busy||pending||!!working} onClick={()=>onOrder(b.id)}>Take a seat and order · 4 coins</button>:<p>Dive in to order a serving. Friends can choose one during their café breaks.</p>}
    </div>)}
    {!ingredients.length&&!menu.length&&<p>Bring strawberries or carrots to Bram using Garden baskets.</p>}
    {working&&<p role="status">{working.kind==='cook'?`Bram is preparing ${cafeRecipes[working.recipe].name.toLowerCase()}…`:`${name(working.actor!)} is enjoying ${cafeRecipes[working.recipe].name.toLowerCase()}. Stay seated to finish.`}</p>}
