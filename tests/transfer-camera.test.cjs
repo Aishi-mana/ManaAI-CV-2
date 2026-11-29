@@ -1,0 +1,56 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),ts=require('typescript');
+function loader(mocks = {}, globals = {}) {
+  const cache = new Map();
+  function load(file) {
+    file = path.resolve(file);
+    if (cache.has(file)) return cache.get(file);
+    if (file.endsWith(".json")) return JSON.parse(fs.readFileSync(file, "utf8"));
+    const module = { exports: {} };
+    cache.set(file, module.exports);
+    const code = ts.transpileModule(fs.readFileSync(file, "utf8"), {
+      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021, esModuleInterop: true, jsx: ts.JsxEmit.ReactJSX },
+    }).outputText;
+    const requireModule = (id) => {
+      if (Object.hasOwn(mocks, id)) return mocks[id];
+      if (id.startsWith(".")) {
+        const resolved = path.resolve(path.dirname(file), id);
+        return load(path.extname(resolved) ? resolved : fs.existsSync(resolved+".ts")?resolved+".ts":resolved+".tsx");
+      }
+      return require(id);
+    };
+    vm.runInNewContext(code, { module, exports: module.exports, require: requireModule,
+      console, TextDecoder, TextEncoder, AbortSignal, AbortController, DOMException, ...globals }, { filename: file });
+    return module.exports;
+  }
+  return load;
+}
+
+
+const load=loader(),camera=load('src/core/sceneCamera.ts'),doors=load('src/core/manaversePassage.ts').manaverseDoorways,movement=load('src/core/manaverseMovement.ts');
+test('all doorway arrivals frame their exact destination at every supported zoom and viewport size',()=>{
+ for(const [a,at,b,bt] of doors)for(const [area,point] of [[a,at],[b,bt]])for(const zoom of [.5,1,1.5,2])for(const [width,height] of [[360,400],[600,460],[1200,600]]){
+  let left=137,top=219;const sw=1440*zoom,sh=960*zoom;
+  const viewport={clientWidth:width,clientHeight:height,clientLeft:2,clientTop:2,getBoundingClientRect:()=>({left:100,top:80}),get scrollLeft(){return left;},set scrollLeft(v){left=Math.max(0,Math.min(sw-width,v));},get scrollTop(){return top;},set scrollTop(v){top=Math.max(0,Math.min(sh-height,v));}};
+  const stage={getBoundingClientRect:()=>({left:102-left,top:82-top,width:sw,height:sh})};camera.frameScenePoint(viewport,stage,point);
+  const px=point.x/100*sw-left,py=point.y/100*sh-top;
+  assert.ok(px>=-1&&px<=width+1,area+' horizontal arrival hidden');assert.ok(py>=-1&&py<=height+1,area+' vertical arrival hidden');
+  const previous=[left,top];camera.frameScenePoint(viewport,stage,point);assert.ok(Math.abs(left-previous[0])<.001&&Math.abs(top-previous[1])<.001,'framing must not drift with nested offsets');
+ }
+});
+test('hidden previous scenes never win destination lookup',()=>{
+ const scene={id:'new'};let selector;const root={querySelectorAll:s=>{selector=s;return [{querySelector:()=>null},{querySelector:()=>scene}];}};
+ assert.equal(camera.visibleScene(root),scene);assert.ok(selector.includes(':not([hidden])'));assert.equal(camera.visibleScene(null),undefined);
+});
+
+test('every doorway transfers in both directions when Aishi is already on its threshold, only after the movement finishes',()=>{
+ let states,si,frames,chosen,area;
+ const react={useEffect(){},useLayoutEffect(){},useRef:v=>({current:v}),useState:v=>{const i=si++;if(!(i in states))states[i]=typeof v==='function'?v():v;return [states[i],v=>states[i]=typeof v==='function'?v(states[i]):v];}};
+ const jsx=(type,props)=>({type,props});const player=loader({react,'react/jsx-runtime':{jsx,jsxs:jsx},'react-dom':{createPortal:n=>n},'./SceneVoice':{useSceneLine:()=>undefined}},{window:{matchMedia:()=>({matches:true})},performance:{now:()=>0},requestAnimationFrame:fn=>{frames.push(fn);return frames.length;},cancelAnimationFrame(){},clearTimeout(){}})('src/components/useManaversePlayer.tsx');
+ for(const [a,at,b,bt] of doors)for(const [from,exit,to,entry] of [[a,at,b,bt],[b,bt,a,at]]){
+  states=[{area:from,point:exit,facing:1}];si=0;frames=[];chosen=undefined;area=from;
+  const api=player.useManaversePlayer(area,a=>chosen=a,{},undefined,()=>{},()=>{});api.go(to);
+  assert.equal(chosen,undefined,'map cannot change before arrival');assert.ok(frames.length,from+' -> '+to+' cannot use threshold');
+  for(let i=0;frames.length&&i<200;i++)frames.shift()(100000);
+  assert.equal(chosen,to);assert.equal(JSON.stringify(states[0].point),JSON.stringify(entry));assert.equal(states[0].area,to);
+ }
+});

@@ -1,3 +1,4 @@
+import {frameScenePoint,visibleScene,sceneSelector} from '../core/sceneCamera';
 import {useEffect,useLayoutEffect,useRef,useState,type PointerEvent,type KeyboardEvent} from 'react';
 import {createPortal} from 'react-dom';
 import {aishiActivities,type AishiActivity} from '../core/aishiActivities';
@@ -12,7 +13,7 @@ import {useSceneLine} from './SceneVoice';
 import {manaverseWalkRoute,planManaverseTransfer} from '../core/manaverseNavigation';
 import {manaversePassage} from '../core/manaversePassage';
 
-const sceneSelector='.companion-room-scene,.manaverse-street,.manaverse-park-map,.district-interior';
+
 
 const {livingToStreet}=homeThresholds;
 const sceneSpeakers={Mana:'mana',Luna:'luna',Lyra:'lyra',Orion:'orion',Atlas:'atlas',Iris:'iris',Nova:'nova',Edda:'edda',Bram:'bram',Tessa:'tessa'} as const;
@@ -26,6 +27,7 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
  const playerPosition=useRef(player?.point);
  playerPosition.current=player?.point;
  const [stage,setStage]=useState<Element>();
+ const stageArea=useRef(area);
  const [frame,setFrame]=useState(0);
  const [walking,setWalking]=useState(false);
  const [speech,setSpeech]=useState<{name:Name;speaker:HTMLElement}>();
@@ -45,21 +47,20 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
  useEffect(()=>()=>{cancelAnimationFrame(tripFrame.current);clearTimeout(joinTimer.current);},[]);
  useLayoutEffect(()=>{
   if(!player){setStage(undefined);return;}
-  const bodies=root.current?.querySelectorAll('.companion-room-body:not([hidden])')??[];
-  setStage(Array.from(bodies).map(body=>body.querySelector(sceneSelector)).find(Boolean)??undefined);
+  stageArea.current=area;
+  setStage(visibleScene(root.current));
  },[area,!!player]);
  useLayoutEffect(()=>{
   if(stage)root.current?.focus({preventScroll:true});
  },[stage]);
  useLayoutEffect(()=>{
-  if(!player||!stage||manualPan.current)return;
+  if(!player||player.area!==area||!stage||manualPan.current)return;
   const viewport=stage.parentElement;
   if(!viewport?.matches('.interior-viewport,.manaverse-park-view,.scene-viewport'))return;
-  if(player.area==='town-hall'&&Number(root.current?.style.getPropertyValue('--scene-zoom'))<=1)return;
-  const stageBounds=stage.getBoundingClientRect(),viewBounds=viewport.getBoundingClientRect();
-  viewport.scrollLeft+=stageBounds.left-viewBounds.left+player.point.x/100*stageBounds.width-viewport.clientWidth/2;
-  viewport.scrollTop+=stageBounds.top-viewBounds.top+player.point.y/100*stageBounds.height-viewport.clientHeight*.7;
- },[player,stage]);
+  // A map change must never frame or portal into the previous map's stage.
+  if(visibleScene(root.current)!==stage)return;
+  frameScenePoint(viewport,stage,player.point);
+ },[player,stage,area]);
  useEffect(()=>{
   if(!player)return;
   setFrame(0);
@@ -128,7 +129,10 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
   if(!player)return;
   if(travelling.current&&!joining.current)return;
   stopJoining();
-  const route=(destination?planManaverseTransfer(player.area,destination,player.point,furniture[player.area],officeLayout)?.route:manaverseWalkRoute(player.area,player.point,to,furniture[player.area],officeLayout))?.slice(1)??[];
+  const fullRoute=destination?planManaverseTransfer(player.area,destination,player.point,furniture[player.area],officeLayout)?.route:manaverseWalkRoute(player.area,player.point,to,furniture[player.area],officeLayout);
+  const route=fullRoute?.slice(1)??[];
+  // Already standing on the threshold is a valid transfer, with no extra walk required.
+  if(destination&&fullRoute?.length===1&&Math.hypot(player.point.x-to.x,player.point.y-to.y)<.001)route.push(fullRoute[0]);
   if(!route.length){setNotice('That spot isn’t reachable.');return;}
   if(activity){
    joining.current=activity;
@@ -210,7 +214,7 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
   const stride=3.5;
   move({x:player.point.x+direction[0]*stride,y:player.point.y+direction[1]*stride});
  }
- const avatar=player&&stage?createPortal(<div className="manaverse-player" data-room={player.area==='library'||player.area==='lyra-room'||player.area==='luna-home'||!!furniture[player.area]||isOfficeRoom(player.area)||isTownBuilding(player.area)}
+ const avatar=player&&stage&&player.area===area&&stageArea.current===area?createPortal(<div className="manaverse-player" data-room={player.area==='library'||player.area==='lyra-room'||player.area==='luna-home'||!!furniture[player.area]||isOfficeRoom(player.area)||isTownBuilding(player.area)}
   style={{left:`${player.point.x}%`,top:`${player.point.y}%`,zIndex:furniture[player.area]?sharedRoomActorDepth({x:player.point.x,y:player.point.y*6.98}):player.area==='cafe'?cafeActorDepth(player.point):player.area==='office'?officeActorDepth(player.point,officeLayout):player.area==='meeting-room'?meetingRoomActorDepth(player.point):isWalkableOfficeRoom(player.area)?officeRoomActorDepth(player.area,player.point):Math.round(player.point.y)}}>
   <div className="manaverse-player-sprite" role="img" aria-label="Aishi"
    style={{backgroundImage:'url("./companion-room/aishi-sprites.webp")',backgroundPosition:`${frame*100}% ${walking?100:0}%`,scale:`${player.facing} 1`}}/>

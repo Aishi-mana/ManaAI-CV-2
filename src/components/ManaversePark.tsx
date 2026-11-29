@@ -7,7 +7,7 @@ import SpringScenery from './SpringScenery';
 import FlowerScenery from './FlowerScenery';
 import {TownWeatherEffects} from './TownWeather';
 import MapTransferArrow from './MapTransferArrow';
-import {useEffect,useRef,useState,type PointerEvent} from 'react';
+import {useEffect,useLayoutEffect,useRef,useState,type PointerEvent} from 'react';
 import {parkStreetThreshold,type ParkPoint} from '../core/manaversePark';
 import OutdoorPetBot from './OutdoorPetBot';
 import type {OutdoorPetPosition} from './useOutdoorPetWalk';
@@ -42,7 +42,7 @@ export default function ManaversePark({onNavigate,friendActivity,aishiReading,pe
   const target=partner==='mana'?walker?.point:resident?.bench?.point??resident?.walker.point;
   return target?target.x<point.x?-1:1:fallback;
  };
- useEffect(()=>{
+ useLayoutEffect(()=>{
   if(!view.current||!map.current)return;
   const initial=point??parkStreetThreshold;
   view.current.scrollLeft=initial.x/100*map.current.offsetWidth-view.current.clientWidth/2;

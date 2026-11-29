@@ -105,7 +105,7 @@ test('manual panning stays put while Aishi walks and the next chosen move resume
  const mod=loader({react,'react/jsx-runtime':{jsx,jsxs:jsx},'react-dom':{createPortal:node=>node},'./SceneVoice':{useSceneLine:()=>undefined}},
  {window:{matchMedia:()=>({matches:false})},performance:{now:()=>100},requestAnimationFrame:()=>1,cancelAnimationFrame(){},clearTimeout(){}})('src/components/useManaversePlayer.tsx');
  const render=()=>{state=0;ref=0;effects=[];return mod.useManaversePlayer('district',()=>{},{},undefined,()=>{},()=>{});};
- let player=render();effects[2]();assert.notEqual(viewport.scrollTop,0);
+ let player=render();refs[0].current={querySelectorAll:()=>[{querySelector:()=>stage}]};effects[2]();assert.notEqual(viewport.scrollTop,0);
  player.onPan();viewport.scrollLeft=400;viewport.scrollTop=300;states[0]={...states[0],point:{x:21,y:80}};
  player=render();effects[2]();assert.equal(viewport.scrollLeft,400);assert.equal(viewport.scrollTop,300,'animation must not pull the view back');
  player.onKeyDown({key:'ArrowRight',target:{closest:()=>false},preventDefault(){}});

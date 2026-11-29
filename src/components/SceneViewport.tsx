@@ -1,3 +1,4 @@
+import {frameScenePoint} from '../core/sceneCamera';
 import {createContext,useContext,useLayoutEffect,useRef,type PointerEvent,type ReactNode} from 'react';
 import type {StreetPoint} from '../core/manaverseStreet';
 
@@ -26,8 +27,7 @@ export default function SceneViewport({children,focus,disabled=false,className='
  useLayoutEffect(()=>{
   const viewport=view.current,stage=viewport?.firstElementChild as HTMLElement|undefined;
   if(!focus||!viewport||!stage)return;
-  viewport.scrollLeft=stage.offsetLeft+stage.offsetWidth*focus.x/100-viewport.clientWidth/2;
-  viewport.scrollTop=stage.offsetTop+stage.offsetHeight*focus.y/100-viewport.clientHeight*.72;
+  frameScenePoint(viewport,stage,focus);
  },[focus?.x,focus?.y,disabled]);
  function pan(event:PointerEvent<HTMLDivElement>){
   const start=drag.current;
