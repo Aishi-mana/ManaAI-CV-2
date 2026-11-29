@@ -9,7 +9,7 @@ import {sceneTravelMs} from '../core/manaverseMovement';
 import {useSceneTask} from './useSceneTask';
 type Job={kind:'cook';source:string;recipe:CafeRecipe;day:string}|{kind:'eat';meal:string;actor:Gardener;recipe:CafeRecipe;day:string};
 type Line={actor:Gardener;text:string};
-type Options={room:RefObject<RoomState>;enabled:boolean;ready:boolean;day:string;busy:boolean;lease:RefObject<AbortController|undefined>;presence:()=>Partial<Record<Gardener,GatheringPresence>>;free:(id:TownCharacter)=>boolean;open:()=>boolean;decide:(id:TownCharacter,prompt:string,signal:AbortSignal)=>Promise<string>;onDone:(id:string,title:string,fact:string,people:Gardener[])=>void};
+type Options={cookingReserved?:boolean;room:RefObject<RoomState>;enabled:boolean;ready:boolean;day:string;busy:boolean;lease:RefObject<AbortController|undefined>;presence:()=>Partial<Record<Gardener,GatheringPresence>>;free:(id:TownCharacter)=>boolean;open:()=>boolean;decide:(id:TownCharacter,prompt:string,signal:AbortSignal)=>Promise<string>;onDone:(id:string,title:string,fact:string,people:Gardener[])=>void};
 const name=(id:Gardener)=>id==='aishi'?'Aishi':townCharacterName(id);
 function reply(raw:string){try{const d=JSON.parse(raw.trim().replace(/^```(?:json)?\s*|\s*```$/gi,''));return d?.accepted===true&&typeof d.text==='string'&&d.text.trim()?d.text.trim().slice(0,240):undefined;}catch{return;}}
 export function useCafeKitchen(options:Options){
@@ -30,7 +30,7 @@ export function useCafeKitchen(options:Options){
  useEffect(()=>{if(!options.enabled)active.current?.abort();},[options.enabled]);
  useEffect(()=>{if(!line)return;const timer=window.setTimeout(()=>setLine(undefined),8000);return ()=>window.clearTimeout(timer);},[line]);
  async function request(kind:'cook'|'eat',id:string,actor:Gardener='aishi',external?:AbortSignal){
-  const s=latest.current;if(!allowed()||!s.ready||jobRef.current||active.current||!bramAtKitchen(s.presence())||!external&&s.lease.current)return false;
+  const s=latest.current;if(kind==='cook'&&s.cookingReserved)return false;if(!allowed()||!s.ready||jobRef.current||active.current||!bramAtKitchen(s.presence())||!external&&s.lease.current)return false;
   const g=garden(),k=validateCafeKitchen(g.kitchen,g.deliveries),source=kind==='cook'?availableCafeIngredients(g,new Date().toISOString()).find(d=>d.id===id):undefined,batch=kind==='eat'?k.batches.find(b=>b.id===id&&b.day===s.day&&b.remaining>0):undefined;
   if(kind==='cook'&&!source||kind==='eat'&&(!batch||!cafeDinerPresent(s.presence(),actor)||actor!=='aishi'&&!s.free(actor)))return false;
   if(kind==='eat'&&spendableCoins(roomEconomy(s.room.current),s.room.current.personalGoals??[],actor)<CAFE_SERVING_PRICE){setMessage('Not enough available coins. Project savings stay protected.');return false;}
@@ -45,6 +45,7 @@ export function useCafeKitchen(options:Options){
    const text=reply(await s.decide(speaker,`${prompt}${budget} Return ONLY JSON {"accepted":true or false,"text":"one brief in-character line"}.`,controller.signal));
    if(!text||controller.signal.aborted||!allowed()||latest.current.day!==s.day||!bramAtKitchen(latest.current.presence())||jobRef.current)return false;
    if(kind==='cook'){
+    if(latest.current.cookingReserved)return false;
     if(!availableCafeIngredients(garden(),new Date().toISOString()).some(d=>d.id===id))return false;
     updateJob({kind:'cook',source:id,recipe,day:s.day});
    }else{
@@ -64,7 +65,7 @@ export function useCafeKitchen(options:Options){
   const timer=window.setInterval(()=>{
    const now=performance.now(),dt=Math.min(500,now-last);last=now;const j=jobRef.current,s=latest.current;if(!j)return;
    const people=s.presence();
-   if(!allowed()||s.day!==j.day||j.kind==='cook'&&!bramAtKitchen(people)||j.kind==='eat'&&(!cafeDinerPresent(people,j.actor)||j.actor!=='aishi'&&!s.free(j.actor))){
+   if(j.kind==='cook'&&s.cookingReserved||!allowed()||s.day!==j.day||j.kind==='cook'&&!bramAtKitchen(people)||j.kind==='eat'&&(!cafeDinerPresent(people,j.actor)||j.actor!=='aishi'&&!s.free(j.actor))){
     if(j.kind==='eat')interruptMeal(j.meal);updateJob(undefined);setMessage(j.kind==='eat'?'The serving was left unfinished.':'Preparation stopped; the basket is still available.');return;
    }
    elapsed.current+=dt;if(elapsed.current<20_000)return;
@@ -96,9 +97,10 @@ export function useCafeKitchen(options:Options){
    const id=townCharacterIds.find(id=>id!=='bram'&&spendableCoins(roomEconomy(s.room.current),s.room.current.personalGoals??[],id)>=CAFE_SERVING_PRICE&&s.free(id)&&cafeDinerPresent(s.presence(),id)&&!k.meals.some(m=>m.actor===id&&m.day===s.day)&&Date.now()-(attempted.current.get(`${s.day}:${id}`)??0)>10*60_000);
    if(id){attempted.current.set(`${s.day}:${id}`,Date.now());await request('eat',batch.id,id,signal);}return;
   }
+  if(s.cookingReserved)return;
   const source=availableCafeIngredients(g,new Date().toISOString())[0];if(!source)return;
   if(Date.now()-(attempted.current.get(source.id)??0)<10*60_000)return;
   attempted.current.set(source.id,Date.now());if(attempted.current.size>256)attempted.current.delete(attempted.current.keys().next().value!);await request('cook',source.id,'bram',signal);
  });
- return {job,pending,line,message,state:validateCafeKitchen(options.room.current.garden?.kitchen,options.room.current.garden?.deliveries),ingredients:availableCafeIngredients(garden(),new Date().toISOString()),cook:(id:string)=>request('cook',id),order:(id:string)=>request('eat',id)};
+ return {job,pending,line,message:message||(options.cookingReserved?'Unused garden produce is being saved for the harvest supper. Already-prepared servings can still be ordered.':''),state:validateCafeKitchen(options.room.current.garden?.kitchen,options.room.current.garden?.deliveries),ingredients:options.cookingReserved?[]:availableCafeIngredients(garden(),new Date().toISOString()),cook:(id:string)=>request('cook',id),order:(id:string)=>request('eat',id)};
 }

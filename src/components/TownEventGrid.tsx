@@ -1,3 +1,4 @@
+import {sharedEventDefinitions} from '../core/sharedTownEvents';
 import HomeVisitList,{type HomeVisitControls} from './HomeVisitList';
 import SharedTownEventPanel,{type SharedEventControls} from './SharedTownEventPanel';
 import CharacterGatheringList from './CharacterGatheringList';
@@ -32,7 +33,7 @@ export default function TownEventGrid({homeVisits,sharedEvents,onCancelCharacter
  const titleField=useRef<HTMLInputElement>(null);
  const first=new Date(month+'-01T12:00:00Z');
  const days=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate();
- const events=[...townEventsForMonth(month,customTownEvents,townEventClock).filter(e=>!sharedEvents||e.id!=='Winter Lantern Festival'),...(sharedEvents?.events??[]).filter(e=>e.date.slice(5,7)===month.slice(5)&&e.date.slice(0,4)>=townEventClock.date.slice(0,4)).map(e=>({id:e.id,title:'Winter Lantern Festival',date:month+'-'+e.date.slice(8),start:'18:00',end:'20:00',active:e.status==='gathering'}))];
+ const events=[...townEventsForMonth(month,customTownEvents,townEventClock).filter(e=>!sharedEvents||!Object.values(sharedEventDefinitions).some(d=>d.title===e.id)),...(sharedEvents?.events??[]).filter(e=>e.date.slice(5,7)===month.slice(5)&&e.date.slice(0,4)>=townEventClock.date.slice(0,4)).map(e=>({id:e.id,title:sharedEventDefinitions[e.definition].title,date:month+'-'+e.date.slice(8),start:'18:00',end:'20:00',active:e.status==='gathering'}))];
  const selected=draft?events.filter(event=>event.date===draft.date):[];
  const datedGatherings=characterGatherings.filter(plan=>{const date=journalClock(new Date(plan.startsAt),gatheringTimeZone).date;return date.slice(0,4)===townEventClock.date.slice(0,4)||date>townEventClock.date;});
  useEffect(()=>{if(draft?.date)titleField.current?.focus();},[draft?.date]);
