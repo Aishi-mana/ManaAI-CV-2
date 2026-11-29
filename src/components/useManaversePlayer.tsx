@@ -229,5 +229,5 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
  const greeting=speech&&greetingText&&stage?.contains(speech.speaker)?createPortal(
   <p className="manaverse-player-greeting scene-proximity-line" role="status" aria-label={`${speech.name}: ${greetingText}`}>{greetingText}</p>,speech.speaker
  ):null;
- return {active:!!player,playerArea:player?.area,playerPoint:player?.point,walking,diveIn,diveOut,go,joinActivity,stopJoining,avatar:<>{avatar}{greeting}{sharedDialogue}</>,notice,root,onPan:()=>{manualPan.current=true;},onPointerDown,onPointerUp,onKeyDown};
+ return {active:!!player,playerArea:player?.area,playerPoint:player?.point,walking,diveIn,diveOut,go,walkToPoint:(point:StreetPoint)=>move(point),joinActivity,stopJoining,avatar:<>{avatar}{greeting}{sharedDialogue}</>,notice,root,onPan:()=>{manualPan.current=true;},onPointerDown,onPointerUp,onKeyDown};
 }

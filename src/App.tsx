@@ -1,3 +1,4 @@
+import {sharedEventContext} from './core/sharedTownEvents';
 import {MANAVERSE_CHECKPOINT_EVENT} from './core/manaverseReturn';
 import {characterGatheringContext} from './core/characterGatherings';
 import {freeTimePrompt,readFreeTimeChoice} from './core/freeTimeChoices';
@@ -473,7 +474,7 @@ export default function App() {
       if(!quickGreeting&&channel!=='invitation'&&channel!=='creation'){
         const room=loadRoom();
         const preferenceCore=speaker==='mana'?manaPreferenceMemories(memories):room[residentProfiles[speaker].memory.coreKey]??[];
-        system+=(privateScene?'':sharedMemoryContext(room.sharedMemories??[],speaker))+townGoalContext(room.personalGoals??[],speaker,new Date(),journalRef.current.timeZone)+characterGatheringContext(room.characterGatherings??[],speaker)+activityPreferenceContext(speaker,room.activityPreferences??{},preferenceCore)+friendshipHabitContext(speaker,room.sharedMemories??[]);
+        system+=(privateScene?'':sharedMemoryContext(room.sharedMemories??[],speaker))+townGoalContext(room.personalGoals??[],speaker,new Date(),journalRef.current.timeZone)+characterGatheringContext(room.characterGatherings??[],speaker)+sharedEventContext(room.sharedTownEvents??[],speaker)+activityPreferenceContext(speaker,room.activityPreferences??{},preferenceCore)+friendshipHabitContext(speaker,room.sharedMemories??[]);
       }
       if(replyProject&&pending)system+=projectFollowupReplyPrompt(pending.line,replyProject);
       else if(followup)system+=projectFollowupPrompt(followup,recall);
@@ -2041,7 +2042,7 @@ export default function App() {
       + clockContext(new Date(now), journalRef.current.timeZone, history, companion.state.lastConversationAt)
       + internalStateContext(stateForReply)
       + memoryContext(memories, text, recentUserText, settings.charName, settings.userName, replyMemories)
-      + (lessonFocus||social?'':episodeContext(episodes,text)+roomEventContext(events,journalRef.current.timeZone,text,!!room)+sharedMemoryContext(loadRoom().sharedMemories??[],'mana')+townGoalContext(loadRoom().personalGoals??[],'mana',new Date(),journalRef.current.timeZone)+characterGatheringContext(loadRoom().characterGatherings??[],'mana'))
+      + (lessonFocus||social?'':episodeContext(episodes,text)+roomEventContext(events,journalRef.current.timeZone,text,!!room)+sharedMemoryContext(loadRoom().sharedMemories??[],'mana')+townGoalContext(loadRoom().personalGoals??[],'mana',new Date(),journalRef.current.timeZone)+characterGatheringContext(loadRoom().characterGatherings??[],'mana')+sharedEventContext(loadRoom().sharedTownEvents??[],'mana'))
       + narrativeGuide
       + (social?socialReplyContext(social):'')
       + (room?`\nThe user is speaking to your mini avatar in Manaverse. Current scene: ${room.context}. Answer in one or two short sentences for a speech bubble. Use your normal shared memories and do not invent what happened in the room.`:'')

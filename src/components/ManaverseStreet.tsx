@@ -1,3 +1,4 @@
+import LanternFestivalScene,{type LanternSceneProps} from './LanternFestivalScene';
 import NeighborhoodTransfers from './NeighborhoodTransfers';
 import type {ManaverseArea} from './ManaverseMap';
 import CharacterGesture from './CharacterGesture';
@@ -91,8 +92,8 @@ function SquareFountainWater(){
  </svg>;
 }
 
-export default function ManaverseStreet({petBot,manaPosition,manaTrip,visitor,residents,encounter,door,onDrop,follow,eventTitle,activeEvents=[],decorations,calendarDate,square=false,onStreet,onDistrict,district=false,onBuilding,onNavigate}:{
- decorations?:TownDecorationSettings;calendarDate?:string;
+export default function ManaverseStreet({lanternScene,petBot,manaPosition,manaTrip,visitor,residents,encounter,door,onDrop,follow,eventTitle,activeEvents=[],decorations,calendarDate,square=false,onStreet,onDistrict,district=false,onBuilding,onNavigate}:{
+ lanternScene?:LanternSceneProps;decorations?:TownDecorationSettings;calendarDate?:string;
  activeEvents?:TownEventCalendar['active'];
  petBot?:OutdoorPetPosition;
  manaPosition?:StreetPoint;manaTrip?:StreetTrip;visitor?:{contact:RoomContact;trip:StreetTrip};
@@ -133,6 +134,7 @@ export default function ManaverseStreet({petBot,manaPosition,manaTrip,visitor,re
    <SpringScenery area={district?'district':square?'square':'street'}/>
    <FlowerScenery season="summer" area={district?'district':square?'square':'street'}/>
    {!district&&<div className="manaverse-street-lights" aria-hidden="true"/>}
+   {square&&lanternScene&&<LanternFestivalScene {...lanternScene}/>}
    {square&&<TownFestivities events={activeEvents} reaction={festivalReaction} settings={decorations} date={calendarDate}/>}
    {square&&<SquareFountainWater/>}
    <TownWeatherEffects/>

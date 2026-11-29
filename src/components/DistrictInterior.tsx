@@ -1,3 +1,4 @@
+import LanternFestivalScene,{type LanternSceneProps} from './LanternFestivalScene';
 import CafeGatheringScene from './CafeGatheringScene';
 import {cafeGroupPoint} from '../core/cafeGatherings';
 import type {CharacterGathering} from '../core/characterGatherings';
@@ -56,9 +57,9 @@ export function clearInteriorFloor(building:TownInterior,point:StreetPoint){
 }
 
 export default function DistrictInterior({
- cafeGroup,cafeGroupScene,building,shown=true,manaPresent,onCafePositions,socialFriend,cafeResidents,cafeLeaving,onCafeExit,cafeChat,cafeEncounter,exit,noticePlans,workshopWorking,officeWorking=false,follow,onPan,openOfficeRoom,officePosition,officeTrip,officeLayout,onSaveOfficeLayout,onManaDrop,onManaPosition,
+ lanternScene,cafeGroup,cafeGroupScene,building,shown=true,manaPresent,onCafePositions,socialFriend,cafeResidents,cafeLeaving,onCafeExit,cafeChat,cafeEncounter,exit,noticePlans,workshopWorking,officeWorking=false,follow,onPan,openOfficeRoom,officePosition,officeTrip,officeLayout,onSaveOfficeLayout,onManaDrop,onManaPosition,
 }:{
- cafeGroup?:CharacterGathering;cafeGroupScene?:Parameters<typeof CafeGatheringScene>[0];
+ lanternScene?:LanternSceneProps;cafeGroup?:CharacterGathering;cafeGroupScene?:Parameters<typeof CafeGatheringScene>[0];
  socialFriend?:{owner:'mana'|RoomContact;point:StreetPoint};
  onCafePositions?:(actors:Record<'mana'|RoomContact,{point:StreetPoint;walking:boolean}>)=>void;
  officeWorking?:boolean;
@@ -256,6 +257,7 @@ export default function DistrictInterior({
     style={{left:`${Math.min(speakerSpot.x,75)}%`,top:`${speakerSpot.y}%`}}>
     {cafeLine}
    </p>}
+   {building==='cafe'&&shown&&lanternScene&&<LanternFestivalScene {...lanternScene}/>}
    {building==='cafe'&&shown&&cafeGroupScene&&<CafeGatheringScene {...cafeGroupScene}/>}
    {building==='town-hall'&&noticePlans&&<TownNoticeBoard {...noticePlans}/>}
    {workshopWorking&&<p className="workshop-status" role="status">Mana is fitting the gears together.</p>}

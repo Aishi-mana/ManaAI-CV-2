@@ -18,7 +18,7 @@ function load(path,dependencies={}){
  },{filename:path});
  return exports;
 }
-const imageGeneration=load('src/core/imageGeneration.ts');
+const imageGeneration=load('src/core/imageGeneration.ts',{'./townPortraits':load('src/core/townPortraits.ts')});
 const reliability=load('src/core/imageReliability.ts',{'./imageGeneration':imageGeneration});
 const {
  lastSuccessfulSketchbookModel,chooseReadyImageModel,imageProgressStalled,explainImageFailure,

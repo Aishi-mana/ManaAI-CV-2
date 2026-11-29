@@ -95,5 +95,5 @@ export function useAishiPhone(options:Options){
   if(pending&&phoneFactKey(pending.fact)===phoneFactKey(fact.fact)&&!facts.some(item=>item.sourceId===pending.sourceId))facts.push({...pending,forgotten:true});
   change({...next,facts});
  }
- return {state,busy,status,send,rememberOffer,invitationStatus,markRead,forgetFact,invite,invitingId:inviting.current};
+ return {receive:(message:AishiPhoneMessage)=>{const phone=current();if(!phone.messages.some(m=>m.id===message.id))change({...phone,messages:[...phone.messages,message]});},state,busy,status,send,rememberOffer,invitationStatus,markRead,forgetFact,invite,invitingId:inviting.current};
 }
