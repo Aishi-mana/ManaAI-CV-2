@@ -4,7 +4,9 @@ import {pendingVisitRequest,visitIsDue,type PhoneMessage} from './roomPhone';
 const manaDay=[
  {start:'00:00',place:'bedroom'},
  {start:'06:00',place:'living'},
- {start:'08:00',place:'office'},
+ {start:'08:00',place:'bedroom'},
+ {start:'10:00',place:'office'},
+ {start:'11:00',place:'living'},
  {start:'12:00',place:'cafe'},
  {start:'14:00',place:'workshop'},
  {start:'16:00',place:'park'},
@@ -14,11 +16,12 @@ const manaDay=[
 ] as const;
 
 type ManaDay=readonly {start:string;place:(typeof manaDay)[number]['place']}[];
-type ResidentDay=readonly {start:string;end:string;place:'park'|'cafe'|'library'}[];
+type ResidentDay=readonly {start:string;end:string;place:'park'|'cafe'|'library'|'office'}[];
 const weekendMana:Record<0|6,ManaDay>={
  6:[{start:'00:00',place:'bedroom'},{start:'06:00',place:'living'},{start:'08:00',place:'bedroom'},{start:'10:00',place:'park'},{start:'12:00',place:'cafe'},{start:'14:00',place:'living'},{start:'16:00',place:'park'},{start:'18:00',place:'square'},{start:'20:00',place:'bedroom'},{start:'22:00',place:'bedroom'}],
  0:[{start:'00:00',place:'bedroom'},{start:'06:00',place:'living'},{start:'08:00',place:'bedroom'},{start:'10:00',place:'living'},{start:'12:00',place:'cafe'},{start:'14:00',place:'park'},{start:'16:00',place:'bedroom'},{start:'18:00',place:'living'},{start:'20:00',place:'bedroom'},{start:'22:00',place:'bedroom'}],
 };
+export function residentOfficeHours(resident:ResidentId,clock:{date:string;time:string}){return resident==='lyra'&&![0,6].includes(weekday(clock.date))&&(clock.time>='09:00'&&clock.time<'11:30'||clock.time>='13:30'&&clock.time<'16:00');}
 function weekday(date:string){return new Date(date+'T12:00:00Z').getUTCDay();}
 function followingDate(date:string){const next=new Date(date+'T12:00:00Z');next.setUTCDate(next.getUTCDate()+1);return next.toISOString().slice(0,10);}
 export function manaDayForDate(date?:string):ManaDay{
@@ -37,7 +40,8 @@ export function residentDayForDate(resident:ResidentId,date?:string):ResidentDay
  }else{
   if(day===6)return [{start:'12:30',end:'13:30',place:'park'},{start:'14:30',end:'15:30',place:'cafe'}];
   if(day===0)return [{start:'11:30',end:'12:30',place:'cafe'}];
-  if(day===1||day===3)return ordinary.filter(slot=>slot.place==='cafe');
+  const leisure=day===1||day===3?ordinary.filter(slot=>slot.place==='cafe'):ordinary;
+  return [{start:'09:00',end:'11:30',place:'office'},...leisure.filter(s=>s.start<'13:30'),{start:'13:30',end:'16:00',place:'office'},...leisure.filter(s=>s.start>='16:00')];
  }
  return ordinary;
 }

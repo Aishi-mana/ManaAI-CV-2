@@ -234,14 +234,14 @@ export default function DistrictInterior({
     <img src="./companion-room/cartoon/workforce-sofa.webp" alt="Navy sofa" draggable={false}/>
     {furnitureHandle('sofa','Move sofa')}
    </div>}
-   {building==='office'&&(['Mana','Lyra'] as const).map((owner,index)=>{
+   {building==='office'&&(['Workforce desks','Shared helper desks'] as const).map((owner,index)=>{
     const id=index===1?'frontRow':'backRow';
     const position=floorPosition(layout[id]);
     return <figure className="office-desk-bank" key={owner}
      style={{...position,zIndex:position.zIndex-15}}>
-     <img src="./companion-room/cartoon/workforce-desk-bank.webp" alt={`Five connected workstations, including ${owner}’s desk`} draggable={false}/>
-     <figcaption>{owner}</figcaption>
-     {furnitureHandle(id,`Move the workstation row with ${owner}’s desk`)}
+     <img src="./companion-room/cartoon/workforce-desk-bank.webp" alt={owner} draggable={false}/>
+
+     {furnitureHandle(id,`Move ${owner.toLowerCase()}`)}
     </figure>;
    })}
    {manaPresent&&<CharacterGesture character="mana" onDrop={onManaDrop&&!officeTrip&&!draftLayout&&!workshopWorking&&!tableGuest&&!cafeMana.walking?point=>dropCharacter('mana',point):undefined} className="district-interior-piece interior-actor" style={manaPosition}>

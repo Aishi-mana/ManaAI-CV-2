@@ -1254,7 +1254,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .resident-interior .living-visitor { width: min(19%, 152px); }
 :is(.lyra-upstairs,.luna-home-interior) .resident-in-bed {
-  width: min(12.5%, 110px);
+  width: min(12.5%, calc(110px * var(--scene-zoom, 1)));
   transform: translate(-50%, -50%) rotate(-10deg);
 }
 .luna-home-interior .resident-in-bed {
@@ -2392,3 +2392,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .workforce-actor.mira-actor{width:calc(145px * var(--scene-zoom,1))}
 .workforce-actor.mira-actor.resident-in-bed{width:calc(150px * var(--scene-zoom,1))}
+
+.family-interior-door{position:absolute;background:transparent;border:0;cursor:pointer;z-index:85;border-radius:8px}.family-interior-door:focus-visible{outline:3px solid #ed5286;outline-offset:2px}.luna-mira-door{left:80%;top:21%;width:16%;height:44%}.mira-luna-door{left:4%;top:33%;width:15%;height:41%}
+
+.character-gesture.town-world-character:not([data-asleep="true"]),.manaverse-player.town-world-player{width:calc(var(--town-character-width,152px) * var(--scene-zoom,1))}

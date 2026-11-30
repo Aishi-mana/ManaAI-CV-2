@@ -26,7 +26,7 @@ const legacyResidentProfiles={
    {pose:'write',position:{x:39,y:55},status:'Luna is writing down a little story.'},
    lunaWindow,
   ],
-  sleep:{activity:{pose:'sleep',position:{x:65,y:54},status:'Luna is asleep in bed.'},point:{x:69,y:38.5},
+  sleep:{activity:{pose:'sleep',position:{x:65,y:58},status:'Luna is asleep in bed.'},point:{x:61,y:40},
    beforeBed:{...lunaWindow,status:'Luna is stargazing by the window.'}},
   memory:{coreKey:'lunaCoreMemories',visitKey:'lunaVisitMemories',limit:CORE_MEMORY_LIMIT},
  },
@@ -57,7 +57,7 @@ const staff=(id:MobileResidentId,name:string,description:string,voice:string,pos
  name,description,voice,home:`${id}-home` as `${MobileResidentId}-home`,upstairs:undefined,
  avatar:staffArt(id,'idle'),blink:staffArt(id,'blink'),step:staffArt(id,'walk-1'),drag:staffArt(id,'drag'),outings:[],
  activities:[{pose,position:{x:46,y:59},status:`${name} is ${pose==='read'?'reading':pose==='sketch'?'sketching':'working on a small idea'} at home.`},{pose:'window',position:{x:23,y:62},status:`${name} is taking a quiet window break.`,shortPause:true}],
- sleep:{activity:{pose:'sleep',position:{x:65,y:54},status:`${name} is asleep in bed.`},point:{x:69,y:38.5},facing:id==='atlas'?-1:1,beforeBed:undefined},
+ sleep:{activity:{pose:'sleep',position:{x:65,y:54},status:`${name} is asleep in bed.`},point:{x:61,y:40},facing:id==='atlas'?-1:1,beforeBed:undefined},
  memory:{coreKey:`${id}CoreMemories` as `${MobileResidentId}CoreMemories`,visitKey:`${id}VisitMemories` as `${MobileResidentId}VisitMemories`,limit:CORE_MEMORY_LIMIT},
 });
 export const workforceProfiles={
@@ -76,7 +76,7 @@ export const childProfiles={mira:{
  voice:'Speak as a warm, curious young child in short natural sentences, with gentle playful questions. No baby talk or adult job jargon. Luna is your big sister; Mana is your peer and possible playmate, not your creator. Never invent past playdates, gifts or permission to go out. Outings happen only while Luna accompanies you.',
  home:'mira-home',upstairs:undefined,avatar:staffArt('mira','idle'),blink:staffArt('mira','blink'),step:staffArt('mira','walk-1'),drag:staffArt('mira','drag'),outings:[],
  activities:[{pose:'sketch',position:{x:39,y:61},status:'Mira is drawing little discoveries at her desk.'},{pose:'read',position:{x:50,y:77},status:'Mira is looking through a picture book on her rug.'},{pose:'think',position:{x:55,y:73},status:'Mira is thinking of a game to play.'},{pose:'play',position:{x:51,y:75},status:'Mira is playing make-believe on her rug.'}],
- sleep:{activity:{pose:'sleep',position:{x:70,y:65},status:'Mira is asleep in her own bed.'},point:{x:76,y:45},facing:1,beforeBed:undefined},
+ sleep:{activity:{pose:'sleep',position:{x:70,y:65},status:'Mira is asleep in her own bed.'},point:{x:75,y:47},facing:1,beforeBed:undefined},
  memory:{coreKey:'miraCoreMemories',visitKey:'miraVisitMemories',limit:CORE_MEMORY_LIMIT},
 }} as const satisfies Record<'mira',ResidentProfile>;
 export const residentProfiles={...legacyResidentProfiles,...workforceProfiles,...townServiceProfiles,...childProfiles};

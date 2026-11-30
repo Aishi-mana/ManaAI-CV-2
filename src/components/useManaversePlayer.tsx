@@ -1,3 +1,4 @@
+import {worldCharacterWidth} from '../core/worldCharacterSizing';
 import {frameScenePoint,visibleScene,sceneSelector} from '../core/sceneCamera';
 import {useEffect,useLayoutEffect,useRef,useState,type PointerEvent,type KeyboardEvent} from 'react';
 import {createPortal} from 'react-dom';
@@ -214,8 +215,8 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
   const stride=3.5;
   move({x:player.point.x+direction[0]*stride,y:player.point.y+direction[1]*stride});
  }
- const avatar=player&&stage&&player.area===area&&stageArea.current===area?createPortal(<div className="manaverse-player" data-room={player.area==='library'||player.area==='lyra-room'||player.area==='luna-home'||!!furniture[player.area]||isOfficeRoom(player.area)||isTownBuilding(player.area)}
-  style={{left:`${player.point.x}%`,top:`${player.point.y}%`,zIndex:furniture[player.area]?sharedRoomActorDepth({x:player.point.x,y:player.point.y*6.98}):player.area==='cafe'?cafeActorDepth(player.point):player.area==='office'?officeActorDepth(player.point,officeLayout):player.area==='meeting-room'?meetingRoomActorDepth(player.point):isWalkableOfficeRoom(player.area)?officeRoomActorDepth(player.area,player.point):Math.round(player.point.y)}}>
+ const avatar=player&&stage&&player.area===area&&stageArea.current===area?createPortal(<div className="manaverse-player town-world-player" data-room={player.area==='library'||player.area==='lyra-room'||player.area==='luna-home'||!!furniture[player.area]||isOfficeRoom(player.area)||isTownBuilding(player.area)}
+  style={{'--town-character-width':`${worldCharacterWidth('aishi')}px`,left:`${player.point.x}%`,top:`${player.point.y}%`,zIndex:furniture[player.area]?sharedRoomActorDepth({x:player.point.x,y:player.point.y*6.98}):player.area==='cafe'?cafeActorDepth(player.point):player.area==='office'?officeActorDepth(player.point,officeLayout):player.area==='meeting-room'?meetingRoomActorDepth(player.point):isWalkableOfficeRoom(player.area)?officeRoomActorDepth(player.area,player.point):Math.round(player.point.y)} as import('react').CSSProperties}>
   <div className="manaverse-player-sprite" role="img" aria-label="Aishi"
    style={{backgroundImage:'url("./companion-room/aishi-sprites.webp")',backgroundPosition:`${frame*100}% ${walking?100:0}%`,scale:`${player.facing} 1`}}/>
  </div>,stage):null;

@@ -334,8 +334,8 @@ test('Mana’s morning office routine can reach a workstation after the office f
  const {manaRoutine}=load('src/core/manaverseRoutine.ts');
  const {officeWorkApproach,officeRoute,isOfficeFloor}=load('src/core/officeWalk.ts');
  const {officeFurnitureDefaults,workforceExitPoints}=load('src/core/manaverseStreet.ts');
- assert.equal(manaRoutine({date:'2026-11-19',time:'08:00'}).place,'office');
- assert.equal(manaRoutine({date:'2026-11-19',time:'11:59'}).place,'office');
+ assert.equal(manaRoutine({date:'2026-11-19',time:'08:00'}).place,'bedroom');
+ assert.equal(manaRoutine({date:'2026-11-19',time:'10:30'}).place,'office');
  assert.equal(manaRoutine({date:'2026-11-19',time:'12:00'}).place,'cafe');
  const entry=workforceExitPoints.office;
  const layouts=[officeFurnitureDefaults,{...officeFurnitureDefaults,backRow:{x:22,y:66}},
@@ -6749,7 +6749,7 @@ test('home activity cycles repeat after rest without taking over departures, vis
  assert.equal(homeActivityCycleKey({...home,night:true}),undefined);assert.equal(homeActivityCycleKey({...home,busy:true}),undefined);
  assert.equal(homeActivityCycleKey({...home,destination:'office'}),undefined);assert.equal(homeActivityCycleKey({...home,place:'workshop',destination:'workshop'}),undefined);
  assert.ok(homeActivityCycleKey({...home,place:'living',destination:'living'}));
- assert.equal(manaRoutineDestination({date:'2026-11-26',time:'08:00'},[]),'office');assert.equal(manaRoutineDestination({date:'2026-11-26',time:'22:00'},[],true),'bedroom');
+ assert.equal(manaRoutineDestination({date:'2026-11-26',time:'10:00'},[]),'office');assert.equal(manaRoutineDestination({date:'2026-11-26',time:'22:00'},[],true),'bedroom');
 });
 
 test('home activity selection uses only activities supported by the current room and still follows preferences',()=>{
@@ -7227,7 +7227,7 @@ test('Manaverse return updates only routine state and a bounded scheduled-rest a
  const now=new Date('2026-11-24T00:00:00Z'),from='2026-11-23T14:00:00.000Z';
  const room=base.validateRoom({energy:20,sleep:{night:'2026-11-23',startedAt:from},sharedMemories:[{id:'real',owner:'mana',with:'luna',at:from,activity:'Reading',fact:'We read together.'}],furnitureUses:{read:2},lastActivity:'read'});
  const result=r.prepareManaverseReturn(room,{checkpoint:{at:from,timeZone:'Asia/Singapore'}},'Asia/Singapore',now);
- assert.ok(result.reconciled);assert.equal(result.room.energy,55);assert.equal(result.room.sleep,undefined);assert.equal(result.targets.mana,'office');assert.equal(result.state.report.energyAdded,35);assert.equal(room.energy,20,'preparation is pure');
+ assert.ok(result.reconciled);assert.equal(result.room.energy,55);assert.equal(result.room.sleep,undefined);assert.equal(result.targets.mana,'bedroom');assert.equal(result.state.report.energyAdded,35);assert.equal(room.energy,20,'preparation is pure');
  for(const key of ['sharedMemories','furnitureUses','personalGoals','activityKeepsakes','townGuestbook','phoneReadMessages','lastActivity'])assert.equal(result.room[key],room[key],key);
  assert.equal(result.room.phoneMessages,room.phoneMessages);
  assert.equal(r.scheduledRestMinutes(Date.parse(from),now.getTime(),'Asia/Singapore'),480);

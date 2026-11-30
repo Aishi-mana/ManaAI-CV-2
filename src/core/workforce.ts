@@ -6,7 +6,7 @@ import {manaversePassage,manaverseDoorways} from './manaversePassage';
 import {hangoutNextDoor} from './aishiHangouts';
 import {manaverseWalkRoute} from './manaverseNavigation';
 import {sceneTravelMs,travelPoint} from './manaverseMovement';
-import {officeWorkApproach} from './officeWalk';
+import {officeWorkstation} from './officeWalk';
 import type {ManaverseArea} from '../components/ManaverseMap';
 import type {OfficeLayout,StreetPoint} from './manaverseStreet';
 export const isMobileResident=(id:string):id is MobileResidentId=>(mobileResidentIds as readonly string[]).includes(id);
@@ -16,17 +16,6 @@ export type TownWalkActor={id:TownCharacter;area:ManaverseArea;point:StreetPoint
 export type StaffActor=TownWalkActor&{id:MobileResidentId};
 // Office geometry changes only when its saved layout changes. Avoid a path search
 // for every actor on every animation tick.
-const officeSpots=new WeakMap<OfficeLayout,StreetPoint[]>();
-let defaultOfficeSpots:StreetPoint[]|undefined;
-function workforceOfficeSpots(layout?:OfficeLayout){
- const cached=layout?officeSpots.get(layout):defaultOfficeSpots;if(cached)return cached;
- const from={x:55,y:83},approach=officeWorkApproach(from,layout)??from;
- const spots=workforceIds.map((_,index)=>{
-  const desired={x:approach.x+(index%2)*8,y:approach.y+(index>=2?14:0)-(index%2)*5.6};
-  return manaverseWalkRoute('office',from,desired,undefined,layout).length?desired:approach;
- });
- if(layout)officeSpots.set(layout,spots);else defaultOfficeSpots=spots;return spots;
-}
 export function workforcePlan(id:MobileResidentId,now:Date,timeZone:string,shelter=false,layout?:OfficeLayout,session=0):StaffPlan{
  const p=residentProfiles[id],clock=journalClock(now,timeZone),hour=Number(clock.time.slice(0,2)),index=mobileResidentIds.indexOf(id);
  const home=p.home;
@@ -41,7 +30,7 @@ export function workforcePlan(id:MobileResidentId,now:Date,timeZone:string,shelt
  if(id==='tessa'&&weekday!=='Sun'&&hour>=9&&hour<18&&hour!==13)return {area:'workshop',point:{x:62,y:69},pose:'think',status:'Tessa is working on a small mechanism at the workshop.',busy:true};
  if((workforceIds as readonly string[]).includes(id)&&workday&&hour>=8&&hour<17&&hour!==12){
   if(id==='orion'&&hour>=14)return {area:'workshop',point:{x:47,y:69},pose:'think',status:'Orion is working on a small gadget at the Workshop.',busy:true};
-  return {area:'office',point:workforceOfficeSpots(layout)[index],pose:id==='atlas'?'read':'think',status:`${p.name} is ${id==='orion'?'implementing a small feature':id==='atlas'?'reviewing a design':id==='iris'?'writing documentation':'reviewing a visual design'} at the office.`,busy:true};
+  return {area:'office',point:officeWorkstation(id as typeof workforceIds[number],layout)??{x:55,y:83},pose:id==='atlas'?'read':'think',status:`${p.name} is ${id==='orion'?'implementing a small feature':id==='atlas'?'reviewing a design':id==='iris'?'writing documentation':'reviewing a visual design'} at the office.`,busy:true};
  }
  if(!shelter&&hour===12)return {area:'cafe',point:index<4?{x:41+index*7,y:75}:{x:40+(index-4)*10,y:83},pose:'idle',status:`${p.name} is taking a café break.`,busy:false};
  if(!shelter&&hour>=17&&hour<19)return {area:'park',point:{x:34+index*5,y:74},pose:id==='nova'?'sketch':id==='orion'?'think':'read',status:`${p.name} is taking a quiet park break.`,busy:false};

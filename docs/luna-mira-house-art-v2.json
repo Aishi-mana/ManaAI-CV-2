@@ -1,0 +1,25 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-30",
+  "outputs": [
+    {
+      "path": "public/companion-room/cartoon/luna-home-family-v2.webp",
+      "source": "exec-7d3c8fc6-fed7-48d7-8a1b-6bc204e9608b.png",
+      "reference": "public/companion-room/cartoon/luna-home-daylight.webp",
+      "prompt": "Edit the cozy isometric home while preserving its 3:2 camera, floor diamond, left window and desk. Add an unmistakable full-size wooden doorway in the right wall, floor threshold about (87%,65%), with frame, hinges, handle and crescent decoration, open toward a blue/yellow child room. Shorten Luna’s right-side bed to leave a clear aisle; one cream pillow and thin blue quilt. Preserve shelves/plants/art books/warm wood and add a child’s picture-book basket. Keep the foreground open, clean cel-shaded anime life-sim art and pale blush outside margins. No people, text, UI, arrows or extra doors."
+    },
+    {
+      "path": "public/companion-room/children/mira-home-v2.webp",
+      "source": "exec-2590d8db-2607-441c-b2be-c7fa03a31f0c.png",
+      "reference": "public/companion-room/children/mira-home.webp",
+      "prompt": "Edit Mira’s bedroom: replace the oversized bulky bed with a small low wooden child’s single bed, straight understated headboard, one cream pillow at right, flat blue sheet and thin yellow quilt at left foot. Leave a clear sleeping surface near (74%,47%). Keep the moon lamp, desk, chest, rabbit, rug and open floor. Make the left doorway clearly open and crescent-marked, threshold (17%,74%), looking back toward Luna’s warm cream/teal room. Preserve the 3:2 isometric camera and floor outline, cozy cel-shaded anime style. No characters, labels, UI or extra doors."
+    },
+    {
+      "path": "public/companion-room/children/mira-sleep.webp",
+      "source": "exec-f140ae73-ebb9-4b0c-ad6a-836228a1ffa6.png",
+      "reference": "original mira-sleep.webp sprite",
+      "prompt": "Remove the stray red horizontal line and unrelated colored scraps. Preserve only the same sleeping child Mira in her yellow cardigan and blue dress, navy bob and moon clip, curled with head right and feet left, eyes closed, crisp cel-shaded chibi art. Center full body on a square transparent canvas at about 80% width and 50% height. No bed, pillow, shadow, glow, Zzz, text or lines. Preserve identity, outfit and pose."
+    }
+  ],
+  "processing": "Room PNGs converted to WebP quality 92. Clean sleeping sprite resized to the existing 362-square canvas and saved as lossless WebP with alpha preserved. No existing migration-manifest image was replaced."
+}

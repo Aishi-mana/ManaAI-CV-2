@@ -186,7 +186,7 @@ export default function ResidentRoom({onMiraRoom,homeImprovements=[],managedStat
   {canChat&&<button type="button" className="btn" aria-pressed={chatOpen} onClick={()=>setChatOpen(open=>!open)}>Talk to {name}</button>}
   <SceneViewport>
   <div className={`district-interior resident-interior ${artwork}`}>
-   <img className="district-interior-shell" src={ROOM_ART+(isLyra?artwork:'luna-home-daylight')+'.webp'} alt="" draggable={false}/>
+   <img className="district-interior-shell" src={ROOM_ART+(isLyra?artwork:'luna-home-family-v2')+'.webp'} alt="" draggable={false}/>
    {keepsake&&shown&&!upstairs&&<ActivityKeepsake key={keepsake.id} keepsake={keepsake} timeZone={timeZone} reflect={!night&&!away&&!outdoors&&!leavingHome}
     style={{left:isLyra?'16%':'49%',top:isLyra?'58%':'49%',width:isLyra?'2.5%':'4%',zIndex:60}}/>}
    {shown&&!upstairs&&<HomeImprovementCollection owner={resident} goals={homeImprovements} timeZone={timeZone} reflect={!night&&!managed&&!away&&!outdoors&&!leavingHome}/>}
@@ -228,6 +228,7 @@ export default function ResidentRoom({onMiraRoom,homeImprovements=[],managedStat
    </details>}
    {isLyra&&lunaVisiting&&<HomeVisitor visitor="luna" home="library" shown={shown&&!upstairs} hostPresent={!away&&!outdoors&&!night&&!leavingHome} leaving={lunaLeaving} onExit={onLunaExit}/>}
    {manaPresent&&<HomeVisitor visitor="mana" home={isLyra?'library':'luna-home'} shown={shown&&!upstairs} hostPresent={!away&&!outdoors&&!night} leaving={manaLeaving} onExit={onManaExit}/>}
+   {!isLyra&&onMiraRoom&&<button className="family-interior-door luna-mira-door" aria-label="Open the moon door to Mira’s bedroom" onClick={onMiraRoom}/>}
    {!isLyra&&onMiraRoom&&<MapTransferArrow from="luna-home" to="mira-home" label="Go to Mira’s bedroom" onClick={onMiraRoom}/>}
    {isLyra&&<MapTransferArrow from={upstairs?'lyra-room':'library'} to={upstairs?'library':'lyra-room'}
     label={upstairs?"Return to the library":"Go to Lyra’s room"} onClick={onStairs}/>}

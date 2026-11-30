@@ -40,12 +40,23 @@ export function officeRoute(from:StreetPoint,to:StreetPoint,layout:OfficeLayout=
  return floorRoute(from,to,point=>isOfficeFloor(point,layout));
 }
 
+export const officeDeskOwners=['orion','atlas','iris','nova','mana','lyra'] as const;
+type OfficeDeskOwner=typeof officeDeskOwners[number];
+const deskCache=new WeakMap<OfficeLayout,Partial<Record<OfficeDeskOwner,StreetPoint>>>();
+/** One reserved approach for each worker/helper, shared by every actor renderer. */
+export function officeWorkstation(owner:OfficeDeskOwner,layout:OfficeLayout=officeFurnitureDefaults){
+ let points=deskCache.get(layout);if(!points){
+  points={};const used:StreetPoint[]=[];
+  officeDeskOwners.forEach((id,i)=>{const row=i<4?layout.backRow:layout.frontRow,preferred=i<4?6+i*10:i===4?9:27;
+   for(const offset of [preferred,6,16,26,36,9,27]){const p={x:row.x+offset,y:row.y-offset*.70+3.5};
+    if(used.some(v=>Math.hypot(v.x-p.x,v.y-p.y)<7)||!isOfficeFloor(p,layout)||!officeRoute({x:55,y:83},p,layout).length)continue;
+    points![id]=p;used.push(p);break;
+   }
+  });deskCache.set(layout,points);
+ }return points[owner];
+}
 export function officeWorkApproach(from:StreetPoint,layout:OfficeLayout=officeFurnitureDefaults):StreetPoint|undefined{
- // Keep the approach in front of Mana's workstation row as its position changes.
- for(const offset of [18,27,9]){
-  const point={x:layout.backRow.x+offset,y:layout.backRow.y-offset*.70+3.5};
-  if(isOfficeFloor(point,layout)&&officeRoute(from,point,layout).length)return point;
- }
+ const p=officeWorkstation('mana',layout);return p&&officeRoute(from,p,layout).length?p:undefined;
 }
 
 // Footprints follow the floor contact points of the baked-in furniture.

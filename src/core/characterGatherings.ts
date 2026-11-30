@@ -8,7 +8,7 @@ import {residentProfiles} from './residentProfiles';
 import {isRecord} from './validation';
 import {townCharacterIds,townCharacterName,type TownCharacter} from './townCharacters';
 import {journalClock} from './clock';
-import {manaRoutine} from './manaverseRoutine';
+import {manaRoutine,residentOfficeHours} from './manaverseRoutine';
 import {townEventCalendar,type CustomTownEvent} from './townEvents';
 import type {SharedMemory} from './residentRelationships';
 import {friendshipHabitContext} from './friendshipHabits';
@@ -58,6 +58,7 @@ export function gatheringWindowAvailable(host:TownCharacter,guest:TownCharacter,
   const clock=journalClock(new Date(at),timeZone);
   if(clock.time<'10:00'||clock.time>='20:00'||townEventCalendar(new Date(at),timeZone,events).active.length)return false;
   if([host,guest].some(id=>isMobileResident(id)&&workforcePlan(id,new Date(at),timeZone).busy))return false;
+  if((host==='lyra'||guest==='lyra')&&residentOfficeHours('lyra',clock))return false;
   if((host==='mana'||guest==='mana')&&['office','workshop'].includes(manaRoutine(clock).place))return false;
  }
  return true;
