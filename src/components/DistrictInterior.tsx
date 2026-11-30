@@ -1,3 +1,4 @@
+import {frameScenePoint} from '../core/sceneCamera';
 import LanternFestivalScene,{type LanternSceneProps} from './LanternFestivalScene';
 import CafeGatheringScene from './CafeGatheringScene';
 import {cafeGroupPoint} from '../core/cafeGatherings';
@@ -10,7 +11,7 @@ import {useEntranceWalk} from './useEntranceWalk';
 import {sceneTravelMs,travelPoint} from '../core/manaverseMovement';
 import {useSceneLine} from './SceneVoice';
 import MapTransferArrow from './MapTransferArrow';
-import {useEffect,useRef,useState,type PointerEvent} from 'react';
+import {useEffect,useLayoutEffect,useRef,useState,type PointerEvent} from 'react';
 import {districtInteriorThresholds,isOfficeRoom,officeFurnitureDefaults,officeFurniturePoint,officeRooms,type OfficeFurniture,type OfficeLayout,townBuildings,townHallThreshold,workforceExitPoints,type OfficeRoom,type StreetPoint,type StreetTrip,type TownInterior} from '../core/manaverseStreet';
 import {ROOM_CONTACTS,type RoomContact} from '../core/roomPhone';
 import TownNoticeBoard,{type TownNoticePlans} from './TownNoticeBoard';
@@ -166,6 +167,20 @@ export default function DistrictInterior({
   viewport.scrollTop=manaSpot.y/100*artwork.offsetHeight-viewport.clientHeight*.72;
  }
  useEffect(centerOnMana,[shown,follow,manaSpot.x,manaSpot.y]);
+ // Watching a room also opens at its entrance, instead of retaining a remote scroll position.
+ useLayoutEffect(()=>{
+  if(!shown||follow)return;
+  const viewport=view.current,artwork=scene.current;
+  if(!viewport||!artwork)return;
+  const entrance=building==='town-hall'?townHallThreshold:building==='office'||isOfficeRoom(building)?workforceExitPoints[building]:districtInteriorThresholds[building];
+  const frame=()=>{
+   const player=artwork.querySelector<HTMLElement>('.manaverse-player');
+   frameScenePoint(viewport,artwork,player?{x:parseFloat(player.style.left),y:parseFloat(player.style.top)}:entrance);
+  };
+  frame();const pending=requestAnimationFrame(frame);
+  return ()=>cancelAnimationFrame(pending);
+ },[shown,building]);
+
  function pan(event:PointerEvent<HTMLDivElement>){
   const start=drag.current;
   if(!start||start.id!==event.pointerId)return;

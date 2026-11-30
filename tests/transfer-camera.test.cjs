@@ -54,3 +54,25 @@ test('every doorway transfers in both directions when Aishi is already on its th
   assert.equal(chosen,to);assert.equal(JSON.stringify(states[0].point),JSON.stringify(entry));assert.equal(states[0].area,to);
  }
 });
+
+
+test('shared friend speech uses the visible speaker bounds instead of a stale presence point',()=>{
+ let effect,anchor,frame;
+ const stage={getBoundingClientRect:()=>({left:100,top:50,width:1000,height:800}),querySelector:selector=>{assert.match(selector,/data-character="luna"/);return {getBoundingClientRect:()=>({left:500,top:300,width:180,height:180})};}};
+ const jsx=(type,props)=>({type,props});
+ const Speech=loader({react:{useState:()=>[undefined,value=>{anchor=typeof value==='function'?value(anchor):value;}],useLayoutEffect:fn=>effect=fn},'react/jsx-runtime':{jsx,jsxs:jsx},'react-dom':{createPortal:n=>n}},{requestAnimationFrame:fn=>{frame=fn;return 1;},cancelAnimationFrame(){}})('src/components/ActorSpeech.tsx').default;
+ Speech({stage,speaker:'luna',line:'Let’s sketch.'});const cleanup=effect();
+ assert.equal(anchor['--thought-x'],'49%');assert.equal(anchor['--thought-y'],'31.25%');assert.ok(frame);cleanup();
+});
+
+test('arrival camera reframes when a hidden or unloaded destination finishes sizing and respects manual pan',()=>{
+ let observerCallback,observer,manualPlayer,si=0,ri=0;const effects=[],refs=[],states=[{area:'office',point:{x:55,y:88},facing:1}];
+ let width=0,height=0;const viewport={scrollLeft:0,scrollTop:0,clientWidth:600,clientHeight:400,matches:()=>true,getBoundingClientRect:()=>({left:0,top:0})};
+ const stage={parentElement:viewport,getBoundingClientRect:()=>({left:0,top:0,width,height})};states[1]=stage;
+ const react={useEffect:fn=>effects.push(fn),useLayoutEffect(){},useState:v=>{const i=si++;return [states[i]??v,()=>{}];},useRef:v=>refs[ri++]??(refs[ri-1]={current:v})};const jsx=(type,props)=>({type,props});
+ const api=loader({react,'react/jsx-runtime':{jsx,jsxs:jsx},'react-dom':{createPortal:n=>n},'./SceneVoice':{useSceneLine:()=>undefined}},{ResizeObserver:class{constructor(fn){observerCallback=fn;observer=this;}observe(){}disconnect(){this.closed=true;}},requestAnimationFrame:()=>1,cancelAnimationFrame(){}})('src/components/useManaversePlayer.tsx');
+ manualPlayer=api.useManaversePlayer('office',()=>{},{},undefined,()=>{},()=>{});refs[0].current={querySelectorAll:()=>[{querySelector:()=>stage}]};
+ const cleanup=effects.find(fn=>String(fn).includes('ResizeObserver'))();observerCallback();assert.equal(viewport.scrollTop,0);
+ width=1500;height=1000;observerCallback();assert.equal(viewport.scrollTop,600);assert.equal(viewport.scrollLeft,525);
+ manualPlayer.onPan();viewport.scrollLeft=123;viewport.scrollTop=234;observerCallback();assert.equal(viewport.scrollLeft,123);assert.equal(viewport.scrollTop,234);cleanup();assert.ok(observer.closed);
+});

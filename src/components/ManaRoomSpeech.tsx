@@ -72,7 +72,6 @@ export default function ManaRoomSpeech({name='Mana',open,onClose,ready,context,a
    if(event.key==='Escape'&&open){event.preventDefault();closeChat();}
    event.stopPropagation();
   }}>
-   <strong className="scene-speaker">{name}</strong>
    <div role="status">{speech}</div>
    {open&&<form onSubmit={event=>{event.preventDefault();void send();}}>
     <input aria-label={`Talk to ${name}`} placeholder={`Talk to ${name}`} autoFocus maxLength={400} value={message}

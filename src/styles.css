@@ -2399,5 +2399,3 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* Mana’s furnished home scenes retain their original scale relative to the room objects. */
 .companion-room-scene .character-gesture.town-world-character[data-character="mana"]:not([data-asleep="true"]){width:19%}
-
-.scene-speaker { display: block; font-size: .78rem; margin-bottom: 3px; color: var(--ink); }

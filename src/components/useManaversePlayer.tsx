@@ -62,6 +62,17 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
   if(visibleScene(root.current)!==stage)return;
   frameScenePoint(viewport,stage,player.point);
  },[player,stage,area]);
+ // Hidden interiors and cached artwork can finish sizing after the arrival layout effect.
+ useEffect(()=>{
+  if(!player||player.area!==area||!stage)return;
+  const viewport=stage.parentElement;
+  if(!viewport?.matches('.interior-viewport,.manaverse-park-view,.scene-viewport'))return;
+  const frame=()=>{if(!manualPan.current&&visibleScene(root.current)===stage)frameScenePoint(viewport,stage,playerPosition.current!);};
+  const pending=requestAnimationFrame(frame);
+  const observer=new ResizeObserver(frame);
+  observer.observe(stage);observer.observe(viewport);
+  return ()=>{cancelAnimationFrame(pending);observer.disconnect();};
+ },[stage,area,!!player]);
  useEffect(()=>{
   if(!player)return;
   setFrame(0);
