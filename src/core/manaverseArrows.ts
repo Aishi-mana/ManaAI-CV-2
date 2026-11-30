@@ -25,7 +25,7 @@ export function manaverseTransferArrow(from:ManaverseArea,to:ManaverseArea){
   if(!route)return;
   direction=route[0]===from?route[2]:opposite[route[2]];
  }else if(from==='mira-home'&&to==='luna-home'){
-  direction='down-right';
+  direction='down-left';
  }else if(from==='luna-home'&&to==='mira-home'){
   direction='up-right';
  }else if(from==='library'&&to==='lyra-room'||from==='living'&&to==='bedroom'){

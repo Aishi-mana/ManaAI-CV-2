@@ -229,7 +229,6 @@ export default function ResidentRoom({onMiraRoom,homeImprovements=[],managedStat
    {isLyra&&lunaVisiting&&<HomeVisitor visitor="luna" home="library" shown={shown&&!upstairs} hostPresent={!away&&!outdoors&&!night&&!leavingHome} leaving={lunaLeaving} onExit={onLunaExit}/>}
    {manaPresent&&<HomeVisitor visitor="mana" home={isLyra?'library':'luna-home'} shown={shown&&!upstairs} hostPresent={!away&&!outdoors&&!night} leaving={manaLeaving} onExit={onManaExit}/>}
    {!isLyra&&onMiraRoom&&<button className="family-interior-door luna-mira-door" aria-label="Open the moon door to Mira’s bedroom" onClick={onMiraRoom}/>}
-   {!isLyra&&onMiraRoom&&<MapTransferArrow from="luna-home" to="mira-home" label="Go to Mira’s bedroom" onClick={onMiraRoom}/>}
    {isLyra&&<MapTransferArrow from={upstairs?'lyra-room':'library'} to={upstairs?'library':'lyra-room'}
     label={upstairs?"Return to the library":"Go to Lyra’s room"} onClick={onStairs}/>}
    {!upstairs&&<MapTransferArrow from={isLyra?'library':'luna-home'} to="street"
