@@ -12,7 +12,7 @@ import ActorSpeech from './ActorSpeech';
 import ManaSprite from './ManaSprite';
 import ResidentSprite from './ResidentSprite';
 import {useSceneLine} from './SceneVoice';
-export default function HomeImprovementActor({root,area,journey,visible,thought}:{root:RefObject<HTMLElement|null>;area:ManaverseArea;journey?:{actor:TownWalkActor};visible:boolean;thought?:string}){
+export default function HomeImprovementActor({root,area,journey,visible,thought,caption}:{caption?:string;root:RefObject<HTMLElement|null>;area:ManaverseArea;journey?:{actor:TownWalkActor};visible:boolean;thought?:string}){
  const [stage,setStage]=useState<Element>();
  useLayoutEffect(()=>{const bodies=root.current?.querySelectorAll('.companion-room-body:not([hidden])')??[];setStage(Array.from(bodies).map(b=>b.querySelector('.companion-room-scene,.manaverse-street,.manaverse-park-map,.district-interior')).find(Boolean)??undefined);},[root,area,visible]);
  const line=useSceneLine(visible&&journey?.actor.area===area&&!journey.actor.walking&&!root.current?.querySelector('[role="dialog"]')?thought:undefined,journey?.actor.id??'mana',area==='office');
@@ -22,5 +22,5 @@ export default function HomeImprovementActor({root,area,journey,visible,thought}
  const pose=a.pose==='read'?'read':a.pose==='think'?'think':'idle';
  return createPortal(<><CharacterGesture character={id} className={`${base} home-visit-actor`} style={{left:`${a.point.x}%`,top:`${a.point.y}%`,zIndex:depth}}>
   {id==='mana'?<ManaSprite walking={a.walking} facing={a.facing} pose={pose} visible/>:isMobileResident(id)?<img className="visitor-idle" src={`${residentArtRoot(id)}/${id}-${a.walking?`walk-${Math.floor(performance.now()/160)%2+1}`:pose}.webp`} alt={townCharacterName(id)} style={{scale:`${a.facing} 1`}}/>:!a.walking&&pose!=='idle'?<img className="visitor-idle" src={`./companion-room/${id}-${id==='luna'?'write':pose}.webp`} alt={townCharacterName(id)} style={{scale:`${a.facing} 1`}}/>:<ResidentSprite resident={id} walking={a.walking} facing={a.facing} visible/>}
- </CharacterGesture>{line&&<ActorSpeech stage={stage} speaker={id} line={line} ambient/>}</>,stage);
+ {caption&&<span className="manaverse-park-activity">{caption}</span>}</CharacterGesture>{line&&<ActorSpeech stage={stage} speaker={id} line={line} ambient/>}</>,stage);
 }

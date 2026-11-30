@@ -4,11 +4,12 @@ import {sceneTravelMs} from '../core/manaverseMovement';
 import type {ManaverseArea} from './ManaverseMap';
 import {manaverseWalkRoute} from '../core/manaverseNavigation';
 
-export function useEntranceWalk(area:ManaverseArea,present:boolean,entry:StreetPoint,target:StreetPoint|undefined){
+export function useEntranceWalk(area:ManaverseArea,present:boolean,entry:StreetPoint,target:StreetPoint|undefined,paused=false){
  const [actor,setActor]=useState({point:entry,facing:1,walking:false});
  const feet=useRef(entry);
  const x=target?.x,y=target?.y;
  useEffect(()=>{
+  if(paused){setActor(previous=>({...previous,walking:false}));return;}
   if(!present){feet.current=entry;setActor({point:entry,facing:1,walking:false});return;}
   if(x===undefined||y===undefined){setActor(previous=>({...previous,walking:false}));return;}
   const path=manaverseWalkRoute(area,feet.current,{x,y}).slice(1);
@@ -31,7 +32,7 @@ export function useEntranceWalk(area:ManaverseArea,present:boolean,entry:StreetP
   };
   step();
   return ()=>cancelAnimationFrame(frame);
- },[area,present,entry,x,y]);
+ },[area,present,entry,x,y,paused]);
  return {...actor,place(point:StreetPoint){
   feet.current=point;
   setActor(previous=>({...previous,point}));

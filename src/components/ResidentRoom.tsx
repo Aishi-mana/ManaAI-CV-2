@@ -24,7 +24,7 @@ import {residentProfiles,type ResidentActivity,type ResidentId} from '../core/re
 import {chooseResidentFreeActivity,type ActivityPreferences} from '../core/activityPreferences';
 import {eveningWindDown,residentEveningActivity,eveningGoodnightPrompt,EVENING_TIDY_MS} from '../core/eveningWindDown';
 
-export default function ResidentRoom({onMiraRoom,homeImprovements=[],managedStatus,managed=false,onPresence,restoreRoutine=false,eveningCompleted,onEveningComplete,preferences={},coreMemories=[],preferredPose,freeTimeMode,onActivityDone,keepsake,resident,shown,away,outdoors,leavingHome=false,onResidentExit,onStreet,timeZone,manaPresent,manaLeaving=false,onManaExit,lunaVisiting=false,lunaLeaving=false,onLunaExit,storyLine,upstairs=false,onStairs,onActivityStatus,sharingActivity=false,chat}:{onMiraRoom?:()=>void;homeImprovements?:HomeImprovementGoal[];managedStatus?:string;managed?:boolean;onPresence?:(presence:import('../core/workforce').GatheringPresence)=>void;restoreRoutine?:boolean;eveningCompleted?:string;onEveningComplete?:(resident:ResidentId,key:string,outcome:string)=>void;preferences?:ActivityPreferences;coreMemories?:string[];preferredPose?:string;freeTimeMode?:FreeTimeMode;onActivityDone:(resident:ResidentId,pose:string)=>void;keepsake?:Keepsake;resident:ResidentId;shown:boolean;away:boolean;outdoors:boolean;leavingHome?:boolean;onResidentExit?:()=>void;onStreet:()=>void;timeZone:string;manaPresent:boolean;manaLeaving?:boolean;onManaExit?:()=>void;lunaVisiting?:boolean;lunaLeaving?:boolean;onLunaExit?:()=>void;storyLine?:string;upstairs?:boolean;onStairs?:()=>void;onActivityStatus:(status:string)=>void;sharingActivity?:boolean;
+export default function ResidentRoom({managedVisitors=[],onMiraRoom,homeImprovements=[],managedStatus,managed=false,onPresence,restoreRoutine=false,eveningCompleted,onEveningComplete,preferences={},coreMemories=[],preferredPose,freeTimeMode,onActivityDone,keepsake,resident,shown,away,outdoors,leavingHome=false,onResidentExit,onStreet,timeZone,manaPresent,manaLeaving=false,onManaExit,lunaVisiting=false,lunaLeaving=false,onLunaExit,storyLine,upstairs=false,onStairs,onActivityStatus,sharingActivity=false,chat}:{managedVisitors?:readonly string[];onMiraRoom?:()=>void;homeImprovements?:HomeImprovementGoal[];managedStatus?:string;managed?:boolean;onPresence?:(presence:import('../core/workforce').GatheringPresence)=>void;restoreRoutine?:boolean;eveningCompleted?:string;onEveningComplete?:(resident:ResidentId,key:string,outcome:string)=>void;preferences?:ActivityPreferences;coreMemories?:string[];preferredPose?:string;freeTimeMode?:FreeTimeMode;onActivityDone:(resident:ResidentId,pose:string)=>void;keepsake?:Keepsake;resident:ResidentId;shown:boolean;away:boolean;outdoors:boolean;leavingHome?:boolean;onResidentExit?:()=>void;onStreet:()=>void;timeZone:string;manaPresent:boolean;manaLeaving?:boolean;onManaExit?:()=>void;lunaVisiting?:boolean;lunaLeaving?:boolean;onLunaExit?:()=>void;storyLine?:string;upstairs?:boolean;onStairs?:()=>void;onActivityStatus:(status:string)=>void;sharingActivity?:boolean;
  chat?:{ready:boolean;onSend:(message:string,context:string,onReply:(reply:string)=>void,signal:AbortSignal)=>Promise<void>};
 }){
  const goalActivity=useRef({preferredPose,onActivityDone,preferences,coreMemories,freeTimeMode});
@@ -226,8 +226,8 @@ export default function ResidentRoom({onMiraRoom,homeImprovements=[],managedStat
      <div>"Let's gooo~ 🌸💜"<br/>-Lyra</div>
     </blockquote>
    </details>}
-   {isLyra&&lunaVisiting&&<HomeVisitor visitor="luna" home="library" shown={shown&&!upstairs} hostPresent={!away&&!outdoors&&!night&&!leavingHome} leaving={lunaLeaving} onExit={onLunaExit}/>}
-   {manaPresent&&<HomeVisitor visitor="mana" home={isLyra?'library':'luna-home'} shown={shown&&!upstairs} hostPresent={!away&&!outdoors&&!night} leaving={manaLeaving} onExit={onManaExit}/>}
+   {isLyra&&lunaVisiting&&<HomeVisitor managed={managedVisitors.includes("luna")} visitor="luna" home="library" shown={shown&&!upstairs} hostPresent={!away&&!outdoors&&!night&&!leavingHome} leaving={lunaLeaving} onExit={onLunaExit}/>}
+   {manaPresent&&<HomeVisitor managed={managedVisitors.includes("mana")} visitor="mana" home={isLyra?'library':'luna-home'} shown={shown&&!upstairs} hostPresent={!away&&!outdoors&&!night} leaving={manaLeaving} onExit={onManaExit}/>}
    {!isLyra&&onMiraRoom&&<button className="family-interior-door luna-mira-door" aria-label="Open the moon door to Mira’s bedroom" onClick={onMiraRoom}/>}
    {isLyra&&<MapTransferArrow from={upstairs?'lyra-room':'library'} to={upstairs?'library':'lyra-room'}
     label={upstairs?"Return to the library":"Go to Lyra’s room"} onClick={onStairs}/>}
@@ -241,12 +241,12 @@ export default function ResidentRoom({onMiraRoom,homeImprovements=[],managedStat
 
 const noteSpots={mana:{x:13,y:68},luna:{x:19,y:68}};
 
-function HomeVisitor({visitor,home,shown,hostPresent,leaving=false,onExit}:{
+function HomeVisitor({visitor,home,shown,hostPresent,leaving=false,onExit,managed=false}:{managed?:boolean;
  visitor:'mana'|'luna';home:'library'|'luna-home';shown:boolean;hostPresent:boolean;leaving?:boolean;onExit?:()=>void;
 }){
  const door=manaversePassage('street',home)!.entry;
  const note=home==='library'?noteSpots[visitor]:undefined;
- const {point,walking,facing,place}=useEntranceWalk(home,true,door,leaving?door:note);
+ const {point,walking,facing,place}=useEntranceWalk(home,true,door,leaving?door:note,managed);
  const atNote=!!note&&point.x===note.x&&point.y===note.y&&!leaving;
  const [reading,setReading]=useState(false);
  useEffect(()=>{
@@ -258,9 +258,9 @@ function HomeVisitor({visitor,home,shown,hostPresent,leaving=false,onExit}:{
  useEffect(()=>{
   if(leaving&&!walking&&point.x===door.x&&point.y===door.y)onExit?.();
  },[leaving,walking,point,door,onExit]);
- const line=useSceneLine(shown&&reading&&!leaving?
+ const line=useSceneLine(!managed&&shown&&reading&&!leaving?
   `NPC conversation: You are looking at the framed note in the library${hostPresent?' with Lyra':' alone'}. Its recorded story is: ${libraryStoryText} Give one short reaction${hostPresent?' directly to Lyra':''}.`:undefined,visitor);
- if(!shown)return null;
+ if(!shown||managed)return null;
  return <>
   <CharacterGesture character={visitor} className="companion-room-mana living-visitor" style={{
    left:`${point.x}%`,top:`${point.y}%`,zIndex:Math.round(point.y),
