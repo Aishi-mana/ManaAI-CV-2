@@ -60,11 +60,11 @@ test('attempts and sharing persist, respect cooldowns and never repeatedly show 
 });
 test('creator chooses first, the real page appears, and both lines finish before one shared memory',async()=>{
  const h=conversation();h.step(30000);await h.run();assert.equal(h.calls.map(c=>c.id).join(','),'iris,mana');assert.equal(h.tree.anchor,h.anchors.iris);assert.ok(JSON.stringify(h.tree).includes('Shared digital creation: A little reading page'));assert.equal(h.done.length,0);h.step(6000);assert.equal(h.tree.anchor,h.anchors.mana);assert.ok(!JSON.stringify(h.tree).includes('data:image/svg'));assert.equal(h.done.length,0);h.step(6000);assert.equal(h.tree,null);assert.equal(h.done.length,1);assert.match(h.done[0][1],/responded to the page/);assert.ok(h.props.room.current.creationShares[0].sharedAt);await h.run();assert.equal(h.calls.length,2);
- const saved=load('src/core/companionRoom.ts').validateRoom(h.props.room.current);assert.ok(saved.creationShares[0].sharedAt);
+ const saved=load('src/core/companionRoom.ts').validateRoom(h.props.room.current);assert.ok(saved.creationShares[0].sharedAt);assert.equal(saved.creationShares[0].seen.owner,'iris');assert.equal(saved.creationShares[0].seen.creation.title,'A little reading page');
 });
 test('creator privacy, recipient boundaries and failed requests do not invent praise or sharing',async()=>{
  const skip=conversation({decide:async()=>'{"id":null}'});skip.step(30000);await skip.run();assert.equal(skip.calls.length,1);assert.equal(skip.tree,null);assert.equal(skip.done.length,0);
- const decline=conversation({decide:async(_id,prompt,_s,n)=>n===1?offer(prompt):'{"action":"decline","text":"Thanks for showing me. I would like a little quiet now."}'});decline.step(30000);await decline.run();decline.step(12000);assert.equal(decline.done.length,1);assert.match(decline.done[0][1],/keep the conversation brief/);assert.ok(!decline.done[0][1].includes('liked'));
+ const decline=conversation({decide:async(_id,prompt,_s,n)=>n===1?offer(prompt):'{"action":"decline","text":"Thanks for showing me. I would like a little quiet now."}'});decline.step(30000);await decline.run();decline.step(12000);assert.equal(decline.done.length,1);assert.match(decline.done[0][1],/keep the conversation brief/);assert.ok(!decline.done[0][1].includes('liked'));assert.equal(decline.props.room.current.creationShares[0].seen,undefined);
  const fail=conversation({decide:async()=>{throw new Error('offline');}});fail.step(30000);await fail.run();assert.equal(fail.done.length,0);assert.equal(fail.tree,null);
 });
 test('movement, competing speech, overlays and brief hidden intervals cancel without a shared memory',async()=>{

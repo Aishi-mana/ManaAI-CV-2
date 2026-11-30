@@ -1,13 +1,16 @@
 import {isRecord} from './validation';
-import {validateProjectCreation} from './projectCreations';
+import {validateProjectCreation,type ProjectCreation} from './projectCreations';
 import type {TownPersonalGoal} from './townPersonalGoals';
 import type {SharedMemory} from './residentRelationships';
 import {townCharacterIds,townCharacterName,type TownCharacter} from './townCharacters';
-export type CreationShareRecord={projectId:string;friend:TownCharacter;attempts:number;attemptedAt:string;sharedAt?:string};
-export function validateCreationShares(raw:unknown):CreationShareRecord[]{
+export type CreationShareRecord={projectId:string;friend:TownCharacter;attempts:number;attemptedAt:string;sharedAt?:string;seen?:{owner:TownCharacter;creation:ProjectCreation}};
+export function validateCreationShares(raw:unknown,goals:readonly TownPersonalGoal[]=[]):CreationShareRecord[]{
  if(!Array.isArray(raw))return [];
  const result:CreationShareRecord[]=[];
- for(const v of raw.slice(-160))if(isRecord(v)&&typeof v.projectId==='string'&&!!v.projectId&&v.projectId.length<=220&&townCharacterIds.includes(v.friend as TownCharacter)&&!result.some(r=>r.projectId===v.projectId&&r.friend===v.friend)&&Number.isInteger(v.attempts)&&Number(v.attempts)>=1&&Number(v.attempts)<=2&&typeof v.attemptedAt==='string'&&Number.isFinite(Date.parse(v.attemptedAt))&&(v.sharedAt===undefined||typeof v.sharedAt==='string'&&Number.isFinite(Date.parse(v.sharedAt))&&Date.parse(v.sharedAt)>=Date.parse(v.attemptedAt)))result.push({projectId:v.projectId,friend:v.friend as TownCharacter,attempts:Number(v.attempts),attemptedAt:v.attemptedAt,...(typeof v.sharedAt==='string'?{sharedAt:v.sharedAt}:{})});
+ for(const v of raw.slice(-160))if(isRecord(v)&&typeof v.projectId==='string'&&!!v.projectId&&v.projectId.length<=220&&townCharacterIds.includes(v.friend as TownCharacter)&&!result.some(r=>r.projectId===v.projectId&&r.friend===v.friend)&&Number.isInteger(v.attempts)&&Number(v.attempts)>=1&&Number(v.attempts)<=2&&typeof v.attemptedAt==='string'&&Number.isFinite(Date.parse(v.attemptedAt))&&(v.sharedAt===undefined||typeof v.sharedAt==='string'&&Number.isFinite(Date.parse(v.sharedAt))&&Date.parse(v.sharedAt)>=Date.parse(v.attemptedAt))){
+  const seen=v.seen,goal=isRecord(seen)?goals.find(g=>g.id===v.projectId&&g.owner===seen.owner&&g.owner!==v.friend):undefined,creation=goal&&isRecord(seen)?validateProjectCreation(seen.creation,goal):undefined;
+  result.push({projectId:v.projectId,friend:v.friend as TownCharacter,attempts:Number(v.attempts),attemptedAt:v.attemptedAt,...(typeof v.sharedAt==='string'?{sharedAt:v.sharedAt}:{}),...(goal&&creation&&typeof v.sharedAt==='string'&&Date.parse(creation.createdAt)<=Date.parse(v.sharedAt)?{seen:{owner:goal.owner,creation}}:{})});
+ }
  return result;
 }
 export function creationShareSources(goals:readonly TownPersonalGoal[],memories:readonly SharedMemory[],now=Date.now()){
