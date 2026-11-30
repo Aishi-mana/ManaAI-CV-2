@@ -1,3 +1,4 @@
+import SceneFrameSize from './SceneFrameSize';
 import SceneSpeechLayer from './SceneSpeechLayer';
 import {useResidentOffice} from './useResidentOffice';
 import {gatheringPromisePose} from '../core/gatheringPromises';
@@ -1944,6 +1945,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
   {!editing&&<HarvestBasket lavenderSpot={lavenderSpot} root={dive.root} area={area} stock={harvestSharing.stock} deliveries={harvestSharing.deliveries} people={harvestPresence()} diving={dive.active} busy={!!aishiJoining||!!gardenJob||!!cafeGroup||!!staffGathering||!!meetup||!!aishiHangout} pending={harvestSharing.pending} message={harvestSharing.message} exchange={harvestSharing.exchange} onGive={giveHarvest}/>}
   {!editing&&<WhileAway report={returnSummary.report} onDismiss={returnSummary.dismiss}/>}
   {dive.avatar}
+  <SceneFrameSize root={dive.root}/>
   <SceneSpeechLayer root={dive.root} area={area} enabled={visible&&!editing}/>
   {!nearbyHangoutOffer&&!projectLine&&activitySpeaker&&createPortal(<p className="manaverse-player-greeting scene-activity-line" role="status">{sceneLine}</p>,activitySpeaker)}
   {!nearbyHangoutOffer&&projectSpeaker&&createPortal(<p className="manaverse-player-greeting scene-project-line" role="status">{projectLine}</p>,projectSpeaker)}

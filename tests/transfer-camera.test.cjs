@@ -142,3 +142,12 @@ test('interactive chat portals above its actual actor, frames only once and disa
  ri=0;const tree=View({open:true,speaker:'mana',children:'chat controls'});assert.equal(tree.props.children[1].node.props.children,'chat controls');
  hidden=true;frame();assert.equal(position,undefined,'hidden rooms cannot keep a body portal alive');cleanup();
 });
+
+
+test('map scale observes the outer panel rather than movement-dependent controls or the remaining body height',()=>{
+ let effect,resize,observed,closed=false;const values=new Map();const panel={clientHeight:900,style:{setProperty:(key,value)=>values.set(key,value),removeProperty:key=>values.delete(key)}};
+ const Component=loader({react:{useLayoutEffect:fn=>effect=fn}},{ResizeObserver:class{constructor(fn){resize=fn;}observe(node){observed=node;}disconnect(){closed=true;}}})('src/components/SceneFrameSize.tsx').default;
+ Component({root:{current:panel}});const cleanup=effect();assert.equal(observed,panel);assert.equal(values.get('--scene-frame-height'),'900px');
+ resize();assert.equal(values.get('--scene-frame-height'),'900px','walking or controls cannot change map scale');panel.clientHeight=700;resize();assert.equal(values.get('--scene-frame-height'),'700px','actual panel resizing still works');cleanup();assert.ok(closed);assert.equal(values.has('--scene-frame-height'),false);
+ const css=fs.readFileSync('src/styles.css','utf8');assert.match(css,/var\(--scene-frame-height, 100cqh\) - 114px/);assert.match(css,/scrollbar-gutter: stable/);
+});

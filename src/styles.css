@@ -1528,13 +1528,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
   border: 1px solid var(--mist-deep); border-radius: 10px; background: var(--milk); white-space: nowrap;
 }
 .companion-room:not([data-editing="true"]) .companion-room-scene {
-  width: min(100%, 900px, max(160px, (100cqh - 114px) * 799 / 698));
+  width: min(100%, 900px, max(160px, (var(--scene-frame-height, 100cqh) - 114px) * 799 / 698));
 }
 .companion-room:not([data-editing="true"]) .scene-viewport > .companion-room-scene {
-  width: calc(min(100%, 900px, max(160px, (100cqh - 114px) * 799 / 698)) * var(--scene-zoom, 1));
+  width: calc(min(100%, 900px, max(160px, (var(--scene-frame-height, 100cqh) - 114px) * 799 / 698)) * var(--scene-zoom, 1));
   margin-inline: auto;
 }
-.companion-room-scene { position: relative; isolation: isolate; width: min(100%, 900px, max(160px, (100cqh - 82px) * 799 / 698)); aspect-ratio: 799 / 698; }
+.companion-room-scene { position: relative; isolation: isolate; width: min(100%, 900px, max(160px, (var(--scene-frame-height, 100cqh) - 82px) * 799 / 698)); aspect-ratio: 799 / 698; }
 .companion-room-scene:focus-visible { outline: 2px solid var(--berry); outline-offset: 4px; border-radius: 12px; }
 .companion-room-art { width: 100%; height: 100%; display: block; pointer-events: none; }
 .companion-room[data-lighting="daylight"] {
@@ -2408,3 +2408,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .scene-chat-portal .companion-room-thought::after { display: none; }
 .scene-chat-portal .pet-bot-bubble { position: relative; inset: auto; transform: none; box-sizing: border-box; width: 100%; }
 body:has(.scene-chat-portal) .scene-speech-layer { display: none; }
+
+/* Reserve scrollbar space so panning and nearby controls cannot change map width. */
+.companion-room-body, .scene-viewport, .interior-viewport, .manaverse-park-view { scrollbar-gutter: stable; }
