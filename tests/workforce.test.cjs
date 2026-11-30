@@ -183,3 +183,48 @@ test('service roles are distinct from workforce office routines and join the sam
  for(const [id,area] of [['edda','town-hall'],['bram','cafe'],['tessa','workshop']]){const plan=w.workforcePlan(id,new Date('2026-12-02T10:00:00+08:00'),zone);assert.equal(plan.area,area);assert.equal(plan.busy,true);}
  const keys=new Set(p.mobileResidentIds.map(id=>JSON.stringify(w.residentEventPoint(id))));assert.equal(keys.size,p.mobileResidentIds.length);
 });
+
+
+test('every newer resident can text, with persistent cooldowns and per-contact unread state',()=>{
+ const phone=load('src/core/workforcePhone.ts'),room=load('src/core/companionRoom.ts'),now=Date.parse('2026-11-30T02:00:00Z');
+ const empty={read:{},attempts:{}};assert.equal(phone.workforceCheckInCandidates([],empty,now).length,p.mobileResidentIds.length);
+ for(const id of p.mobileResidentIds){
+  const message={id:'incoming-'+id,contact:id,from:id,at:new Date(now).toISOString(),text:'Hello, Mana.'};
+  const data={workforcePhone:[message],workforcePhoneState:{read:{[id]:message.id},attempts:{[id]:new Date(now).toISOString()},attemptAt:new Date(now).toISOString()}};
+  const saved=room.validateRoom(JSON.parse(JSON.stringify(data)));assert.equal(saved.workforcePhoneState.read[id],message.id);assert.equal(phone.workforceUnreadContacts(saved.workforcePhone,saved.workforcePhoneState).length,0);
+  assert.equal(phone.workforceCheckInCandidates(saved.workforcePhone,saved.workforcePhoneState,now+30*60_000).length,0);
+  assert.ok(!phone.workforceCheckInCandidates(saved.workforcePhone,saved.workforcePhoneState,now+61*60_000).includes(id));
+  assert.equal(phone.workforceUnreadContacts([message],empty)[0],id);assert.equal(phone.workforceCheckInCandidates([message],empty,now+5*60*60_000).length,0,'unread messages stop additional check-ins');
+ }
+ assert.equal(phone.readWorkforceText('{"text":null}'),'');assert.match(phone.workforceCheckInPrompt('mira','mira',[],'Mira is drawing at home.',true),/No meetings, schedule changes/);
+});
+
+function phoneHarness(write){
+ let now=Date.parse('2026-11-30T02:00:00Z'),run,count=0;const calls=[],room={current:{workforcePhone:[]}},conditions={awake:true,free:true,enabled:true};
+ class Clock extends Date{constructor(...args){super(...(args.length?args:[now]));}static now(){return now;}}
+ const background={enabled:true,ready:true,lease:{current:undefined},canStart:()=>conditions.enabled,free:id=>id==='iris'&&conditions.free};
+ const react={useRef:v=>({current:v}),useState:v=>[typeof v==='function'?v():v,()=>{}],useEffect(){}};
+ const mod=loader({react,'./useSceneTask':{useSceneTask:(_enabled,_ready,_interval,_lease,fn)=>run=fn},'../core/companionRoom':{saveRoom(){}}},{Date:Clock,document:{visibilityState:'visible'},crypto:{randomUUID:()=>`text-${++count}`}})('src/components/useWorkforcePhone.ts');
+ const api=mod.useWorkforcePhone(room,async(speaker,prompt,signal)=>{calls.push({speaker,prompt});return write?write(speaker,prompt,signal):JSON.stringify({text:speaker==='mana'?'That sounds lovely.':'I’m having a quiet drawing break.'});},()=> 'Both are free at home.',()=>conditions.awake,background);
+ now+=120_000;
+ return {room,calls,conditions,api,run:()=>run(new AbortController().signal)};
+}
+test('new residents initiate with their own model and Mana replies once; reading survives a reopen',async()=>{
+ const h=phoneHarness();await h.run();assert.equal(h.calls.map(c=>c.speaker).join(','),'iris,mana');assert.equal(h.room.current.workforcePhone.length,2);
+ const phone=load('src/core/workforcePhone.ts');assert.equal(phone.workforceUnreadContacts(h.room.current.workforcePhone,h.room.current.workforcePhoneState)[0],'iris');h.api.markRead('iris');
+ const restored=load('src/core/companionRoom.ts').validateRoom(JSON.parse(JSON.stringify(h.room.current)));assert.equal(phone.workforceUnreadContacts(restored.workforcePhone,restored.workforcePhoneState).length,0);
+ await h.run();assert.equal(h.calls.length,2,'one completed check-in does not immediately create another');
+});
+test('sleep, work and model failures never create fabricated phone conversations',async()=>{
+ for(const condition of ['awake','free','enabled']){const h=phoneHarness();h.conditions[condition]=false;await h.run();assert.equal(h.calls.length,0,condition);assert.equal(h.room.current.workforcePhone.length,0);}
+ const h=phoneHarness(()=>Promise.reject(new Error('model busy')));await assert.rejects(h.run());assert.ok(h.room.current.workforcePhoneState.attemptAt);assert.equal(h.room.current.workforcePhone.length,0);await h.run();assert.equal(h.calls.length,1,'failed attempts are saved before the model request');
+});
+test('a late phone reply is discarded after either character becomes unavailable',async()=>{
+ let finish;const h=phoneHarness(()=>new Promise(resolve=>finish=resolve));const running=h.run();assert.ok(finish);h.conditions.free=false;finish('{"text":"Hello!"}');await running;assert.equal(h.room.current.workforcePhone.length,0);
+});
+
+
+test('Mana also initiates later check-ins and each model receives the real preceding message',async()=>{
+ const h=phoneHarness();h.room.current.workforcePhone=[{id:'old-contact',contact:'iris',from:'iris',at:'2026-11-29T12:00:00Z',text:'A quiet evening.'},{id:'old-mana',contact:'iris',from:'mana',at:'2026-11-29T12:00:01Z',text:'Enjoy your evening.'}];h.room.current.workforcePhoneState={read:{iris:'old-contact'},attempts:{}};
+ await h.run();assert.equal(h.calls.map(c=>c.speaker).join(','),'mana,iris');assert.match(h.calls[1].prompt,/That sounds lovely/);assert.equal(h.room.current.workforcePhone.length,4);
+});

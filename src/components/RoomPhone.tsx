@@ -66,7 +66,7 @@ function PhoneAppIcon({app,unread}:{app:PhoneApp;unread:boolean}){
 
 export default function RoomPhone({eventKeepsakes=[],economyRoom,homeVisits,sharedEvents,staffPhone={messages:[],busy:false,status:"",send:()=>{}},staffPhoneReady=false,awayReport,gatheringSuggestion,onCancelCharacterGathering,characterGatherings=[],activityKeepsakes=[],birthdayVisits=[],onStartTownProject,preferenceSummaries=[],backgroundActive,visible,sleeping,messages,onSend,readMessages,onReadMessages,timeZone,events,projects,meetup,meetupPlace,area,characters,onChooseArea,onMapOpenChange,diving,pondSketch,libraryStory,manaKeepsake,sharedKeepsake,coreMemories,onForgetMemory,sharedMemories,onForgetSharedMemory,petBotMemories,onForgetPetMemory,manaMemories,onForgetManaMemory,petBotFriends,onForgetPetFriend,personalGoals,today}:{
  eventKeepsakes?:ActivityKeepsake[];economyRoom?:React.RefObject<RoomState>;homeVisits?:HomeVisitControls;sharedEvents?:SharedEventControls;
- staffPhone:{messages:WorkforceMessage[];busy:boolean;status:string;send:(id:MobileResidentId)=>void};staffPhoneReady:boolean;
+ staffPhone:{messages:WorkforceMessage[];busy:boolean;status:string;send:(id:MobileResidentId)=>void;unread?:MobileResidentId[];markRead?:(id:MobileResidentId)=>void};staffPhoneReady:boolean;
  backgroundActive?:boolean;activityKeepsakes?:ActivityKeepsake[];birthdayVisits?:TownGuestbookVisit[];
  onStartTownProject?:(owner:TownCharacter,choice:TownGoalId)=>boolean;
  preferenceSummaries?:{owner:TownCharacter;likes:string[];reason?:string;forNow?:string;choiceReason?:string}[];
@@ -129,8 +129,9 @@ export default function RoomPhone({eventKeepsakes=[],economyRoom,homeVisits,shar
  const incoming=latestPhoneIncoming(messages);
  const incomingKey=incoming[contact]?phoneMessageReadKey(incoming[contact]!):undefined;
  const unreadContacts=unreadPhoneContacts(messages,readMessages);
- const unread=unreadContacts.length>0;
- const unreadAt=unreadContacts.map(id=>phoneMessageReadKey(incoming[id]!)).join(';');
+ const staffUnread=staffPhone.unread??[];
+ const unread=unreadContacts.length>0||staffUnread.length>0;
+ const unreadAt=unreadContacts.map(id=>phoneMessageReadKey(incoming[id]!)).join(';')+';'+staffUnread.map(id=>[...staffPhone.messages].reverse().find(m=>m.contact===id&&m.from===id)?.id).join(';');
  useEffect(()=>{
   if(!visible)setOpen(false);
  },[visible]);
@@ -140,6 +141,7 @@ export default function RoomPhone({eventKeepsakes=[],economyRoom,homeVisits,shar
  useEffect(()=>{
   if(open&&screen==='thread'&&visible&&incomingKey&&readMessages[contact]!==incomingKey)onReadMessages({[contact]:incomingKey});
  },[open,screen,visible,contact,incomingKey,readMessages,onReadMessages]);
+ useEffect(()=>{if(open&&visible&&screen==='staff-thread'&&staffUnread.includes(staffContact))staffPhone.markRead?.(staffContact);},[open,visible,screen,staffContact,staffUnread.join(';'),staffPhone.markRead]);
  useEffect(()=>{
   if(!open)return;
   heading.current?.focus({preventScroll:true});
@@ -308,9 +310,8 @@ export default function RoomPhone({eventKeepsakes=[],economyRoom,homeVisits,shar
     </div>}
     {screen==='staff-thread'&&<WorkforcePhoneThread id={staffContact} messages={staffPhone.messages} busy={staffPhone.busy} status={staffPhone.status} ready={staffPhoneReady} onSend={staffPhone.send}/>}
     {(screen==='contacts'||screen==='messages')&&<div className="room-phone-list">
-     {mobileResidentIds.map(id=><button key={id} className="room-phone-row" onClick={()=>{setStaffContact(id);setScreen('staff-thread');}}><PhonePortrait character={id}/><span><strong>{residentProfiles[id].name}</strong><small>{screen==='contacts'?residentProfiles[id].description:[...staffPhone.messages].reverse().find(m=>m.contact===id)?.text??'No messages yet'}</small></span></button>)}
-     {screen==='messages'&&unread&&<button className="btn" type="button" onClick={()=>onReadMessages(Object.fromEntries(
-      unreadContacts.map(id=>[id,phoneMessageReadKey(incoming[id]!)])))}>Mark all read</button>}
+     {mobileResidentIds.map(id=><button key={id} className="room-phone-row" onClick={()=>{setStaffContact(id);setScreen('staff-thread');}}><PhonePortrait character={id}/><span><strong>{residentProfiles[id].name}</strong><small>{screen==='contacts'?residentProfiles[id].description:[...staffPhone.messages].reverse().find(m=>m.contact===id)?.text??'No messages yet'}</small></span>{screen==='messages'&&staffUnread.includes(id)&&<span className="room-phone-new" aria-label="Unread"/>}</button>)}
+     {screen==='messages'&&unread&&<button className="btn" type="button" onClick={()=>{onReadMessages(Object.fromEntries(unreadContacts.map(id=>[id,phoneMessageReadKey(incoming[id]!)])));staffUnread.forEach(id=>staffPhone.markRead?.(id));}}>Mark all read</button>}
      {(Object.keys(ROOM_CONTACTS) as RoomContact[]).map(id=>{
       const person=ROOM_CONTACTS[id];
       const preview=[...messages].reverse().find(message=>message.contact===id);
