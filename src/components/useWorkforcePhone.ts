@@ -1,3 +1,5 @@
+import {supportSpaceActive} from '../core/supportFollowthrough';
+import {validateGentleCheckins} from '../core/gentleCheckins';
 import {supportPreferenceContext} from '../core/supportPreferences';
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import {saveRoom,type RoomState} from '../core/companionRoom';
@@ -16,7 +18,7 @@ export function useWorkforcePhone(room:RefObject<RoomState>,write:(speaker:'mana
  function changeState(next:WorkforcePhoneState){room.current={...room.current,workforcePhoneState:next};saveRoom(room.current);setState(next);}
  function markRead(id:MobileResidentId){const incoming=[...(room.current.workforcePhone??[])].reverse().find(m=>m.contact===id&&m.from===id);const current=metadata();if(incoming&&current.read[id]!==incoming.id)changeState({...current,read:{...current.read,[id]:incoming.id}});}
  async function exchange(id:MobileResidentId,first:'mana'|MobileResidentId,c:AbortController,automatic=false){
-  const allowed=()=>latest.current.available(id)&&(!automatic||document.visibilityState==='visible'&&!!latest.current.background?.enabled&&latest.current.background.canStart()&&latest.current.background.free(id));
+  const allowed=()=>latest.current.available(id)&&(!automatic||!supportSpaceActive(validateGentleCheckins(room.current.gentleCheckins),'mana',id)&&document.visibilityState==='visible'&&!!latest.current.background?.enabled&&latest.current.background.canStart()&&latest.current.background.free(id));
   for(const speaker of [first,first==='mana'?id:'mana'] as const){
    if(!allowed()||c.signal.aborted)return;
    const history=room.current.workforcePhone??[],baseline=history[history.length-1]?.id;
@@ -36,7 +38,7 @@ export function useWorkforcePhone(room:RefObject<RoomState>,write:(speaker:'mana
   const options=latest.current.background;
   if(!options?.enabled||request.current||Date.now()-entered.current<90_000||!options.canStart())return;
   const history=room.current.workforcePhone??[],current=metadata();
-  const id=workforceCheckInCandidates(history,current).find(id=>latest.current.available(id)&&options.free(id));if(!id)return;
+  const id=workforceCheckInCandidates(history,current).find(id=>!supportSpaceActive(validateGentleCheckins(room.current.gentleCheckins),'mana',id)&&latest.current.available(id)&&options.free(id));if(!id)return;
   const at=new Date().toISOString();changeState({...current,attemptAt:at,attempts:{...current.attempts,[id]:at}});
   const c=new AbortController(),abort=()=>c.abort();if(signal.aborted)return;signal.addEventListener('abort',abort,{once:true});request.current=c;setBusy(true);
   try{const first=history.filter(m=>m.contact===id).length%4===0?id:'mana';await exchange(id,first,c,true);}finally{signal.removeEventListener('abort',abort);if(request.current===c){request.current=undefined;setBusy(false);}}

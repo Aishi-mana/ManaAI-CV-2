@@ -31,6 +31,7 @@ export function knownSupportPreferences(room:SupportInput,now=Date.now()):Suppor
   if(line.heardAt&&Date.parse(line.heardAt)<=now||next?.owner===line.friend)heard.push(line);
  });
  for(const r of validateGentleCheckins(room.gentleCheckins))if(r.completedAt&&Date.parse(r.completedAt)<=now&&r.replyText)heard.push({id:`checkin:${r.sourceId}`,owner:r.owner,friend:r.friend,at:r.completedAt,text:r.replyText,heardAt:r.completedAt});
+ for(const r of validateGentleCheckins(room.gentleCheckins))if(r.supportState==='completed'&&r.supportFinishedAt&&Date.parse(r.supportFinishedAt)<=now&&r.supportLines)r.supportLines.forEach((line,index)=>heard.push({id:`support:${r.sourceId}:${index}`,owner:line.speaker,friend:line.speaker===r.owner?r.friend:r.owner,at:r.supportFinishedAt!,text:line.text,heardAt:r.supportFinishedAt}));
  const latest=new Map<string,{line:SharedLine;statement:NonNullable<ReturnType<typeof readSupportStatement>>}>();
  for(const line of heard.sort((a,b)=>Date.parse(a.at)-Date.parse(b.at))){const statement=readSupportStatement(line.text);if(statement)latest.set(`${line.owner}:${line.friend}`,{line,statement});}
  return [...latest.values()].flatMap(({line,statement})=>statement.kind==='clear'||now-Date.parse(line.at)>(statement.temporary?86400000:60*86400000)?[]:[{owner:line.owner,knownBy:line.friend,kind:statement.kind,quote:statement.quote,sourceId:line.id,at:line.at,temporary:statement.temporary}]);

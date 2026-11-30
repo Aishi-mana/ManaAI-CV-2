@@ -1,3 +1,5 @@
+import {supportSpaceActive} from '../core/supportFollowthrough';
+import {validateGentleCheckins} from '../core/gentleCheckins';
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import {saveRoom,type RoomState,type RoomObject} from '../core/companionRoom';
 import {townCharacterIds,townCharacterName,type TownCharacter} from '../core/townCharacters';
@@ -21,7 +23,7 @@ export function useHomeVisits(room:RefObject<RoomState>,timeZone:string,lease:Re
   const s=live.current.runtime(),now=new Date(),old=room.current.homeVisits??[];
   if(signal.aborted||!s.enabled||!s.ready||s.busy||s.sheltering||travel.current||old.some(v=>['agreed','travelling','sharing','returning'].includes(v.status))||!force&&now.getTime()-Date.parse(room.current.homeVisitAttemptAt??'1970-01-01')<60*60_000)return;
   const people=s.presence(),eligible=townCharacterIds.filter(id=>s.free(id)&&s.socialAllowed(id)&&isAtOwnHome(id,people[id]));
-  const pairs=eligible.flatMap((first,i)=>eligible.slice(i+1).filter(second=>homeVisitWindowAvailable(first,second,now,live.current.timeZone,s.events)&&!old.some(v=>[v.host,v.guest].includes(first)&&[v.host,v.guest].includes(second)&&now.getTime()-Date.parse(v.createdAt)<48*60*60_000)).map(second=>({first,second})));
+  const pairs=eligible.flatMap((first,i)=>eligible.slice(i+1).filter(second=>!supportSpaceActive(validateGentleCheckins(room.current.gentleCheckins),first,second)&&homeVisitWindowAvailable(first,second,now,live.current.timeZone,s.events)&&!old.some(v=>[v.host,v.guest].includes(first)&&[v.host,v.guest].includes(second)&&now.getTime()-Date.parse(v.createdAt)<48*60*60_000)).map(second=>({first,second})));
   const pair=chooseFriendshipPair(room.current.sharedMemories??[],pairs);if(!pair)return;
   const host=Math.random()<.5?pair.first:pair.second,guest=pair.first===host?pair.second:pair.first,activities=homeVisitPairActivities(host,guest);
   room.current={...room.current,homeVisitAttemptAt:now.toISOString()};saveRoom(room.current);
