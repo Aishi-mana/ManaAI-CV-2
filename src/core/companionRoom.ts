@@ -293,6 +293,21 @@ export function roomPosition(x:number,y:number,objects:readonly RoomObject[]=ROO
 }
 export const PLANT_POSITION=floorPosition(410,605);
 
+/** Stand beside the pot, leaving room for Mana's body and pointing the can toward it. */
+export function plantCareApproach(piece:RoomObject,objects:readonly RoomObject[]){
+ const box=piece.footprint;
+ const y=(box?.bottom??piece.y+70)+6;
+ const levels=[y,box?(box.top+box.bottom)/2:y-20,box?box.top+6:y-35];
+ const candidates=levels.flatMap(y=>[{x:piece.x+piece.width+48,y,facing:-1},{x:piece.x-48,y,facing:1}]);
+ for(const candidate of candidates){
+  const position=roomPosition(candidate.x,candidate.y,objects),actual=roomPoint(position);
+  if(Math.hypot(actual.x-candidate.x,actual.y-candidate.y)<1)return {position,facing:candidate.facing};
+ }
+ // A blocked side still needs body clearance; approach from the clear foreground.
+ return {position:roomPosition(piece.x+piece.width/2,y+65,objects),facing:1};
+}
+
+
 function clearSegment(a:Point,b:Point,furniture:Footprint[]){
  return furniture.every(box=>{
   let start=0,end=1;

@@ -1,3 +1,4 @@
+import SceneSpeechLayer from './SceneSpeechLayer';
 import {useResidentOffice} from './useResidentOffice';
 import {gatheringPromisePose} from '../core/gatheringPromises';
 import {gatheringStylePrompt} from '../core/gatheringPreferences';
@@ -119,7 +120,7 @@ import {recordBirthdayWish,birthdayGuest} from '../core/townBirthdays';
 import RoomPhone from './RoomPhone';
 import {ROOM_CONTACTS,pendingHostVisit,latestVisitRequest,pendingVisitRequest,phoneMessage,validatePhone,visitIsDue,phoneCanSend,type PhoneMessage,type RoomContact} from '../core/roomPhone';
 import {useEffect,useLayoutEffect,useMemo,useRef,useState,type CSSProperties,type PointerEvent} from 'react';
-import {arrangedRoom,chooseRoomActivity,favoriteRoomActivity,loadRoom,movableRoomObject,PLANT_POSITION,recordFurnitureUse,ROOM_ART,ROOM_ACTIVITY_FURNITURE,ROOM_OBJECTS,ROOM_TIMING,roomLighting,roomDropPosition,sharedRoomActorDepth,sharedRoomFurnitureDepth,roomPlacementProblem,roomPoint,roomPosition,roomRoute,roomSleepNight,saveRoom,type RoomActivity,type RoomObject,type RoomPlacements,type RoomPosition} from '../core/companionRoom';
+import {plantCareApproach,arrangedRoom,chooseRoomActivity,favoriteRoomActivity,loadRoom,movableRoomObject,PLANT_POSITION,recordFurnitureUse,ROOM_ART,ROOM_ACTIVITY_FURNITURE,ROOM_OBJECTS,ROOM_TIMING,roomLighting,roomDropPosition,sharedRoomActorDepth,sharedRoomFurnitureDepth,roomPlacementProblem,roomPoint,roomPosition,roomRoute,roomSleepNight,saveRoom,type RoomActivity,type RoomObject,type RoomPlacements,type RoomPosition} from '../core/companionRoom';
 import PetBotChat from './PetBotChat';
 import ManaRoomSpeech from './ManaRoomSpeech';
 import {validateCoreMemories} from '../core/sceneMemory';
@@ -166,6 +167,7 @@ const activityFrames=(id:RoomActivity)=>framesFor(id==='bed'?'sleep':id==='remem
 const bedActivity=activities.find(activity=>activity.id==='bed')!;
 function activityTarget(activity:Activity,objects:readonly RoomObject[]){
  const placed=objects.find(object=>object.id===activity.object)!;
+ if(activity.id==='water')return plantCareApproach(placed,objects).position;
  const original=ROOM_OBJECTS.find(object=>object.id===activity.object);
  if(!original&&placed.footprint){
   const box=placed.footprint;
@@ -1269,7 +1271,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
    if(onArrival){stopWalking();onArrival();return;}
    if(!activity){stopWalking();return;}
    saveRoom(current.current);
-   setFacing(activity.facing*(objects.find(object=>object.id===activity.object)?.mirrored?-1:1));
+   setFacing(activity.id==='water'?plantCareApproach(objects.find(object=>object.id===activity.object)!,objects).facing:activity.facing*(objects.find(object=>object.id===activity.object)?.mirrored?-1:1));
    setStatus(activity.doing);
    setResting(activity.id==='sleep'||activity.id==='bed'?activity.object:null);
    if(sleepNight&&bedtime()===sleepNight){
@@ -1942,6 +1944,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
   {!editing&&<HarvestBasket lavenderSpot={lavenderSpot} root={dive.root} area={area} stock={harvestSharing.stock} deliveries={harvestSharing.deliveries} people={harvestPresence()} diving={dive.active} busy={!!aishiJoining||!!gardenJob||!!cafeGroup||!!staffGathering||!!meetup||!!aishiHangout} pending={harvestSharing.pending} message={harvestSharing.message} exchange={harvestSharing.exchange} onGive={giveHarvest}/>}
   {!editing&&<WhileAway report={returnSummary.report} onDismiss={returnSummary.dismiss}/>}
   {dive.avatar}
+  <SceneSpeechLayer root={dive.root} area={area} enabled={visible&&!editing}/>
   {!nearbyHangoutOffer&&!projectLine&&activitySpeaker&&createPortal(<p className="manaverse-player-greeting scene-activity-line" role="status">{sceneLine}</p>,activitySpeaker)}
   {!nearbyHangoutOffer&&projectSpeaker&&createPortal(<p className="manaverse-player-greeting scene-project-line" role="status">{projectLine}</p>,projectSpeaker)}
   {visible&&!editing&&!sleeping&&!sheltering&&area==='square'&&<BirthdayCelebration events={calendar.active} visits={guestbookVisits} root={dive.root.current}

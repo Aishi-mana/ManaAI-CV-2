@@ -1,13 +1,14 @@
 import type {TownActorId} from './townCharacters';
 
 // Sprite canvases have different transparent padding. These widths give adults
-// about 141 visible pixels and children about 117 at 100%, on every map.
-// Aishi’s sprite sheet needs a wider canvas to compensate for its extra padding.
+// about 148 visible pixels and children about 131–141 at 100%, on every map.
+// Aishi’s sheet is calibrated separately from the individual character images.
 export function worldCharacterWidth(id:TownActorId){
  if(id==='aishi')return 152;
- if(id==='mana'||id==='mira')return 125;
- if(id==='atlas')return 150;
- if(id==='iris')return 151;
- if(['orion','nova','edda','bram','tessa'].includes(id))return 147;
- return 152;
+ if(id==='mana')return 150;
+ if(id==='mira')return 140;
+ if(id==='atlas')return 158;
+ if(id==='iris')return 159;
+ if(['orion','nova','edda','bram','tessa'].includes(id))return 155;
+ return 160;
 }

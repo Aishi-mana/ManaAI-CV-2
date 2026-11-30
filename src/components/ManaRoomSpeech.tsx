@@ -1,3 +1,4 @@
+import SceneChatPortal from './SceneChatPortal';
 import {SCENE_BUBBLE_MS} from './SceneVoice';
 import {useEffect,useRef,useState,type CSSProperties} from 'react';
 
@@ -67,7 +68,7 @@ export default function ManaRoomSpeech({name='Mana',open,onClose,ready,context,a
 
  const speech=sending?'…':line||(open?'':fallback);
  if(!open&&!speech)return null;
- return <div className={`companion-room-thought pet-bot-overlay ${open?'scene-open-chat':'scene-ambient-line'}`} style={anchor}>
+ return <SceneChatPortal open={open} speaker={name.toLowerCase()}><div className={`companion-room-thought pet-bot-overlay ${open?'scene-open-chat':'scene-ambient-line'}`} data-speaker={name.toLowerCase()} style={anchor}>
   <div className="pet-bot-bubble" onClick={event=>event.stopPropagation()} onKeyDown={event=>{
    if(event.key==='Escape'&&open){event.preventDefault();closeChat();}
    event.stopPropagation();
@@ -82,5 +83,5 @@ export default function ManaRoomSpeech({name='Mana',open,onClose,ready,context,a
     {error&&<small role="alert">{error}</small>}
    </form>}
   </div>
- </div>;
+ </div></SceneChatPortal>;
 }

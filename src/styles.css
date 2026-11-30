@@ -2397,5 +2397,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .character-gesture.town-world-character:not([data-asleep="true"]),.manaverse-player.town-world-player{width:calc(var(--town-character-width,152px) * var(--scene-zoom,1))}
 
-/* Mana’s furnished home scenes retain their original scale relative to the room objects. */
-.companion-room-scene .character-gesture.town-world-character[data-character="mana"]:not([data-asleep="true"]){width:19%}
+
+/* Scene speech is relayed above the visible actor, outside each map's scroll clip. */
+[data-scene-relayed="true"] { visibility: hidden !important; }
+.scene-speech-layer { position: fixed; z-index: 5000; box-sizing: border-box; padding: 9px 12px; border: 1px solid var(--mist-deep); border-radius: 12px; background: var(--milk); color: var(--ink); font-size: .85rem; line-height: 1.45; text-align: center; pointer-events: none; overflow-wrap: anywhere; }
+.scene-speech-layer::after { content: ""; position: absolute; left: var(--speech-tail); bottom: -5px; width: 8px; height: 8px; transform: translateX(-50%) rotate(45deg); background: var(--milk); border-right: 1px solid var(--mist-deep); border-bottom: 1px solid var(--mist-deep); }
+
+.scene-chat-portal { position: fixed; z-index: 5100; max-height: calc(100vh - 24px); overflow: auto; }
+.scene-chat-portal .companion-room-thought { position: static; pointer-events: auto; }
+.scene-chat-portal .companion-room-thought::after { display: none; }
+.scene-chat-portal .pet-bot-bubble { position: relative; inset: auto; transform: none; box-sizing: border-box; width: 100%; }
+body:has(.scene-chat-portal) .scene-speech-layer { display: none; }

@@ -88,3 +88,57 @@ test('office chatter holds one slot through generation and display even when pro
  [...timers.values()][0]();const next=start('iris');assert.deepEqual(calls,['orion','iris']);cleanup();blocked();next();
  const last=start('lyra');assert.deepEqual(calls,['orion','iris','lyra'],'leaving releases the slot');last();
 });
+
+
+test('shared speech fits above its character at every camera edge and hides when there is no headroom',()=>{
+ const {placeSceneSpeech}=load('src/core/sceneSpeechLayout.ts');
+ for(const width of [320,600,1200])for(const offset of [0,80]){
+  const view={left:offset,top:50,right:offset+width,bottom:650};
+  for(const x of [view.left,view.left+width/2,view.right-20]){
+   const actor={left:x,right:x+60,top:300,bottom:450};const p=placeSceneSpeech(actor,view,220,110);
+   assert.ok(p);assert.ok(p.left>=view.left);assert.ok(p.left+220<=view.right);assert.ok(p.top>=view.top);assert.ok(p.top+110<actor.top);assert.ok(p.tail>=12&&p.tail<=208);
+  }
+  assert.equal(placeSceneSpeech({left:100,right:150,top:80,bottom:230},view,220,110),undefined);
+ }
+});
+
+test('one shared bubble follows the rendered speaker, suppresses competing bubbles and restores sources on exit',()=>{
+ let effect,frame,speech;const actors={luna:{dataset:{character:'luna'},getBoundingClientRect:()=>({left:280,right:400,top:300,bottom:450})},mira:{dataset:{character:'mira'},getBoundingClientRect:()=>({left:400,right:500,top:320,bottom:450})}};
+ const source=(speaker,text,kind)=>({isConnected:true,dataset:{speaker},className:kind,classList:{contains:()=>false},querySelector:()=>({textContent:text}),closest:()=>null});
+ const sources=[source('mira','Look at this leaf.','scene-ambient-line'),source('luna','Let’s sketch together.','scene-conversation-line')];
+ const viewport={clientWidth:600,clientHeight:500,getBoundingClientRect:()=>({left:100,top:100})};
+ const stage={closest:()=>viewport,querySelectorAll:selector=>selector==='[data-character]'?Object.values(actors):sources};const root={current:{querySelector:()=>stage}};
+ const react={useLayoutEffect:fn=>effect=fn,useRef:()=>({current:null}),useState:()=>[undefined,value=>speech=typeof value==='function'?value(speech):value]};const jsx=(type,props)=>({type,props});
+ const View=loader({react,'react/jsx-runtime':{jsx,jsxs:jsx},'react-dom':{createPortal:n=>n}},{document:{body:{},querySelector:()=>null},window:{innerWidth:1000,innerHeight:800},getComputedStyle:()=>({display:'block'}),requestAnimationFrame:fn=>{frame=fn;return 1;},cancelAnimationFrame(){}})('src/components/SceneSpeechLayer.tsx').default;
+ View({root,area:'luna-home'});const cleanup=effect();assert.equal(speech.text,'Let’s sketch together.');assert.ok(speech.top<300);assert.ok(sources.every(s=>s.dataset.sceneRelayed==='true'));
+ actors.luna.getBoundingClientRect=()=>({left:360,right:480,top:350,bottom:500});frame();assert.equal(speech.left,310);assert.ok(speech.top<350);
+ cleanup();assert.ok(sources.every(s=>!s.dataset.sceneRelayed));
+});
+
+test('plant care approaches stand beside both home pots, including moved and mirrored plants, with a walking route',()=>{
+ const room=load('src/core/companionRoom.ts');
+ for(const objects of [room.ROOM_OBJECTS,room.livingFurnishings,room.arrangedRoom({plant:{dx:-80,dy:-50,mirrored:true}})]){
+  const plant=objects.find(p=>p.id==='plant');const care=room.plantCareApproach(plant,objects),p=room.roomPoint(care.position);
+  assert.ok(p.x<=plant.x-40||p.x>=plant.x+plant.width+40||p.y>=plant.footprint.bottom+60,'body cannot occupy pot: '+JSON.stringify({plant:plant.id,x:plant.x,y:plant.y,point:p}));
+  assert.equal(care.facing,p.x<plant.x?1:-1);
+  const start=room.roomPosition(400,470,objects);assert.ok(room.roomRoute(start,care.position,objects).length,'approach stays walkable');
+ }
+ const css=fs.readFileSync('src/styles.css','utf8');assert.doesNotMatch(css,/data-character="mana"[^\n]*width:19%/);
+ const sizing=load('src/core/worldCharacterSizing.ts');assert.ok(sizing.worldCharacterWidth('mana')>=150,'Mana remains taller than her houseplant');
+});
+
+
+test('interactive chat portals above its actual actor, frames only once and disappears with its hidden source room',()=>{
+ let position,effect,frame,hidden=false,frames=0,ri=0;const refs=[];
+ const viewport={clientWidth:600,clientHeight:500,getBoundingClientRect:()=>({left:100,top:100})};
+ const actor={getBoundingClientRect:()=>({left:350,right:500,top:400,bottom:550,width:150})};
+ const stage={querySelector:()=>actor,closest:()=>viewport,getBoundingClientRect:()=>({left:100,top:100,width:900,height:800})};
+ const marker={closest:s=>s==='[hidden]'?(hidden?{}:null):stage};
+ const react={useLayoutEffect:fn=>effect=fn,useRef:initial=>{const i=ri++;return refs[i]??(refs[i]={current:initial});},useState:()=>[position,next=>position=typeof next==='function'?next(position):next]};const jsx=(type,props)=>({type,props});
+ const View=loader({react,'react/jsx-runtime':{jsx,jsxs:jsx},'react-dom':{createPortal:(node,target)=>({node,target})},'../core/sceneCamera':{frameScenePoint:()=>frames++}},{document:{body:{}},window:{innerWidth:1000,innerHeight:800},requestAnimationFrame:fn=>{frame=fn;return 1;},cancelAnimationFrame(){}})('src/components/SceneChatPortal.tsx').default;
+ View({open:true,speaker:'mana',children:'chat controls'});refs[0].current=marker;refs[1].current={offsetHeight:150};const cleanup=effect();
+ assert.equal(frames,1);assert.ok(position.top>=100&&position.top+150<actor.getBoundingClientRect().top);assert.equal(position.maxHeight,484);
+ frame();assert.equal(frames,1,'ongoing chat does not fight manual panning');
+ ri=0;const tree=View({open:true,speaker:'mana',children:'chat controls'});assert.equal(tree.props.children[1].node.props.children,'chat controls');
+ hidden=true;frame();assert.equal(position,undefined,'hidden rooms cannot keep a body portal alive');cleanup();
+});

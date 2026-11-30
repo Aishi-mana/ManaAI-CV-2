@@ -13,7 +13,7 @@ export default function TownFestivities({events,reaction,settings,date}:{events:
   <div className="town-festive-dressing" data-christmas={theme.christmas} data-new-year={theme.newYear} aria-hidden="true">
    <TownDecorationObjects objects={objects}/>
   </div>
-  {reaction&&line&&<p className="manaverse-street-speech scene-festival-line" role="status"
+  {reaction&&line&&<p className="manaverse-street-speech scene-festival-line" role="status" data-speaker={reaction.speaker}
    style={{left:`${Math.max(15,Math.min(85,reaction.point.x))}%`,top:`${reaction.point.y-18}%`}}>{line}</p>}
  </>;
 }

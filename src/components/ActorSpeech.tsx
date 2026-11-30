@@ -26,5 +26,5 @@ export default function ActorSpeech({stage,speaker,line,ambient=false}:{stage:El
   }
   update();return ()=>cancelAnimationFrame(frame);
  },[stage,speaker]);
- return anchor?createPortal(<div className={`companion-room-thought ${ambient?'scene-ambient-line':'scene-conversation-line'}`} role="status" style={anchor}><p ref={bubble}>{line}</p></div>,stage):null;
+ return anchor?createPortal(<div className={`companion-room-thought ${ambient?'scene-ambient-line':'scene-conversation-line'}`} role="status" data-speaker={speaker} style={anchor}><p ref={bubble}>{line}</p></div>,stage):null;
 }

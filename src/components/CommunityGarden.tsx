@@ -53,7 +53,7 @@ function OriginalGardener({actor,job,shown,onPresence,onExit}:{actor:Original;jo
   <CharacterGesture character={actor} className="manaverse-street-actor garden-actor" style={{left:`${walk.point.x}%`,top:`${walk.point.y}%`,zIndex:Math.round(walk.point.y)}}>
    <span className={job.phase==='working'?'garden-working':''}>{actor==='mana'?<ManaSprite walking={walk.walking} facing={walk.facing} visible={shown} pose={job.phase==='working'?(job.task.action==='water'?'water':'think'):'idle'}/>:<ResidentSprite resident={actor} walking={walk.walking} facing={walk.facing} visible={shown}/>}</span>
   </CharacterGesture>
-  {line&&<p className="manaverse-player-greeting" role="status" style={{left:`${walk.point.x}%`,top:`${walk.point.y-20}%`}}>{line}</p>}
+  {line&&<p className="manaverse-player-greeting" role="status" data-speaker={actor} style={{left:`${walk.point.x}%`,top:`${walk.point.y-20}%`}}>{line}</p>}
  </>;
 }
 export function GardenPlants({bed}:{bed:GardenBed}){

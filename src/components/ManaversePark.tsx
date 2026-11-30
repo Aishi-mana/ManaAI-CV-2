@@ -134,7 +134,7 @@ function ParkConversation({chat,walker,residents}:{chat:ParkChat;walker?:ParkWal
  const resident=residents.find(person=>person?.contact===id);
  const point=id==='mana'?walker?.point:resident?.bench?.point??resident?.walker.point;
  if(!point)return null;
- return line?<p className="manaverse-street-speech" role="status" style={{left:`${Math.max(14,Math.min(86,point.x))}%`,top:`${point.y-10}%`}}>{line}</p>:null;
+ return line?<p className="manaverse-street-speech" role="status" data-speaker={id} style={{left:`${Math.max(14,Math.min(86,point.x))}%`,top:`${point.y-10}%`}}>{line}</p>:null;
 }
 
 

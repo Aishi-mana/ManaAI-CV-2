@@ -61,9 +61,9 @@ test('the painted house door and lower-left bedroom exit use the shared two-way 
 });
 
 test('world sprite sizing matches adult visible heights and keeps children smaller',()=>{
- const sizing=load('src/core/worldCharacterSizing.ts');assert.equal(sizing.worldCharacterWidth('mana'),sizing.worldCharacterWidth('mira'));
- const alphaHeights={luna:510/550,lyra:509/550,orion:426/443,atlas:419/444,iris:414/444,nova:425/444};const heights=Object.entries(alphaHeights).map(([id,ratio])=>sizing.worldCharacterWidth(id)*ratio);assert.ok(Math.max(...heights)-Math.min(...heights)<5,'adult visible heights match despite different transparent canvas padding');assert.ok(Math.min(...heights)>138);assert.ok(sizing.worldCharacterWidth('mana')<Math.min(...heights));
+ const sizing=load('src/core/worldCharacterSizing.ts');assert.ok(sizing.worldCharacterWidth('mana')>=150);assert.ok(sizing.worldCharacterWidth('mira')>=140);
+ const alphaHeights={luna:510/550,lyra:509/550,orion:426/443,atlas:419/444,iris:414/444,nova:425/444};const heights=Object.entries(alphaHeights).map(([id,ratio])=>sizing.worldCharacterWidth(id)*ratio);assert.ok(Math.max(...heights)-Math.min(...heights)<5,'adult visible heights match despite different transparent canvas padding');assert.ok(Math.min(...heights)>138);assert.ok(sizing.worldCharacterWidth('mana')*516/550<Math.min(...heights));
  assert.ok(sizing.worldCharacterWidth('mira')*339/362<Math.min(...heights));
- const css=fs.readFileSync('src/styles.css','utf8');assert.match(css,/town-world-character:not\(\[data-asleep="true"\]\)/);assert.match(css,/var\(--town-character-width,152px\) \* var\(--scene-zoom,1\)/);
+ const css=fs.readFileSync('src/styles.css','utf8');assert.doesNotMatch(css,/data-character="mana"[^\n]*width:19%/);assert.match(css,/town-world-character:not\(\[data-asleep="true"\]\)/);assert.match(css,/var\(--town-character-width,152px\) \* var\(--scene-zoom,1\)/);
  const gesture=fs.readFileSync('src/components/CharacterGesture.tsx','utf8');assert.match(gesture,/worldCharacterWidth\(character\)/);assert.match(gesture,/data-character=\{character\}/);
 });

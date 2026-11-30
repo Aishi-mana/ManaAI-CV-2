@@ -1,3 +1,4 @@
+import SceneChatPortal from './SceneChatPortal';
 import {SCENE_BUBBLE_MS} from './SceneVoice';
 import {useEffect, useRef, useState, type CSSProperties} from 'react';
 import {ROOM_ART,sharedRoomActorDepth,type RoomObject} from '../core/companionRoom';
@@ -90,7 +91,7 @@ export default function PetBotChat({memory, ready, roomContext, objects, entry, 
   if(editing)return null;
   const label=charging?'Pet Bot is charging':bedtime?'Pet Bot is heading to its charging spot':'Talk to Pet Bot';
   return <>
-   <button type="button" className="companion-room-object" data-room-object="pet-bot" data-charging={charging||undefined} style={spriteStyle}
+   <button type="button" className="companion-room-object" data-room-object="pet-bot" data-character="pet-bot" data-charging={charging||undefined} style={spriteStyle}
     aria-label={label} aria-expanded={!bedtime&&open} aria-disabled={bedtime||undefined} title={label} onClick={event=>{
       event.stopPropagation();
       if(bedtime)return;
@@ -100,7 +101,7 @@ export default function PetBotChat({memory, ready, roomContext, objects, entry, 
     <img src={ROOM_ART+'pet_bot.webp'} style={{scale:`${facing} 1`}} alt="" draggable={false}/>
     {charging&&<span className="pet-bot-charge-icon" aria-hidden="true">ϟ</span>}
    </button>
-   {(!bedtime&&!characterChatOpen&&(open||line||waiting))&&<div className={`companion-room-thought pet-bot-overlay ${open?'scene-open-chat':'scene-pet-line'}`} style={anchor}>
+   {(!bedtime&&!characterChatOpen&&(open||line||waiting))&&<SceneChatPortal open={open} speaker={'pet-bot'}><div className={`companion-room-thought pet-bot-overlay ${open?'scene-open-chat':'scene-pet-line'}`} data-speaker="pet-bot" style={anchor}>
     <div className="pet-bot-bubble" onClick={event=>event.stopPropagation()} onKeyDown={event=>{
       if(event.key==='Escape'&&open){event.preventDefault();setOpen(false);}
       event.stopPropagation();
@@ -119,6 +120,6 @@ export default function PetBotChat({memory, ready, roomContext, objects, entry, 
         {error&&<small role="alert">{error}</small>}
       </form>}
     </div>
-   </div>}
+   </div></SceneChatPortal>}
   </>;
 }

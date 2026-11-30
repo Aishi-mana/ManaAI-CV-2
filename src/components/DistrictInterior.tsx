@@ -268,7 +268,7 @@ export default function DistrictInterior({
     className="district-interior-piece interior-actor" style={cafePosition(cafeActors[contact].point)}>
     <ResidentSprite resident={contact} walking={cafeActors[contact].walking} facing={friendFacing(contact,cafeActors[contact].point,contact===tableGuest&&!cafeActors[contact].walking?-1:cafeActors[contact].facing)} visible={shown}/>
    </CharacterGesture>)}
-   {building==='cafe'&&speakerSpot&&cafeLine&&!cafeMana.walking&&(!tableGuest||!cafeActors[tableGuest].walking)&&<p className="cafe-chat" role="status"
+   {building==='cafe'&&speakerSpot&&cafeLine&&!cafeMana.walking&&(!tableGuest||!cafeActors[tableGuest].walking)&&<p className="cafe-chat" role="status" data-speaker={manaSpeaking?'mana':guestSpeaker??'mana'}
     style={{left:`${Math.min(speakerSpot.x,75)}%`,top:`${speakerSpot.y}%`}}>
     {cafeLine}
    </p>}

@@ -6771,7 +6771,7 @@ test('living home activities walk to the right furniture and can start a fresh c
  function render(){cursor=0;pending=[];const tree=Living.default(props);pending.forEach(effect=>effect());return tree;}
  for(const [index,kind,pieceId] of [[1,'read','bookshelf'],[2,'sleep','chair'],[3,'water','plant']]){
   props.scheduledActivity=undefined;render();props.scheduledActivity='cycle-'+index;props.scheduledKind=kind;render();render();
-  const piece=r.livingFurnishings.find(piece=>piece.id===pieceId),target=r.roomPosition(piece.x+piece.width/2,piece.footprint.bottom+14,r.livingFurnishings);
+  const piece=r.livingFurnishings.find(piece=>piece.id===pieceId),target=kind==='water'?r.plantCareApproach(piece,r.livingFurnishings).position:r.roomPosition(piece.x+piece.width/2,piece.footprint.bottom+14,r.livingFurnishings);
   assert.deepEqual(positions.at(-1),target,kind+' walks to its own furniture');
   const session=[...timers.entries()].find(([,timer])=>timer.ms===r.ROOM_TIMING.activity);assert.ok(session);timers.delete(session[0]);session[1].fn();render();assert.equal(done.at(-1),kind);
  }

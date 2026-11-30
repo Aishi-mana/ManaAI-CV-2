@@ -33,6 +33,6 @@ export default function LanternFestivalScene({event,area,presence,active=true}:L
     <path d={`M${x-10} ${76+(i===0||i===5?0:25)}h20m-20 48h20m-10 0v12`} stroke="#74513c" strokeWidth="3"/>
    </g>)}
   </svg>}
-  {line&&point&&<p className="manaverse-street-speech" role="status" style={{left:`${Math.max(20,Math.min(80,point.x))}%`,top:`${point.y-20}%`}}>{line}</p>}
+  {line&&point&&<p className="manaverse-street-speech" role="status" data-speaker={speaker} style={{left:`${Math.max(20,Math.min(80,point.x))}%`,top:`${point.y-20}%`}}>{line}</p>}
  </>;
 }

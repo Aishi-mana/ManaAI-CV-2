@@ -19,6 +19,6 @@ export default function CafeGatheringScene({plan,arrived,together,canJoin,joined
    {canJoin&&together&&(joined?<button className="btn" onClick={onLeave}>Leave the gathering</button>:<button className="btn" disabled={pending} onClick={onJoin}>{pending?'Asking…':'Ask to join'}</button>)}
    {message&&<p role="status">{message}</p>}
   </aside>
-  {line&&point&&<p className="manaverse-player-greeting cafe-group-line" role="status" style={{left:`${point.x}%`,top:`${point.y-21}%`}}>{line}</p>}
+  {line&&point&&<p className="manaverse-player-greeting cafe-group-line" role="status" data-speaker={speaker} style={{left:`${point.x}%`,top:`${point.y-21}%`}}>{line}</p>}
  </>;
 }

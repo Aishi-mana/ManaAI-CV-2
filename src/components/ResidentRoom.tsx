@@ -211,7 +211,7 @@ export default function ResidentRoom({onMiraRoom,homeImprovements=[],managedStat
    {canChat&&chatOpen&&chat&&<RoomSpeech name={name} open onClose={()=>setChatOpen(false)} ready={chat.ready}
     context={`You are in ${place}. ${activityStatus}`} onChat={chat.onSend}
     anchor={{'--thought-x':`${point.x}%`,'--thought-y':`${point.y-20}%`} as CSSProperties}/>}
-   {!away&&!outdoors&&!upstairs&&line&&<div className="companion-room-thought scene-ambient-line" role="status" style={{
+   {!away&&!outdoors&&!upstairs&&line&&<div className="companion-room-thought scene-ambient-line" role="status" data-speaker={resident} style={{
     '--thought-x':`${point.x}%`,'--thought-y':`${point.y-20}%`,
    } as CSSProperties}><p>{line}</p></div>}
    {isLyra&&!upstairs&&<details className="library-note" onKeyDown={event=>{
@@ -270,7 +270,7 @@ function HomeVisitor({visitor,home,shown,hostPresent,leaving=false,onExit}:{
   </CharacterGesture>
   {line&&<div className="companion-room-thought scene-conversation-line" role="status" style={{
    '--thought-x':`${point.x}%`,'--thought-y':`${point.y-20}%`,
-  } as CSSProperties}><p>{line}</p></div>}
+  } as CSSProperties} data-speaker={visitor}><p>{line}</p></div>}
  </>;
 }
 

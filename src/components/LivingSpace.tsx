@@ -10,7 +10,7 @@ import {outdoorTrip} from '../core/manaverseNavigation';
 import LyraSprite from './ResidentSprite';
 import ManaSprite from './ManaSprite';
 import {walkTravelMs} from '../core/manaverseMovement';
-import {livingFurnishings,ROOM_ART,ROOM_TIMING,sharedRoomActorDepth,sharedRoomFurnitureDepth,roomPoint,roomDropPosition,roomPosition,roomRoute,type LunaVisitMemory,type RoomPosition} from '../core/companionRoom';
+import {plantCareApproach,livingFurnishings,ROOM_ART,ROOM_TIMING,sharedRoomActorDepth,sharedRoomFurnitureDepth,roomPoint,roomDropPosition,roomPosition,roomRoute,type LunaVisitMemory,type RoomPosition} from '../core/companionRoom';
 
 export const livingSpaceEntry=roomPosition(homeThresholds.livingToBedroom.x*7.99,homeThresholds.livingToBedroom.y*6.98,livingFurnishings);
 export const livingStreetEntry=roomPosition(homeThresholds.livingToStreet.x*7.99,homeThresholds.livingToStreet.y*6.98,livingFurnishings);
@@ -304,7 +304,8 @@ export default function LivingSpace({managedStatus,managed=false,onPresence,petB
   const piece=livingFurnishings.find(piece=>piece.id===id);
   if(!piece?.footprint)return;
   lastScheduledActivity.current=scheduledActivity;
-  walk(piece.x+piece.width/2,piece.footprint.bottom+14,interactions[id]);
+  const target=id==='plant'?roomPoint(plantCareApproach(piece,livingFurnishings).position):{x:piece.x+piece.width/2,y:piece.footprint.bottom+14};
+  walk(target.x,target.y,interactions[id]);
  },[managed,activity,present,sleeping,walking,meeting,returning,scheduledActivity,scheduledKind]);
 
  useEffect(()=>{const p=roomPoint(feet);onPresence?.({area:"living",point:{x:p.x/7.99,y:p.y/6.98},walking});},[feet,walking,onPresence]);
@@ -319,6 +320,7 @@ export default function LivingSpace({managedStatus,managed=false,onPresence,petB
    setWalking(false);
    setActivity(interaction);
    if(interaction===VISITOR_CHAT)setFacing(1);
+   if(interaction===interactions.plant)setFacing(plantCareApproach(livingFurnishings.find(p=>p.id==='plant')!,livingFurnishings).facing);
    onPosition(target);
    onArrival?.(true);
   };
@@ -392,7 +394,7 @@ export default function LivingSpace({managedStatus,managed=false,onPresence,petB
    {visitorInside&&<CharacterGesture character={visitor.contact} onDrop={visitor.drop} className="companion-room-mana living-visitor" style={{left:`${visitor.feet.x/799*100}%`,top:`${visitor.feet.y/698*100}%`,zIndex:sharedRoomActorDepth(visitor.feet)}}>
     <LyraSprite resident={visitor.contact} walking={visitor.walking} facing={visitor.facing} visible={shown}/>
    </CharacterGesture>}
-   {present&&visitorInside&&speech&&<div className="companion-room-thought scene-conversation-line" role="status" style={{
+   {present&&visitorInside&&speech&&<div className="companion-room-thought scene-conversation-line" role="status" data-speaker={guestSpeaking?visitor.contact:'mana'} style={{
     '--thought-x':`${speaker.x/799*100}%`,
     '--thought-y':`${speaker.y/698*100-20}%`,
    } as CSSProperties}><p>{speech}</p></div>}
@@ -403,7 +405,7 @@ export default function LivingSpace({managedStatus,managed=false,onPresence,petB
     setFeet(target);
     onPosition(target);
    }:undefined} className="companion-room-mana" style={{left:`${point.x/799*100}%`,top:`${point.y/698*100}%`,zIndex:sharedRoomActorDepth(point),transform:'translate(-50%, -98%)'}}>
-    <ManaSprite walking={walking} pose={activity?.pose??'idle'} facing={facing} visible={shown}/>
+    <ManaSprite walking={walking} pose={activity?.pose??'idle'} facing={activity===interactions.plant?plantCareApproach(livingFurnishings.find(p=>p.id==='plant')!,livingFurnishings).facing:facing} visible={shown}/>
    </CharacterGesture>}
    {present&&!managed&&renderSpeech?.(point,activityStatus)}
   </div>
