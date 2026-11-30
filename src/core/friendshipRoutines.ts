@@ -51,7 +51,7 @@ export function readFriendshipRoutineProposal(raw:string,choices:readonly Friend
  try{const v:unknown=JSON.parse(raw.trim().replace(/^```(?:json)?\s*|\s*```$/gi,''));if(!isRecord(v)||typeof v.id!=='string'||typeof v.text!=='string'||!v.text.trim()||v.text.length>200||typeof v.reason!=='string'||!v.reason.trim()||v.reason.length>160)return;const choice=choices.find(c=>c.id===v.id),declaration=readGatheringDeclaration(v);return choice&&declaration?{choice,text:v.text.trim(),reason:v.reason.trim(),...declaration}:undefined;}catch{return;}
 }
 export function friendshipPlanStillGrounded(plan:CharacterGathering,memories:readonly SharedMemory[],now=Date.now(),goals:readonly TownPersonalGoal[]=[],history:readonly CharacterGathering[]=[],timeZone='Asia/Singapore'){
- if(!favorGrounded(plan,goals))return false;
+ if(!favorGrounded(plan,goals,history,now))return false;
  if(!plan.friendship)return true;
  if(plan.friendship.projects?.some(id=>!goals.some(g=>g.id===id&&!g.completedAt&&[plan.host,plan.guest].includes(g.owner)&&townGoalChoice(g).activity.replace('shared-','')===plan.kind)))return false;
  if(plan.friendship.habit&&!recurringFriendshipHabits(history,timeZone,now).some(h=>[h.first,h.second].includes(plan.host)&&[h.first,h.second].includes(plan.guest)&&h.kind===plan.kind&&h.time===plan.friendship!.habit!.time&&journalClock(new Date(plan.startsAt),timeZone).time===h.time))return false;

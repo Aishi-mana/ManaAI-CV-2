@@ -1,4 +1,4 @@
-import {favorChoices,favorRequestPrompt,favorSessionContext} from '../core/townFavors';
+import {favorChoices,helpOfferChoices,helpOfferPrompt,favorRequestPrompt,favorSessionContext} from '../core/townFavors';
 import {declareGatheringPromise,reconcileGatheringPromises,prepareGatheringPromises,promisePrompt} from '../core/gatheringPromises';
 import {differentGatheringPreferences,withGatheringPreference} from '../core/gatheringPreferences';
 import {gatheringAlternatives,gatheringAnswerPrompt,pendingChangeDue,planSlot,readGatheringAnswer,requestGatheringChange,type GatheringAnswer} from '../core/gatheringChanges';
@@ -41,18 +41,19 @@ export function useCharacterGatherings(options:Options){
   const s=latest.current,now=new Date(),clock=journalClock(now,s.timeZone),history=s.room.current.characterGatherings??[];
   if(!s.enabled||signal.aborted||s.busy||clock.time<'09:00'||clock.time>='19:00'||history.some(plan=>plan.status==='pending'||plan.status==='planned'||plan.status==='going')||!forceGroup&&(history.some(plan=>journalClock(new Date(plan.createdAt),s.timeZone).date===clock.date)||now.getTime()-Date.parse(s.room.current.gatheringProposedAt??'1970-01-01')<6*60*60_000))return;
   const candidates=[...availableFriendshipPairs(true,true),...(s.extraPairs??[])].filter(pair=>s.socialAllowed(pair.first)&&s.socialAllowed(pair.second)&&s.free(pair.first)&&s.free(pair.second));
-  const favors=!forceGroup&&Math.random()>=.75?favorChoices(s.room.current.personalGoals??[],candidates,history,s.timeZone,s.events,now,s.sheltering):[];
+  const offers=!forceGroup?helpOfferChoices(s.room.current.personalGoals??[],candidates,history,s.timeZone,s.events,now,s.sheltering):[];
+  const favors=!forceGroup&&Math.random()>=.75?(offers.length?offers:favorChoices(s.room.current.personalGoals??[],candidates,history,s.timeZone,s.events,now,s.sheltering)):[];
   if(favors.length){
    const hosts=[...new Set(favors.map(c=>c.host))],host=hosts[Math.floor(Math.random()*hosts.length)],choices=favors.filter(c=>c.host===host);
    s.room.current={...s.room.current,gatheringProposedAt:now.toISOString()};saveRoom(s.room.current);
-   const raw=await s.decide(host,favorRequestPrompt(choices)+(s.preferenceContext?.(host)??''),signal);
+   const raw=await s.decide(host,(choices[0].offeredFrom?helpOfferPrompt(choices):favorRequestPrompt(choices))+(s.preferenceContext?.(host)??''),signal);
    let reason='';try{const parsed=JSON.parse(raw.trim().replace(/^```(?:json)?\s*|\s*```$/gi,''));if(typeof parsed.reason==='string'&&parsed.reason.trim()&&parsed.reason.length<=160)reason=parsed.reason.trim();}catch{return;}
    const proposal=readGatheringProposal(raw,choices.map(c=>({...c.slot,id:c.id})));if(!proposal||!reason||signal.aborted)return;
    const choice=choices.find(c=>c.id===proposal.slot.id)!;if(!choice)return;
-   const guest=choice.guest,plan:CharacterGathering={id:`favor-${host}-${guest}-${now.toISOString()}`,host,guest,kind:choice.slot.kind,title:'',message:proposal.text,reply:'',createdAt:now.toISOString(),startsAt:choice.slot.startsAt,endsAt:choice.slot.endsAt,status:'planned',favor:{projectId:choice.projectId,activity:choice.slot.kind as 'read'|'sketch',reason}};
+   const guest=choice.guest,plan:CharacterGathering={id:`favor-${host}-${guest}-${now.toISOString()}`,host,guest,kind:choice.slot.kind,title:'',message:proposal.text,reply:'',createdAt:now.toISOString(),startsAt:choice.slot.startsAt,endsAt:choice.slot.endsAt,status:'planned',favor:{...(choice.offeredFrom?{offeredFrom:choice.offeredFrom}:{}),projectId:choice.projectId,activity:choice.slot.kind as 'read'|'sketch',reason}};
    const valid=()=>{const o=latest.current;return o.enabled&&!o.busy&&!signal.aborted&&document.visibilityState==='visible'&&[host,guest].every(id=>o.free(id)&&o.socialAllowed(id))&&Date.parse(plan.startsAt)-Date.now()>=15*60000&&!o.sheltering&&gatheringWindowAvailable(host,guest,plan.startsAt,plan.endsAt,o.timeZone,o.events)&&grounded(plan)&&!(o.room.current.characterGatherings??[]).some(p=>p.status==='planned'||p.status==='going'||p.status==='pending'||p.favor?.projectId===choice.projectId);};
    if(!valid())return;
-   const reply=await answerInvitation(plan,signal,' This is a request for a small favor, not an obligation. Accept, decline, or offer a supplied alternative time freely. No gifts, payment, debt, finished object or project is promised.');
+   const reply=await answerInvitation(plan,signal,choice.offeredFrom?' Your friend is OFFERING you help on your own project, not asking you to do their work. You remain in charge; you may accept, decline, or suggest a supplied later time. No debt, payment, new item or completed project is implied.':' This is a request for a small favor, not an obligation. Accept, decline, or offer a supplied alternative time freely. No gifts, payment, debt, finished object or project is promised.');
    if(!reply||!valid())return;
    savePairAnswer(plan,reply);return;
   }
@@ -185,7 +186,7 @@ export function useCharacterGatherings(options:Options){
   if(document.visibilityState!=='visible')return '';
   const old=latest.current.room.current.characterGatherings??[],next=finishCharacterGathering(old,action,outcome,participants);
   if(next.some((plan,index)=>plan!==old[index]))save(next);
-  return next.filter((p,i)=>p.favor&&p.status==='completed'&&old[i].status==='going').map(p=>` ${p.host} asked ${p.guest} for ${p.favor!.activity==='read'?'reading/review help':'sketching help'} on an unfinished personal project, and they completed the agreed help session together. This session does not mean the project is finished.`).join('');
+  return next.filter((p,i)=>p.favor&&p.status==='completed'&&old[i].status==='going').map(p=>` ${p.favor!.offeredFrom?`${p.host} offered ${p.guest}`:`${p.host} asked ${p.guest} for`} ${p.favor!.activity==='read'?'reading/review help':'sketching help'} on an unfinished personal project, and they completed the agreed help session together. This session does not mean the project is finished.`).join('');
  }
  async function suggestCafe(){
   const s=latest.current;if(suggesting)return;
