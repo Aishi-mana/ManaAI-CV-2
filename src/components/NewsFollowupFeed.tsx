@@ -1,0 +1,5 @@
+import type {RoomState} from '../core/companionRoom';
+import {validateSmallNews} from '../core/smallNews';
+import {validateNewsFollowups} from '../core/newsFollowups';
+import {townCharacterName} from '../core/townCharacters';
+export default function NewsFollowupFeed({room}:{room:RoomState}){const originals=validateSmallNews(room.smallNews),records=validateNewsFollowups(room.newsFollowups).filter(r=>r.completedAt&&r.lines&&originals.some(n=>n.id===r.newsId&&n.sharedAt)).slice(-12).reverse();if(!records.length)return null;return <section aria-label="News follow-ups"><h3>Remembering a friend’s news</h3>{records.map(r=>{const n=originals.find(n=>n.id===r.newsId)!;return <article key={r.newsId}><strong>{townCharacterName(n.friend)} → {townCharacterName(n.source.owner)}</strong><p><small>{r.channel==='phone'?'Phone exchange':'Nearby conversation'} · {new Date(r.completedAt!).toLocaleString()}</small></p><details><summary>Earlier news</summary><p>{n.lines![0]}</p></details><p>{r.lines![0]}</p><p>{townCharacterName(n.source.owner)}: {r.lines![1]}</p></article>;})}</section>;}

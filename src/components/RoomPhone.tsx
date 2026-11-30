@@ -1,3 +1,4 @@
+import NewsFollowupFeed from './NewsFollowupFeed';
 import SmallNewsFeed from './SmallNewsFeed';
 import SupportFollowthrough from './SupportFollowthrough';
 import SupportPreferences from './SupportPreferences';
@@ -259,6 +260,7 @@ export default function RoomPhone({eventKeepsakes=[],economyRoom,homeVisits,shar
      {gatheringSuggestion&&<section><button className="btn" disabled={gatheringSuggestion.busy} onClick={gatheringSuggestion.request}>{gatheringSuggestion.busy?'Considering invitations…':'Suggest a café gathering'}</button>{gatheringSuggestion.status&&<p role="status">{gatheringSuggestion.status}</p>}</section>}
      {homeVisits&&<HomeVisitList {...homeVisits}/>}
      {sharedEvents&&<SharedTownEventPanel {...sharedEvents}/>}<CharacterGatheringList onCancel={onCancelCharacterGathering} plans={characterGatherings} timeZone={timeZone}/>
+     {economyRoom&&<NewsFollowupFeed room={economyRoom.current}/>}
      {economyRoom&&<SmallNewsFeed room={economyRoom.current}/>}
      {economyRoom&&<SupportFollowthrough room={economyRoom.current}/>}
      {economyRoom&&<SupportPreferences room={economyRoom.current} timeZone={timeZone}/>}
