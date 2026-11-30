@@ -58,9 +58,9 @@ test('every doorway transfers in both directions when Aishi is already on its th
 
 test('shared friend speech uses the visible speaker bounds instead of a stale presence point',()=>{
  let effect,anchor,frame;
- const stage={getBoundingClientRect:()=>({left:100,top:50,width:1000,height:800}),querySelector:selector=>{assert.match(selector,/data-character="luna"/);return {getBoundingClientRect:()=>({left:500,top:300,width:180,height:180})};}};
+ const stage={getBoundingClientRect:()=>({left:100,top:50,right:1100,bottom:850,width:1000,height:800}),querySelector:selector=>{assert.match(selector,/data-character="luna"/);return {getBoundingClientRect:()=>({left:500,top:300,right:680,bottom:480,width:180,height:180})};}};
  const jsx=(type,props)=>({type,props});
- const Speech=loader({react:{useState:()=>[undefined,value=>{anchor=typeof value==='function'?value(anchor):value;}],useLayoutEffect:fn=>effect=fn},'react/jsx-runtime':{jsx,jsxs:jsx},'react-dom':{createPortal:n=>n}},{requestAnimationFrame:fn=>{frame=fn;return 1;},cancelAnimationFrame(){}})('src/components/ActorSpeech.tsx').default;
+ const Speech=loader({react:{useRef:()=>({current:null}),useState:()=>[undefined,value=>{anchor=typeof value==='function'?value(anchor):value;}],useLayoutEffect:fn=>effect=fn},'react/jsx-runtime':{jsx,jsxs:jsx},'react-dom':{createPortal:n=>n}},{requestAnimationFrame:fn=>{frame=fn;return 1;},cancelAnimationFrame(){}})('src/components/ActorSpeech.tsx').default;
  Speech({stage,speaker:'luna',line:'Let’s sketch.'});const cleanup=effect();
  assert.equal(anchor['--thought-x'],'49%');assert.equal(anchor['--thought-y'],'31.25%');assert.ok(frame);cleanup();
 });
@@ -75,4 +75,16 @@ test('arrival camera reframes when a hidden or unloaded destination finishes siz
  const cleanup=effects.find(fn=>String(fn).includes('ResizeObserver'))();observerCallback();assert.equal(viewport.scrollTop,0);
  width=1500;height=1000;observerCallback();assert.equal(viewport.scrollTop,600);assert.equal(viewport.scrollLeft,525);
  manualPlayer.onPan();viewport.scrollLeft=123;viewport.scrollTop=234;observerCallback();assert.equal(viewport.scrollLeft,123);assert.equal(viewport.scrollTop,234);cleanup();assert.ok(observer.closed);
+});
+
+
+test('office chatter holds one slot through generation and display even when provider values change',async()=>{
+ const effects=[],timers=new Map(),calls=[];let voice,resolve,id=0;
+ const react={createContext:()=>({}),useContext:()=>voice,useEffect:fn=>effects.push(fn),useRef:v=>({current:v}),useState:()=>[undefined,()=>{}]};
+ const mod=loader({react},{document:{visibilityState:'visible'},window:{setTimeout:fn=>{timers.set(++id,fn);return id;},clearTimeout:i=>timers.delete(i)},AbortController})('src/components/SceneVoice.ts');
+ function start(speaker){voice={ready:true,speak:()=>{calls.push(speaker);return new Promise(r=>resolve=r);}};effects.length=0;mod.useSceneLine('Office activity',speaker,true);effects[0]();return effects[1]();}
+ const cleanup=start('orion');const blocked=start('nova');assert.deepEqual(calls,['orion']);
+ resolve('Ready to work.');await Promise.resolve();start('atlas');assert.deepEqual(calls,['orion'],'display time still owns slot');
+ [...timers.values()][0]();const next=start('iris');assert.deepEqual(calls,['orion','iris']);cleanup();blocked();next();
+ const last=start('lyra');assert.deepEqual(calls,['orion','iris','lyra'],'leaving releases the slot');last();
 });

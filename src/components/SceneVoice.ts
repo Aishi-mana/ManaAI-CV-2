@@ -9,7 +9,10 @@ export const SceneVoice=createContext<{
  speak:(context:string,signal:AbortSignal,speaker:SceneSpeaker)=>Promise<string>;
 } | null>(null);
 
-export function useSceneLine(context:string|undefined,speaker:SceneSpeaker='mana'){
+// A busy shared room gets one ambient voice at a time, including the AI request.
+let exclusiveSpeech:AbortController|undefined;
+
+export function useSceneLine(context:string|undefined,speaker:SceneSpeaker='mana',exclusive=false){
  const voice=useContext(SceneVoice);
  const latest=useRef(voice);
  useEffect(()=>{latest.current=voice;},[voice]);
@@ -21,6 +24,7 @@ export function useSceneLine(context:string|undefined,speaker:SceneSpeaker='mana
   const deadline=Date.now()+1800;
   let timer:number|undefined;
   let dismiss:number|undefined;
+  const release=()=>{if(exclusiveSpeech===controller)exclusiveSpeech=undefined;};
   const start=()=>{
    const current=latest.current;
    if(document.visibilityState!=='visible')return;
@@ -28,14 +32,18 @@ export function useSceneLine(context:string|undefined,speaker:SceneSpeaker='mana
     if(Date.now()<deadline)timer=window.setTimeout(start,120);
     return;
    }
+   if(exclusive){
+    if(exclusiveSpeech)return;
+    exclusiveSpeech=controller;
+   }
    void current.speak(context,controller.signal,speaker).then(text=>{
-    if(!text||controller.signal.aborted)return;
+    if(!text||controller.signal.aborted){release();return;}
     setResult({context,text});
-    dismiss=window.setTimeout(()=>setResult(undefined),SCENE_BUBBLE_MS);
-   }).catch(()=>{});
+    dismiss=window.setTimeout(()=>{setResult(undefined);release();},SCENE_BUBBLE_MS);
+   }).catch(release);
   };
   start();
-  return ()=>{window.clearTimeout(timer);window.clearTimeout(dismiss);controller.abort();};
- },[context,speaker]);
+  return ()=>{window.clearTimeout(timer);window.clearTimeout(dismiss);controller.abort();release();};
+ },[context,speaker,exclusive]);
  return result?.context===context?result?.text:undefined;
 }
