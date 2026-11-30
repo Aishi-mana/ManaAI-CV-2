@@ -1,3 +1,4 @@
+import {disclosedSavingsNews} from './smallNews';
 import type {RoomState} from './companionRoom';
 import {validateCreationShares} from './creationSharing';
 import {collaborativeGoals} from './collaborativeCreations';
@@ -17,6 +18,7 @@ export function milestoneSources(room:RoomState,now=Date.now()):Milestone[]{
  const goals=[...(room.personalGoals??[]),...collaborativeGoals(room.characterGatherings??[])],out:Milestone[]=[];
  for(const r of validateCreationShares(room.creationShares,goals))if(r.sharedAt&&r.seen)out.push({id:`creation:${r.projectId}`,owner:r.seen.owner,friend:r.friend,title:`finished creation “${r.seen.creation.title}”`,knownAt:r.sharedAt});
  for(const r of validateHomeImprovementNoticing(room.homeImprovementNoticing,now).conversations){const g=room.homeImprovements?.goals.find(g=>g.id===r.goalId&&g.owner===r.host&&!g.cancelledAt&&g.installedAt&&Date.parse(g.installedAt)<=Date.parse(r.at));if(g&&roomEconomy(room).processed.includes(homePurchaseKey(g)))out.push({id:`home:${g.id}`,owner:r.host,friend:r.guest,title:`installed ${homeImprovementCatalog[g.item].name}`,knownAt:r.at});}
+ out.push(...disclosedSavingsNews(room,now));
  return out.filter(v=>Date.parse(v.knownAt)<=now&&now-Date.parse(v.knownAt)<=30*86400000);
 }
 export function milestoneDue(s:Milestone,records:readonly MilestoneRecord[],now=Date.now()){return now-Date.parse(s.knownAt)>=3600000&&!records.some(r=>r.id===s.id&&r.friend===s.friend)&&!records.some(r=>now-Date.parse(r.attemptedAt)<6*3600000);}
