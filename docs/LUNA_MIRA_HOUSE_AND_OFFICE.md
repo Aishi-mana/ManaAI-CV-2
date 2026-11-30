@@ -2,9 +2,9 @@
 
 ## Connected home
 
-Luna’s main room now has an obvious crescent-marked wooden interior door, open toward Mira’s room. Mira’s room has the corresponding doorway back, with a view toward Luna’s cream-and-teal interior. Both painted doors are clickable and use the same navigation action as their arrows.
+Luna’s main room now has an obvious crescent-marked wooden interior door, open toward Mira’s room. Mira’s side now uses a clear lower-left floor exit instead of a painted doorway. Luna’s painted door is clickable; the bedroom’s return arrow leads back through the same navigation connection.
 
-The shared passage leaves Luna’s room at (87, 65) and enters Mira’s room at (17, 74). Walkers and the player still share that one pair of entry/exit points. The new room art is versioned so an already-open app does not retain the old backgrounds from its image cache. Existing converted artwork stays available for migration integrity.
+The shared passage leaves Luna’s room at (87, 65) and enters Mira’s room at (22, 80). Walkers and the player still share that one pair of entry/exit points. The new room art is versioned so an already-open app does not retain the old backgrounds from its image cache. Existing converted artwork stays available for migration integrity.
 
 Mira’s bed is a smaller low wooden single bed, with a clear mattress, one pillow, and a thin yellow quilt at the foot. Luna’s bed was shortened to make a clear aisle to the new doorway. Both sleep anchors and Luna’s bedside walking approach were realigned; bed-and-sprite previews were visually inspected. Mira’s sleeping sprite was cleaned of a stray red line.
 

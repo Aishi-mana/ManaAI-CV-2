@@ -14,8 +14,7 @@ export default function WorkforceHomes({homeImprovements=[],area,onGo,keepsake,t
  const id=mobileResidentIds.find(id=>residentProfiles[id].home===area),lane=area in neighborhoods,config=lane?neighborhoods[area as Neighborhood]:undefined;
  if(!lane&&!id)return null;
  return <div className="companion-room-body workforce-home-body"><SceneViewport><div className={`district-interior workforce-scene ${lane?'workforce-lane':''}`}>
-  <img className="workforce-background" src={config?.art??`${residentArtRoot(id!)}/${id}-home${id==='mira'?'-v2':''}.webp`} alt={lane?'Separate homes along a cobblestone lane':`${residentProfiles[id!].name}’s home`} draggable={false}/>
-  {id==='mira'&&<button className="family-interior-door mira-luna-door" aria-label="Open the moon door to Luna’s home" onClick={()=>onGo('luna-home')}/>}
+  <img className="workforce-background" src={config?.art??`${residentArtRoot(id!)}/${id}-home${id==='mira'?'-v3':''}.webp`} alt={lane?'Separate homes along a cobblestone lane':`${residentProfiles[id!].name}’s home`} draggable={false}/>
   {id&&keepsake?.owner===id&&<ActivityKeepsake key={keepsake.id} keepsake={keepsake} timeZone={timeZone} reflect={reflect} style={{left:'48%',top:'39%',width:'3%',zIndex:40}}/>}
   {id&&<HomeImprovementCollection owner={id} goals={homeImprovements} timeZone={timeZone} reflect={reflect}/>}
   {lane&&<TownWeatherEffects/>}
