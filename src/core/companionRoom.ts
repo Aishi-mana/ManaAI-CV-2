@@ -1,3 +1,4 @@
+import {gatheringPromisePose} from './gatheringPromises';
 import {validateHomeFurnitureActivities,type HomeFurnitureActivities} from './homeFurnitureActivities';
 import {validateHomeImprovementNoticing,type HomeImprovementNoticing} from './homeImprovementNoticing';
 import {validateHomeImprovements,type HomeImprovementState} from './homeImprovements';
@@ -120,6 +121,7 @@ export function chooseRoomActivity(state:RoomState,now:Date,timeZone:string,roll
   remember:morning||afternoon?2:4,
  };
  if(favorite)weights[favorite]+=1;
+ const promisePose=gatheringPromisePose(state.characterGatherings??[],'mana',freeTime?.mode,now.getTime());if(promisePose==='read')weights.read*=2;
  const stats=roomEffectStats(state);
  if(stats.focus<=30){weights.read++;weights.think++;}
  if(stats.happiness<=35){weights.window++;weights.play++;}

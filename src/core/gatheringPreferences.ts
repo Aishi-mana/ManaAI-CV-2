@@ -1,3 +1,4 @@
+import {readPromiseDeclaration} from './gatheringPromises';
 import {isRecord} from './validation';
 import {isTownCharacter,type TownCharacter} from './townCharacters';
 import type {CharacterGathering,GatheringSlot} from './characterGatherings';
@@ -14,9 +15,10 @@ export function readOwnGatheringPreference(raw:unknown):OwnGatheringPreference|u
  return {activity:raw.activity as OwnGatheringPreference['activity'],pace:raw.pace as OwnGatheringPreference['pace'],reason:raw.reason.trim()};
 }
 export function readGatheringDeclaration(raw:Record<string,unknown>){
+ const promise=readPromiseDeclaration(raw);if(!promise)return;
  const preference=raw.preference===undefined?undefined:readOwnGatheringPreference(raw.preference);
  if(raw.preference!==undefined&&!preference||raw.style!==undefined&&!isGatheringStyle(raw.style))return;
- return {...(preference?{preference}:{}),...(isGatheringStyle(raw.style)?{style:raw.style}:{})};
+ return {...promise,...(preference?{preference}:{}),...(isGatheringStyle(raw.style)?{style:raw.style}:{})};
 }
 export function validateGatheringPreferences(raw:unknown,plan:Record<string,unknown>):GatheringPreference[]|undefined{
  if(raw===undefined)return [];if(!Array.isArray(raw)||raw.length>5)return;
