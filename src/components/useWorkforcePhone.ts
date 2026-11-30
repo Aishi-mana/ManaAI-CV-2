@@ -1,3 +1,4 @@
+import {supportPreferenceContext} from '../core/supportPreferences';
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import {saveRoom,type RoomState} from '../core/companionRoom';
 import {useSceneTask} from './useSceneTask';
@@ -20,8 +21,9 @@ export function useWorkforcePhone(room:RefObject<RoomState>,write:(speaker:'mana
    if(!allowed()||c.signal.aborted)return;
    const history=room.current.workforcePhone??[],baseline=history[history.length-1]?.id;
    const prompt=automatic?workforceCheckInPrompt(id,speaker,history,latest.current.context(id),speaker===first):workforcePhonePrompt(id,speaker,history,latest.current.context(id));
-   const text=readWorkforceText(await latest.current.write(speaker,prompt,c.signal));
-   if(c.signal.aborted||!allowed()||(room.current.workforcePhone??[])[(room.current.workforcePhone??[]).length-1]?.id!==baseline)return;
+   const support=supportPreferenceContext(room.current,speaker,speaker==='mana'?id:'mana');
+   const text=readWorkforceText(await latest.current.write(speaker,prompt+support,c.signal));
+   if(c.signal.aborted||!allowed()||supportPreferenceContext(room.current,speaker,speaker==='mana'?id:'mana')!==support||(room.current.workforcePhone??[])[(room.current.workforcePhone??[]).length-1]?.id!==baseline)return;
    if(automatic&&history.filter(m=>m.contact===id&&m.from===speaker).slice(-4).some(m=>m.text.trim().toLowerCase()===text.toLowerCase()))return;
    if(!text){if(!automatic)setStatus('No message yet. You can try again when the AI is free.');return;}
    const next=validateWorkforcePhone([...history,{id:crypto.randomUUID(),contact:id,from:speaker,at:new Date().toISOString(),text}]);room.current={...room.current,workforcePhone:next};saveRoom(room.current);setMessages(next);

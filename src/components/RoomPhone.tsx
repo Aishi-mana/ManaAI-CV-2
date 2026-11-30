@@ -1,3 +1,4 @@
+import SupportPreferences from './SupportPreferences';
 import TownWallet from './TownWallet';
 import type {RoomState} from '../core/companionRoom';
 import HomeVisitList,{type HomeVisitControls} from './HomeVisitList';
@@ -256,6 +257,7 @@ export default function RoomPhone({eventKeepsakes=[],economyRoom,homeVisits,shar
      {gatheringSuggestion&&<section><button className="btn" disabled={gatheringSuggestion.busy} onClick={gatheringSuggestion.request}>{gatheringSuggestion.busy?'Considering invitations…':'Suggest a café gathering'}</button>{gatheringSuggestion.status&&<p role="status">{gatheringSuggestion.status}</p>}</section>}
      {homeVisits&&<HomeVisitList {...homeVisits}/>}
      {sharedEvents&&<SharedTownEventPanel {...sharedEvents}/>}<CharacterGatheringList onCancel={onCancelCharacterGathering} plans={characterGatherings} timeZone={timeZone}/>
+     {economyRoom&&<SupportPreferences room={economyRoom.current} timeZone={timeZone}/>}
      <FriendshipHabits memories={sharedMemories} timeZone={timeZone} plans={characterGatherings}/>
      <TownPersonalGoals goals={personalGoals}/>
      {!!preferenceSummaries.length&&<section aria-label="Free-time preferences"><h3>Free-time preferences</h3>

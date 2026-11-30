@@ -1,11 +1,11 @@
 import {isRecord} from './validation';
 import {townCharacterIds,townCharacterName,type TownCharacter} from './townCharacters';
 import type {RoomState} from './companionRoom';
-export type GentleCheckin={sourceId:string;owner:TownCharacter;friend:TownCharacter;attemptedAt:string;completedAt?:string;reply?:'share'|'brief'|'space'};
+export type GentleCheckin={sourceId:string;owner:TownCharacter;friend:TownCharacter;attemptedAt:string;completedAt?:string;reply?:'share'|'brief'|'space';replyText?:string};
 const validDate=(v:unknown):v is string=>typeof v==='string'&&Number.isFinite(Date.parse(v));
 export function validateGentleCheckins(raw:unknown):GentleCheckin[]{
  if(!Array.isArray(raw))return [];const result:GentleCheckin[]=[];
- for(const v of raw.slice(-120))if(isRecord(v)&&typeof v.sourceId==='string'&&!!v.sourceId&&v.sourceId.length<=512&&!result.some(r=>r.sourceId===v.sourceId)&&townCharacterIds.includes(v.owner as TownCharacter)&&townCharacterIds.includes(v.friend as TownCharacter)&&v.owner!==v.friend&&validDate(v.attemptedAt)&&(v.completedAt===undefined||validDate(v.completedAt)&&Date.parse(v.completedAt)>=Date.parse(v.attemptedAt)&&['share','brief','space'].includes(String(v.reply))))result.push({sourceId:v.sourceId,owner:v.owner as TownCharacter,friend:v.friend as TownCharacter,attemptedAt:v.attemptedAt,...(validDate(v.completedAt)?{completedAt:v.completedAt,reply:v.reply as GentleCheckin['reply']}:{})});
+ for(const v of raw.slice(-120))if(isRecord(v)&&typeof v.sourceId==='string'&&!!v.sourceId&&v.sourceId.length<=512&&!result.some(r=>r.sourceId===v.sourceId)&&townCharacterIds.includes(v.owner as TownCharacter)&&townCharacterIds.includes(v.friend as TownCharacter)&&v.owner!==v.friend&&validDate(v.attemptedAt)&&(v.completedAt===undefined||validDate(v.completedAt)&&Date.parse(v.completedAt)>=Date.parse(v.attemptedAt)&&['share','brief','space'].includes(String(v.reply))))result.push({sourceId:v.sourceId,owner:v.owner as TownCharacter,friend:v.friend as TownCharacter,attemptedAt:v.attemptedAt,...(validDate(v.completedAt)?{completedAt:v.completedAt,reply:v.reply as GentleCheckin['reply'],...(typeof v.replyText==='string'&&!!v.replyText.trim()&&v.replyText.length<=180?{replyText:v.replyText.trim()}:{})}:{})});
  return result;
 }
 const normalize=(text:string)=>text.replace(/[’‘]/g,"'").toLowerCase();
@@ -17,14 +17,17 @@ export function difficultDayStatement(text:string){
  })?.trim();
 }
 export function resolvedOrPrivate(text:string){const s=normalize(text);return /\b(?:rather not|don't want to|do not want to|please don't|please do not|let's not) (?:talk|discuss|be asked|bring|revisit)|\b(?:don't|do not) (?:ask|bring it up|check in)/.test(s)||/\bi(?:'m| am| feel| felt|'ve been| have been) (?:feeling )?(?:much |a little |a bit )?(?:better|fine|okay|ok|rested)(?: now| today| again|[,.!]|$)/.test(s);}
-type SharedLine={id:string;owner:TownCharacter;friend:TownCharacter;at:string;text:string};
+export type SharedLine={id:string;owner:TownCharacter;friend:TownCharacter;at:string;text:string;heardAt?:string};
 export type DifficultDaySource=SharedLine&{acknowledgedAt:string;statement:string};
-export function difficultDaySources(room:Pick<RoomState,'phoneMessages'|'workforcePhone'|'friendshipRepair'>,now=Date.now()):DifficultDaySource[]{
+export function friendDialogueLines(room:Pick<RoomState,'phoneMessages'|'workforcePhone'|'friendshipRepair'>,now=Date.now()):SharedLine[]{
  const lines:SharedLine[]=[];
  for(const m of room.workforcePhone??[])lines.push({id:`staff:${m.id}`,owner:m.from,friend:m.from==='mana'?m.contact:'mana',at:m.at,text:m.text});
  for(const m of room.phoneMessages??[])if(m.text&&['check-in','reply-to-mana','reply-to-chat','chat-followup','keepsake-question','keepsake-reply'].includes(m.kind))lines.push({id:`phone:${m.contact}:${m.from}:${m.at}:${m.kind}`,owner:m.from==='mana'?'mana':m.contact,friend:m.from==='mana'?m.contact:'mana',at:m.at,text:m.text});
- for(const w of room.friendshipRepair?.worries??[])if(w.lines?.length===3&&validDate(w.finishedAt??w.attemptedAt))w.lines.forEach((line,index)=>lines.push({id:`spoken:${w.sourceId}:${w.attemptedAt}:${index}`,owner:line.speaker,friend:line.speaker===w.first?w.second:w.first,at:w.finishedAt??w.attemptedAt!,text:line.text}));
- const sorted=lines.filter(l=>validDate(l.at)&&Date.parse(l.at)<=now&&l.owner!==l.friend&&l.text.length<=240).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
+ for(const w of room.friendshipRepair?.worries??[])if(w.lines?.length===3&&validDate(w.finishedAt??w.attemptedAt))w.lines.forEach((line,index)=>lines.push({id:`spoken:${w.sourceId}:${w.attemptedAt}:${index}`,owner:line.speaker,friend:line.speaker===w.first?w.second:w.first,at:w.finishedAt??w.attemptedAt!,text:line.text,heardAt:w.finishedAt??w.attemptedAt!}));
+ return lines.filter(l=>validDate(l.at)&&Date.parse(l.at)<=now&&l.owner!==l.friend&&l.text.length<=240).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
+}
+export function difficultDaySources(room:Pick<RoomState,'phoneMessages'|'workforcePhone'|'friendshipRepair'>,now=Date.now()):DifficultDaySource[]{
+ const sorted=friendDialogueLines(room,now);
  return sorted.flatMap((line,index)=>{
   if(now-Date.parse(line.at)>7*86400000)return [];
   const statement=difficultDayStatement(line.text);if(!statement)return [];
