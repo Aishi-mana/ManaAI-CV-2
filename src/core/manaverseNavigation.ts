@@ -20,7 +20,7 @@ export function manaverseWalkRoute(area:ManaverseArea,from:StreetPoint,to:Street
    return {x:x/7.99,y:y/6.98};
   })]:[];
  }
- if(area==='mira-home')return floorRoute(from,to,p=>p.x>=15&&p.x<=88&&p.y>=58&&p.y<=82&&!(p.x>=57&&p.y<63));
+ if(area==='mira-home')return floorRoute(from,to,p=>p.x>=15&&p.x<=88&&p.y>=58&&p.y<=Math.min(96,72+(p.x-2)*.58,100-(p.x-50)*.77)&&!(p.x>=57&&p.y<63));
  if(['orion-home','atlas-home','iris-home','nova-home','edda-home','bram-home','tessa-home'].includes(area))return residentFloorRoute('luna-home',from,to);
  if(area in neighborhoods)return floorRoute(from,to,p=>p.x>=3&&p.x<=97&&p.y>=neighborhoods[area as Neighborhood].minY&&p.y<=96);
  if(area==='library'||area==='lyra-room'||area==='luna-home')return residentFloorRoute(area,from,to);

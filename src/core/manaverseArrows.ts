@@ -24,6 +24,8 @@ export function manaverseTransferArrow(from:ManaverseArea,to:ManaverseArea){
   const route=outdoorArrowRoutes.find(([a,b])=>a===from&&b===to||b===from&&a===to);
   if(!route)return;
   direction=route[0]===from?route[2]:opposite[route[2]];
+ }else if(from==='mira-home'&&to==='luna-home'){
+  direction='down-right';
  }else if(from==='luna-home'&&to==='mira-home'){
   direction='up-right';
  }else if(from==='library'&&to==='lyra-room'||from==='living'&&to==='bedroom'){
