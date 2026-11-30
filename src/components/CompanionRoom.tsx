@@ -1,3 +1,4 @@
+import FavorFollowupScene from './FavorFollowupScene';
 import FriendshipRepairScene from './FriendshipRepairScene';
 import SceneFrameSize from './SceneFrameSize';
 import SceneSpeechLayer from './SceneSpeechLayer';
@@ -1950,6 +1951,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
   {!editing&&<HarvestBasket lavenderSpot={lavenderSpot} root={dive.root} area={area} stock={harvestSharing.stock} deliveries={harvestSharing.deliveries} people={harvestPresence()} diving={dive.active} busy={!!aishiJoining||!!gardenJob||!!cafeGroup||!!staffGathering||!!meetup||!!aishiHangout} pending={harvestSharing.pending} message={harvestSharing.message} exchange={harvestSharing.exchange} onGive={giveHarvest}/>}
   {!editing&&<WhileAway report={returnSummary.report} onDismiss={returnSummary.dismiss}/>}
   {dive.avatar}
+  <FavorFollowupScene root={dive.root} room={current} area={area} timeZone={timeZone} active={visible&&!editing&&!sleeping&&!manaSpeechRoom&&!aishiJoining&&!nearbyHangoutOffer&&!aishiHangout&&!meetup&&!hostVisit} ready={manaSpeechReady} lease={invitationRequest} presence={homeVisitPresence} free={freeForAishiCheckIn} decide={onGatheringDecision} done={(id,fact,people)=>onActivity(id,'Following up on a favor',fact,people)}/>
   <FriendshipRepairScene root={dive.root} room={current} area={area} timeZone={timeZone} active={visible&&!editing&&!sleeping&&!manaSpeechRoom&&!aishiJoining&&!nearbyHangoutOffer&&!aishiHangout&&!meetup&&!hostVisit} ready={manaSpeechReady} lease={invitationRequest} presence={homeVisitPresence} free={freeForAishiCheckIn} decide={onGatheringDecision} done={(id,fact,people)=>onActivity(id,'Talking things through',fact,people)}/>
   <SceneFrameSize root={dive.root}/>
   <SceneSpeechLayer root={dive.root} area={area} enabled={visible&&!editing}/>
