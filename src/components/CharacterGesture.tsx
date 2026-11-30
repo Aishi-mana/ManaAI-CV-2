@@ -39,7 +39,7 @@ export default function CharacterGesture({character,className,style,children,onD
   return ()=>clearInterval(timer);
  },[manaHeld]);
  const pose=character==='mana'?`./companion-room/mana_drag_${frame}.webp`:residentProfiles[character].drag;
- return <div className={`${className} character-gesture town-world-character`} style={{...style,'--town-character-width':`${worldCharacterWidth(character)}px`} as CSSProperties} data-character={character} data-asleep={asleep||undefined}>
+ return <div className={`${className} character-gesture town-world-character`} style={{...style,'--town-character-width':`${worldCharacterWidth(character)}px`,'--town-character-size':worldCharacterWidth(character)} as CSSProperties} data-character={character} data-asleep={asleep||undefined}>
   <button type="button" className="character-gesture-hit" aria-label={`Interact with ${name}`} data-held={!!held}
    onPointerDown={event=>{
     if(event.button!==0||start.current)return;

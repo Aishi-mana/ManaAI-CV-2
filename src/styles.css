@@ -2395,7 +2395,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .family-interior-door{position:absolute;background:transparent;border:0;cursor:pointer;z-index:85;border-radius:8px}.luna-mira-door{left:80%;top:21%;width:16%;height:44%}
 
-.character-gesture.town-world-character:not([data-asleep="true"]),.manaverse-player.town-world-player{width:calc(var(--town-character-width,152px) * var(--scene-zoom,1))}
+.character-gesture.town-world-character:not([data-asleep="true"]),.manaverse-player.town-world-player{width:calc(var(--town-character-size,152) * var(--scene-design-unit))}
 
 
 /* Scene speech is relayed above the visible actor, outside each map's scroll clip. */
@@ -2411,3 +2411,19 @@ body:has(.scene-chat-portal) .scene-speech-layer { display: none; }
 
 /* Reserve scrollbar space so panning and nearby controls cannot change map width. */
 .companion-room-body, .scene-viewport, .interior-viewport, .manaverse-park-view { scrollbar-gutter: stable; }
+
+/* Use the illustrated map as the sizing container; its zoom and resize apply once. */
+.companion-room-scene, .manaverse-street, .manaverse-park-map { container-type: inline-size; }
+.companion-room-scene, .resident-interior, .workforce-scene { --scene-design-unit: calc(100cqw / 900); }
+.manaverse-street, .workforce-scene.workforce-lane, .district-interior.community-garden-scene { --scene-design-unit: calc(100cqw / 1440); }
+.manaverse-park-map { --scene-design-unit: calc(100cqw / 2500); }
+.district-interior { --scene-design-unit: calc(100cqw / 1120); }
+.district-interior.resident-interior, .district-interior.workforce-scene { --scene-design-unit: calc(100cqw / 900); }
+.district-interior.workforce-lane { --scene-design-unit: calc(100cqw / 1440); }
+.district-interior-office { --scene-design-unit: calc(100cqw / 1355.2); }
+.district-interior-meeting-room { --scene-design-unit: calc(100cqw / 960); }
+.manaverse-street-actor.manaverse-pet-bot { width: calc(64 * var(--scene-design-unit)); }
+.workforce-actor.resident-in-bed { width: calc(145 * var(--scene-design-unit)); }
+.workforce-actor.mira-actor.resident-in-bed { width: calc(150 * var(--scene-design-unit)); }
+
+.resident-interior .resident-in-bed { width: calc(110 * var(--scene-design-unit)); }
