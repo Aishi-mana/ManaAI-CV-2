@@ -13,6 +13,12 @@ export type HomeImprovementGoal={id:string;owner:TownCharacter;item:HomeImprovem
 export type HomeImprovementState={goals:HomeImprovementGoal[];checked:Partial<Record<TownCharacter,string>>};
 export const homePurchaseKey=(g:HomeImprovementGoal)=>`home-purchase:${g.id}`;
 export const improvementHome=(owner:TownCharacter):ManaverseArea=>owner==='mana'?'bedroom':residentProfiles[owner].home;
+export function homeImprovementAnchor(owner:TownCharacter,spot:HomeImprovementGoal['spot'],desk?:{x:number;y:number;width:number;mirrored?:boolean}){
+ const index=['left','middle','right'].indexOf(spot);
+ if(owner==='mana'){if(!desk)return;const part=[.3,.48,.64][index];return {x:(desk.x+desk.width*(desk.mirrored?1-part:part))/799*100,y:(desk.y+desk.width*.49)/698*100,width:desk.width*.13/799*100};}
+ const points=owner==='lyra'?[[8.5,54],[13.5,53.5],[20,52]]:owner==='luna'?[[34,40],[43,39],[49,37.5]]:[[35,41],[42.5,40],[49,38.5]],point=points[index];
+ return {x:point[0],y:point[1],width:owner==='lyra'?2.2:3};
+}
 export function validateHomeImprovements(raw:unknown,now=Date.now()):HomeImprovementState{
  const v=isRecord(raw)?raw:{},goals:HomeImprovementGoal[]=[],seen=new Set<string>(),checked:HomeImprovementState['checked']={};
  const stamp=(at:unknown):at is string=>typeof at==='string'&&Number.isFinite(Date.parse(at))&&Date.parse(at)<=now;
