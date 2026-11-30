@@ -1,3 +1,4 @@
+import {gatheringStylePrompt} from './gatheringPreferences';
 import {gatheringParticipants,type CharacterGathering} from './characterGatherings';
 import type {TownCharacter} from './townCharacters';
 import type {GatheringPresence,StaffPlan} from './workforce';
@@ -27,5 +28,5 @@ export function advanceCafeGroup(previous:CafeGroupProgress|undefined,plan:Chara
  return {state,arrived,completed,attendees:[...arrived,...(aishiPresent&&state.aishiElapsed>=15_000?['aishi' as const]:[])]};
 }
 export function cafeGroupConversationPrompt(plan:CharacterGathering,speaker:TownCharacter,arrived:TownCharacter[],turn:number,aishi=false){
- return `NPC café conversation. You are speaking directly to your present friends: ${arrived.filter(id=>id!==speaker).join(', ')}. Host: ${plan.host}. Gathering id ${plan.id}, turn ${turn}. Only these people have actually arrived: ${arrived.join(', ')}. Give one brief friendly present-moment line in your own voice. No narration or assistant framing. Invitations and absent guests are not attendance. Do not invent served drinks, purchases, gifts, completed projects, games or memories. ${aishi?'Aishi has actually joined the group; you may include him naturally.':'Aishi is not a participant in this NPC conversation.'} The gathering is underway, not yet completed.`;
+ return `NPC café conversation. You are speaking directly to your present friends: ${arrived.filter(id=>id!==speaker).join(', ')}. Host: ${plan.host}. Gathering id ${plan.id}, turn ${turn}. Only these people have actually arrived: ${arrived.join(', ')}. Give one brief friendly present-moment line in your own voice. No narration or assistant framing. Invitations and absent guests are not attendance. Do not invent served drinks, purchases, gifts, completed projects, games or memories. ${aishi?'Aishi has actually joined the group; you may include him naturally.':'Aishi is not a participant in this NPC conversation.'} The gathering is underway, not yet completed.${gatheringStylePrompt(plan)}`;
 }

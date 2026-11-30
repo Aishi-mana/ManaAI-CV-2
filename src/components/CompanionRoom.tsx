@@ -1,3 +1,4 @@
+import {gatheringStylePrompt} from '../core/gatheringPreferences';
 import {useHomeFurnitureActivities} from './useHomeFurnitureActivities';
 import {HomeFurnitureUse} from './HomeFurnitureUse';
 import {homeFurnitureFact,homeFurnitureThought} from '../core/homeFurnitureActivities';
@@ -69,7 +70,7 @@ import {PROJECT_NEWS_EVENT} from '../core/projectFollowups';
 import {useActivityPreferences} from './useActivityPreferences';
 import {useSmallFavors} from './useSmallFavors';
 import SmallFavorPanel from './SmallFavorPanel';
-import {chooseResidentFreeActivity,manaPreferenceMemories,type ActivityPreference} from '../core/activityPreferences';
+import {activityPreferenceContext,chooseResidentFreeActivity,manaPreferenceMemories,type ActivityPreference} from '../core/activityPreferences';
 import {chooseFriendshipPair,friendshipQuietCompanyChance} from '../core/friendshipHabits';
 import {eveningWindDown,eveningGoodnightPrompt,EVENING_TIDY_MS} from '../core/eveningWindDown';
 import {townProjectCompletionPrompt,type TownPersonalGoal} from '../core/townPersonalGoals';
@@ -1712,13 +1713,13 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
   hostPlan:!!hostPlan,invitation:!!invitation,cafeEncounter,friendChat,dive,availableJoin,sharedMemories,
   personalGoals,onChooseInvitation:chooseFreeTimeInvitation,onAskGroupToJoin,startMeetup,socialAllowed:freeTime.socialAllowed,
  });
- const gatherings=useCharacterGatherings({groupCafe:true,extraPairs:workforceFriendshipPairs(),room:current,enabled:visible&&!editing&&!sleeping&&!bedtime(),ready:manaSpeechReady,busy:!!furnitureUse.session||!!homeVisits.journey||!!improvements.journey||!!gardenJob||!!meetup||!!friendMeetup||!!hostVisit||!!hostPlan||!!invitation||!!visitorPreparing||!!awayVisitor||!!townGathering||!!aishiJoining||!!aishiHangout||!!nearbyHangoutOffer||!!cafeEncounter||!visitorAvailable,sheltering,timeZone,events:[...customTownEvents,...festival.events.filter(e=>e.status!=='missed'&&e.status!=='completed').map(e=>({id:e.id,title:sharedEventDefinitions[e.definition].title,date:e.date,start:'18:00',end:'20:00'}))],lease:invitationRequest,socialAllowed:freeTime.socialAllowed,free:freeForAishiCheckIn,decide:onGatheringDecision,
+ const gatherings=useCharacterGatherings({preferenceContext:owner=>activityPreferenceContext(owner,current.current.activityPreferences??{},coreForPreferences(owner)),groupCafe:true,extraPairs:workforceFriendshipPairs(),room:current,enabled:visible&&!editing&&!sleeping&&!bedtime(),ready:manaSpeechReady,busy:!!furnitureUse.session||!!homeVisits.journey||!!improvements.journey||!!gardenJob||!!meetup||!!friendMeetup||!!hostVisit||!!hostPlan||!!invitation||!!visitorPreparing||!!awayVisitor||!!townGathering||!!aishiJoining||!!aishiHangout||!!nearbyHangoutOffer||!!cafeEncounter||!visitorAvailable,sheltering,timeZone,events:[...customTownEvents,...festival.events.filter(e=>e.status!=='missed'&&e.status!=='completed').map(e=>({id:e.id,title:sharedEventDefinitions[e.definition].title,date:e.date,start:'18:00',end:'20:00'}))],lease:invitationRequest,socialAllowed:freeTime.socialAllowed,free:freeForAishiCheckIn,decide:onGatheringDecision,
   start:plan=>{
    if(plan.group){setCafeGroup(plan);return true;}
    if(isMobileResident(plan.host)||isMobileResident(plan.guest)){setStaffGathering(plan);return true;}
    if(plan.host==='mana'||plan.guest==='mana'){
     const contact=(plan.host==='mana'?plan.guest:plan.host) as RoomContact;
-    const choice:MemoryInvitation={id:plan.id,owner:contact,recipient:'mana',activity:plan.kind==='cafe'?'cafe':'park',...(plan.kind!=='cafe'?{parkActivity:plan.kind}:{}),fact:`A dated gathering organized by ${townCharacterName(plan.host)}. Both participants agreed to this one-time plan.`};
+    const choice:MemoryInvitation={id:plan.id,owner:contact,recipient:'mana',activity:plan.kind==='cafe'?'cafe':'park',...(plan.kind!=='cafe'?{parkActivity:plan.kind}:{}),fact:`A dated gathering organized by ${townCharacterName(plan.host)}. Both participants agreed to this one-time plan.${gatheringStylePrompt(plan)}`};
     return !!startMeetup(contact,plan.kind==='cafe'?'cafe':'park',false,{choice,text:plan.host===contact?plan.message:plan.reply},false);
    }
    setFriendMeetup({host:plan.host as RoomContact,activity:plan.kind==='sketch'?'sketch':'read',text:plan.message,reply:plan.reply,at:Date.now()});return true;
