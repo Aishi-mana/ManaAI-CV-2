@@ -23,6 +23,7 @@ export function homeVisitSpot(home:ManaverseArea,role:'host'|'guest'|'aishi'):St
  return home==='living'?[{x:42,y:76},{x:50,y:76},{x:58,y:76}][index]:home==='library'?[{x:40,y:74},{x:49,y:74},{x:58,y:74}][index]:[{x:40,y:73},{x:49,y:73},{x:58,y:73}][index];
 }
 export function homeVisitWindowAvailable(host:TownCharacter,guest:TownCharacter,now:Date,timeZone:string,events:readonly CustomTownEvent[],until=new Date(now.getTime()+20*60_000)){
+ if(host==='mira'||guest==='mira')return false; // Family company uses the supervised native walker, not a solo visit journey.
  if(host===guest||!Number.isFinite(now.getTime())||!Number.isFinite(until.getTime())||until<=now||until.getTime()-now.getTime()>25*60_000)return false;
  for(let at=now.getTime();at<=until.getTime();at+=60_000){
   const when=new Date(at),clock=journalClock(when,timeZone);

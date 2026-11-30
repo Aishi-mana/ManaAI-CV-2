@@ -2389,3 +2389,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @keyframes home-leaf-check{to{transform:rotate(2deg)}}
 @keyframes home-book-tidy{to{transform:translateY(-1px)}}
 @media(prefers-reduced-motion:reduce){.home-improvement-object[data-active-use] svg{animation:none}}
+
+.workforce-actor.mira-actor{width:calc(145px * var(--scene-zoom,1))}
+.workforce-actor.mira-actor.resident-in-bed{width:calc(150px * var(--scene-zoom,1))}

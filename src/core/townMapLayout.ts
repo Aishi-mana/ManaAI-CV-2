@@ -23,10 +23,11 @@ export const townMapLandmarks=[
  {id:'residential-lane',label:'Workforce Lane',x:78.8,y:71.3},
  {id:'living',label:'Mana’s home',x:25.2,y:44.9},
  {id:'library',label:'Library',x:33.7,y:45.3},
- {id:'luna-home',label:'Luna’s home',x:44.3,y:43.8},
+ {id:'luna-home',label:'Luna & Mira’s home',x:44.3,y:43.8},
  {id:'street',label:'Manaverse Street',x:33.8,y:50.7},
 ] as const satisfies readonly {id:ManaverseArea;label:string;x:number;y:number}[];
 export function townMapLandmark(area:ManaverseArea):ManaverseArea{
+ if(area==='mira-home')return 'luna-home';
  if(area==='bedroom')return 'living';
  if(area==='lyra-room')return 'library';
  if(Object.prototype.hasOwnProperty.call(officeRooms,area))return 'office';

@@ -10,7 +10,7 @@ import {officeWorkApproach} from './officeWalk';
 import type {ManaverseArea} from '../components/ManaverseMap';
 import type {OfficeLayout,StreetPoint} from './manaverseStreet';
 export const isMobileResident=(id:string):id is MobileResidentId=>(mobileResidentIds as readonly string[]).includes(id);
-export function residentEventPoint(id:MobileResidentId){return [{x:18,y:65},{x:30,y:60},{x:44,y:66},{x:58,y:60},{x:18,y:86},{x:44,y:88},{x:78,y:86}][mobileResidentIds.indexOf(id)];}
+export function residentEventPoint(id:MobileResidentId){return [{x:18,y:65},{x:30,y:60},{x:44,y:66},{x:58,y:60},{x:18,y:86},{x:44,y:88},{x:78,y:86},{x:64,y:86}][mobileResidentIds.indexOf(id)];}
 export type StaffPlan={area:ManaverseArea;point:StreetPoint;pose:string;status:string;busy:boolean};
 export type TownWalkActor={id:TownCharacter;area:ManaverseArea;point:StreetPoint;facing:number;walking:boolean;pose:string;status:string;route?:StreetPoint[];transfer?:ManaverseArea;elapsed:number;from?:StreetPoint;hold:number;session:number;planKey?:string;blocked?:boolean;companion?:TownCharacter};
 export type StaffActor=TownWalkActor&{id:MobileResidentId};
@@ -30,6 +30,10 @@ function workforceOfficeSpots(layout?:OfficeLayout){
 export function workforcePlan(id:MobileResidentId,now:Date,timeZone:string,shelter=false,layout?:OfficeLayout,session=0):StaffPlan{
  const p=residentProfiles[id],clock=journalClock(now,timeZone),hour=Number(clock.time.slice(0,2)),index=mobileResidentIds.indexOf(id);
  const home=p.home;
+ if(id==='mira'){
+  if(hour>=19||hour<7)return {area:home,point:p.sleep.activity.position,pose:'sleep',status:'Mira is asleep in her own bed.',busy:true};
+  const activity=p.activities[session%p.activities.length];return {area:home,point:activity.position,pose:activity.pose,status:activity.status,busy:false};
+ }
  if(hour>=22||hour<6)return {area:home,point:{x:65,y:54},pose:'sleep',status:`${p.name} is asleep in bed.`,busy:true};
  const weekday=new Intl.DateTimeFormat('en-US',{timeZone,weekday:'short'}).format(now),workday=!['Sat','Sun'].includes(weekday);
  if(id==='edda'&&workday&&hour>=9&&hour<17&&hour!==12)return {area:'town-hall',point:{x:39,y:65},pose:'think',status:'Edda is organizing the town ledger at Town Hall.',busy:true};

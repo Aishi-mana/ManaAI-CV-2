@@ -5,6 +5,7 @@ import type {SharedMemory,TownCharacter} from './residentRelationships';
 import {journalClock} from './clock';
 
 export const townGoalChoices={
+ mira:[{id:'sketch-collection',title:'Draw three little discoveries',target:3,activity:'sketch'}],
  edda:[{id:'reading-notes',title:'Collect three town reading notes',target:3,activity:'read'}],
  bram:[{id:'reading-notes',title:'Collect three recipe-reading notes',target:3,activity:'read'}],
  tessa:[{id:'wind-up-collection',title:'Design three workshop trinkets',target:3,activity:'tinker'}],

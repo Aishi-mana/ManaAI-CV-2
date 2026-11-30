@@ -58,9 +58,9 @@ function runtime(owner='mana',coins=200,owned=false){
  return {room,opts,origin,local,completed,get journey(){return journey;},tick:(dt=150)=>{now+=dt;perf+=dt;timers[0]();},run:()=>tasks[0](new AbortController().signal),get now(){return now;}};
 }
 
-test('all ten characters walk through real exits to buy and return before an improvement appears at home',()=>{
+test('adult residents walk through real exits to buy and return before an improvement appears at home',()=>{
  const ids=load('src/core/townCharacters.ts').townCharacterIds,passages=load('src/core/manaversePassage.ts');
- for(const owner of ids){const h=runtime(owner),transfers=[];h.tick();assert.ok(h.journey,owner+' can start in free time');let previous=h.journey.actor.area,paid=false;
+ for(const owner of ids.filter(id=>id!=='mira')){const h=runtime(owner),transfers=[];h.tick();assert.ok(h.journey,owner+' can start in free time');let previous=h.journey.actor.area,paid=false;
   for(let i=0;i<6000&&h.journey;i++){h.tick();const j=h.journey;if(!j)break;if(j.actor.area!==previous){const door=passages.manaversePassage(previous,j.actor.area);assert.ok(door,owner+' uses a real door');assert.ok(Math.hypot(j.actor.point.x-door.entry.x,j.actor.point.y-door.entry.y)<.01);transfers.push([previous,j.actor.area]);previous=j.actor.area;}
    const g=h.room.current.homeImprovements.goals[0];if(g.purchasedAt){paid=true;assert.ok(h.room.current.economy.processed.includes(home.homePurchaseKey(g)));}if(g.installedAt)assert.equal(j.actor.area,home.improvementHome(owner));
   }

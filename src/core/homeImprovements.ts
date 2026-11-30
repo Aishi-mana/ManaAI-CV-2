@@ -34,6 +34,7 @@ export function validateHomeImprovements(raw:unknown,now=Date.now()):HomeImprove
  return {goals,checked};
 }
 export function improvementChoiceDue(state:HomeImprovementState,owner:TownCharacter,now=Date.now()){
+ if(owner==='mira')return false;
  return !state.goals.some(g=>g.owner===owner&&!g.cancelledAt&&!g.installedAt)&&!state.goals.some(g=>g.owner===owner&&now-Date.parse(g.createdAt)<7*86400000)&&(!state.checked[owner]||now-Date.parse(state.checked[owner]!)>=86400000)&&Object.keys(homeImprovementCatalog).some(item=>!state.goals.some(g=>g.owner===owner&&g.item===item&&!g.cancelledAt));
 }
 export function improvementChoicePrompt(owner:TownCharacter,state:HomeImprovementState,budget:string){
@@ -47,6 +48,7 @@ export function readImprovementChoice(raw:string,state:HomeImprovementState,owne
 }
 export function atImprovementHome(owner:TownCharacter,p:GatheringPresence|undefined){return !!p&&p.area===improvementHome(owner)&&!p.walking&&!p.blocked;}
 export function improvementWindow(owner:TownCharacter,now:Date,timeZone:string,events:readonly CustomTownEvent[]){
+ if(owner==='mira')return false;
  for(let at=now.getTime();at<=now.getTime()+20*60000;at+=60000){const when=new Date(at),clock=journalClock(when,timeZone);
   if(clock.time<'09:00'||clock.time>='20:00'||townEventCalendar(when,timeZone,events).active.length|| (owner==='mana'?['office','workshop'].includes(manaRoutine(clock).place):isMobileResident(owner)?workforcePlan(owner,when,timeZone).busy:!!residentOutingSlot(owner,clock)))return false;
  }return true;

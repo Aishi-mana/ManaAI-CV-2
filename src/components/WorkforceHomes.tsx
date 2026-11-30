@@ -3,9 +3,9 @@ import type {HomeImprovementGoal} from '../core/homeImprovements';
 import ActivityKeepsake from './ActivityKeepsake';
 import type {ActivityKeepsake as Keepsake} from '../core/activityKeepsakes';
 import {TownWeatherEffects} from './TownWeather';
-import type {ManaverseArea} from './ManaverseMap';
+import {manaversePlaces,type ManaverseArea} from './ManaverseMap';
 import NeighborhoodTransfers from './NeighborhoodTransfers';
-import {neighborhoods,homeNeighborhood,type Neighborhood} from '../core/townNeighborhoods';
+import {neighborhoods,residentHomeParent,type Neighborhood} from '../core/townNeighborhoods';
 import {mobileResidentIds,residentArtRoot,residentProfiles} from '../core/residentProfiles';
 import SceneViewport from './SceneViewport';
 import MapTransferArrow from './MapTransferArrow';
@@ -19,6 +19,6 @@ export default function WorkforceHomes({homeImprovements=[],area,onGo,keepsake,t
   {id&&<HomeImprovementCollection owner={id} goals={homeImprovements} timeZone={timeZone} reflect={reflect}/>}
   {lane&&<TownWeatherEffects/>}
   {config?config.residents.map(id=>{const home=residentProfiles[id].home,point=manaversePassage(area,home)!.exit;return <button key={id} className="workforce-door" aria-label={`Enter ${residentProfiles[id].name}’s home`} style={{left:`${point.x}%`,top:`${point.y-(area==='garden-lane'?11:10)}%`,height:area==='garden-lane'?'22%':undefined}} onClick={()=>onGo(home)}/>;}):null}
-  {lane?<NeighborhoodTransfers area={area} onGo={onGo}/>:<MapTransferArrow from={area} to={homeNeighborhood(id!)} label={`Go to ${neighborhoods[homeNeighborhood(id!)].name}`} onClick={()=>onGo(homeNeighborhood(id!))}/>}
+  {lane?<NeighborhoodTransfers area={area} onGo={onGo}/>:<MapTransferArrow from={area} to={residentHomeParent(id!)} label={`Return to ${manaversePlaces[residentHomeParent(id!)]}`} onClick={()=>onGo(residentHomeParent(id!))}/>}
  </div></SceneViewport></div>;
 }

@@ -6,7 +6,8 @@ export const neighborhoods={
  'garden-lane':{name:'Garden Lane',art:'./companion-room/town-residents/garden-lane.webp',residents:townServiceIds,doorX:[17.6,50,83.8],doorY:71.5,minY:71.5},
 } as const;
 export type Neighborhood=keyof typeof neighborhoods;
-export const homeNeighborhood=(id:MobileResidentId):Neighborhood=>(townServiceIds as readonly string[]).includes(id)?'garden-lane':'residential-lane';
+export const homeNeighborhood=(id:Exclude<MobileResidentId,'mira'>):Neighborhood=>(townServiceIds as readonly string[]).includes(id)?'garden-lane':'residential-lane';
+export const residentHomeParent=(id:MobileResidentId):ManaverseArea=>id==='mira'?'luna-home':homeNeighborhood(id);
 export type NeighborhoodConnection=readonly [ManaverseArea,StreetPoint,ManaverseArea,StreetPoint];
 // Separate physical openings on each scene; never stack two transfers at one point.
 export const neighborhoodConnections:readonly NeighborhoodConnection[]=[

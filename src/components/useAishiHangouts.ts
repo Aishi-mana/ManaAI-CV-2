@@ -56,6 +56,7 @@ export function useAishiHangouts(options:Options){
  }
  async function invite(owner:TownCharacter,kind:AishiHangoutKind,remote=false,signal?:AbortSignal):Promise<PhoneHangoutReply|undefined>{
   const state=latest.current;
+  if(owner==='mira'){setMessage('Mira’s outings are arranged with Luna. You can still talk with her.');return;}
   if(!canInvitePhone()||signal?.aborted||!remote&&!nearbyHangoutCharacters(state.root.current).includes(owner))return;
   const controller=new AbortController();request.current=controller;remoteRequest.current=remote;state.lease.current=controller;setPending(owner);setMessage('');
   const abort=()=>controller.abort();signal?.addEventListener('abort',abort,{once:true});
@@ -74,11 +75,11 @@ export function useAishiHangouts(options:Options){
  }
  function acceptOffer(owner:TownCharacter,kind:AishiHangoutKind,text:string){
   const state=latest.current;
-  if(!allowed()||state.sheltering||active.current||request.current||state.walking||state.joining||!nearbyHangoutCharacters(state.root.current).includes(owner))return false;
+  if(owner==='mira'||!allowed()||state.sheltering||active.current||request.current||state.walking||state.joining||!nearbyHangoutCharacters(state.root.current).includes(owner))return false;
   startHangout(owner,kind,text);return true;
  }
  function startPhoneHangout(owner:TownCharacter,kind:AishiHangoutKind,text:string){
-  const s=latest.current;if(!allowed()||s.sheltering||active.current||request.current||s.walking||s.joining||!s.remoteAvailable?.(owner))return;
+  const s=latest.current;if(owner==='mira'||!allowed()||s.sheltering||active.current||request.current||s.walking||s.joining||!s.remoteAvailable?.(owner))return;
   const next=startHangout(owner,kind,text,Date.now()+10*60_000);return {hangoutId:next.id,expires:next.expires!};
  }
  useEffect(()=>{

@@ -1,0 +1,44 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-30",
+  "assets": {
+    "sprite_sheet": {
+      "source": "exec-d20aea63-d971-4194-b5fc-16195899ee19.png",
+      "output_directory": "public/companion-room/children",
+      "frames": [
+        "idle",
+        "blink",
+        "walk-1",
+        "walk-2",
+        "sketch",
+        "read",
+        "think",
+        "drag",
+        "sleep",
+        "wave",
+        "leaf",
+        "rest"
+      ],
+      "processing": "Equal-cell 4 by 3 sprite extraction; lossless WebP, alpha preserved."
+    },
+    "portrait": {
+      "source": "exec-eb1d25cc-38bd-42eb-b0fd-37a600e30e23.png",
+      "output": "public/companion-room/portraits/mira-fullbody-v1.webp",
+      "processing": "Lossless WebP; full body retained."
+    },
+    "bedroom": {
+      "source": "exec-44cac370-ef20-45a5-ad6c-9b693afefabc.png",
+      "output": "public/companion-room/children/mira-home.webp",
+      "processing": "WebP quality 92."
+    }
+  },
+  "prompt_set": {
+    "sprite_sheet": "Production 4-column by 3-row equal-cell PNG sprite sheet on real transparent alpha. Same 7-to-8-year-old girl Mira in every frame: midnight-blue bob, amber eyes, moon clip, yellow cardigan over a modest knee-length blue dress, white socks, brown Mary Janes. Cozy hand-drawn cel-shaded anime chibi world sprites with crisp outlines and simple shadows, full body, matching feet baseline, three-quarter right facing. Row 1 idle, blink, walk left foot forward, walk right foot forward. Row 2 sketchbook on lap, reading, curious thinking, gently lifted/dragging pose. Row 3 curled sleep head right with no bed/pillow/blanket or Zzz, cheerful wave, holding a leaf, relaxed eyes closed. No scenery, text, frames, labels, dividing lines or other characters.",
+    "portrait": "Full-body cel-shaded anime identity portrait of Mira, Luna’s little sister, unmistakably age 7–8, natural child anatomy about five heads tall, not an adult or chibi sprite. Midnight-blue bob, amber eyes, pale crescent clip, yellow cardigan, knee-length sky-blue dress, white socks, brown Mary Janes. Curious cheerful expression, relaxed front three-quarter standing pose, empty hands, both shoes visible, generous padding, transparent alpha, crisp flat two-tone shadows, no scenery, glow, text or watermark.",
+    "bedroom": "Wide 3:2 isometric dollhouse bedroom inside Luna’s home for her 7–8-year-old sister Mira. Two walls meeting top center, open front, full floor diamond with pale blush margins. Cozy cel-shaded anime life-sim art, navy/pale yellow moon and stars, blue rug, children’s picture books, drawing desk and crayons left, chest and plush rabbit back, low bed right with head/pillow at right, blue quilt, moon lamp. Calm open walking floor lower half. One interior door on left toward front, arched window with daylight. No people, pets, writing, labels, text, speech bubbles, holiday decoration, UI or extra doors."
+  },
+  "discarded_variant": {
+    "source": "exec-1d1d93e0-f6b6-4996-975b-da1e0db54bc2.png",
+    "purpose": "Transparent-background portrait cleanup attempt; original identity portrait retained."
+  }
+}

@@ -110,7 +110,8 @@ test('live workforce festival overrides walk each doorway in rain and do not ear
  const plans=e.eventAssignments(gathering(true));
  local('src/components/useWorkforce.ts').useWorkforce('Asia/Singapore',true,undefined,undefined,true,(id,pose)=>completed.push([id,pose]),undefined,undefined,undefined,undefined,undefined,undefined,plans);
  for(let i=0;i<3000;i++){clock+=150;tick();}
- for(const id of local('src/core/residentProfiles.ts').mobileResidentIds){assert.equal(latest[id].area,'cafe',id);assert.equal(latest[id].walking,false,id);assert.equal(latest[id].blocked,false,id);assert.ok(Math.hypot(latest[id].point.x-plans[id].point.x,latest[id].point.y-plans[id].point.y)<.1,id);}
+ assert.equal(latest.mira.area,'mira-home','Mira does not attend late events without her actual guardian');
+ for(const id of local('src/core/residentProfiles.ts').mobileResidentIds.filter(id=>id!=='mira')){assert.equal(latest[id].area,'cafe',id);assert.equal(latest[id].walking,false,id);assert.equal(latest[id].blocked,false,id);assert.ok(Math.hypot(latest[id].point.x-plans[id].point.x,latest[id].point.y-plans[id].point.y)<.1,id);}
  assert.equal(completed.length,0);
 });
 test('completed lanterns stay for a bounded afterglow without replaying preparations or attendance',()=>{

@@ -32,7 +32,7 @@ test('expanded town overview has twenty-one distinct labels and a marker for eve
  for(const pin of layout.townMapLandmarks){assert.ok(pin.x>0&&pin.x<100&&pin.y>0&&pin.y<100);assert.ok(map.manaversePlaces[pin.id]);}
 });
 test('every resident home gets its own portrait marker while upstairs and office rooms keep their building',()=>{
- const p=load('src/core/residentProfiles.ts');for(const id of p.mobileResidentIds){const home=p.residentProfiles[id].home;assert.equal(layout.townMapLandmark(home),home);}
+ const p=load('src/core/residentProfiles.ts');for(const id of p.mobileResidentIds){const home=p.residentProfiles[id].home;assert.equal(layout.townMapLandmark(home),id==='mira'?'luna-home':home);}
  assert.equal(layout.townMapLandmark('bedroom'),'living');assert.equal(layout.townMapLandmark('lyra-room'),'library');assert.equal(layout.townMapLandmark('pantry'),'office');
 });
 test('map labels follow the new left and right neighborhoods and retain fourteen separate buildings',()=>{
@@ -132,7 +132,7 @@ test('outdoor return arrows reverse one another and match the illustrated roads 
 });
 test('indoor exit arrows follow room perspective, including seven homes and both library stair landings',()=>{
  const arrows=load('src/core/manaverseArrows.ts'),profiles=load('src/core/residentProfiles.ts'),neighborhoods=load('src/core/townNeighborhoods.ts');
- for(const id of profiles.mobileResidentIds)assert.equal(arrows.manaverseTransferArrow(profiles.residentProfiles[id].home,neighborhoods.homeNeighborhood(id)).direction,'down-right',`${id} exits via the foreground right opening`);
+ for(const id of profiles.mobileResidentIds.filter(id=>id!=='mira'))assert.equal(arrows.manaverseTransferArrow(profiles.residentProfiles[id].home,neighborhoods.homeNeighborhood(id)).direction,'down-right',`${id} exits via the foreground right opening`);
  for(const [from,to] of [['living','street'],['bedroom','living'],['library','street'],['luna-home','street'],['lyra-room','library'],['town-hall','square'],['cafe','district'],['workshop','district'],['office','district'],['meeting-room','office'],['pantry','office-hallway'],['rest-area','office-hallway'],['aishi-office','office-hallway']])assert.equal(arrows.manaverseTransferArrow(from,to).direction,'down-right',from);
  assert.equal(arrows.manaverseTransferArrow('office-hallway','office').direction,'down-left');assert.equal(arrows.manaverseTransferArrow('library','lyra-room').direction,'up-left');
 });

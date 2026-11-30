@@ -1,3 +1,4 @@
+import {supervisedPair} from './townFamilies';
 import {validateGatheringPromises,reconcileGatheringPromises,gatheringPromiseContext,type GatheringPromise} from './gatheringPromises';
 import {GATHERING_PROPOSAL_PREFERENCES,isGatheringStyle,readGatheringDeclaration,validateGatheringPreferences,gatheringStylePrompt,type GatheringPreference,type GatheringStyle} from './gatheringPreferences';
 import {validateGatheringChange,type GatheringChange} from './gatheringChanges';
@@ -52,6 +53,7 @@ function validateFriendshipRoutinePlan(item:Record<string,unknown>):FriendshipRo
 }
 export function gatheringWindowAvailable(host:TownCharacter,guest:TownCharacter,startsAt:string,endsAt:string,timeZone:string,events:readonly CustomTownEvent[]){
  if(host===guest||!Number.isFinite(Date.parse(startsAt))||!Number.isFinite(Date.parse(endsAt))||Date.parse(endsAt)<=Date.parse(startsAt))return false;
+ if(!supervisedPair(host,guest)||([host,guest].includes('mira')&&(journalClock(new Date(startsAt),timeZone).time<'09:00'||journalClock(new Date(endsAt),timeZone).time>='17:00')))return false;
  for(let at=Date.parse(startsAt);at<=Date.parse(endsAt);at+=60_000){
   const clock=journalClock(new Date(at),timeZone);
   if(clock.time<'10:00'||clock.time>='20:00'||townEventCalendar(new Date(at),timeZone,events).active.length)return false;

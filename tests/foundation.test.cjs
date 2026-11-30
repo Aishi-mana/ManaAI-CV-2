@@ -22,7 +22,7 @@ function verifyOptionalLocalArt(relativePath) {
 
 test('the town cast contract covers identities, contacts, memories, birthdays, projects and connected homes',()=>{
  const load=loader(),cast=load('src/core/townCharacters.ts'),profiles=load('src/core/residentProfiles.ts'),phone=load('src/core/aishiPhone.ts'),goals=load('src/core/townPersonalGoals.ts'),calendar=load('src/core/townEvents.ts'),relationships=load('src/core/residentRelationships.ts'),room=load('src/core/companionRoom.ts'),routes=load('src/core/aishiHangouts.ts'),doors=load('src/core/manaversePassage.ts');
- assert.equal(cast.townCharacterIds.join(','),'mana,luna,lyra,orion,atlas,iris,nova,edda,bram,tessa');assert.equal(cast.townActorIds.join(','),'mana,luna,lyra,orion,atlas,iris,nova,edda,bram,tessa,aishi,pet-bot');assert.equal(phone.aishiContacts.join(','),cast.townCharacterIds.join(','));
+ assert.equal(cast.townCharacterIds.join(','),'mana,luna,lyra,orion,atlas,iris,nova,edda,bram,tessa,mira');assert.equal(cast.townActorIds.join(','),'mana,luna,lyra,orion,atlas,iris,nova,edda,bram,tessa,mira,aishi,pet-bot');assert.equal(phone.aishiContacts.join(','),cast.townCharacterIds.join(','));
  assert.equal(Object.keys(goals.townGoalChoices).sort().join(','),[...cast.townCharacterIds].sort().join(','),'every AI resident needs supported project choices');
  for(const id of cast.townActorIds){const actor=cast.townActors[id];assert.ok(actor.name);verifyOptionalLocalArt(actor.portrait);verifyOptionalLocalArt(actor.mapImage);}
  for(const owner of cast.townCharacterIds){
@@ -80,7 +80,7 @@ test('The shared walker connects every arrival point to the other exits in its m
   links.set(a,[...(links.get(a)??[]),{to:b,point:at}]);
   links.set(b,[...(links.get(b)??[]),{to:a,point:bt}]);
  }
- assert.equal(links.size,28);
+ assert.equal(links.size,29);
  for(const [area,doors] of links){
   for(const entrance of doors){
    for(const exit of doors){
@@ -3935,7 +3935,7 @@ test('keepsake album starts with a character grid and filters the selected chara
  const entry={id:'project',kind:'trinket',owner:'mana',participants:['mana'],at:'2026-11-20T08:00:00Z',moment:'Completed the sessions.',project:{id:'goal',title:'Workbench project',sessions:1},category:'project'};
  const entries=[entry,{...entry,id:'card',kind:'birthday-card',category:'birthday',project:undefined,birthday:{title:'Birthday card',date:'2026-11-21'},participants:['mana','luna']}];
  function render(){const nodes=[];function visit(node){if(Array.isArray(node)){node.forEach(visit);return;}if(!node||typeof node!=='object')return;nodes.push(node);visit(node.props?.children);}visit(Album({entries,owner,timeZone:'Asia/Singapore',onOpenOwner:id=>opened=id}));return nodes;}
- let nodes=render();assert.equal(nodes.filter(node=>node.type==='button').length,10);assert.equal(nodes.filter(node=>node.type==='details').length,0);
+ let nodes=render();assert.equal(nodes.filter(node=>node.type==='button').length,11);assert.equal(nodes.filter(node=>node.type==='details').length,0);
  nodes.find(node=>node.type==='button').props.onClick();assert.equal(opened,'mana');owner=opened;
  nodes=render();assert.equal(nodes.filter(node=>node.type==='details').length,2);
  nodes.find(node=>node.type==='select').props.onChange({target:{value:'birthday'}});
@@ -4196,7 +4196,7 @@ test('Aishi phone opens its own contacts and thread, marks only its own read sta
  function render(){cursor=0;effects=[];const nodes=[];function visit(node){if(Array.isArray(node)){node.forEach(visit);return;}if(!node||typeof node!=='object')return;nodes.push(node);visit(node.props?.children);}visit(Phone(props));effects.forEach(fn=>fn());return nodes;}
  const text=node=>{if(typeof node==='string')return node;if(Array.isArray(node))return node.map(text).join(' ');return node&&typeof node==='object'?text(node.props?.children):'';};
  let nodes=render(),launcher=nodes.find(node=>node.type==='button');launcher.props.ref.current={closest:()=>({}),focus(){}};launcher.props.onClick();nodes=render();assert.ok(nodes.some(node=>node.type==='h2'&&node.props.children==='Aishi’s phone'));
- nodes.find(node=>node.type==='button'&&text(node).trim()==='Messages').props.onClick();nodes=render();assert.equal(nodes.filter(node=>node.props?.className==='room-phone-row').length,10,'All ten AI residents are contacts');
+ nodes.find(node=>node.type==='button'&&text(node).trim()==='Messages').props.onClick();nodes=render();assert.equal(nodes.filter(node=>node.props?.className==='room-phone-row').length,11,'All AI residents, including Mira, are contacts');
  nodes.find(node=>node.props?.className==='room-phone-row'&&text(node).includes('Mana')).props.onClick();nodes=render();assert.ok(nodes.some(node=>node.type==='p'&&node.props.children==='Hello Aishi!'));assert.equal(reads[0].join(','),'mana,own');
  assert.equal(nodes.some(node=>node.props?.children==='Mana’s phone'),false);
  nodes.find(node=>node.type==='button'&&node.props.children==='Reply to this').props.onClick();nodes=render();assert.ok(nodes.some(node=>node.props?.['aria-label']==='Cancel selected reply'));
@@ -4302,7 +4302,7 @@ test('personal dialogue cues use one relevant fact actually known to the speaker
 test('Aishi check-in policy blocks unread, recent and unanswered messages and grounds news in own real sessions',()=>{
  const load=loader(),p=load('src/core/aishiPhone.ts'),g=load('src/core/townPersonalGoals.ts'),r=load('src/core/companionRoom.ts');
  const now=Date.parse('2026-11-28T08:00:00Z'),empty={messages:[],read:{}};
- assert.equal(p.aishiCheckInCandidates(empty,now).length,10);
+ assert.equal(p.aishiCheckInCandidates(empty,now).length,11);
  assert.equal(p.aishiCheckInCandidates({...empty,checkInAttemptAt:new Date(now-30*60000).toISOString()},now).length,0);
  const message={id:'check',contact:'mana',from:'contact',at:new Date(now-5*3600000).toISOString(),text:'Hello Aishi!',checkIn:true};
  assert.equal(p.aishiCheckInCandidates({messages:[message],read:{}},now).length,0);
@@ -6727,7 +6727,7 @@ test('activity preference background updates discard stale memories, sleep resul
  class ClockDate extends Date{constructor(...args){super(...(args.length?args:[instant]));}static now(){return instant;}}
  const react={useRef(initial){const id=cursor++;return slots[id]??(slots[id]={current:initial});},useState(initial){const id=cursor++;if(!Object.hasOwn(slots,id))slots[id]=typeof initial==='function'?initial():initial;return [slots[id],value=>slots[id]=value];}};
  const load=loader({react,'./useSceneTask':{useSceneTask:(enabled,ready,interval,lease,task)=>run=enabled&&ready?task:undefined},'../core/companionRoom':{saveRoom:()=>saveCount++,roomSleepNight:()=>night?'2026-11-25':undefined}},{Date:ClockDate,document:{visibilityState:'visible'}});
- const {useActivityPreferences}=load('src/components/useActivityPreferences.ts'),p=load('src/core/activityPreferences.ts'),room={current:{layout:2,energy:50}},source={mana:['I enjoy reading.'],luna:[],lyra:[],orion:[],atlas:[],iris:[],nova:[],edda:[],bram:[],tessa:[]};
+ const {useActivityPreferences}=load('src/components/useActivityPreferences.ts'),p=load('src/core/activityPreferences.ts'),room={current:{layout:2,energy:50}},source={mana:['I enjoy reading.'],luna:[],lyra:[],orion:[],atlas:[],iris:[],nova:[],edda:[],bram:[],tessa:[],mira:[]};
  const suggestion=memory=>({likes:['read'],avoid:[],reason:'I enjoy reading.',basedOn:[memory],updatedAt:new ClockDate().toISOString()});
  let choose=()=>{calls++;return new Promise(done=>resolve=done);},enabled=true;
  function render(){cursor=0;return useActivityPreferences(room,enabled,true,'Asia/Singapore',{current:undefined},owner=>source[owner],(...args)=>choose(...args));}

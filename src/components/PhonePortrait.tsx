@@ -3,7 +3,7 @@ import {townActors,type TownActorId} from '../core/townCharacters';
 
 // Render-only crops. Full-body art remains available to the diary and town map.
 export const phoneHeadCrops:Partial<Record<TownActorId,{x:number;y:number;size:number}>>={
- mana:{x:.5,y:.27,size:.58},nova:{x:.55,y:.12,size:.42},'pet-bot':{x:.5,y:.5,size:1},
+ mira:{x:.49,y:.135,size:.49},mana:{x:.5,y:.27,size:.58},nova:{x:.55,y:.12,size:.42},'pet-bot':{x:.5,y:.5,size:1},
 };
 export default function PhonePortrait({character}:{character:TownActorId}){
  const crop=phoneHeadCrops[character]??{x:.5,y:.105,size:.38};

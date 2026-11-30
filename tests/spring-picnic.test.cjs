@@ -35,7 +35,7 @@ test('spring has funded preparations and actual strawberry food without changing
  const event=prepared();assert.ok(event.supper);assert.equal(events.validateSharedTownEvents([event]).length,1);assert.equal(events.validateSharedTownEvents([{...event,supper:undefined}]).length,0);assert.equal(events.defaultSharedEventDate('spring-picnic',new Date('2026-11-30T00:00:00Z'),'Asia/Singapore'),day);
 });
 test('every picnic spot is distinct, on a reachable park floor, and usable by the common walker',()=>{
- const all=[...characters.townCharacterIds,'aishi'],points=all.map(id=>events.festivalPoint(id,'park'));assert.equal(new Set(points.map(p=>JSON.stringify(p))).size,11);
+ const all=[...characters.townCharacterIds,'aishi'],points=all.map(id=>events.festivalPoint(id,'park'));assert.equal(new Set(points.map(p=>JSON.stringify(p))).size,all.length);
  for(const [i,point] of points.entries()){assert.ok(park.isParkFloor(point),all[i]);assert.ok(nav.manaverseWalkRoute('park',park.parkStreetThreshold,point).length,all[i]);assert.ok(Math.hypot(point.x-50,point.y-93)>4,all[i]+' leaves the entry clear');}
  const workforce=load('src/core/workforce.ts'),event=events.advanceSharedTownEvent(prepared(),{date:day,time:'18:00'},false),assignments=events.eventAssignments(event,undefined);
  for(const id of characters.townCharacterIds){let actor={id,area:'park',point:park.parkStreetThreshold,facing:1,walking:false,pose:'idle',status:'Arriving',elapsed:0,hold:0,session:0};let n=0;

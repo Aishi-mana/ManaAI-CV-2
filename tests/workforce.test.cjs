@@ -91,8 +91,8 @@ test('workforce gatherings respect work hours and require both physical arrivals
 });
 
 test('all twelve workforce-to-original friendships have independent supported pairs',()=>{
- const pairs=w.workforceFriendshipPairs();assert.equal(pairs.length,42);
- const keys=pairs.map(pair=>[pair.first,pair.second].sort().join(':'));assert.equal(new Set(keys).size,42);
+ const pairs=w.workforceFriendshipPairs();assert.equal(pairs.length,p.mobileResidentIds.length*3+p.mobileResidentIds.length*(p.mobileResidentIds.length-1)/2);
+ const keys=pairs.map(pair=>[pair.first,pair.second].sort().join(':'));assert.equal(new Set(keys).size,pairs.length);
  for(const id of p.workforceIds)for(const original of ['mana','luna','lyra'])assert.ok(keys.includes([id,original].sort().join(':')));
 });
 test('mixed pairs walk to reachable park and café spots and wait for the original resident',()=>{
@@ -174,12 +174,12 @@ test('neighborhood exits are separate, reachable, and use both park sides, plaza
 });
 test('service roles are distinct from workforce office routines and join the same memory and friendship systems',()=>{
  const cast=load('src/core/townCharacters.ts'),room=load('src/core/companionRoom.ts');
- assert.equal(cast.townCharacterIds.length,10);
+ assert.equal(cast.townCharacterIds.length,p.allResidentIds.length+1);
  for(const id of p.townServiceIds){const profile=p.residentProfiles[id];assert.ok(profile.voice);assert.equal(w.isMobileResident(id),true);assert.ok(!p.workforceIds.includes(id));
   assert.equal(room.validateRoom({[profile.memory.coreKey]:['A real fact.']})[profile.memory.coreKey][0],'A real fact.');
   for(const pose of ['idle','blink','walk-1','walk-2','read','think','drag','sleep','home'])assert.ok(fs.statSync(`public/companion-room/town-residents/${id}-${pose}.webp`).size>1000);
   assert.ok(fs.statSync(`public/companion-room/portraits/${id}-fullbody-v1.webp`).size>1000);
  }
  for(const [id,area] of [['edda','town-hall'],['bram','cafe'],['tessa','workshop']]){const plan=w.workforcePlan(id,new Date('2026-12-02T10:00:00+08:00'),zone);assert.equal(plan.area,area);assert.equal(plan.busy,true);}
- const keys=new Set(p.mobileResidentIds.map(id=>JSON.stringify(w.residentEventPoint(id))));assert.equal(keys.size,7);
+ const keys=new Set(p.mobileResidentIds.map(id=>JSON.stringify(w.residentEventPoint(id))));assert.equal(keys.size,p.mobileResidentIds.length);
 });

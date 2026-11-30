@@ -9,6 +9,7 @@ type Doorway = readonly [ManaverseArea, StreetPoint, ManaverseArea, StreetPoint]
 
 // One point on each side of a doorway, shared by player and autonomous actors.
 export const manaverseDoorways:readonly Doorway[]=[
+ ['luna-home',{x:80,y:68},'mira-home',{x:17,y:74}],
  ['park',parkGardenGate,'community-garden',gardenEntry],
  ...neighborhoodConnections,
  ...Object.entries(neighborhoods).flatMap(([area,config])=>config.residents.map((id,i):Doorway=>[area as ManaverseArea,{x:config.doorX[i],y:config.doorY},`${id}-home`,lunaHomeThreshold])),
