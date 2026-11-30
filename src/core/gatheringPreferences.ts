@@ -1,3 +1,4 @@
+import {favorSessionContext} from './townFavors';
 import {readPromiseDeclaration} from './gatheringPromises';
 import {isRecord} from './validation';
 import {isTownCharacter,type TownCharacter} from './townCharacters';
@@ -45,8 +46,9 @@ export function gatheringPreferenceAlternatives(plan:CharacterGathering,slots:re
  for(const slot of [...bases.slice(0,3),...(later?[later]:[])])for(const style of Object.keys(gatheringStyles) as GatheringStyle[])add({...slot,style,id:`${slot.kind}:${slot.startsAt}:${style}`});
  return result.slice(0,12);
 }
-export function gatheringStylePrompt(plan:Pick<CharacterGathering,'style'>){
- if(!plan.style)return '';
- return ` Agreed conversational pace: ${gatheringStyles[plan.style]}. ${plan.style==='quiet'?'Peaceful shared company with sparse, short remarks; silence is welcome.':plan.style==='relaxed'?'A gentle middle ground: optional conversation with room for quiet company.':'Warm, more conversational company; invite optional remarks without requiring anyone to perform.'} This describes the group’s own interaction, not how noisy or empty the venue is. It proves no favorite, feeling, forgiveness, or permanent preference. Do not rehash their negotiation or pressure anyone.`;
+export function gatheringStylePrompt(plan:Pick<CharacterGathering,'style'|'favor'>){
+ const favor=favorSessionContext(plan.favor);
+ if(!plan.style)return favor;
+ return favor+` Agreed conversational pace: ${gatheringStyles[plan.style]}. ${plan.style==='quiet'?'Peaceful shared company with sparse, short remarks; silence is welcome.':plan.style==='relaxed'?'A gentle middle ground: optional conversation with room for quiet company.':'Warm, more conversational company; invite optional remarks without requiring anyone to perform.'} This describes the group’s own interaction, not how noisy or empty the venue is. It proves no favorite, feeling, forgiveness, or permanent preference. Do not rehash their negotiation or pressure anyone.`;
 }
 export function gatheringConversationRhythm(plan:Pick<CharacterGathering,'style'>){return plan.style==='quiet'?{interval:20_000,turns:2}:plan.style==='lively'?{interval:9000,turns:4}:{interval:12_000,turns:3};}

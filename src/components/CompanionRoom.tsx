@@ -668,7 +668,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
  }
  function onActivity(action:string,title:string,outcome:string,participants?:readonly SharedMemory['with'][]){
   if(action==='read'&&!participants&&(manaArea==='bedroom'||manaArea==='living'))recordPromisePreparation('mana','read',`home-mana-read-${Date.now()}`);
-  if(participants){gatherings.record(action,outcome,participants);rememberTogether(action,title,outcome,participants);}
+  if(participants){outcome+=gatherings.record(action,outcome,participants);rememberTogether(action,title,outcome,participants);}
   const previousKeepsakes=current.current.activityKeepsakes??[];
   const nextKeepsakes=recordActivityKeepsake(previousKeepsakes,`keepsake-${journalClock(new Date(),timeZone).date}-${action}`,action,outcome,participants??['mana']);
   if(nextKeepsakes!==previousKeepsakes){
