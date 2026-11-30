@@ -33,6 +33,6 @@ export default function HomeVisitActors({root,area,visit,journey,visible,joined,
     {id==='mana'?<ManaSprite walking={a.walking} facing={a.facing} pose={a.pose==='read'?'read':a.pose==='think'?'think':'idle'} visible/>:isMobileResident(id)?<img className="visitor-idle" src={`${residentArtRoot(id)}/${id}-${pose}.webp`} alt={townCharacterName(id)} style={{scale:`${a.facing} 1`}}/>:!a.walking&&journey.phase==='sharing'&&visit.activity!=='quiet'?<img className="visitor-idle" src={`./companion-room/${id}-${id==='luna'?'sketch':'read'}.webp`} alt={townCharacterName(id)} style={{scale:`${a.facing} 1`}}/>:<ResidentSprite resident={id} walking={a.walking} facing={a.facing} visible/>}
    </CharacterGesture>;
   })}
-  {active&&line&&point&&<div className={`companion-room-thought scene-conversation-line${notice.line?' scene-home-improvement-line':''}`} role="status" style={{'--thought-x':`${point.x}%`,'--thought-y':`${point.y-18}%`} as CSSProperties}><p>{line}</p></div>}
+  {active&&line&&point&&<div className={`companion-room-thought scene-conversation-line${notice.line?' scene-home-improvement-line':''}`} role="status" style={{'--thought-x':`${point.x}%`,'--thought-y':`${point.y-18}%`} as CSSProperties}><p><strong className="scene-speaker">{townCharacterName(speaker)}</strong>{line}</p></div>}
  </>,stage);
 }

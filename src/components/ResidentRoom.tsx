@@ -213,7 +213,7 @@ export default function ResidentRoom({onMiraRoom,homeImprovements=[],managedStat
     anchor={{'--thought-x':`${point.x}%`,'--thought-y':`${point.y-20}%`} as CSSProperties}/>}
    {!away&&!outdoors&&!upstairs&&line&&<div className="companion-room-thought scene-ambient-line" role="status" style={{
     '--thought-x':`${point.x}%`,'--thought-y':`${point.y-20}%`,
-   } as CSSProperties}><p>{line}</p></div>}
+   } as CSSProperties}><p><strong className="scene-speaker">{name}</strong>{line}</p></div>}
    {isLyra&&!upstairs&&<details className="library-note" onKeyDown={event=>{
     if(event.key!=='Escape'||!event.currentTarget.open)return;
     event.stopPropagation();
@@ -270,7 +270,7 @@ function HomeVisitor({visitor,home,shown,hostPresent,leaving=false,onExit}:{
   </CharacterGesture>
   {line&&<div className="companion-room-thought scene-conversation-line" role="status" style={{
    '--thought-x':`${point.x}%`,'--thought-y':`${point.y-20}%`,
-  } as CSSProperties}><p>{line}</p></div>}
+  } as CSSProperties}><p><strong className="scene-speaker">{visitor==='luna'?'Luna':'Mana'}</strong>{line}</p></div>}
  </>;
 }
 
