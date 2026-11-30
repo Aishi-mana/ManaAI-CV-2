@@ -149,5 +149,15 @@ test('map scale observes the outer panel rather than movement-dependent controls
  const Component=loader({react:{useLayoutEffect:fn=>effect=fn}},{ResizeObserver:class{constructor(fn){resize=fn;}observe(node){observed=node;}disconnect(){closed=true;}}})('src/components/SceneFrameSize.tsx').default;
  Component({root:{current:panel}});const cleanup=effect();assert.equal(observed,panel);assert.equal(values.get('--scene-frame-height'),'900px');
  resize();assert.equal(values.get('--scene-frame-height'),'900px','walking or controls cannot change map scale');panel.clientHeight=700;resize();assert.equal(values.get('--scene-frame-height'),'700px','actual panel resizing still works');cleanup();assert.ok(closed);assert.equal(values.has('--scene-frame-height'),false);
- const css=fs.readFileSync('src/styles.css','utf8');assert.match(css,/var\(--scene-frame-height, 100cqh\) - 114px/);assert.match(css,/scrollbar-gutter: stable/);
+ const css=fs.readFileSync('src/styles.css','utf8');assert.match(css,/var\(--scene-frame-height, 100cqh\) - 114px/);assert.match(css,/scrollbar-gutter: stable/);assert.match(css,/manaverse-player-activity-controls \{ block-size: clamp\(76px, 12vh, 112px\);[^}]*overflow: auto/);
+});
+
+
+test('scene sizing attaches after the parent DOM ref appears instead of leaving the map on dynamic container height',()=>{
+ let effect,frame,resize,observed,closed=false;const values=new Map(),root={current:null};
+ const panel={clientHeight:920,style:{setProperty:(k,v)=>values.set(k,v),removeProperty:k=>values.delete(k)}};
+ const Component=loader({react:{useLayoutEffect:fn=>effect=fn}},{requestAnimationFrame:fn=>{frame=fn;return 1;},cancelAnimationFrame(){},ResizeObserver:class{constructor(fn){resize=fn;}observe(node){observed=node;}disconnect(){closed=true;}}})('src/components/SceneFrameSize.tsx').default;
+ Component({root});const cleanup=effect();assert.equal(observed,undefined);assert.equal(typeof frame,'function');root.current=panel;frame();assert.equal(observed,panel);assert.equal(values.get('--scene-frame-height'),'920px');
+ // The nearby controls may now change the remaining body height, but not the panel measurement.
+ resize();assert.equal(values.get('--scene-frame-height'),'920px');cleanup();assert.ok(closed);assert.equal(values.size,0);
 });

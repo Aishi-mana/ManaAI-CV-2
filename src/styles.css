@@ -2427,3 +2427,6 @@ body:has(.scene-chat-portal) .scene-speech-layer { display: none; }
 .workforce-actor.mira-actor.resident-in-bed { width: calc(150 * var(--scene-design-unit)); }
 
 .resident-interior .resident-in-bed { width: calc(110 * var(--scene-design-unit)); }
+
+/* Nearby actions use a stable slot instead of taking height from the camera while walking. */
+.manaverse-player-activity-controls { block-size: clamp(76px, 12vh, 112px); flex: 0 0 auto; box-sizing: border-box; overflow: auto; align-content: center; }
