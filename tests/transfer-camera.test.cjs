@@ -161,3 +161,14 @@ test('scene sizing attaches after the parent DOM ref appears instead of leaving 
  // The nearby controls may now change the remaining body height, but not the panel measurement.
  resize();assert.equal(values.get('--scene-frame-height'),'920px');cleanup();assert.ok(closed);assert.equal(values.size,0);
 });
+
+
+test('invitation popover accommodates the full cast and asks only the selected person and activity',()=>{
+ let states=[undefined,'park'],index=0,asked;const jsx=(type,props)=>({type,props});
+ const Panel=loader({react:{useId:()=>':invitation:',useRef:()=>({current:null}),useState:initial=>{const i=index++;return [states[i]??initial,value=>states[i]=value];}},'react/jsx-runtime':{jsx,jsxs:jsx,Fragment:'fragment'}})('src/components/AishiHangoutPanel.tsx').default;
+ const props={nearby:['mana','luna','lyra','orion','atlas','iris','nova','edda','bram','tessa','mira'],message:'',ready:true,onInvite:(owner,kind)=>asked={owner,kind},onCancel(){}};
+ function render(){index=0;const nodes=[];function visit(n){if(Array.isArray(n)){n.forEach(visit);return;}if(!n||typeof n!=='object')return;nodes.push(n);visit(n.props?.children);}visit(Panel(props));return nodes;}
+ let nodes=render();const trigger=nodes.find(n=>n.props?.popoverTarget&&n.props?.className?.includes('trigger'));assert.ok(trigger);assert.equal(nodes.filter(n=>n.props?.popover==='auto').length,1);assert.equal(asked,undefined,'opening a menu never submits an invitation');
+ nodes.find(n=>n.type==='button'&&n.props.children==='Lyra').props.onClick();nodes=render();nodes.find(n=>n.type==='select').props.onChange({target:{value:'read'}});nodes=render();nodes.find(n=>n.type==='button'&&Array.isArray(n.props.children)&&n.props.children.join('')==='Ask Lyra').props.onClick();assert.deepEqual(asked,{owner:'lyra',kind:'read'});
+ props.nearby=[];nodes=render();assert.ok(nodes.find(n=>n.props?.className?.includes('trigger')).props.disabled,'empty surroundings retain the same disabled toolbar button');
+});
