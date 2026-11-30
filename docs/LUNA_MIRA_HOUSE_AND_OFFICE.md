@@ -20,7 +20,7 @@ Lyra has weekday office sessions 09:00–11:30 and 13:30–16:00. The lunch brea
 
 ## Character sizes
 
-All world CharacterGesture actors and Aishi’s avatar share a sizing rule, applied with the scene zoom. Different transparent canvas padding is accounted for: legacy adult canvases use 152 px, newer adult canvases 147 px, and Mana/Mira 140 px. This produces approximately 141 visible pixels for adults and 131 for the children at 100% zoom. Existing sleeping-pose geometry keeps its separate bed alignment. Movement, feet, pathfinding, and full-body diary portraits are unchanged by this render sizing.
+All world CharacterGesture actors and Aishi’s avatar share a sizing rule, applied with the scene zoom. Different transparent canvas padding is accounted for: legacy adult canvases use 152 px, newer adult canvases 147 px, and Mana/Mira 140 px. This produces approximately 141 visible pixels for adults and 131 for the children at 100% zoom. Mana’s own bedroom and living space retain their original 19%-of-room scale to match the furniture; the shared map sizing does not override it. Existing sleeping-pose geometry keeps its separate bed alignment. Movement, feet, pathfinding, and full-body diary portraits are unchanged by this render sizing.
 
 ## Validation
 

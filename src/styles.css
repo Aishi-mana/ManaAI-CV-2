@@ -2396,3 +2396,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .family-interior-door{position:absolute;background:transparent;border:0;cursor:pointer;z-index:85;border-radius:8px}.family-interior-door:focus-visible{outline:3px solid #ed5286;outline-offset:2px}.luna-mira-door{left:80%;top:21%;width:16%;height:44%}
 
 .character-gesture.town-world-character:not([data-asleep="true"]),.manaverse-player.town-world-player{width:calc(var(--town-character-width,152px) * var(--scene-zoom,1))}
+
+/* Mana’s furnished home scenes retain their original scale relative to the room objects. */
+.companion-room-scene .character-gesture.town-world-character[data-character="mana"]:not([data-asleep="true"]){width:19%}
