@@ -1040,10 +1040,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
   width: 7%; height: 20%; border: 0; border-radius: 8px; cursor: pointer;
   background: #fff3cc0d; box-shadow: inset 0 0 0 1px #fff3cc45;
 }
-:is(.office-door,.living-bedroom-door):is(:hover,:focus-visible) {
+:is(.office-door,.living-bedroom-door,.family-interior-door):is(:hover,:focus-visible) {
   outline: 2px solid #fff3cc; outline-offset: 2px; box-shadow: 0 0 0 4px #302343;
 }
-.office-door:is(:hover,:focus-visible) { background: #fff3cc35; }
+:is(.office-door,.family-interior-door):is(:hover,:focus-visible) { background: #fff3cc35; }
 .office-door.interior-archway { width: 12%; height: 29%; border-radius: 45% 45% 3px 3px; }
 .office-door-meeting { left: 42.5%; }
 .office-door-aishi { left: 57.5%; }
@@ -2393,7 +2393,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .workforce-actor.mira-actor{width:calc(145px * var(--scene-zoom,1))}
 .workforce-actor.mira-actor.resident-in-bed{width:calc(150px * var(--scene-zoom,1))}
 
-.family-interior-door{position:absolute;background:transparent;border:0;cursor:pointer;z-index:85;border-radius:8px}.family-interior-door:focus-visible{outline:3px solid #ed5286;outline-offset:2px}.luna-mira-door{left:80%;top:21%;width:16%;height:44%}
+.family-interior-door{position:absolute;background:transparent;border:0;cursor:pointer;z-index:85;border-radius:8px}.luna-mira-door{left:80%;top:21%;width:16%;height:44%}
 
 .character-gesture.town-world-character:not([data-asleep="true"]),.manaverse-player.town-world-player{width:calc(var(--town-character-width,152px) * var(--scene-zoom,1))}
 
