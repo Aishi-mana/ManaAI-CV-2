@@ -1,3 +1,4 @@
+import {collaborativeGoals} from './collaborativeCreations';
 import {validateCreationShares,type CreationShareRecord} from './creationSharing';
 import {validateFavorFollowups,type FavorFollowup} from './favorFollowups';
 import {validateFriendshipRepair,type FriendshipRepairState} from './friendshipRepair';
@@ -496,7 +497,7 @@ export function validateRoom(value:unknown):RoomState {
   ...(pondSketch?{pondSketch}:{}),
   ...(workforcePhone.length?{workforcePhone}:{}),
   ...(isRecord(value)&&value.creationRecalls?{creationRecalls:validateCreationShares(value.creationRecalls)}:{}),
-  ...(isRecord(value)&&value.creationShares?{creationShares:validateCreationShares(value.creationShares,personalGoals)}:{}),
+  ...(isRecord(value)&&value.creationShares?{creationShares:validateCreationShares(value.creationShares,[...personalGoals,...collaborativeGoals(characterGatherings)])}:{}),
   ...(isRecord(value)&&value.favorFollowups?{favorFollowups:validateFavorFollowups(value.favorFollowups)}:{}),
   ...(isRecord(value)&&value.friendshipRepair?{friendshipRepair:validateFriendshipRepair(value.friendshipRepair,characterGatherings)}:{}),
   ...(isRecord(value)&&value.workforcePhoneState?{workforcePhoneState:validateWorkforcePhoneState(value.workforcePhoneState,workforcePhone)}:{}),

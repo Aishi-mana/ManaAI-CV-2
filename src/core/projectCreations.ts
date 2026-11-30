@@ -1,22 +1,24 @@
 import {isRecord} from './validation';
 import type {TownPersonalGoal} from './townPersonalGoals';
-import {townCharacterName} from './townCharacters';
+import {townCharacterName,type TownCharacter} from './townCharacters';
 
 export type ProjectCreationKind='sketch'|'notes'|'catalogue'|'trinket';
-export type ProjectCreation={version:1;projectId:string;sessionIds:string[];createdAt:string;kind:ProjectCreationKind;title:string;lines:string[];design:string};
+export type ProjectCreation={version:1;credits?:TownCharacter[];projectId:string;sessionIds:string[];createdAt:string;kind:ProjectCreationKind;title:string;lines:string[];design:string};
 const designs={sketch:['pond','flowers','trees'],notes:['book','bookmark'],catalogue:['bottles'],trinket:['star','flower','moon']} as const;
 export function projectCreationKind(goal:TownPersonalGoal):ProjectCreationKind{
  return goal.choice==='bottle-catalogue'?'catalogue':goal.choice.startsWith('reading-')?'notes':goal.choice.startsWith('sketch-')?'sketch':'trinket';
 }
 function completeEvidence(goal:TownPersonalGoal){return !!goal.completedAt&&!!goal.sessions?.length&&goal.sessions.length===goal.evidence.length&&goal.evidence.every(id=>goal.sessions!.some(session=>session.eventId===id));}
 export function validateProjectCreation(value:unknown,goal:TownPersonalGoal):ProjectCreation|undefined{
+ if(!isRecord(value))return;
+ if(goal.credits&&(goal.credits.length!==2||new Set(goal.credits).size!==2||!goal.credits.includes(goal.owner)||!Array.isArray(value.credits)||value.credits.length!==2||!goal.credits.every((id,i)=>Array.isArray(value.credits)&&value.credits[i]===id)))return;
  if(!completeEvidence(goal)||!isRecord(value)||value.version!==1||value.projectId!==goal.id||value.kind!==projectCreationKind(goal)||
   typeof value.createdAt!=='string'||!Number.isFinite(Date.parse(value.createdAt))||Date.parse(value.createdAt)<Date.parse(goal.completedAt!)||
   !Array.isArray(value.sessionIds)||value.sessionIds.length!==goal.evidence.length||!value.sessionIds.every((id,index)=>id===goal.evidence[index])||
   typeof value.title!=='string'||!value.title.trim()||value.title.length>64||!Array.isArray(value.lines)||value.lines.length<1||value.lines.length>4||
   !value.lines.every(line=>typeof line==='string'&&!!line.trim()&&line.length<=120)||typeof value.design!=='string'||
   !(designs[projectCreationKind(goal)] as readonly string[]).includes(value.design))return;
- return {version:1,projectId:goal.id,sessionIds:[...goal.evidence],createdAt:value.createdAt,kind:projectCreationKind(goal),title:value.title.trim(),lines:value.lines.map(line=>(line as string).trim()),design:value.design};
+ return {version:1,...(goal.credits?{credits:[...goal.credits]}:{}),projectId:goal.id,sessionIds:[...goal.evidence],createdAt:value.createdAt,kind:projectCreationKind(goal),title:value.title.trim(),lines:value.lines.map(line=>(line as string).trim()),design:value.design};
 }
 export function readProjectCreation(raw:string,goal:TownPersonalGoal,now=new Date()){
  try{const value:unknown=JSON.parse(raw.trim().replace(/^```(?:json)?\s*|\s*```$/gi,''));
@@ -35,6 +37,7 @@ const xml=(value:string)=>value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','
 function wrap(text:string,width:number){const chunks:string[]=[];let rest=text;while(rest.length>width){let at=rest.lastIndexOf(' ',width);if(at<width/2)at=width;chunks.push(rest.slice(0,at));rest=rest.slice(at).trimStart();}if(rest)chunks.push(rest);return chunks;}
 /** Only trusted vector shapes and escaped text; never render model-supplied markup. */
 export function projectCreationSvg(creation:ProjectCreation,owner:string){
+ if(creation.credits)owner=creation.credits.map(townCharacterName).join(" & ");
  const stroke='#63536f',green='#8da887',gold='#e6be71';
  const leaf='<path d="M0 0 Q-35 -45 0 -65 Q35 -45 0 0" fill="#a8c29a"/>';
  const flower='<circle r="26" fill="#e8c6d9"/><circle r="11" fill="#e6be71"/>';

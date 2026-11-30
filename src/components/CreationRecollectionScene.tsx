@@ -1,3 +1,4 @@
+import {collaborativeGoals} from '../core/collaborativeCreations';
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import {createPortal} from 'react-dom';
 import {saveRoom,roomSleepNight,type RoomState} from '../core/companionRoom';
@@ -14,8 +15,8 @@ type Exchange={source:CreationRecallSource;anchors:[HTMLElement,HTMLElement];lin
 type Options={root:RefObject<HTMLElement|null>;room:RefObject<RoomState>;area:ManaverseArea;timeZone:string;active:boolean;ready:boolean;lease:RefObject<AbortController|undefined>;presence:()=>Partial<Record<TownCharacter|'aishi',GatheringPresence>>;free:(id:TownCharacter)=>boolean;decide:(id:TownCharacter,prompt:string,signal:AbortSignal)=>Promise<string>;done:(id:string,fact:string,people:[TownCharacter,TownCharacter])=>void};
 export default function CreationRecollectionScene(options:Options){
  const latest=useRef(options);latest.current=options;const [exchange,setExchange]=useState<Exchange>();const epoch=useRef(0),started=useRef(Date.now());
- const state=()=>validateCreationShares(latest.current.room.current.creationRecalls,latest.current.room.current.personalGoals??[]);
- const sources=()=>creationRecallSources(latest.current.room.current.creationShares,latest.current.room.current.personalGoals??[],latest.current.area);
+ const state=()=>validateCreationShares(latest.current.room.current.creationRecalls,[...(latest.current.room.current.personalGoals??[]),...collaborativeGoals(latest.current.room.current.characterGatherings??[])]);
+ const sources=()=>creationRecallSources(latest.current.room.current.creationShares,[...(latest.current.room.current.personalGoals??[]),...collaborativeGoals(latest.current.room.current.characterGatherings??[])],latest.current.area);
  function save(records:ReturnType<typeof state>){const s=latest.current;s.room.current={...s.room.current,creationRecalls:records.slice(-160)};saveRoom(s.room.current);}
  function available(){const s=latest.current;return s.active&&!!s.root.current&&document.visibilityState==='visible'&&!document.querySelector('.scene-chat-portal,.room-phone-overlay')&&!roomSleepNight(new Date(),s.timeZone)&&!noticingSpeechBusy(s.root.current,'scene-creation-recollection-line');}
  function same(r:Exchange){const s=latest.current;return r.epoch===epoch.current&&available()&&!state().some(v=>v.projectId===r.source.projectId&&v.friend===r.source.friend&&v.sharedAt)&&JSON.stringify(sources().find(v=>v.id===r.source.id))===JSON.stringify(r.source)&&s.free(r.source.owner)&&s.free(r.source.friend)&&recallPairPresent(r.source.owner,r.source.friend,s.presence())&&s.presence()[r.source.friend]?.area===s.area&&noticingActor(s.root.current!,r.source.friend)===r.anchors[0]&&noticingActor(s.root.current!,r.source.owner)===r.anchors[1];}

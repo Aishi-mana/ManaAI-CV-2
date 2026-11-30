@@ -1,12 +1,14 @@
+import SharedCreations from './SharedCreations';
+import type {CharacterGathering} from '../core/characterGatherings';
 import ProjectCreationView from './ProjectCreationView';
 import {townActors,townCharacterIds,townCharacterName} from '../core/townCharacters';
 
 import {townGoalChoices,townGoalChoice,townProjectStages,townProjectNextStep,canChooseTownGoal,type TownPersonalGoal,type TownGoalId} from '../core/townPersonalGoals';
 import type {TownCharacter} from '../core/residentRelationships';
 
-export default function TownProjects({goals,owner,timeZone,onOpenOwner,onStart}:{goals:TownPersonalGoal[];owner?:TownCharacter;timeZone:string;onOpenOwner:(owner:TownCharacter)=>void;onStart?:(owner:TownCharacter,choice:TownGoalId)=>boolean}){
+export default function TownProjects({goals,owner,timeZone,onOpenOwner,onStart,collaborations=[]}:{collaborations?:readonly CharacterGathering[];goals:TownPersonalGoal[];owner?:TownCharacter;timeZone:string;onOpenOwner:(owner:TownCharacter)=>void;onStart?:(owner:TownCharacter,choice:TownGoalId)=>boolean}){
  const owners:TownCharacter[]=[...townCharacterIds],name=(id:TownCharacter)=>townCharacterName(id);
- if(!owner)return <div className="room-phone-list town-projects"><p>Little projects, one real work session at a time.</p><div className="town-project-grid">
+ if(!owner)return <div className="room-phone-list town-projects"><SharedCreations plans={collaborations}/><p>Little projects, one real work session at a time.</p><div className="town-project-grid">
   {owners.map(id=>{
    const project=goals.find(goal=>goal.owner===id&&!goal.completedAt),latest=goals.filter(goal=>goal.owner===id).slice(-1)[0];
    return <button className="town-project-person" type="button" key={id} onClick={()=>onOpenOwner(id)}>
@@ -31,6 +33,7 @@ export default function TownProjects({goals,owner,timeZone,onOpenOwner,onStart}:
   </article>;
  };
  return <div className="room-phone-list town-projects">
+  <SharedCreations plans={collaborations} owner={owner}/>
   <p>Projects use their usual activities. One session can add progress per town day; work, visits, and bedtime keep their places.</p>
   {active?card(active):canChooseTownGoal(goals,owner)?<section><h3>Choose a little project for {name(owner)}</h3>
    {townGoalChoices[owner].map(choice=><button className="btn town-project-choice" type="button" key={choice.id} disabled={!onStart} onClick={()=>onStart?.(owner,choice.id)}>{choice.title}<small>{choice.target} {choice.target===1?'session':'sessions'}</small></button>)}

@@ -1,3 +1,4 @@
+import {collaborationContext} from './collaborativeCreations';
 import {favorSessionContext} from './townFavors';
 import {readPromiseDeclaration} from './gatheringPromises';
 import {isRecord} from './validation';
@@ -46,8 +47,8 @@ export function gatheringPreferenceAlternatives(plan:CharacterGathering,slots:re
  for(const slot of [...bases.slice(0,3),...(later?[later]:[])])for(const style of Object.keys(gatheringStyles) as GatheringStyle[])add({...slot,style,id:`${slot.kind}:${slot.startsAt}:${style}`});
  return result.slice(0,12);
 }
-export function gatheringStylePrompt(plan:Pick<CharacterGathering,'style'|'favor'>){
- const favor=favorSessionContext(plan.favor);
+export function gatheringStylePrompt(plan:Pick<CharacterGathering,'style'|'favor'|'collaboration'>){
+ const favor=favorSessionContext(plan.favor)+collaborationContext(plan);
  if(!plan.style)return favor;
  return favor+` Agreed conversational pace: ${gatheringStyles[plan.style]}. ${plan.style==='quiet'?'Peaceful shared company with sparse, short remarks; silence is welcome.':plan.style==='relaxed'?'A gentle middle ground: optional conversation with room for quiet company.':'Warm, more conversational company; invite optional remarks without requiring anyone to perform.'} This describes the group’s own interaction, not how noisy or empty the venue is. It proves no favorite, feeling, forgiveness, or permanent preference. Do not rehash their negotiation or pressure anyone.`;
 }

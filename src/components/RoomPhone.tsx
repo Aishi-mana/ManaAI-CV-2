@@ -242,7 +242,7 @@ export default function RoomPhone({eventKeepsakes=[],economyRoom,homeVisits,shar
      date={screen==='town-sketchbook-day'?sketchbookDay:undefined} onOpenDay={date=>{setSketchbookDay(date);setScreen('town-sketchbook-day');}}
      onViewPlace={destination=>{onChooseArea(destination);close();}}/>}
     {(screen==='keepsake-album'||screen==='keepsake-owner')&&<KeepsakeAlbum key={screen==='keepsake-owner'?albumOwner:'grid'} entries={album} owner={screen==='keepsake-owner'?albumOwner:undefined} timeZone={timeZone} onOpenOwner={owner=>{setAlbumOwner(owner);setScreen('keepsake-owner');}}/>}
-    {(screen==='town-projects'||screen==='town-project-detail')&&<TownProjects goals={personalGoals} owner={screen==='town-project-detail'?projectOwner:undefined} timeZone={timeZone}
+    {(screen==='town-projects'||screen==='town-project-detail')&&<TownProjects collaborations={characterGatherings} goals={personalGoals} owner={screen==='town-project-detail'?projectOwner:undefined} timeZone={timeZone}
      onOpenOwner={owner=>{setProjectOwner(owner);setScreen('town-project-detail');}} onStart={onStartTownProject}/>}
     {screen==='map'&&<ManaverseMap diving={diving} area={area} characters={characters}
      onChoose={destination=>{onChooseArea(destination);close();}}/>}

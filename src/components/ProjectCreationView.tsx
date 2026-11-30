@@ -16,7 +16,7 @@ export default function ProjectCreationView({creation,owner}:{creation:ProjectCr
   }catch(error){setStatus(`Could not export: ${String(error)}`);}finally{setWorking(false);}
  }
  return <section className="project-creation" aria-label={`Saved creation: ${creation.title}`}>
-  <h4>{creation.title}</h4>
+  <h4>{creation.title}</h4>{creation.credits&&<p>Created together by {creation.credits.map(townCharacterName).join(' & ')}</p>}
   <img src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`} alt={`${creation.kind} illustration: ${creation.design}`}/>
   <div className="project-creation-transcript">{creation.lines.map((line,index)=><p key={index}>{line}</p>)}</div>
   <p className="hint-soft">AI-written digital page with a simple illustrated design.</p>

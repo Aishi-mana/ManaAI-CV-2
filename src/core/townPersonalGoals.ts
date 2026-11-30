@@ -25,7 +25,7 @@ type Choice=(typeof townGoalChoices)[TownCharacter][number];
 export type TownGoalId=Choice['id'];
 export type TownProjectSession={eventId:string;at:string;action:string};
 export interface TownPersonalGoal {
- id:string;owner:TownCharacter;choice:Choice['id'];reason:string;createdAt:string;
+ id:string;owner:TownCharacter;credits?:TownCharacter[];choice:Choice['id'];reason:string;createdAt:string;
  evidence:string[];completedAt?:string;
  sessions?:TownProjectSession[];startedBy?:'aishi';creationPending?:true;creation?:ProjectCreation;
 }
