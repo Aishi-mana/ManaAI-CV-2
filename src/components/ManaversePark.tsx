@@ -1,3 +1,5 @@
+import ReadingPavilion from './ReadingPavilion';
+import type {ResidentTownProject} from '../core/residentTownProjects';
 import LanternFestivalScene,{type LanternSceneProps} from './LanternFestivalScene';
 import NeighborhoodTransfers from './NeighborhoodTransfers';
 import type {ManaverseArea} from './ManaverseMap';
@@ -21,7 +23,7 @@ import {parkActivities,type ParkChat} from './useParkChat';
 export type ParkWalker={point:ParkPoint;frame:number;facing:number;walking:boolean};
 type ParkResident={contact:RoomContact;walker:ParkWalker;drop?:(point:ParkPoint)=>void;bench?:{point:ParkPoint;pose:string;label:string}};
 
-export default function ManaversePark({lanternScene,onNavigate,friendActivity,aishiReading,petBot,walker,residents,chat,follow,onPan,exit,onManaDrop}:{onNavigate?:(area:ManaverseArea)=>void;friendActivity?:{owner:'mana'|'luna'|'lyra';kind:'read'|'sketch';point:ParkPoint};aishiReading?:'mana'|'luna'|'lyra';petBot?:OutdoorPetPosition;lanternScene?:LanternSceneProps;onManaDrop?:(point:ParkPoint)=>void;walker?:ParkWalker;residents:(ParkResident|undefined)[];chat?:ParkChat;follow:boolean;onPan:()=>void;exit:()=>void}){
+export default function ManaversePark({townProject,lanternScene,onNavigate,friendActivity,aishiReading,petBot,walker,residents,chat,follow,onPan,exit,onManaDrop}:{townProject?:ResidentTownProject;onNavigate?:(area:ManaverseArea)=>void;friendActivity?:{owner:'mana'|'luna'|'lyra';kind:'read'|'sketch';point:ParkPoint};aishiReading?:'mana'|'luna'|'lyra';petBot?:OutdoorPetPosition;lanternScene?:LanternSceneProps;onManaDrop?:(point:ParkPoint)=>void;walker?:ParkWalker;residents:(ParkResident|undefined)[];chat?:ParkChat;follow:boolean;onPan:()=>void;exit:()=>void}){
  const view=useRef<HTMLDivElement>(null);
  const map=useRef<HTMLDivElement>(null);
  const drag=useRef<{id:number;x:number;y:number;left:number;top:number;moved:boolean}|undefined>(undefined);
@@ -81,6 +83,7 @@ export default function ManaversePark({lanternScene,onNavigate,friendActivity,ai
     <TownWeatherEffects/>
     {lanternScene&&<LanternFestivalScene {...lanternScene}/>}
     <img className="manaverse-street-art" src="./companion-room/manaverse-park-small-pond.webp" alt="" draggable={false}/>
+    <ReadingPavilion project={townProject}/>
     <WinterScenery area="park"/>
     <AutumnScenery area="park"/>
     <SpringScenery area="park"/>

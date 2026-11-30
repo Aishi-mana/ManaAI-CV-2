@@ -6,7 +6,7 @@ import {homeImprovementCatalog,homePurchaseKey,type HomeImprovementGoal,type Hom
 
 export const economyActors=[...townCharacterIds,'aishi'] as const;
 export type EconomyActor=TownCharacter|'aishi';
-export const economyAccounts=[...economyActors,'cafe-till','supplies','furniture','festival'] as const;
+export const economyAccounts=[...economyActors,'cafe-till','supplies','furniture','festival','town-projects'] as const;
 export type EconomyAccount=typeof economyAccounts[number];
 export type CoinReceipt={id:string;from:EconomyAccount|'earnings';to:EconomyAccount;amount:number;note:string;at:string};
 export type TownEconomy={version:1;balances:Record<EconomyAccount,number>;receipts:CoinReceipt[];processed:string[]};

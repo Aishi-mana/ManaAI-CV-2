@@ -1,3 +1,4 @@
+import ResidentTownProjectBoard from './ResidentTownProjectBoard';
 import NewsFollowupFeed from './NewsFollowupFeed';
 import SmallNewsFeed from './SmallNewsFeed';
 import SupportFollowthrough from './SupportFollowthrough';
@@ -246,6 +247,7 @@ export default function RoomPhone({eventKeepsakes=[],economyRoom,homeVisits,shar
      date={screen==='town-sketchbook-day'?sketchbookDay:undefined} onOpenDay={date=>{setSketchbookDay(date);setScreen('town-sketchbook-day');}}
      onViewPlace={destination=>{onChooseArea(destination);close();}}/>}
     {(screen==='keepsake-album'||screen==='keepsake-owner')&&<KeepsakeAlbum key={screen==='keepsake-owner'?albumOwner:'grid'} entries={album} owner={screen==='keepsake-owner'?albumOwner:undefined} timeZone={timeZone} onOpenOwner={owner=>{setAlbumOwner(owner);setScreen('keepsake-owner');}}/>}
+    {screen==='town-projects'&&economyRoom&&<ResidentTownProjectBoard room={economyRoom}/>}
     {(screen==='town-projects'||screen==='town-project-detail')&&<TownProjects collaborations={characterGatherings} goals={personalGoals} owner={screen==='town-project-detail'?projectOwner:undefined} timeZone={timeZone}
      onOpenOwner={owner=>{setProjectOwner(owner);setScreen('town-project-detail');}} onStart={onStartTownProject}/>}
     {screen==='map'&&<ManaverseMap diving={diving} area={area} characters={characters}
@@ -260,6 +262,7 @@ export default function RoomPhone({eventKeepsakes=[],economyRoom,homeVisits,shar
      {gatheringSuggestion&&<section><button className="btn" disabled={gatheringSuggestion.busy} onClick={gatheringSuggestion.request}>{gatheringSuggestion.busy?'Considering invitations…':'Suggest a café gathering'}</button>{gatheringSuggestion.status&&<p role="status">{gatheringSuggestion.status}</p>}</section>}
      {homeVisits&&<HomeVisitList {...homeVisits}/>}
      {sharedEvents&&<SharedTownEventPanel {...sharedEvents}/>}<CharacterGatheringList onCancel={onCancelCharacterGathering} plans={characterGatherings} timeZone={timeZone}/>
+     {economyRoom&&<ResidentTownProjectBoard room={economyRoom}/>}
      {economyRoom&&<NewsFollowupFeed room={economyRoom.current}/>}
      {economyRoom&&<SmallNewsFeed room={economyRoom.current}/>}
      {economyRoom&&<SupportFollowthrough room={economyRoom.current}/>}

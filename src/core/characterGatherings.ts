@@ -56,17 +56,21 @@ function validateFriendshipRoutinePlan(item:Record<string,unknown>):FriendshipRo
  if(f.projects!==undefined&&(!projects||!['read','sketch'].includes(String(item.kind)))||f.habit!==undefined&&!habit)return;
  return {...(projects?{projects}:{}),...(habit?{habit}:{}),basis:f.basis as FriendshipRoutinePlan['basis'],mode:f.mode as FriendshipRoutinePlan['mode'],sources:f.sources as string[],reason:f.reason.trim(),lastTogether:f.lastTogether};
 }
-export function gatheringWindowAvailable(host:TownCharacter,guest:TownCharacter,startsAt:string,endsAt:string,timeZone:string,events:readonly CustomTownEvent[]){
- if(host===guest||!Number.isFinite(Date.parse(startsAt))||!Number.isFinite(Date.parse(endsAt))||Date.parse(endsAt)<=Date.parse(startsAt))return false;
- if(!supervisedPair(host,guest)||([host,guest].includes('mira')&&(journalClock(new Date(startsAt),timeZone).time<'09:00'||journalClock(new Date(endsAt),timeZone).time>='17:00')))return false;
+export function characterWindowAvailable(people:readonly TownCharacter[],startsAt:string,endsAt:string,timeZone:string,events:readonly CustomTownEvent[]){
+ if(!Number.isFinite(Date.parse(startsAt))||!Number.isFinite(Date.parse(endsAt))||Date.parse(endsAt)<=Date.parse(startsAt))return false;
+ if(people.includes('mira')&&(journalClock(new Date(startsAt),timeZone).time<'09:00'||journalClock(new Date(endsAt),timeZone).time>='17:00'))return false;
  for(let at=Date.parse(startsAt);at<=Date.parse(endsAt);at+=60_000){
   const clock=journalClock(new Date(at),timeZone);
   if(clock.time<'10:00'||clock.time>='20:00'||townEventCalendar(new Date(at),timeZone,events).active.length)return false;
-  if([host,guest].some(id=>isMobileResident(id)&&workforcePlan(id,new Date(at),timeZone).busy))return false;
-  if((host==='lyra'||guest==='lyra')&&residentOfficeHours('lyra',clock))return false;
-  if((host==='mana'||guest==='mana')&&['office','workshop'].includes(manaRoutine(clock).place))return false;
+  if(people.some(id=>isMobileResident(id)&&workforcePlan(id,new Date(at),timeZone).busy))return false;
+  if(people.includes('lyra')&&residentOfficeHours('lyra',clock))return false;
+  if(people.includes('mana')&&['office','workshop'].includes(manaRoutine(clock).place))return false;
  }
  return true;
+}
+export function gatheringWindowAvailable(host:TownCharacter,guest:TownCharacter,startsAt:string,endsAt:string,timeZone:string,events:readonly CustomTownEvent[]){
+ if(host===guest||!supervisedPair(host,guest))return false;
+ return characterWindowAvailable([host,guest],startsAt,endsAt,timeZone,events);
 }
 export function gatheringSlots(host:TownCharacter,guest:TownCharacter,timeZone:string,events:readonly CustomTownEvent[],now=new Date()):GatheringSlot[]{
  const slots:GatheringSlot[]=[];

@@ -22,6 +22,10 @@ const distance=(a:ParkPoint,b:ParkPoint)=>Math.hypot(a.x-b.x,(a.y-b.y)*.58);
 export function isParkPond({x,y}:ParkPoint){
  return Math.hypot((x-50)/11.1,(y-49)/13)<=1;
 }
+let pavilionSite=false;
+export const parkPavilionFootprint={left:65,right:82,top:51,bottom:60};
+export function setParkPavilionSite(active:boolean){pavilionSite=active;}
+export function inParkPavilion(point:ParkPoint){const b=parkPavilionFootprint;return point.x>=b.left&&point.x<=b.right&&point.y>=b.top&&point.y<=b.bottom;}
 export function isParkFloor(point:ParkPoint){
  const {x,y}=point;
  const grounds=Math.hypot((x-50)/44.5,(y-54.4)/36.4)<=1;
@@ -30,7 +34,7 @@ export function isParkFloor(point:ParkPoint){
  const southPath=x>=44.5&&x<=56.5&&y>=86&&y<=99;
  const bench=(x>=24&&x<=31&&y>=21&&y<=26)||(x>=69&&x<=76&&y>=21&&y<=26)||
   (x>=20&&x<=29&&y>=77&&y<=86)||(x>=71&&x<=81&&y>=77&&y<=86);
- return (grounds||sidePath||southPath||northPath)&&!bench&&!isParkPond(point);
+ return (grounds||sidePath||southPath||northPath)&&!bench&&!isParkPond(point)&&(!pavilionSite||!inParkPavilion(point));
 }
 export function parkFloorRoute(from:ParkPoint,to:ParkPoint){
  return floorRoute(from,to,isParkFloor);
@@ -41,7 +45,7 @@ function neighbors(stop:number){
  const index=stop%ringSize;
  const base=stop-index;
  return [base+(index+1)%ringSize,base+(index+ringSize-1)%ringSize,stop-ringSize,stop+ringSize]
-  .filter(next=>next>=0&&next<PARK_ENTRY).concat(stop===0?[PARK_ENTRY]:stop===12?[PARK_GARDEN_EXIT]:[]);
+  .filter(next=>next>=0&&next<PARK_ENTRY&&(!pavilionSite||isParkFloor(parkStops[next]))).concat(stop===0?[PARK_ENTRY]:stop===12?[PARK_GARDEN_EXIT]:[]);
 }
 export const parkBenches={
  luna:{stop:14,meetupStop:15,point:{x:72,y:25},pose:'sketch',label:'Luna is sketching the pond.'},
@@ -49,7 +53,7 @@ export const parkBenches={
 };
 
 export function parkRoute(from:number,to:number){
- if(!parkStops[from]||!parkStops[to]||from===to)return [];
+ if(!parkStops[from]||!parkStops[to]||from===to||pavilionSite&&!isParkFloor(parkStops[to]))return [];
  const pending=new Set(parkStops.keys());
  const costs=parkStops.map((_,index)=>index===from?0:Infinity);
  const previous:number[]=[];
@@ -72,6 +76,7 @@ export function parkRoute(from:number,to:number){
 export function nearestParkStop(point:ParkPoint){
  if(!isParkFloor(point))return;
  const nearest=parkStops.reduce((nearest,stop,index)=>{
+  if(pavilionSite&&!isParkFloor(stop))return nearest;
   return distance(stop,point)<distance(parkStops[nearest],point)?index:nearest;
  },PARK_ENTRY);
  return distance(parkStops[nearest],point)<=6?nearest:undefined;

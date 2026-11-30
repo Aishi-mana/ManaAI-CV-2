@@ -2444,3 +2444,10 @@ body:has(.scene-chat-portal) .scene-speech-layer { display: none; }
 .hangout-menu-details { display: grid; gap: 10px; margin-top: 14px; border-top: 1px solid var(--mist-deep); padding-top: 12px; }
 .hangout-menu-details label { display: grid; gap: 6px; }
 .hangout-menu-details select { max-width: 100%; font: inherit; }
+
+.park-pavilion-site{position:absolute;left:73%;top:61%;width:29%;z-index:60;pointer-events:none;transform:translate(-50%,-100%)}
+.park-pavilion-art,.park-pavilion-progress{display:block;width:100%;height:auto}
+.park-pavilion-progress{width:78%;margin:auto}
+.companion-room[data-lighting="night"] .park-pavilion-art{filter:brightness(.55) saturate(.8)}
+.resident-town-project-board{padding:16px;border:1px solid var(--border,#ded3ed);border-radius:16px;margin:12px 0;background:var(--panel,#fff9fc)}
+.resident-town-project-board progress{width:min(100%,360px)}
