@@ -1,0 +1,10 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-30",
+  "edit_target": "public/companion-room/children/mira-home-v3.webp",
+  "source": "exec-99532b22-beed-4947-83a5-1704eee19a5f.png",
+  "saved_asset": "public/companion-room/children/mira-home-v4.webp",
+  "prompt": "Background extraction only: remove the pale pink/blush outside the isometric room silhouette and replace all outside margins/corners with genuine clear alpha. Preserve the complete room, precise wall/floor outline, camera, scale, furniture positions, colors and lighting inside. No redesign, cropping, replacement background, gradient, vignette, halo, shadow, checkerboard or pink fringe. Same 3:2 full room cutout on transparency.",
+  "processing": "Lossless WebP with generated alpha preserved. Versioned app URL avoids retaining the old opaque background.",
+  "verification": "Saved WebP has alpha zero at all sampled exterior pixels, opaque room interior, and original 1536 by 1024 canvas."
+}
