@@ -1,0 +1,16 @@
+MANAVERSE: LONG-RUN PERFORMANCE AUDIT
+Isolated production-hook simulation in Node with an in-memory persistence adapter, not disk-I/O, Chromium/GPU or live-model profiling. Timings are host-dependent observations, not CI thresholds. Saved history and payment proofs are retained.
+
+Busy walking session: 90 visible minutes plus 2.5 hidden minutes; 2361.1 ms wall time. Hidden actors unchanged: true. Intervals after cleanup: 0.
+Repeated scenes/phone: 500 cycles plus 20 warmup; resources remaining {"timers":0,"intervals":0,"frames":0,"listeners":0}; shared request released true; forced-GC retained heap delta -824096.
+
+History: 30000 memories and 100000 durable payment keys; 7.35 MiB serialized.
+Thirty friend selections: 1706.8 -> 146.8 ms; identical choices true.
+Full validated save: 2870.6 -> 212.8 ms. Baseline replays the old full-history pair scan and per-memory old-save lookup; validation and serialization are retained in both.
+Restored records: 30000 memories, 100000 payment keys. Deleted memory stays deleted: true.
+Prompt sizes: friendship 2587 characters, shared chat 723 characters.
+Clock (5000 calls): uncached Intl construction 377.7 ms; cached clock 23.0 ms.
+
+The 8-entry formatter cache is bounded; friendship indexes use weak keys and do not own old history arrays.
+These checks cover owned timers/listeners/animation callbacks, ignored cancellation, core walking, saving and prompt evidence. They do not prove absence of browser-native, graphics-driver or model-server leaks.
+Mira: the family controller collects her at home for town events, permits the supervised early-evening outing, uses a spot beside Luna, and requests the return at 18:45. Her 19:00 sleep schedule is retained.

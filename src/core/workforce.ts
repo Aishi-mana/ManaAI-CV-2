@@ -10,7 +10,7 @@ import {officeWorkstation} from './officeWalk';
 import type {ManaverseArea} from '../components/ManaverseMap';
 import type {OfficeLayout,StreetPoint} from './manaverseStreet';
 export const isMobileResident=(id:string):id is MobileResidentId=>(mobileResidentIds as readonly string[]).includes(id);
-export function residentEventPoint(id:MobileResidentId){return [{x:18,y:65},{x:30,y:60},{x:44,y:66},{x:58,y:60},{x:18,y:86},{x:44,y:88},{x:78,y:86},{x:64,y:86}][mobileResidentIds.indexOf(id)];}
+export function residentEventPoint(id:MobileResidentId){return id==='mira'?{x:43,y:79}:[{x:18,y:65},{x:30,y:60},{x:44,y:66},{x:58,y:60},{x:18,y:86},{x:44,y:88},{x:78,y:86},{x:64,y:86}][mobileResidentIds.indexOf(id)];}
 export type StaffPlan={area:ManaverseArea;point:StreetPoint;pose:string;status:string;busy:boolean};
 export type TownWalkActor={id:TownCharacter;area:ManaverseArea;point:StreetPoint;facing:number;walking:boolean;pose:string;status:string;route?:StreetPoint[];routeKey?:string;transfer?:ManaverseArea;elapsed:number;from?:StreetPoint;hold:number;session:number;planKey?:string;blocked?:boolean;companion?:TownCharacter};
 export type StaffActor=TownWalkActor&{id:MobileResidentId};
@@ -24,7 +24,7 @@ export function workforcePlan(id:MobileResidentId,now:Date,timeZone:string,shelt
   const activity=p.activities[session%p.activities.length];return {area:home,point:activity.position,pose:activity.pose,status:activity.status,busy:false};
  }
  if(hour>=22||hour<6)return {area:home,point:{x:65,y:54},pose:'sleep',status:`${p.name} is asleep in bed.`,busy:true};
- const weekday=new Intl.DateTimeFormat('en-US',{timeZone,weekday:'short'}).format(now),workday=!['Sat','Sun'].includes(weekday);
+ const weekday=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(clock.date+'T12:00:00Z').getUTCDay()],workday=!['Sat','Sun'].includes(weekday);
  if(id==='edda'&&workday&&hour>=9&&hour<17&&hour!==12)return {area:'town-hall',point:{x:39,y:65},pose:'think',status:'Edda is organizing the town ledger at Town Hall.',busy:true};
  if(id==='bram'&&weekday!=='Mon'&&hour>=7&&hour<16)return {area:'cafe',point:cafeKitchenCounter,pose:'think',status:'Bram is tending the coffee station at the café.',busy:true};
  if(id==='tessa'&&weekday!=='Sun'&&hour>=9&&hour<18&&hour!==13)return {area:'workshop',point:{x:62,y:69},pose:'think',status:'Tessa is working on a small mechanism at the workshop.',busy:true};

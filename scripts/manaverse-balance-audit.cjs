@@ -1,12 +1,12 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),ts=require('typescript');
 const ROOT=path.resolve(__dirname,'..'),ZONE='Asia/Singapore',DAY=86400000,START=Date.parse('2026-12-01T00:00:00+08:00');
-function loader(mocks={},globals={}){
+function loader(mocks={},globals={},sourceTransform=source=>source){
  const cache=new Map();
  function load(file){
   file=path.resolve(ROOT,file);if(cache.has(file))return cache.get(file);
   if(file.endsWith('.json'))return JSON.parse(fs.readFileSync(file,'utf8'));
   const module={exports:{}};cache.set(file,module.exports);
-  const code=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2021,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText;
+  const code=ts.transpileModule(sourceTransform(fs.readFileSync(file,'utf8'),file),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2021,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText;
   const req=id=>{if(Object.hasOwn(mocks,id))return mocks[id];if(!id.startsWith('.'))return require(id);let target=path.resolve(path.dirname(file),id);if(!path.extname(target))target+=fs.existsSync(target+'.ts')?'.ts':'.tsx';return load(target);};
   vm.runInNewContext(code,{module,exports:module.exports,require:req,console,TextDecoder,TextEncoder,AbortController,AbortSignal,DOMException,...globals},{filename:file});return module.exports;
  }return load;

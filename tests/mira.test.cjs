@@ -28,6 +28,32 @@ function loader(mocks = {}, globals = {}) {
 
 const load=loader(),p=load('src/core/residentProfiles.ts'),w=load('src/core/workforce.ts'),f=load('src/core/townFamilies.ts'),nav=load('src/core/manaverseNavigation.ts'),door=load('src/core/manaversePassage.ts'),zone='Asia/Singapore';
 const when=t=>new Date(`2026-11-30T${t}:00+08:00`);
+
+test('evening town outings collect Mira at home and bring the family back before bedtime',()=>{
+ const home={area:'luna-home',point:{x:50,y:67},walking:false},bedroom={area:'mira-home',point:{x:50,y:77},walking:false};
+ let state=f.advanceFamilyEventEscort(undefined,'lantern',home,bedroom,when('18:00'),zone,true,false);assert.equal(state.phase,'collect');
+ const a={...w.initialStaff('mira',when('18:00'),zone),session:0},native=w.workforcePlan('mira',when('18:00'),zone);
+ const collecting=f.childEscortPlan(a,native,home,{active:false},when('18:00'),zone,false,true);assert.equal(collecting.plan.area,'luna-home','evening event explicitly allows downstairs collection');
+ state=f.advanceFamilyEventEscort(state,'lantern',home,{...home,point:{x:56,y:70}},when('18:01'),zone,true,false);assert.equal(state.phase,'outing');
+ const square={area:'square',point:{x:37,y:71},walking:false};state=f.advanceFamilyEventEscort(state,'lantern',square,{...square,point:{x:43,y:79}},when('18:45'),zone,true,false);assert.equal(state.phase,'home');
+ state=f.advanceFamilyEventEscort(state,'lantern',home,bedroom,when('18:47'),zone,true,false);assert.equal(state.phase,'done');assert.equal(f.advanceFamilyEventEscort(state,'lantern',home,bedroom,when('18:48'),zone,true,false),state);
+ assert.equal(f.advanceFamilyEventEscort(state,undefined,home,bedroom,when('20:00'),zone,true,false),undefined);
+ for(const [key,available,shelter,time]of [[undefined,true,false,'18:00'],['late',true,false,'18:50'],['busy',false,false,'18:00'],['rain',true,true,'18:00']])assert.equal(f.advanceFamilyEventEscort(undefined,key,home,bedroom,when(time),zone,available,shelter),undefined);
+});
+
+test('Mira’s actual workforce event assignment is honored beside her guardian',()=>{
+ let tick,clock=0,actors;const effects=[],react={useRef:current=>({current}),useState:v=>{const initial=typeof v==='function'?v():v;actors=initial;return [initial,next=>actors=next];},useEffect:fn=>effects.push(fn)};
+ class Clock extends Date{constructor(...args){super(...(args.length?args:[when('18:00').getTime()]));}}
+ let guardian={area:'luna-home',point:{x:50,y:67},walking:false};
+ const local=loader({react},{Date:Clock,document:{visibilityState:'visible'},performance:{now:()=>clock},window:{setInterval:fn=>{tick=fn;return 1;},clearInterval(){}}});
+ const festival=local('src/core/sharedTownEvents.ts'),event={status:'gathering',definition:'winter-lantern',venue:'square'},assignments=festival.eventAssignments(event);
+ local('src/components/useWorkforce.ts').useWorkforce(zone,false,undefined,undefined,true,()=>{},undefined,undefined,undefined,undefined,undefined,undefined,assignments,[],{guardian:()=>guardian,eventOuting:true,together(){}});effects.forEach(fn=>fn());
+ for(let i=0;i<700&&!f.familyTogether(actors.mira,guardian);i++){clock+=150;tick();}
+ assert.ok(f.familyTogether(actors.mira,guardian),'collect before leaving');
+ guardian={area:'square',point:festival.festivalPoint('luna','square'),walking:false};
+ for(let i=0;i<1500&&(actors.mira.area!=='square'||actors.mira.walking||Math.hypot(actors.mira.point.x-assignments.mira.point.x,actors.mira.point.y-assignments.mira.point.y)>.1);i++){clock+=150;tick();}
+ assert.equal(actors.mira.area,'square');assert.equal(actors.mira.walking,false);assert.ok(Math.hypot(actors.mira.point.x-assignments.mira.point.x,actors.mira.point.y-assignments.mira.point.y)<.1);assert.ok(festival.eventAttendees(event,{mira:actors.mira}).includes('mira'));
+});
 test('Mira is a distinct child family member with a shared-house bedroom and her own memory keys',()=>{
  assert.ok(p.mobileResidentIds.includes('mira'));assert.ok(!p.workforceIds.includes('mira'));assert.ok(!p.townServiceIds.includes('mira'));assert.match(p.residentProfiles.mira.description,/seven to eight/);assert.match(p.residentProfiles.luna.description,/little sister/);assert.equal(p.residentProfiles.mira.home,'mira-home');assert.notEqual(p.residentProfiles.mira.memory.coreKey,p.residentProfiles.luna.memory.coreKey);
  const room=load('src/core/companionRoom.ts').validateRoom({miraCoreMemories:['I like spotting tiny flowers.'],lunaCoreMemories:['My old fact.']});assert.equal(room.miraCoreMemories[0],'I like spotting tiny flowers.');assert.equal(room.lunaCoreMemories[0],'My old fact.');

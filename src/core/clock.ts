@@ -1,4 +1,14 @@
 import type { Msg } from "./types";
+const clockFormatters=new Map<string,Intl.DateTimeFormat>();
+function clockFormatter(timeZone:string){
+ let formatter=clockFormatters.get(timeZone);
+ if(!formatter){
+  formatter=new Intl.DateTimeFormat("en-GB", { timeZone, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  if(clockFormatters.size>=8)clockFormatters.delete(clockFormatters.keys().next().value!);
+  clockFormatters.set(timeZone,formatter);
+ }
+ return formatter;
+}
 
 export function validTimeZone(value: unknown): value is string {
   if (typeof value !== "string") return false;
@@ -6,7 +16,7 @@ export function validTimeZone(value: unknown): value is string {
 }
 
 export function journalClock(now: Date, timeZone: string): { date: string; time: string } {
-  const parts = new Intl.DateTimeFormat("en-GB", { timeZone, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(now);
+  const parts = clockFormatter(timeZone).formatToParts(now);
   const get = (type: string) => parts.find((part) => part.type === type)?.value ?? "";
   return { date: `${get("year")}-${get("month")}-${get("day")}`, time: `${get("hour")}:${get("minute")}` };
 }

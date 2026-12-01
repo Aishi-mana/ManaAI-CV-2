@@ -79,10 +79,11 @@ export function completeEventTask(event:SharedTownEvent,id:string,actor:TownChar
  return {...event,...(id===food?.taskId?{supper}:{}),tasks:event.tasks.map(t=>t.id===id?{...t,completedAt:now.toISOString()}:t)};
 }
 export function festivalPoint(id:TownCharacter|'aishi',venue:'square'|'cafe'|'park'){
- if(venue==='park'){const stops=[parkRoamStops[1],27,45,1,2,3,4,20,21,22,23,24];return parkStops[stops[id==='aishi'?townCharacterIds.length:townCharacterIds.indexOf(id)]];}
+ if(venue==='park'){const stops=[parkRoamStops[1],27,45,1,2,3,4,20,21,22,28,24];return parkStops[stops[id==='aishi'?townCharacterIds.length:townCharacterIds.indexOf(id)]];}
  if(id==='mana')return venue==='cafe'?{x:50,y:73}:{x:51,y:69};
  if(id==='luna')return venue==='cafe'?{x:31,y:65}:{x:37,y:71};
  if(id==='lyra')return venue==='cafe'?{x:78,y:65}:{x:65,y:77};
+ if(id==='mira'&&venue==='square')return {x:43,y:79};
  const i=id==='aishi'?townCharacterIds.length:townCharacterIds.indexOf(id);
  return venue==='cafe'?(id==='aishi'?{x:50,y:93}:[{x:40,y:70},{x:60,y:70},{x:41,y:80},{x:59,y:80},{x:45,y:87},{x:55,y:87},{x:50,y:60},{x:37,y:68}][i-3]):{x:25+(i%5)*12,y:62+Math.floor(i/5)*12};
 }

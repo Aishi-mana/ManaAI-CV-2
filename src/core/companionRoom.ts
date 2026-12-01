@@ -558,8 +558,9 @@ export function saveRoom(state:RoomState){
  // recall timing for memories that snapshot still contains; never restore deleted memories.
  try{
   const previous=validateSharedMemories(JSON.parse(readStored(ROOM_KEY)??'null')?.sharedMemories);
+  const recallTimes=new Map(previous.map(memory=>[memory.id,memory.lastRecallOfferedAt]));
   next.sharedMemories=next.sharedMemories?.map(memory=>{
-   const stamp=previous.find(old=>old.id===memory.id)?.lastRecallOfferedAt;
+   const stamp=recallTimes.get(memory.id);
    return stamp&&Date.parse(stamp)>Date.parse(memory.lastRecallOfferedAt??'1970-01-01')?{...memory,lastRecallOfferedAt:stamp}:memory;
   });
  }catch{/* A damaged earlier save must not prevent saving current state. */}

@@ -1,0 +1,48 @@
+{
+  "scope": "Isolated production-hook simulation in Node with an in-memory persistence adapter, not disk-I/O, Chromium/GPU or live-model profiling. Timings are host-dependent observations, not CI thresholds. Saved history and payment proofs are retained.",
+  "busy": {
+    "simulatedVisibleMinutes": 90,
+    "simulatedHiddenMinutes": 2.5,
+    "wallMs": 2361.0989,
+    "recordedActivityCallbacks": 1062,
+    "hiddenDidNotAdvance": true,
+    "remainingIntervals": 0
+  },
+  "lifecycle": {
+    "cycles": 500,
+    "warmupCycles": 20,
+    "abortedBackgroundRequests": 520,
+    "completedPhoneReplies": 520,
+    "maxSimultaneousResources": 10,
+    "remaining": {
+      "timers": 0,
+      "intervals": 0,
+      "frames": 0,
+      "listeners": 0
+    },
+    "sharedRequestReleased": true,
+    "forcedGc": true,
+    "retainedHeapDeltaBytes": -824096
+  },
+  "history": {
+    "memories": 30000,
+    "paymentProofs": 100000,
+    "pairSelections": 30,
+    "pairSelectionBeforeMs": 1706.8381999999992,
+    "pairSelectionAfterMs": 146.77880000000005,
+    "samePairChoices": true,
+    "saveBeforeMs": 2870.6325000000006,
+    "saveAfterMs": 212.83510000000024,
+    "serializedBytes": 7711170,
+    "restoredMemories": 30000,
+    "restoredProofs": 100000,
+    "deletedStayedDeleted": true,
+    "friendshipContextChars": 2587,
+    "sharedChatContextChars": 723
+  },
+  "clock": {
+    "calls": 5000,
+    "uncachedFormatterMs": 377.7405999999992,
+    "cachedClockMs": 23.03899999999885
+  }
+}

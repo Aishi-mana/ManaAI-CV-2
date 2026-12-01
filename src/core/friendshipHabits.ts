@@ -5,19 +5,36 @@ import type {SharedMemory,TownCharacter} from './residentRelationships';
 export type Friend=TownCharacter|'aishi';
 export type FriendshipPair={first:TownCharacter;second:TownCharacter};
 const people:readonly Friend[]=trackedTownIds;
+const pairIndexes=new WeakMap<readonly SharedMemory[],{length:number;last:SharedMemory|undefined;pairs:Map<string,SharedMemory[]>}>();
+const pairKey=(first:Friend,second:Friend)=>first<second?first+':'+second:second+':'+first;
+function friendshipPairMemories(memories:readonly SharedMemory[],first:Friend,second:Friend){
+ let index=pairIndexes.get(memories);
+ if(!index||index.length!==memories.length||index.last!==memories[memories.length-1]){
+  const pairs=new Map<string,SharedMemory[]>();
+  for(const memory of memories){const key=pairKey(memory.owner,memory.with),bucket=pairs.get(key);if(bucket)bucket.push(memory);else pairs.set(key,[memory]);}
+  index={length:memories.length,last:memories[memories.length-1],pairs};pairIndexes.set(memories,index);
+ }
+ return index.pairs.get(pairKey(first,second))??[];
+}
+type FriendMoment={id:string;memoryId:string;at:number;activity:string;fact:string};
+const momentIndexes=new WeakMap<readonly SharedMemory[],{at:number;nextFuture:number;moments:FriendMoment[]}>();
 export const friendName=(person:Friend)=>townActors[person].name;
 export function sharedFriendMoments(memories:readonly SharedMemory[],first:Friend,second:Friend,now=Date.now()){
- const events=new Map<string,{id:string;memoryId:string;at:number;activity:string;fact:string}>();
+ const events=new Map<string,FriendMoment>();
  if(first===second)return [];
- for(const memory of memories){
+ const bucket=friendshipPairMemories(memories,first,second),cached=momentIndexes.get(bucket);
+ if(cached&&now>=cached.at&&now<cached.nextFuture)return cached.moments;
+ let nextFuture=Infinity;
+ for(const memory of friendshipPairMemories(memories,first,second)){
   if(!(memory.owner===first&&memory.with===second||memory.owner===second&&memory.with===first))continue;
   const at=Date.parse(memory.at);
-  if(!Number.isFinite(at)||at>now||/cancel|declin|invit|request|while-mana-slept|sleep-followup/i.test(`${memory.id} ${memory.activity}`))continue;
+  if(!Number.isFinite(at)||/cancel|declin|invit|request|while-mana-slept|sleep-followup/i.test(`${memory.id} ${memory.activity}`))continue;
+  if(at>now){nextFuture=Math.min(nextFuture,at);continue;}
   const suffix=`:${memory.owner}:${memory.with}`;
   const id=memory.id.endsWith(suffix)?memory.id.slice(0,-suffix.length):memory.id;
   if(!events.has(id))events.set(id,{id,memoryId:memory.id,at,activity:memory.activity,fact:memory.fact});
  }
- return [...events.values()].sort((a,b)=>a.at-b.at);
+ const moments=[...events.values()].sort((a,b)=>a.at-b.at);momentIndexes.set(bucket,{at:now,nextFuture,moments});return moments;
 }
 export function friendshipPairWeight(memories:readonly SharedMemory[],pair:{first:Friend;second:Friend},now=Date.now()){
  const moments=sharedFriendMoments(memories,pair.first,pair.second,now);

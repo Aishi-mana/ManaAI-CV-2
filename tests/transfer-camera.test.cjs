@@ -84,7 +84,7 @@ test('office chatter holds one slot through generation and display even when pro
  const mod=loader({react},{document:{visibilityState:'visible'},window:{setTimeout:fn=>{timers.set(++id,fn);return id;},clearTimeout:i=>timers.delete(i)},AbortController})('src/components/SceneVoice.ts');
  function start(speaker){voice={ready:true,speak:()=>{calls.push(speaker);return new Promise(r=>resolve=r);}};effects.length=0;mod.useSceneLine('Office activity',speaker,true);effects[0]();return effects[1]();}
  const cleanup=start('orion');const blocked=start('nova');assert.deepEqual(calls,['orion']);
- resolve('Ready to work.');await Promise.resolve();start('atlas');assert.deepEqual(calls,['orion'],'display time still owns slot');
+ resolve('Ready to work.');await new Promise(resolve=>setImmediate(resolve));start('atlas');assert.deepEqual(calls,['orion'],'display time still owns slot');
  [...timers.values()][0]();const next=start('iris');assert.deepEqual(calls,['orion','iris']);cleanup();blocked();next();
  const last=start('lyra');assert.deepEqual(calls,['orion','iris','lyra'],'leaving releases the slot');last();
 });
