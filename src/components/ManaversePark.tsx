@@ -72,7 +72,7 @@ export default function ManaversePark({townProject,lanternScene,onNavigate,frien
  }
  return <div className="companion-room-body manaverse-outside">
   <p>Drag to look around the park.</p>
-  <div className="manaverse-park-view" ref={view} tabIndex={0} role="group" aria-label="Manaverse Park"
+  <div className="manaverse-park-view" ref={view} onWheel={()=>onPan?.()} tabIndex={0} role="group" aria-label="Manaverse Park"
    onPointerDown={event=>{
     if(event.button!==0||(event.target as HTMLElement).closest('button'))return;
     drag.current={id:event.pointerId,x:event.clientX,y:event.clientY,left:event.currentTarget.scrollLeft,top:event.currentTarget.scrollTop,moved:false};

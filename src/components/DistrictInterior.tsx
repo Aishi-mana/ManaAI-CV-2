@@ -216,7 +216,7 @@ export default function DistrictInterior({
     <span>Drag furniture or select it and use the arrow keys.</span>
    </>:<button type="button" className="btn" onClick={()=>{onPan();setDraftLayout(layout);}}>Arrange furniture</button>}
   </div>}
-  <div ref={view} className={`interior-viewport${large?' interior-viewport-large':''}`} tabIndex={0}
+  <div ref={view} onWheel={()=>onPan?.()} className={`interior-viewport${large?' interior-viewport-large':''}`} tabIndex={0}
    role="group" aria-label={title}
    onPointerDown={event=>{
     if(event.button!==0||(event.target as Element).closest('button,[role="dialog"]'))return;

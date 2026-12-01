@@ -44,11 +44,11 @@ export default function SceneViewport({children,focus,disabled=false,className='
   event.currentTarget.scrollTop=start.top-dy;
  }
  if(disabled)return <>{children}</>;
- return <div ref={view} role={label?'region':undefined} aria-label={label} tabIndex={label?0:undefined}
+ return <div ref={view} onWheel={onPan} role={label?'region':undefined} aria-label={label} tabIndex={label?0:undefined}
   onKeyDown={event=>{
    if(!label||event.target!==event.currentTarget)return;
    const direction={ArrowLeft:[-60,0],ArrowRight:[60,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[event.key];
-   if(!direction)return;event.preventDefault();event.stopPropagation();
+   if(!direction)return;onPan();event.preventDefault();event.stopPropagation();
    event.currentTarget.scrollLeft+=direction[0];event.currentTarget.scrollTop+=direction[1];
   }} className={`scene-viewport ${className}`} onPointerDown={event=>{
   suppressClick.current=false;
