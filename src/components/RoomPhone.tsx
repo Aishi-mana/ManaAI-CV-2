@@ -1,4 +1,5 @@
 import ResidentLessons from './ResidentLessons';
+import ResidentAfternoonPlans from './ResidentAfternoonPlans';
 import ResidentTownProjectBoard from './ResidentTownProjectBoard';
 import NewsFollowupFeed from './NewsFollowupFeed';
 import SmallNewsFeed from './SmallNewsFeed';
@@ -266,6 +267,7 @@ export default function RoomPhone({eventKeepsakes=[],economyRoom,homeVisits,shar
      {economyRoom&&<ResidentTownProjectBoard room={economyRoom}/>}
      {economyRoom&&<NewsFollowupFeed room={economyRoom.current}/>}
      {economyRoom&&<SmallNewsFeed room={economyRoom.current}/>}
+     {economyRoom&&<ResidentAfternoonPlans state={economyRoom.current.residentAfternoons} timeZone={timeZone}/>}
      {economyRoom&&<ResidentLessons room={economyRoom.current}/>}
      {economyRoom&&<SupportFollowthrough room={economyRoom.current}/>}
      {economyRoom&&<SupportPreferences room={economyRoom.current} timeZone={timeZone}/>}

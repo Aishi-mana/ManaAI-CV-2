@@ -39,7 +39,7 @@ test('every resident activity blocks all other activities and never blocks its o
 test('the real root hooks use the shared blocker including lessons versus pavilion care',()=>{
  const source=ts.createSourceFile('CompanionRoom.tsx',fs.readFileSync('src/components/CompanionRoom.tsx','utf8'),ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX),hooks=new Map();
  function visit(n){if(ts.isVariableDeclaration(n)&&ts.isIdentifier(n.name)&&n.initializer&&ts.isCallExpression(n.initializer))hooks.set(n.name.text,n.initializer);ts.forEachChild(n,visit);}visit(source);
- const names={teaching:'teaching',townProject:'project',quietCompany:'quiet',homeVisits:'visits',improvements:'improvements',furnitureUse:'furniture'};
+ const names={afternoons:'afternoon',teaching:'teaching',townProject:'project',quietCompany:'quiet',homeVisits:'visits',improvements:'improvements',furnitureUse:'furniture'};
  for(const [name,kind]of Object.entries(names)){
   const callback=hooks.get(name).arguments[3];assert.ok(ts.isArrowFunction(callback));const body=callback.body.expression??callback.body;const prop=body.properties.find(p=>p.name?.getText(source)==='busy');let first=prop.initializer;while(ts.isBinaryExpression(first)&&first.operatorToken.kind===ts.SyntaxKind.BarBarToken)first=first.left;
   const code=first.getText(source);for(const owner of keys){const sessions={...empty(),[owner]:{}};assert.equal(vm.runInNewContext(code,{residentActivitiesBusy:except=>ownership.townActivityBusy(sessions,except)}),owner!==kind,`${name} must honor ${owner}`);}

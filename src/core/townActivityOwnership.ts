@@ -1,7 +1,7 @@
 import type {TownCharacter} from './townCharacters';
 import type {TownWalkActor} from './workforce';
 
-export const townActivityKinds=['groups','teaching','project','quiet','visits','improvements','furniture'] as const;
+export const townActivityKinds=['afternoon','groups','teaching','project','quiet','visits','improvements','furniture'] as const;
 export type TownActivityKind=typeof townActivityKinds[number];
 export function townActivityBusy(sessions:Record<TownActivityKind,unknown>,except?:TownActivityKind){
  return townActivityKinds.some(kind=>{const session=sessions[kind];return kind!==except&&!!session&&!(typeof session==='object'&&'phase' in session&&(session.phase==='returning'||session.phase==='settling'));});

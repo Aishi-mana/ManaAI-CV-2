@@ -935,7 +935,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
   position: absolute; z-index: 2; width: 11%; transform: translate(-50%, -98%); pointer-events: none;
 }
 .manaverse-street-actor img { display: block; width: 100%; }
-.manaverse-street-actor.manaverse-pet-bot { width: calc(64px * var(--scene-zoom, 1)); }
 .btn.map-transfer-arrow {
   position: absolute; z-index: 101; translate: -50% -50%; display: grid; place-items: center;
   width: 36px; height: 36px; padding: 0; border-radius: 50%;
@@ -2429,7 +2428,6 @@ body:has(.scene-chat-portal) .scene-speech-layer { display: none; }
 .manaverse-park-map { --scene-design-width: 2500; }
 .district-interior-office { --scene-design-width: 1355.2; }
 .district-interior-meeting-room { --scene-design-width: 960; }
-.manaverse-street-actor.manaverse-pet-bot { width: calc(64 * var(--scene-design-unit)); }
 .workforce-actor.resident-in-bed { width: calc(145 * var(--scene-design-unit)); }
 .workforce-actor.mira-actor.resident-in-bed { width: calc(150 * var(--scene-design-unit)); }
 

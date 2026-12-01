@@ -1,0 +1,7 @@
+import {townCharacterName} from '../core/townCharacters';
+import type {ResidentAfternoons} from '../core/residentAfternoons';
+export default function ResidentAfternoonPlans({state,timeZone}:{state?:ResidentAfternoons;timeZone:string}){
+ const plans=state?.plans.slice(-12).reverse()??[];
+ const format=new Intl.DateTimeFormat(undefined,{timeZone,dateStyle:'medium',timeStyle:'short'});
+ return <section aria-label="Residents' own afternoon plans"><h4>A little time for themselves</h4><p>Residents choose freely when their afternoon is available.</p>{plans.length?plans.map(p=><article className="town-project-card" key={p.id}><strong>{townCharacterName(p.owner)} · {p.choice.title}</strong><p>{p.reason}</p><small>{format.format(new Date(p.createdAt))} · {p.choice.area==='park'?'Park':'At home'}<br/>{p.status==='doing'?'On the way / spending time':p.status==='completed'?'Finished a short session':'Interrupted · Did not finish'}{p.choice.continueFrom?' · Revisiting an earlier plan':''}</small></article>):<p>No personal afternoon plans yet.</p>}</section>;
+}

@@ -1,4 +1,5 @@
 import SceneChatPortal from './SceneChatPortal';
+import {worldCharacterWidth} from '../core/worldCharacterSizing';
 import {SCENE_BUBBLE_MS} from './SceneVoice';
 import {useEffect, useRef, useState, type CSSProperties} from 'react';
 import {ROOM_ART,sharedRoomActorDepth,type RoomObject} from '../core/companionRoom';
@@ -27,7 +28,7 @@ export default function PetBotChat({memory, ready, roomContext, objects, entry, 
   const {point:feet,facing,charging}=usePetBotRoam(objects,entry,exit,onArrive,pause,returnToCharge);
   const left=`${feet.x/799*100}%`;
   const anchor={'--thought-x':left,'--thought-y':`${(feet.y-49)/698*100}%`} as CSSProperties;
-  const spriteStyle={left,top:`${feet.y/698*100}%`,width:`${49/799*100}%`,transform:'translate(-50%, -100%)',zIndex:sharedRoomActorDepth(feet)};
+  const spriteStyle={left,top:`${feet.y/698*100}%`,width:`calc(${worldCharacterWidth('pet-bot')} * var(--scene-design-unit))`,transform:'translate(-50%, -100%)',zIndex:sharedRoomActorDepth(feet)};
   const pending = useRef<AbortController | undefined>(undefined);
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState('');
