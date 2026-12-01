@@ -92,3 +92,7 @@ test('Lyra can teach Mana in the real library geometry and Tessa can give an adu
 test('Tessa can teach an adult colleague already working at the workshop without cancelling other work',async()=>{
  const h=runtime(async(_id,p)=>p.includes('offer one small lesson')?'{"action":"offer","tip":"sort","text":"May I show you how I organize these loose sample parts?"}':'{"choice":"join","text":"Yes, a short demonstration would help."}');h.options.area='workshop';delete h.people.luna;delete h.people.mira;h.people.tessa={area:'workshop',point:{x:62,y:69},walking:false};h.people.orion={area:'workshop',point:{x:47,y:69},walking:false};h.allow([]);h.options.onDutyTeacher=()=>true;h.options.onDutyLearner=id=>id==='orion';h.jump(86400000);await h.run();assert.equal(h.session?.choice.learner,'orion');h.step(140000);assert.equal(h.done.length,1);h.api.recordPractice('orion','think','workshop','real-later-work');assert.equal(h.state.practice.length,1);
 });
+
+test('a workshop lesson cannot start near closing or continue on a frozen on-duty pose after hours',async()=>{
+ for(const time of ['09:58:30','10:05:00']){const h=runtime();h.options.area='workshop';delete h.people.mira;h.people.luna={area:'workshop',point:{x:47,y:69},walking:false};h.people.tessa={area:'workshop',point:{x:62,y:69},walking:false};h.allow(['luna']);h.options.onDutyTeacher=()=>true;h.jump(Date.parse(`2026-11-30T${time}Z`)-h.now);await h.run();assert.equal(h.session,undefined);assert.equal(h.calls.length,0);}
+});

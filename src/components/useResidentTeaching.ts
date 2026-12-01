@@ -2,7 +2,7 @@ import {useEffect,useRef,useState,type RefObject} from 'react';
 import {saveRoom,type RoomState} from '../core/companionRoom';
 import {teachingSubjects,lessonPair,validateResidentLessons,readTeachingOffer,readTeachingReply,teachingTip,recordLessonPractice,lessonContext,type TeachingSubject,type LessonRecord} from '../core/residentTeaching';
 import {townCharacterIds,townCharacterName,type TownCharacter} from '../core/townCharacters';
-import {characterWindowAvailable} from '../core/characterGatherings';
+import {teachingWindowAvailable} from '../core/teachingAvailability';
 import {supportSpaceActive} from '../core/supportFollowthrough';
 import {validateGentleCheckins} from '../core/gentleCheckins';
 import {manaverseWalkRoute} from '../core/manaverseNavigation';
@@ -25,10 +25,8 @@ export function useResidentTeaching(room:RefObject<RoomState>,zone:string,lease:
  function update(id:string,patch:Partial<LessonRecord>){const s=state();save({...s,lessons:s.lessons.map(l=>l.id===id?{...l,...patch}:l)});}
  function returning(s:TeachingSession){if(!s.completed&&s.phase!=='returning')update(s.id,{result:'interrupted'});return {...s,phase:'returning' as const,elapsed:0,actors:Object.fromEntries(Object.entries(s.actors).map(([id,a])=>[id,a?{...a,route:undefined,from:undefined,elapsed:0,walking:false}:a]))};}
  function available(){const s=latest.current.runtime();return s.enabled&&!s.busy&&!s.speechBusy&&!active.current&&document.visibilityState==='visible'&&!document.querySelector('.scene-chat-portal,.room-phone-overlay')&&(!s.sheltering||s.area!=='park');}
- function windowOkay(c:Pick<Choice,'teacher'|'learner'|'area'>){const s=latest.current.runtime(),now=Date.now();
-  // A short adult workshop demonstration is part of Tessa's service role, not permission to skip another job.
-  const duty=c.teacher==='tessa'&&c.area==='workshop'&&s.onDutyTeacher?.(),learningAtWork=duty&&s.onDutyLearner?.(c.learner);
-  return characterWindowAvailable(duty?learningAtWork?[]:[c.learner]:[c.teacher,c.learner],new Date(now).toISOString(),new Date(now+120000).toISOString(),latest.current.zone,s.events);
+ function windowOkay(c:Pick<Choice,'teacher'|'learner'|'area'>){
+  const s=latest.current.runtime();return teachingWindowAvailable(c,latest.current.zone,s.events,Date.now(),!!s.onDutyTeacher?.(),!!s.onDutyLearner?.(c.learner));
  }
  function choices(ignoreId?:string):Choice[]{
   const s=latest.current.runtime(),people=s.presence(),records=state().lessons.filter(l=>l.id!==ignoreId),now=Date.now();
@@ -70,7 +68,7 @@ export function useResidentTeaching(room:RefObject<RoomState>,zone:string,lease:
  useEffect(()=>{let previous=performance.now();const hidden=()=>{if(document.visibilityState!=='visible'){epoch.current++;if(active.current)move(returning(active.current));}};document.addEventListener('visibilitychange',hidden);
   const timer=window.setInterval(()=>{
    const now=performance.now(),dt=now-previous;previous=now;let j=active.current;if(!j)return;const s=latest.current.runtime(),c=j.choice;
-   const key=JSON.stringify([c.teacher,c.learner,c.area,Math.floor(Date.now()/15000),latest.current.zone,s.events]);if(schedule.current.key!==key)schedule.current={key,okay:windowOkay(c)};
+   const key=JSON.stringify([c.teacher,c.learner,c.area,Math.floor(Date.now()/15000),latest.current.zone,s.events,s.onDutyTeacher?.(),s.onDutyLearner?.(c.learner)]);if(schedule.current.key!==key)schedule.current={key,okay:windowOkay(c)};
    const record=state().lessons.find(l=>l.id===j!.id),okay=!!record&&record.result==='accepted'&&s.enabled&&!s.busy&&s.area===c.area&&(!s.sheltering||c.area!=='park')&&document.visibilityState==='visible'&&!document.querySelector('.scene-chat-portal,.room-phone-overlay')&&schedule.current.okay&&Date.now()<j.deadline&&dt>0&&dt<=2500&&[c.teacher,c.learner].every((id,i)=>s.mode(id)===j!.modes[i])&&!supportSpaceActive(validateGentleCheckins(room.current.gentleCheckins),c.teacher,c.learner);
    if(j.phase!=='returning'&&!okay)j=returning(j);if(!s.enabled||document.visibilityState!=='visible'){move(j);return;}
    const learner=j.actors[c.learner]!,target=j.phase==='returning'?c.from:c.target,pose=j.phase==='practice'?teachingSubjects[c.subject].pose:'idle';
