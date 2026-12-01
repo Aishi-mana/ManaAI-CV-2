@@ -45,12 +45,12 @@ test('hidden previous scenes never win destination lookup',()=>{
 test('every doorway transfers in both directions when Aishi is already on its threshold, only after the movement finishes',()=>{
  let states,si,frames,chosen,area;
  const react={useEffect(){},useLayoutEffect(){},useRef:v=>({current:v}),useState:v=>{const i=si++;if(!(i in states))states[i]=typeof v==='function'?v():v;return [states[i],v=>states[i]=typeof v==='function'?v(states[i]):v];}};
- const jsx=(type,props)=>({type,props});const player=loader({react,'react/jsx-runtime':{jsx,jsxs:jsx},'react-dom':{createPortal:n=>n},'./SceneVoice':{useSceneLine:()=>undefined}},{window:{matchMedia:()=>({matches:true})},performance:{now:()=>0},requestAnimationFrame:fn=>{frames.push(fn);return frames.length;},cancelAnimationFrame(){},clearTimeout(){}})('src/components/useManaversePlayer.tsx');
+ const jsx=(type,props)=>({type,props});const player=loader({react,'react/jsx-runtime':{jsx,jsxs:jsx},'react-dom':{createPortal:n=>n},'./SceneVoice':{useSceneLine:()=>undefined}},{document:{visibilityState:'visible'},window:{matchMedia:()=>({matches:true})},performance:{now:()=>0},requestAnimationFrame:fn=>{frames.push(fn);return frames.length;},cancelAnimationFrame(){},clearTimeout(){}})('src/components/useManaversePlayer.tsx');
  for(const [a,at,b,bt] of doors)for(const [from,exit,to,entry] of [[a,at,b,bt],[b,bt,a,at]]){
   states=[{area:from,point:exit,facing:1}];si=0;frames=[];chosen=undefined;area=from;
   const api=player.useManaversePlayer(area,a=>chosen=a,{},undefined,()=>{},()=>{});api.go(to);
   assert.equal(chosen,undefined,'map cannot change before arrival');assert.ok(frames.length,from+' -> '+to+' cannot use threshold');
-  for(let i=0;frames.length&&i<200;i++)frames.shift()(100000);
+  for(let i=0;frames.length&&i<200;i++)frames.shift()((i+1)*150);
   assert.equal(chosen,to);assert.equal(JSON.stringify(states[0].point),JSON.stringify(entry));assert.equal(states[0].area,to);
  }
 });

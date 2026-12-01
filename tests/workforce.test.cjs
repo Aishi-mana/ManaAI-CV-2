@@ -27,6 +27,53 @@ function loader(mocks = {}, globals = {}) {
 
 const load=loader(),w=load('src/core/workforce.ts'),p=load('src/core/residentProfiles.ts'),nav=load('src/core/manaverseNavigation.ts'),doors=load('src/core/manaversePassage.ts');
 const zone='Asia/Singapore';
+
+test('cancelling an in-flight trip discards its old door transfer before moving again',()=>{
+ const start={...w.initialStaff('atlas',new Date('2026-11-29T20:00:00+08:00'),zone),area:'living',point:{x:42,y:76}},out={area:'street',point:{x:50,y:80},pose:'idle',busy:false,status:'Going out.'};
+ let actor=w.stepStaff(start,out,150).actor;assert.ok(actor.route?.length);assert.equal(actor.transfer,'street');
+ const back={...out,area:'living',point:start.point,status:'Staying home.'};
+ actor=w.stepStaff(actor,back,150).actor;assert.equal(actor.transfer,undefined);
+ for(let i=0;i<100;i++)actor=w.stepStaff(actor,back,150).actor;
+ assert.equal(actor.area,'living');assert.ok(Math.hypot(actor.point.x-start.point.x,actor.point.y-start.point.y)<.001);
+});
+
+test('a walker still makes progress when following a changing same-map target',()=>{
+ let actor={...w.initialStaff('mira',new Date('2026-11-29T10:00:00+08:00'),zone),area:'park',point:{x:44,y:78}};
+ for(let i=0;i<30;i++)actor=w.stepStaff(actor,{area:'park',point:{x:54+i*.01,y:78},pose:'idle',busy:false,status:'Following Luna.'},150).actor;
+ assert.ok(actor.point.x>48,'replanning must not restart a zero-progress walk every tick');assert.ok(!actor.blocked);
+});
+
+test('a route that cannot move toward its target stays blocked without recursive retries',()=>{
+ const api=loader({'./manaverseNavigation':{manaverseWalkRoute:(_area,from)=>[from]}})('src/core/workforce.ts'),actor={id:'atlas',area:'park',point:{x:44,y:78},walking:false,facing:1,pose:'idle',status:'Waiting.',elapsed:0,hold:0,session:0};
+ const result=api.stepStaff(actor,{area:'park',point:{x:50,y:78},pose:'read',status:'Reading.',busy:false},150);
+ assert.equal(result.actor.blocked,true);assert.equal(result.actor.walking,false);assert.equal(result.completed,undefined);
+});
+
+test('edited office furniture stops a stale route and removing it lets the same actor recover',()=>{
+ const layout=load('src/core/manaverseStreet.ts').officeFurnitureDefaults,plan=w.workforcePlan('atlas',new Date('2026-11-30T09:00:00+08:00'),zone,false,layout);
+ let actor={...w.initialStaff('atlas',new Date('2026-11-30T09:00:00+08:00'),zone),area:'office',point:{x:55,y:83}};
+ actor=w.stepStaff(actor,plan,150,layout).actor;assert.ok(actor.route?.length);
+ const changed={...layout,sofa:{x:plan.point.x,y:plan.point.y+.5}},before={...actor.point};
+ actor=w.stepStaff(actor,plan,150,changed).actor;assert.equal(actor.blocked,true);assert.equal(actor.walking,false);assert.deepEqual({...actor.point},before);assert.equal(actor.transfer,undefined);
+ for(let i=0;i<3000&&(actor.blocked||actor.walking||Math.hypot(actor.point.x-plan.point.x,actor.point.y-plan.point.y)>.1);i++)actor=w.stepStaff(actor,plan,150,layout).actor;
+ assert.equal(actor.blocked,false);assert.equal(actor.walking,false);assert.ok(Math.hypot(actor.point.x-plan.point.x,actor.point.y-plan.point.y)<.1);
+});
+
+test('every doorway supports an actual approach and transfer in both directions',()=>{
+ for(const [a,ap,b,bp] of doors.manaverseDoorways)for(const [area,exit,to,entry] of [[a,ap,b,bp],[b,bp,a,ap]]){
+  const candidates=[{x:exit.x+2,y:exit.y},{x:exit.x-2,y:exit.y},{x:exit.x,y:exit.y+2},{x:exit.x,y:exit.y-2}];
+  const from=candidates.find(point=>nav.manaverseWalkRoute(area,point,exit).length>1);assert.ok(from,`${area} -> ${to}: approach`);
+  let actor={...w.initialStaff('atlas',new Date('2026-11-29T20:00:00+08:00'),zone),area,point:from,walking:false,route:undefined,from:undefined,transfer:undefined};
+  const plan={area:to,point:entry,pose:'idle',status:'Arriving.',busy:false};let transfers=0;
+  for(let i=0;i<1000&&(actor.area!==to||actor.walking);i++){const before=actor;actor=w.stepStaff(actor,plan,150).actor;assert.ok(!actor.blocked,`${area} -> ${to}: blocked`);if(before.area!==actor.area){transfers++;assert.ok(Math.hypot(before.point.x-exit.x,before.point.y-exit.y)<3);assert.deepEqual({...actor.point},{...entry});}}
+  assert.equal(transfers,1,`${area} -> ${to}`);assert.equal(actor.area,to);
+ }
+});
+
+test('invalid and suspended movement ticks cannot advance a walker or finish an activity',()=>{
+ const plan={area:'park',point:{x:44,y:78},pose:'read',status:'Reading.',busy:false},start={...w.initialStaff('atlas',new Date('2026-11-29T20:00:00+08:00'),zone),area:'park',point:{x:44,y:78},hold:39900,planKey:JSON.stringify(['park',{x:44,y:78},'read'])};
+ for(const dt of [NaN,-100,Infinity,60000]){const result=w.stepStaff(start,plan,dt);assert.equal(result.completed,undefined);assert.equal(result.actor.hold,39900);assert.ok(Number.isFinite(result.actor.elapsed));}
+});
 test('all workforce plans and thresholds are reachable at every scheduled hour',()=>{
  for(const id of p.workforceIds)for(let hour=0;hour<24;hour++){
   const now=new Date(`2026-11-30T${String(hour).padStart(2,'0')}:00:00+08:00`),plan=w.workforcePlan(id,now,zone),a=w.initialStaff(id,now,zone);

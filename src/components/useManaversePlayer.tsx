@@ -27,6 +27,7 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
  const [player,setPlayer]=useState<Player>();
  const playerPosition=useRef(player?.point);
  playerPosition.current=player?.point;
+ const geometry=useRef({furniture,officeLayout});geometry.current={furniture,officeLayout};
  const [stage,setStage]=useState<Element>();
  const stageArea=useRef(area);
  const [frame,setFrame]=useState(0);
@@ -137,6 +138,12 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
   setJoining(undefined);
   setNotice('');
  }
+ function stopWalking(){
+  stopJoining();
+  cancelAnimationFrame(tripFrame.current);
+  travelling.current=false;
+  setWalking(false);setFrame(0);
+ }
  function move(to:StreetPoint,destination?:ManaverseArea,entry?:StreetPoint,activity?:AishiActivity,sharedActivity?:JoinedActivityScene){
   if(!player)return;
   if(travelling.current&&!joining.current)return;
@@ -145,7 +152,7 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
   const route=fullRoute?.slice(1)??[];
   // Already standing on the threshold is a valid transfer, with no extra walk required.
   if(destination&&fullRoute?.length===1&&Math.hypot(player.point.x-to.x,player.point.y-to.y)<.001)route.push(fullRoute[0]);
-  if(!route.length){setNotice('That spot isn’t reachable.');return;}
+  if(!route.length){setNotice('That spot isn’t reachable.');return false;}
   if(activity){
    joining.current=activity;
    setJoining(activity);
@@ -156,8 +163,14 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
   setNotice('');travelling.current=true;setWalking(true);setFrame(0);
   let from=player.point,index=0,facing=player.facing;
   let leg:StreetTrip={from,to:route[0],started:performance.now()};
+  let previous=leg.started;
+  const routeGeometry=JSON.stringify([furniture[player.area],officeLayout]);
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function tick(now:number){
+   if(document.visibilityState!=='visible'||!Number.isFinite(now)||now<previous||now-previous>2500||routeGeometry!==JSON.stringify([geometry.current.furniture[player!.area],geometry.current.officeLayout])){
+    stopWalking();setNotice('The walk was interrupted. Choose a destination to continue.');return;
+   }
+   previous=now;
    const duration=sceneTravelMs(player!.area,leg.from,leg.to);
    const done=reduced||now-leg.started>=duration;
    const point=done?leg.to:travelPoint(leg.from,leg.to,now-leg.started,duration);
@@ -202,10 +215,10 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
   }
  }
  function go(destination:ManaverseArea){
-  if(!player||destination===player.area)return;
+  if(!player||destination===player.area)return false;
   const door=manaversePassage(player.area,destination);
-  if(door)move(door.exit,destination,door.entry);
-  else setNotice('Follow the doors and streets to reach that place.');
+  if(door)return move(door.exit,destination,door.entry);
+  setNotice('Follow the doors and streets to reach that place.');return false;
  }
  function onPointerDown(event:PointerEvent<HTMLElement>){
   if(!player||event.button!==0||(event.target as Element).closest('button, input, select, a, [role="dialog"]'))return;
@@ -241,5 +254,5 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
  const greeting=speech&&greetingText&&stage?.contains(speech.speaker)?createPortal(
   <p className="manaverse-player-greeting scene-proximity-line" role="status" aria-label={`${speech.name}: ${greetingText}`}>{greetingText}</p>,speech.speaker
  ):null;
- return {active:!!player,playerArea:player?.area,playerPoint:player?.point,walking,diveIn,diveOut,go,walkToPoint:(point:StreetPoint)=>move(point),joinActivity,stopJoining,avatar:<>{avatar}{greeting}{sharedDialogue}</>,notice,root,onPan:()=>{manualPan.current=true;},onPointerDown,onPointerUp,onKeyDown};
+ return {active:!!player,playerArea:player?.area,playerPoint:player?.point,walking,diveIn,diveOut,go,walkToPoint:(point:StreetPoint)=>move(point),stopWalking,joinActivity,stopJoining,avatar:<>{avatar}{greeting}{sharedDialogue}</>,notice,root,onPan:()=>{manualPan.current=true;},onPointerDown,onPointerUp,onKeyDown};
 }

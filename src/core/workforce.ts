@@ -12,7 +12,7 @@ import type {OfficeLayout,StreetPoint} from './manaverseStreet';
 export const isMobileResident=(id:string):id is MobileResidentId=>(mobileResidentIds as readonly string[]).includes(id);
 export function residentEventPoint(id:MobileResidentId){return [{x:18,y:65},{x:30,y:60},{x:44,y:66},{x:58,y:60},{x:18,y:86},{x:44,y:88},{x:78,y:86},{x:64,y:86}][mobileResidentIds.indexOf(id)];}
 export type StaffPlan={area:ManaverseArea;point:StreetPoint;pose:string;status:string;busy:boolean};
-export type TownWalkActor={id:TownCharacter;area:ManaverseArea;point:StreetPoint;facing:number;walking:boolean;pose:string;status:string;route?:StreetPoint[];transfer?:ManaverseArea;elapsed:number;from?:StreetPoint;hold:number;session:number;planKey?:string;blocked?:boolean;companion?:TownCharacter};
+export type TownWalkActor={id:TownCharacter;area:ManaverseArea;point:StreetPoint;facing:number;walking:boolean;pose:string;status:string;route?:StreetPoint[];routeKey?:string;transfer?:ManaverseArea;elapsed:number;from?:StreetPoint;hold:number;session:number;planKey?:string;blocked?:boolean;companion?:TownCharacter};
 export type StaffActor=TownWalkActor&{id:MobileResidentId};
 // Office geometry changes only when its saved layout changes. Avoid a path search
 // for every actor on every animation tick.
@@ -47,27 +47,38 @@ export function initialStaff(id:MobileResidentId,now:Date,timeZone:string):Staff
 }
 export function stepStaff<T extends TownWalkActor>(actor:T,plan:StaffPlan,dt:number,layout?:OfficeLayout,furniture?:readonly import('./companionRoom').RoomObject[]):{actor:T;completed?:string}{
  let a={...actor,point:{...actor.point}};
+ dt=Number.isFinite(dt)&&dt>0&&dt<=2500?Math.min(250,dt):0;
+ const routeKey=JSON.stringify([plan.area,plan.point,layout,furniture]);
+ // A cancelled destination or edited obstacle must invalidate the old walk before its next step.
+ if(a.route?.length&&a.routeKey!==routeKey)a={...a,route:undefined,routeKey:undefined,from:undefined,transfer:undefined,walking:false,elapsed:0,hold:0};
+ const blocked=(status:string)=>({actor:{...a,route:undefined,routeKey:undefined,from:undefined,transfer:undefined,walking:false,elapsed:0,hold:0,blocked:true,status}});
+ const beginWalk=(route:StreetPoint[],status:string,transfer?:ManaverseArea)=>{
+  // Room paths can repeat their origin. Skip it and take the first step now so a moving target cannot starve progress.
+  const remaining=route.slice(1);while(remaining.length&&Math.hypot(remaining[0].x-a.point.x,remaining[0].y-a.point.y)<.001)remaining.shift();
+  if(!remaining.length)return blocked('Waiting for a clear activity spot.');
+  return stepStaff({...a,walking:true,pose:'idle',route:remaining,routeKey,from:a.point,elapsed:0,transfer,hold:0,blocked:false,status},plan,dt,layout,furniture);
+ };
  if(a.route?.length&&a.from){
   const to=a.route[0],duration=sceneTravelMs(a.area,a.from,to);a.elapsed+=dt;
   a.point=travelPoint(a.from,to,a.elapsed,duration);if(to.x!==a.from.x)a.facing=to.x<a.from.x?-1:1;
   if(a.elapsed>=duration){a.point=to;a.route=a.route.slice(1);a.from=to;a.elapsed=0;}
   if(a.route.length)return {actor:a};
-  a.walking=false;a.route=undefined;a.from=undefined;
-  if(a.transfer){const passage=manaversePassage(a.area,a.transfer);if(passage){a.point={...passage.entry};a.area=a.transfer;}a.transfer=undefined;}
+  a.walking=false;a.route=undefined;a.routeKey=undefined;a.from=undefined;
+  if(a.transfer){const destination=a.transfer,passage=manaversePassage(a.area,destination);a.transfer=undefined;if(passage){a.point={...passage.entry};a.area=destination;a.blocked=false;return {actor:a};}}
  }
  const key=JSON.stringify([plan.area,plan.point,plan.pose]);
  if(a.area!==plan.area){
   const next=hangoutNextDoor(a.area,plan.area),door=next&&manaversePassage(a.area,next);
-  if(!door)return {actor:{...a,blocked:true,status:'Waiting for a clear route.'}};
+  if(!door)return blocked('Waiting for a clear route.');
   const route=manaverseWalkRoute(a.area,a.point,door.exit,furniture,layout);
-  if(!route.length)return {actor:{...a,blocked:true,status:'Waiting for a clear route.'}};
-  if(route.length===1||Math.hypot(a.point.x-door.exit.x,a.point.y-door.exit.y)<.001){a.area=next!;a.point={...door.entry};return {actor:a};}
-  return {actor:{...a,walking:true,pose:'idle',route:route.slice(1),from:a.point,elapsed:0,transfer:next,hold:0,blocked:false,status:`${townCharacterName(a.id)} is walking to ${plan.area.replaceAll('-',' ')}.`}};
+  if(!route.length)return blocked('Waiting for a clear route.');
+  if(route.length===1||Math.hypot(a.point.x-door.exit.x,a.point.y-door.exit.y)<.001){a.area=next!;a.point={...door.entry};a.blocked=false;return {actor:a};}
+  return beginWalk(route,`${townCharacterName(a.id)} is walking to ${plan.area.replaceAll('-',' ')}.`,next);
  }
  if(Math.hypot(a.point.x-plan.point.x,a.point.y-plan.point.y)>.1){
   const route=manaverseWalkRoute(a.area,a.point,plan.point,furniture,layout);
-  if(!route.length)return {actor:{...a,blocked:true,status:'Waiting for a clear activity spot.'}};
-  return {actor:{...a,walking:true,pose:'idle',route:route.slice(1),from:a.point,elapsed:0,hold:0,blocked:false,status:`${townCharacterName(a.id)} is walking to an activity.`}};
+  if(!route.length)return blocked('Waiting for a clear activity spot.');
+  return beginWalk(route,`${townCharacterName(a.id)} is walking to an activity.`);
  }
  a.walking=false;a.pose=plan.pose;a.status=plan.status;a.blocked=false;
  a.hold=a.planKey===key?a.hold+dt:0;a.planKey=key;

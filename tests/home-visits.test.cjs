@@ -82,6 +82,12 @@ function visitHarness(decide,initial=[]){
  return {room,api,runtime,receipts,notifications,states,lease,expire:()=>[...timeouts.values()].forEach(fn=>fn()),run:(signal=new AbortController().signal)=>task(signal),step:(count=1)=>{for(let i=0;i<count;i++){clock+=150;at+=150;tick();}},journey:()=>states[1],jump:ms=>{clock+=ms;at+=ms;tick();}};
 }
 const agree=async(_owner,prompt)=>prompt.includes('may ask')?'{"activity":"quiet","text":"May I come over for a quiet break?"}':'{"accepted":true,"text":"Yes, come over.","inviteAishi":true,"aishiText":"Aishi, you may join our quiet visit if you like."}';
+
+test('accepting a visit while blocked at its target never counts as Aishi attendance',async()=>{
+ const x=visitHarness(agree);await x.run();const target=x.api.acceptAishi(x.room.current.homeVisits[0].id);
+ x.runtime.presence=()=>({mana:atHome('mana'),orion:atHome('orion'),...x.journey()?.actors,aishi:{area:target.area,point:target.point,walking:false,blocked:true}});
+ for(let i=0;i<4000&&x.journey();i++)x.step();assert.equal(x.receipts.length,1);assert.ok(!x.receipts[0][3].includes('aishi'));assert.equal(x.room.current.homeVisits[0].aishi.joinedAt,undefined);
+});
 test('live home visits ask both models, walk in, share once, say goodbye and return before releasing control',async()=>{
  const calls=[],x=visitHarness(async(...args)=>{calls.push(args[0]);return agree(...args);});await x.run();assert.deepEqual(calls,['orion','mana']);assert.ok(x.journey());assert.equal(x.receipts.length,0);assert.equal(x.notifications.length,1);assert.equal(x.room.current.homeVisits[0].status,'travelling');
  const id=x.room.current.homeVisits[0].id,target=x.api.acceptAishi(id);assert.equal(target.area,'living');x.runtime.presence=()=>({mana:atHome('mana'),orion:atHome('orion'),...x.journey()?.actors,aishi:{area:target.area,point:target.point,walking:false}});
