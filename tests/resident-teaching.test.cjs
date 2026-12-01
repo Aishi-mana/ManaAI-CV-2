@@ -31,6 +31,12 @@ function loader(mocks = {}, globals = {}) {
 
 const load=loader(),core=load('src/core/residentTeaching.ts'),base=Date.parse('2026-11-29T06:30:00Z'),iso=n=>new Date(n).toISOString(),zone='Asia/Singapore';
 function lesson(){return {id:'lesson-real',subject:'sketch',teacher:'luna',learner:'mira',area:'park',attemptedAt:iso(base-100000),result:'completed',tip:'shapes',offer:'Would you like to try simple shapes?',reply:'Yes, I want to draw a leaf.',agreedAt:iso(base-99000),startedAt:iso(base-90000),completedAt:iso(base-45000)};}
+
+test('a decline in another activity pauses optional lessons without removing learned skills',async()=>{
+ const h=runtime(undefined,{residentLessons:{lessons:[lesson()],practice:[]}});h.room.current=load('src/core/residentBoundaries.ts').withResidentBoundary(h.room.current,'luna','mira','other-decline',base);
+ await h.run();assert.equal(h.calls.length,0);assert.equal(h.session,undefined);assert.equal(h.state.lessons.filter(l=>l.result==='completed').length,1);
+ h.jump(86400000);await h.run();assert.ok(h.calls.length>0,'the teacher can consider a fresh optional offer after the pause');
+});
 function runtime(decide,initial={}){
  let clock=base,cursor=0,task,api;const slots=[],effects=[],intervals=[],listeners=new Map(),calls=[],done=[];class Clock extends Date{constructor(...a){super(...(a.length?a:[clock]));}static now(){return clock;}}
  const doc={visibilityState:'visible',modal:false,querySelector:()=>doc.modal?{}:null,addEventListener:(t,fn)=>listeners.set(t,fn),removeEventListener:t=>listeners.delete(t)};

@@ -78,6 +78,12 @@ test('all three own-model lines are actually shown before a worry resolves and o
  assert.ok(!h.calls[1].prompt.includes('yourOwnEarlierWorry'),'private unspoken worry is not leaked to the other model');
 });
 
+test('a café alternative is distinct from declining and a recorded boundary blocks repair questions',async()=>{
+ const p=plan({group:true,guests:['orion','iris'],invitations:[{guest:'orion',accepted:false,decision:'alternative',reply:'Could we use another time?'},{guest:'iris',accepted:true,decision:'accept',reply:'Yes.'}],reason:'No mutually agreed alternative was found in time.'});
+ assert.equal(repair.repairSources([p]).filter(s=>s.kind==='declined').length,0);
+ const h=conversation();h.props.room.current=load('src/core/residentBoundaries.ts').withResidentBoundary(h.props.room.current,'mana','orion','earlier-space',base);h.step(30000);await h.run();assert.equal(h.calls.length,0);assert.equal(h.tree,null);
+});
+
 test('an ordinary decline may be entirely okay, or produce only the character’s own private temporary worry',async()=>{
  const okay=conversation({seed:false,decide:async()=>'{"action":"okay"}'});okay.step(30000);await okay.run();assert.equal(okay.props.room.current.friendshipRepair.worries.length,0);assert.equal(okay.tree,null);assert.equal(okay.done.length,0);await okay.run();assert.equal(okay.calls.length,1);
  const concerned=conversation({seed:false});concerned.step(30000);await concerned.run();assert.equal(concerned.props.room.current.friendshipRepair.worries.length,1);assert.equal(concerned.tree,null);await concerned.run();assert.equal(concerned.calls.length,1,'a later conversation must really be later');
@@ -85,7 +91,7 @@ test('an ordinary decline may be entirely okay, or produce only the character’
 
 test('letting a worry go, asking for space or still needing time never implies mutual forgiveness',async()=>{
  const letGo=conversation({decide:async()=>'{"action":"let-go"}'});letGo.step(30000);await letGo.run();assert.equal(letGo.props.room.current.friendshipRepair.worries[0].status,'let-go');assert.equal(letGo.done.length,0);
- const space=conversation({decide:async(_id,_prompt,_signal,n)=>JSON.stringify(n===1?{action:'talk',text:'Could I check something with you?'}:n===2?{action:'need-space',text:'I would rather have a little quiet time.'}:{action:'still-open',text:'Of course. We can leave it there.'})});space.step(30000);await space.run();space.step(18000);assert.equal(space.props.room.current.friendshipRepair.worries[0].status,'open');assert.equal(space.done.length,0);await space.run();assert.equal(space.calls.length,3,'the same concern cannot nag again today');
+ const space=conversation({decide:async(_id,_prompt,_signal,n)=>JSON.stringify(n===1?{action:'talk',text:'Could I check something with you?'}:n===2?{action:'need-space',text:'I would rather have a little quiet time.'}:{action:'still-open',text:'Of course. We can leave it there.'})});space.step(30000);await space.run();space.step(18000);assert.equal(space.props.room.current.friendshipRepair.worries[0].status,'let-go');assert.equal(space.props.room.current.residentBoundaries.length,1);const reopened=load('src/core/companionRoom.ts').validateRoom(space.props.room.current);assert.equal(reopened.friendshipRepair.worries[0].status,'let-go');assert.equal(reopened.friendshipRepair.worries[0].lines.length,2);assert.equal(reopened.residentBoundaries.length,1);assert.equal(space.done.length,0);await space.run();assert.equal(space.calls.length,2,'asking for space ends the exchange without a follow-up question');
 });
 
 test('movement, other dialogue, phone use and brief hidden intervals cancel without resolution or memory',async()=>{

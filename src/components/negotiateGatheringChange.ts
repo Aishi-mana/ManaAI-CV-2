@@ -1,3 +1,4 @@
+import {residentBoundaryAllows,withResidentBoundary} from '../core/residentBoundaries';
 import {declareGatheringPromise,reconcileGatheringPromises} from '../core/gatheringPromises';
 import {withGatheringPreference} from '../core/gatheringPreferences';
 import {gatheringParticipants,validateCharacterGatherings,type CharacterGathering,type GatheringSlot} from '../core/characterGatherings';
@@ -15,7 +16,7 @@ export async function negotiateGatheringChange(original:CharacterGathering,signa
  if(!pendingChangeDue(original))return;
  let plan=original;
  const people=gatheringParticipants(plan);
- const available=()=>{const c=get(),time=journalClock(new Date(),c.timeZone).time;return time>='09:00'&&time<'19:00'&&!signal.aborted&&c.enabled&&!c.busy&&document.visibilityState==='visible'&&grounded(plan)&&people.every(id=>c.free(id)&&c.socialAllowed(id));};
+ const available=()=>{const c=get(),time=journalClock(new Date(),c.timeZone).time;return time>='09:00'&&time<'19:00'&&!signal.aborted&&c.enabled&&!c.busy&&document.visibilityState==='visible'&&grounded(plan)&&people.every(id=>c.free(id)&&c.socialAllowed(id)&&(id===plan.host||residentBoundaryAllows(c.room,plan.host,id)));};
  if(!available())return;
  plan={...plan,change:{...plan.change!,attempts:plan.change!.attempts+1,attemptedAt:new Date().toISOString()}};
  save(plan);
@@ -28,7 +29,7 @@ export async function negotiateGatheringChange(original:CharacterGathering,signa
   if(!cached||cached.eventKey!==eventKey||cached.timeZone!==c.timeZone||cached.sheltering!==c.sheltering||cached.halfHour!==halfHour)cached={eventKey,timeZone:c.timeZone,sheltering:c.sheltering,halfHour,slots:gatheringAlternatives({...plan,style:plan.style??'relaxed'},c.timeZone,c.events,new Date(),c.sheltering)};
   return cached.slots.filter(s=>Date.parse(s.startsAt)-Date.now()>=15*60_000);
  };
- const write=(message:GatheringChangeMessage)=>{plan={...declareGatheringPromise(withGatheringPreference(plan,message.speaker,message.preference,message.at),message.speaker,message.promise,message.text,new Date(message.at)),change:{...plan.change!,messages:[...plan.change!.messages,message].slice(-24)}};save(plan);};
+ const write=(message:GatheringChangeMessage)=>{if(message.decision==='decline'){const c=get();for(const other of people.filter(id=>id!==message.speaker))c.room.residentBoundaries=withResidentBoundary(c.room,message.speaker,other,plan.id+':'+message.speaker+':'+other).residentBoundaries;}plan={...declareGatheringPromise(withGatheringPreference(plan,message.speaker,message.preference,message.at),message.speaker,message.promise,message.text,new Date(message.at)),change:{...plan.change!,messages:[...plan.change!.messages,message].slice(-24)}};save(plan);};
  if(!plan.change!.candidate||!choices().some(s=>sameGatheringSlot(s,plan.change!.candidate!))){
   const c=get(),slots=choices();if(!slots.length){save({...plan,status:'cancelled',reason:'There is no suitable shared free time for this change.'});return;}
   const prompt=`You are organizing a change because ${plan.change!.reason==='weather'?'outdoor weather requires shelter':'the previous offer or schedule did not suit everyone'}. Look for a gentle compromise between the declared wishes, including relaxed company when quiet and social wishes differ. You may offer one supplied alternative, or decline and leave everyone free. To propose, use decision alternative with a supplied id. Accept is not a proposal. `+gatheringAnswerPrompt(plan.host,plan,planSlot(plan),slots,c.timeZone);
@@ -53,7 +54,7 @@ export async function negotiateGatheringChange(original:CharacterGathering,signa
  }
  if(!live()||!choices().some(s=>sameGatheringSlot(s,candidate)))return;
  const messages=plan.change!.messages,reply=(owner:TownCharacter)=>messages.filter(m=>m.speaker===owner).slice(-1)[0]!.text;
- const agreed:CharacterGathering={...plan,kind:candidate.kind,style:candidate.style,startsAt:candidate.startsAt,endsAt:candidate.endsAt,status:'planned',reason:'Everyone agreed to this changed plan.',message:reply(plan.host),reply:reply(plan.guest),...(plan.group?{invitations:plan.invitations!.map(i=>people.includes(i.guest)?{...i,accepted:true,reply:reply(i.guest)}:i)}:{})};
+ const agreed:CharacterGathering={...plan,kind:candidate.kind,style:candidate.style,startsAt:candidate.startsAt,endsAt:candidate.endsAt,status:'planned',reason:'Everyone agreed to this changed plan.',message:reply(plan.host),reply:reply(plan.guest),...(plan.group?{invitations:plan.invitations!.map(i=>people.includes(i.guest)?{...i,decision:'accept' as const,accepted:true,reply:reply(i.guest)}:i)}:{})};
  // A promise for a newly selected activity becomes actionable only after unanimous consent.
  const promised=messages.reduce((p,m)=>declareGatheringPromise(p,m.speaker,m.promise,m.text,new Date(m.at)),agreed);
  const valid=validateCharacterGatherings([reconcileGatheringPromises(promised)])[0];if(valid)save(valid);

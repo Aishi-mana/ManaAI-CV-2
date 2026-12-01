@@ -19,7 +19,7 @@ export function repairSources(plans:readonly CharacterGathering[]):RepairSource[
    const review=[...(plan.promises??[])].filter(p=>p.reviewedAt&&p.reviewText).sort((a,b)=>b.reviewedAt!.localeCompare(a.reviewedAt!))[0];
    if(review)add(review.owner===plan.host?plan.guest:plan.host,review.owner,'declined',review.reviewedAt!,`${townCharacterName(review.owner)} chose not to keep the optional plan ${plan.title}. Recorded reply: ${review.reviewText}`);
   }
-  for(const invitation of plan.invitations??[])if(!invitation.accepted)add(plan.host,invitation.guest,'declined',plan.createdAt,`${townCharacterName(plan.host)} invited ${townCharacterName(invitation.guest)} to ${plan.title}. Recorded decline: ${invitation.reply}`);
+  for(const invitation of plan.invitations??[])if(!invitation.accepted&&invitation.decision!=='alternative'&&!plan.change?.messages.some(m=>m.speaker===invitation.guest&&m.decision==='alternative'))add(plan.host,invitation.guest,'declined',plan.createdAt,`${townCharacterName(plan.host)} invited ${townCharacterName(invitation.guest)} to ${plan.title}. Recorded decline: ${invitation.reply}`);
   for(const message of plan.change?.messages??[])if(message.decision==='decline')add(message.speaker===plan.host?plan.guest:plan.host,message.speaker,'declined',message.at,`${townCharacterName(message.speaker)} declined an optional changed plan for ${plan.title}. Recorded reply: ${message.text}`);
   if(plan.status==='completed')for(const promise of plan.promises??[]){
    if(promise.status!=='released'||promise.kind==='keep-company'||promise.preparedAt||promise.reviewedAt||plan.change?.messages.some(m=>m.speaker===promise.owner&&m.promise===null)||promise.kind==='prepare-sketch'&&plan.kind!=='sketch'||promise.kind==='prepare-read'&&plan.kind!=='read')continue;
@@ -45,9 +45,9 @@ export function validateFriendshipRepair(raw:unknown,plans:readonly CharacterGat
   if(v.evidence!==source.fact||v.first!==source.first||v.second!==source.second||!date(v.at)||Date.parse(v.at)<Date.parse(source.at)||Date.parse(v.at)<Date.parse(since)||typeof v.concern!=='string'||!v.concern.trim()||v.concern.length>180||!['open','resolved','let-go'].includes(String(v.status))||!Number.isInteger(v.attempts)||Number(v.attempts)<0||Number(v.attempts)>2)continue;
   if(v.attemptedAt!==undefined&&(!date(v.attemptedAt)||Date.parse(v.attemptedAt)<Date.parse(v.at))||v.finishedAt!==undefined&&(!date(v.finishedAt)||Date.parse(v.finishedAt)<Date.parse(v.at)))continue;
   const lines:RepairLine[]=[];
-  if(Array.isArray(v.lines)&&v.lines.length===3)for(let i=0;i<3;i++){const line=v.lines[i];if(isRecord(line)&&line.speaker===(i===1?source.second:source.first)&&typeof line.text==='string'&&line.text.trim()&&line.text.length<=180)lines.push({speaker:line.speaker as TownCharacter,text:line.text.trim()});}
+  if(Array.isArray(v.lines)&&(v.lines.length===3||v.status==='let-go'&&v.lines.length===2))for(let i=0;i<v.lines.length;i++){const line=v.lines[i];if(isRecord(line)&&line.speaker===(i===1?source.second:source.first)&&typeof line.text==='string'&&line.text.trim()&&line.text.length<=180)lines.push({speaker:line.speaker as TownCharacter,text:line.text.trim()});}
   if(v.status==='resolved'&&(!v.finishedAt||lines.length!==3)||v.status==='let-go'&&!v.finishedAt)continue;
-  worries.push({sourceId:v.sourceId,first:source.first,second:source.second,at:v.at,concern:v.concern.trim(),evidence:source.fact,status:v.status as FriendshipWorry['status'],attempts:Number(v.attempts),...(date(v.attemptedAt)?{attemptedAt:v.attemptedAt}:{}),...(date(v.finishedAt)?{finishedAt:v.finishedAt}:{}),...(lines.length===3?{lines}:{})});
+  worries.push({sourceId:v.sourceId,first:source.first,second:source.second,at:v.at,concern:v.concern.trim(),evidence:source.fact,status:v.status as FriendshipWorry['status'],attempts:Number(v.attempts),...(date(v.attemptedAt)?{attemptedAt:v.attemptedAt}:{}),...(date(v.finishedAt)?{finishedAt:v.finishedAt}:{}),...(lines.length===3||v.status==='let-go'&&lines.length===2?{lines}:{})});
  }
  return {since,checked,worries,...(isRecord(raw)&&date(raw.lastAssessmentAt)?{lastAssessmentAt:raw.lastAssessmentAt}:{})};
 }

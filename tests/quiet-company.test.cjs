@@ -31,6 +31,12 @@ function loader(mocks = {}, globals = {}) {
 const load=loader(),core=load('src/core/quietCompany.ts'),base=Date.parse('2026-11-29T09:30:00Z'),iso=n=>new Date(n).toISOString(),zone='Asia/Singapore';
 function memories(){return [7,8].map(day=>({id:`real-park-${day}:luna:lyra`,owner:'luna',with:'lyra',at:iso(base-day*86400000),activity:'Park sketching',fact:'We spent a little time together by the park.'}));}
 function presence(area='park'){return {luna:{area,point:{x:30,y:65},walking:false},lyra:{area,point:{x:40,y:68},walking:false}};}
+
+test('a saved decline in another activity prevents silent company while other friends remain free',async()=>{
+ const h=runtime();h.room.current=load('src/core/residentBoundaries.ts').withResidentBoundary(h.room.current,'luna','lyra','different-activity',base);
+ await h.run();assert.equal(h.calls.length,0);assert.equal(h.session,undefined);
+ h.jump(86400000);await h.run();assert.equal(h.calls.length,2);assert.ok(h.session,'the pair can make a fresh choice after the pause');
+});
 function choices(p=presence(),m=memories(),mode=()=>undefined,area='park'){return core.quietChoices(m,[],p,()=>true,mode,area,zone,[],new Date(base));}
 test('quiet company requires nearby free familiar friends, a safe separate spot and both routes',()=>{
  const c=choices()[0];assert.ok(c);assert.ok(Math.hypot(c.target.x-c.host.x,c.target.y-c.host.y)>=8);assert.equal(choices(presence(),memories().slice(0,1)).length,0);assert.equal(choices(presence(),memories(),()=> 'rest').length,0);assert.equal(choices(presence(),memories(),()=> 'project').length,0);assert.ok(choices(presence(),memories(),()=> 'quiet').length);

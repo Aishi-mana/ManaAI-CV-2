@@ -39,6 +39,22 @@ function runtime(decide,initial=fixture(),hook=false){
 }
 const yes=()=>JSON.stringify({decision:'accept',text:'That time works for me.'});
 
+test('a counteroffer remains optional and a subsequent decline persists a pair pause without more negotiation',async()=>{
+ const h=runtime(()=>JSON.stringify({decision:'decline',text:'I would rather keep my own plans.'}));
+ const slots=h.changes.gatheringAlternatives(fixture(),zone,[],new Date(base));pending(h,'invitation',slots[0]);await h.negotiate();
+ assert.equal(h.room.current.characterGatherings[0].status,'cancelled');assert.ok(h.room.current.residentBoundaries.length);const calls=h.calls.length;
+ const saved=h.load('src/core/companionRoom.ts').validateRoom(h.room.current);h.room.current=saved;await h.negotiate();assert.equal(h.calls.length,calls);assert.equal(h.starts,0);
+ const boundaries=h.load('src/core/residentBoundaries.ts');assert.equal(boundaries.residentBoundaryAllows(saved,'mana','orion',base+3600000),false);assert.equal(boundaries.residentBoundaryAllows(saved,'mana','orion',base+86400000),true);
+});
+
+test('a boundary recorded while a later group guest replies invalidates earlier acceptance',async()=>{
+ let h;h=runtime((owner,prompt)=>{
+  if(prompt.includes('organize a small café gathering'))return JSON.stringify({id:'cafe:'+new Date(base+30*minute).toISOString(),guests:['orion','iris'],text:'A short café break?'});
+  if(owner==='iris')h.room.current=h.load('src/core/residentBoundaries.ts').withResidentBoundary(h.room.current,'mana','orion','player-interruption',base);
+  return yes();
+ },null,true);h.options.groupCafe=true;await h.run();assert.equal(h.room.current.characterGatherings?.length??0,0);assert.equal(h.starts,0);assert.equal(h.room.current.residentBoundaries.length,1);
+});
+
 test('second-offset windows check the final partial minute and real commitment boundaries',()=>{
  const load=loader(),g=load('src/core/characterGatherings.ts'),window=load('src/core/scheduleWindow.ts').scheduleWindowAvailable;
  const start=Date.parse('2026-11-29T02:00:45Z'),end=Date.parse('2026-11-29T02:01:15Z');

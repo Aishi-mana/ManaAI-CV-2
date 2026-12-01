@@ -1,3 +1,4 @@
+import {residentBoundaryAllows,withResidentBoundary} from '../core/residentBoundaries';
 import {validateGentleCheckins,type GentleCheckin} from '../core/gentleCheckins';
 import {supportEvidence,supportSpaceActive,listeningPrompt,readListening,supportDoneFact} from '../core/supportFollowthrough';
 import {knownSupportPreferences,supportPreferenceContext} from '../core/supportPreferences';
@@ -18,7 +19,7 @@ export function useQuietCompany(room:RefObject<RoomState>,zone:string,lease:RefO
  function worldAvailable(){const s=latest.current.runtime();return s.enabled&&!s.busy&&!s.speechBusy&&document.visibilityState==='visible'&&!document.querySelector('.scene-chat-portal,.room-phone-overlay')&&(!s.sheltering||s.area!=='park');}
  function available(){return latest.current.runtime().ready&&worldAvailable();}
  function save(records:ReturnType<typeof validateQuietCompany>){room.current={...room.current,quietCompany:records.slice(-120)};saveRoom(room.current);}
- function options(){const s=latest.current.runtime();return quietChoices(room.current.sharedMemories??[],[],s.presence(),s.free,s.mode,s.area,latest.current.zone,s.events,new Date(),s.layout);}
+ function options(){const s=latest.current.runtime();return quietChoices(room.current.sharedMemories??[],[],s.presence(),s.free,s.mode,s.area,latest.current.zone,s.events,new Date(),s.layout).filter(c=>residentBoundaryAllows(room.current,c.first,c.second));}
  function supportRecords(){return validateGentleCheckins(room.current.gentleCheckins);}
  function updateSupport(sourceId:string,patch:Partial<GentleCheckin>){room.current={...room.current,gentleCheckins:supportRecords().map(r=>r.sourceId===sourceId?{...r,...patch}:r)};saveRoom(room.current);}
  function supportOptions(friend:TownCharacter,owner:TownCharacter):readonly ('quiet-company'|'listen')[]{const s=latest.current.runtime();return !active.current&&s.enabled&&!s.busy&&s.free(friend)&&s.free(owner)&&(!s.sheltering||s.area!=='park')&&quietWindow(friend,owner,latest.current.zone,s.events)&&companyApproach(friend,owner,s.presence(),s.area,s.layout)?['quiet-company','listen']:[];}
@@ -30,20 +31,20 @@ export function useQuietCompany(room:RefObject<RoomState>,zone:string,lease:RefO
   const valid=()=>!(latest.current.runtime().canSpeak&&(!latest.current.runtime().canSpeak!(c.first)||!latest.current.runtime().canSpeak!(c.second)))&&!signal.aborted&&requestEpoch===epoch.current&&active.current?.id===current.id&&active.current.phase==='together'&&latest.current.runtime().enabled&&!latest.current.runtime().busy&&document.visibilityState==='visible'&&!document.querySelector('.scene-chat-portal,.room-phone-overlay')&&supportEvidence(supportRecords().find(r=>r.sourceId===current.support!.sourceId)??request)===current.support!.evidence&&supportRecords().some(r=>r.sourceId===current.support!.sourceId&&r.supportState==='doing');
   const stop=()=>{if(active.current?.id===current.id){updateSupport(current.support!.sourceId,{supportState:'interrupted',supportFinishedAt:new Date().toISOString()});move(returnQuietSession(active.current));}};
   if(live.canSpeak&&(!live.canSpeak(c.first)||!live.canSpeak(c.second))){stop();return;}
-  try{const owner=readListening(await live.decide(c.second,listeningPrompt(c.second,c.first,false,request.replyText??''),signal));if(!valid()){stop();return;}if(!owner||owner.action==='space'){stop();return;}
+  try{const owner=readListening(await live.decide(c.second,listeningPrompt(c.second,c.first,false,request.replyText??''),signal));if(!valid()){stop();return;}if(!owner||owner.action==='space'){if(owner?.action==='space')room.current=withResidentBoundary(room.current,c.first,c.second,current.id+':space');stop();return;}
    const friend=readListening(await latest.current.runtime().decide(c.first,listeningPrompt(c.second,c.first,true,owner.text),signal),true);if(!valid()){stop();return;}if(!friend||friend.action==='stop'){stop();return;}move({...active.current!,listening:{lines:[owner.text,friend.text],phase:0,elapsed:0}});
   }catch{stop();}
  });
  useSceneTask(true,true,180000,lease,async signal=>{
   const s=latest.current.runtime(),records=validateQuietCompany(room.current.quietCompany);if(active.current||!available())return;
   const choices=quietChoices(room.current.sharedMemories??[],records,s.presence(),s.free,s.mode,s.area,latest.current.zone,s.events,new Date(),s.layout);if(!choices.length)return;
-  const eligible=choices.filter(c=>!supportSpaceActive(supportRecords(),c.first,c.second)&&!knownSupportPreferences(room.current).some(p=>p.owner===c.second&&p.knownBy===c.first&&p.kind==='ask-first'));if(!eligible.length)return;
+  const eligible=choices.filter(c=>residentBoundaryAllows(room.current,c.first,c.second)&&!supportSpaceActive(supportRecords(),c.first,c.second)&&!knownSupportPreferences(room.current).some(p=>p.owner===c.second&&p.knownBy===c.first&&p.kind==='ask-first'));if(!eligible.length)return;
   const c=eligible[Math.floor(Math.random()*eligible.length)],preference=supportPreferenceContext(room.current,c.first,c.second),id=`quiet-company-${c.first}-${c.second}-${new Date().toISOString()}`,before=epoch.current;
   save([...records,{id,first:c.first,second:c.second,area:c.area,attemptedAt:new Date().toISOString(),result:'considered'}]);
   const valid=()=>!supportSpaceActive(supportRecords(),c.first,c.second)&&!signal.aborted&&before===epoch.current&&!active.current&&available()&&supportPreferenceContext(room.current,c.first,c.second)===preference&&!knownSupportPreferences(room.current).some(p=>p.owner===c.second&&p.knownBy===c.first&&p.kind==='ask-first')&&options().some(v=>JSON.stringify(v)===JSON.stringify(c));
   const mark=(result:'alone'|'space')=>save(validateQuietCompany(room.current.quietCompany).map(r=>r.id===id?{...r,result}:r));
   try{const choice=readQuietChoice(await s.decide(c.first,quietChoicePrompt(c)+preference+' This path has no spoken request. If an explicit ask-first preference applies, choose alone. Never join merely because they once said quiet company helps; the other person still chooses freshly.',signal));if(!choice||!valid())return;if(choice==='alone'){mark('alone');return;}
-   const reply=readQuietChoice(await latest.current.runtime().decide(c.second,quietChoicePrompt(c,true),signal),true);if(!reply||!valid())return;if(reply==='space'){mark('space');return;}move(startQuietSession(id,c));
+   const reply=readQuietChoice(await latest.current.runtime().decide(c.second,quietChoicePrompt(c,true),signal),true);if(!reply||!valid())return;if(reply==='space'){room.current=withResidentBoundary(room.current,c.first,c.second,id);mark('space');return;}move(startQuietSession(id,c));
   }catch{/* A failed choice does not imply company or agreement. */}
  });
  useEffect(()=>{

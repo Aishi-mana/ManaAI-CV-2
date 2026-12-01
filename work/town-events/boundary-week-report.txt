@@ -1,0 +1,21 @@
+Manaverse boundary audit — simulated week
+
+Seven virtual days through actual home-visit hooks and actual in-memory save/load; scripted model replies. No live saves or live model calls.
+
+Fixes:
+- Declines pause new invitations between that pair for 24 hours across visits, gatherings, lessons and quiet company. Other friends remain available.
+- Pauses persist through save/load, do not extend on duplicate processing and expire at the saved time.
+- Asking for space ends a friendship conversation without a third model question; the two spoken lines and pause survive reopening.
+- Café counteroffers retain their decision and are not mislabelled as declines.
+
+{"day":1,"partner":"orion","replyMode":"decline","repeatCalls":0,"pausedSixHoursLater":true,"allowedBefore":true,"modelCalls":2,"newVisitRecords":1,"statusBeforeReopen":"declined","statusAfterReopen":"declined","boundarySurvived":true,"managedAfterReopen":false}
+{"day":2,"partner":"atlas","replyMode":"wait","repeatCalls":0,"pausedSixHoursLater":false,"allowedBefore":true,"modelCalls":1,"newVisitRecords":0,"statusBeforeReopen":"declined","statusAfterReopen":"declined","boundarySurvived":true,"managedAfterReopen":false}
+{"day":3,"partner":"orion","replyMode":"accept","repeatCalls":0,"pausedSixHoursLater":false,"allowedBefore":true,"modelCalls":2,"newVisitRecords":1,"statusBeforeReopen":"travelling","statusAfterReopen":"cancelled","boundarySurvived":true,"managedAfterReopen":false}
+{"day":4,"partner":"iris","replyMode":"invalid","repeatCalls":0,"pausedSixHoursLater":false,"allowedBefore":true,"modelCalls":2,"newVisitRecords":0,"statusBeforeReopen":"cancelled","statusAfterReopen":"cancelled","boundarySurvived":true,"managedAfterReopen":false}
+{"day":5,"partner":"orion","replyMode":"decline","repeatCalls":0,"pausedSixHoursLater":true,"allowedBefore":true,"modelCalls":2,"newVisitRecords":1,"statusBeforeReopen":"declined","statusAfterReopen":"declined","boundarySurvived":true,"managedAfterReopen":false}
+{"day":6,"partner":"nova","replyMode":"wait","repeatCalls":0,"pausedSixHoursLater":false,"allowedBefore":true,"modelCalls":1,"newVisitRecords":0,"statusBeforeReopen":"declined","statusAfterReopen":"declined","boundarySurvived":true,"managedAfterReopen":false}
+{"day":7,"partner":"orion","replyMode":"late","repeatCalls":0,"pausedSixHoursLater":false,"allowedBefore":true,"modelCalls":2,"newVisitRecords":0,"statusBeforeReopen":"declined","statusAfterReopen":"declined","boundarySurvived":true,"managedAfterReopen":false}
+
+Existing memories preserved: true. Wallet preserved: true. Permanent pause remaining: false.
+
+Additional hook regressions cover cross-activity pauses, counteroffers, late responses and requests for space. These checks do not evaluate the tone of live model-generated dialogue.

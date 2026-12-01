@@ -19,7 +19,7 @@ export type GatheringKind='sketch'|'read'|'cafe';
 export type FriendshipRoutinePlan={basis:'company'|'sketch'|'read';mode:'lunch'|'familiar';sources:string[];lastTogether:string;reason:string;projects?:string[];habit?:{time:string;sessions:number}};
 export type TownFavor={offeredFrom?:string;projectId:string;activity:'read'|'sketch';reason:string};
 export type CharacterGathering={collaboration?:Collaboration;favor?:TownFavor;id:string;host:TownCharacter;guest:TownCharacter;kind:GatheringKind;style?:GatheringStyle;preferences?:GatheringPreference[];promises?:GatheringPromise[];title:string;message:string;reply:string;createdAt:string;startsAt:string;endsAt:string;status:'planned'|'going'|'completed'|'cancelled'|'pending';change?:GatheringChange;group?:true;guests?:TownCharacter[];invitations?:GatheringInvitation[];attendees?:(TownCharacter|'aishi')[];startedAt?:string;completedAt?:string;reason?:string;friendship?:FriendshipRoutinePlan;afterEvent?:{eventId:string;definition:string}};
-export type GatheringInvitation={guest:TownCharacter;accepted:boolean;reply:string};
+export type GatheringInvitation={decision?:'accept'|'decline'|'alternative';guest:TownCharacter;accepted:boolean;reply:string};
 export const gatheringParticipants=(plan:CharacterGathering):TownCharacter[]=>[plan.host,...(plan.group?plan.guests??[]:[plan.guest])];
 export type GatheringSlot={id:string;kind:GatheringKind;startsAt:string;endsAt:string;style?:GatheringStyle};
 export const gatheringTitles:Record<GatheringKind,string>={sketch:'A little sketch afternoon',read:'A small reading circle',cafe:'A café catch-up'};
@@ -124,7 +124,8 @@ function validateCafeGroupFields(item:Record<string,unknown>):Pick<CharacterGath
  const invites:GatheringInvitation[]=[];
  for(const raw of item.invitations){
   if(!isRecord(raw)||!townCharacterIds.includes(raw.guest as TownCharacter)||raw.guest===item.host||invites.some(i=>i.guest===raw.guest)||typeof raw.accepted!=='boolean'||typeof raw.reply!=='string'||!raw.reply.trim()||raw.reply.length>240)return;
-  invites.push({guest:raw.guest as TownCharacter,accepted:raw.accepted,reply:raw.reply.trim()});
+  if(raw.decision!==undefined&&!['accept','decline','alternative'].includes(String(raw.decision)))return;
+  invites.push({...(raw.decision?{decision:raw.decision as GatheringInvitation['decision']}:{}),guest:raw.guest as TownCharacter,accepted:raw.accepted,reply:raw.reply.trim()});
  }
  const unagreedChange=item.status==='pending'||item.status==='cancelled'&&isRecord(item.change);
  if(!invites.some(i=>i.guest===item.guest)||guests.some(id=>!invites.some(i=>i.guest===id)))return;
