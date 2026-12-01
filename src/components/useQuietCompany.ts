@@ -1,3 +1,4 @@
+import {commitmentWindowAvailable} from '../core/residentCommitments';
 import {residentBoundaryAllows,withResidentBoundary} from '../core/residentBoundaries';
 import {validateGentleCheckins,type GentleCheckin} from '../core/gentleCheckins';
 import {supportEvidence,supportSpaceActive,listeningPrompt,readListening,supportDoneFact} from '../core/supportFollowthrough';
@@ -19,10 +20,10 @@ export function useQuietCompany(room:RefObject<RoomState>,zone:string,lease:RefO
  function worldAvailable(){const s=latest.current.runtime();return s.enabled&&!s.busy&&!s.speechBusy&&document.visibilityState==='visible'&&!document.querySelector('.scene-chat-portal,.room-phone-overlay')&&(!s.sheltering||s.area!=='park');}
  function available(){return latest.current.runtime().ready&&worldAvailable();}
  function save(records:ReturnType<typeof validateQuietCompany>){room.current={...room.current,quietCompany:records.slice(-120)};saveRoom(room.current);}
- function options(){const s=latest.current.runtime();return quietChoices(room.current.sharedMemories??[],[],s.presence(),s.free,s.mode,s.area,latest.current.zone,s.events,new Date(),s.layout).filter(c=>residentBoundaryAllows(room.current,c.first,c.second));}
+ function options(){const s=latest.current.runtime();return quietChoices(room.current.sharedMemories??[],[],s.presence(),s.free,s.mode,s.area,latest.current.zone,s.events,new Date(),s.layout).filter(c=>commitmentWindowAvailable(room.current,[c.first,c.second],Date.now(),Date.now()+2*60000)&&residentBoundaryAllows(room.current,c.first,c.second));}
  function supportRecords(){return validateGentleCheckins(room.current.gentleCheckins);}
  function updateSupport(sourceId:string,patch:Partial<GentleCheckin>){room.current={...room.current,gentleCheckins:supportRecords().map(r=>r.sourceId===sourceId?{...r,...patch}:r)};saveRoom(room.current);}
- function supportOptions(friend:TownCharacter,owner:TownCharacter):readonly ('quiet-company'|'listen')[]{const s=latest.current.runtime();return !active.current&&s.enabled&&!s.busy&&s.free(friend)&&s.free(owner)&&(!s.sheltering||s.area!=='park')&&quietWindow(friend,owner,latest.current.zone,s.events)&&companyApproach(friend,owner,s.presence(),s.area,s.layout)?['quiet-company','listen']:[];}
+ function supportOptions(friend:TownCharacter,owner:TownCharacter):readonly ('quiet-company'|'listen')[]{const s=latest.current.runtime();return !active.current&&s.enabled&&!s.busy&&commitmentWindowAvailable(room.current,[friend,owner],Date.now(),Date.now()+2*60000)&&s.free(friend)&&s.free(owner)&&(!s.sheltering||s.area!=='park')&&quietWindow(friend,owner,latest.current.zone,s.events)&&companyApproach(friend,owner,s.presence(),s.area,s.layout)?['quiet-company','listen']:[];}
  useEffect(()=>{const old=supportRecords();if(old.some(r=>r.supportState==='accepted'||r.supportState==='doing')){room.current={...room.current,gentleCheckins:old.map(r=>r.supportState==='accepted'||r.supportState==='doing'?{...r,supportState:'interrupted' as const,supportFinishedAt:new Date().toISOString()}:r)};saveRoom(room.current);}},[]);
  const listeningTried=useRef<string|undefined>(undefined);
  useSceneTask(session?.support?.kind==='listen'&&session.phase==='together'&&!session.listening,true,1000,lease,async signal=>{

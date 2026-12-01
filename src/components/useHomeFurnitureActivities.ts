@@ -1,3 +1,4 @@
+import {commitmentWindowAvailable} from '../core/residentCommitments';
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import {saveRoom,type RoomState,type RoomObject} from '../core/companionRoom';
 import {homeFurnitureChoicePrompt,homeFurnitureDue,homeFurnitureOptions,homeFurnitureSessionPlan,homeFurnitureWindow,readHomeFurnitureChoice,startHomeFurnitureSession,validateHomeFurnitureActivities,type HomeFurnitureApproach,type HomeFurnitureOption,type HomeFurnitureSession,type HomeFurnitureUse} from '../core/homeFurnitureActivities';
@@ -18,7 +19,7 @@ export function useHomeFurnitureActivities(room:RefObject<RoomState>,timeZone:st
  const latest=useRef({runtime,timeZone});latest.current={runtime,timeZone};const active=useRef<HomeFurnitureSession|undefined>(undefined),epoch=useRef(0),[session,setSession]=useState<HomeFurnitureSession>();
  const move=(s:HomeFurnitureSession|undefined)=>{active.current=s;setSession(s);};
  function choices(owner:TownCharacter){const s=latest.current.runtime();return homeFurnitureOptions(room.current.homeImprovements?.goals??[],roomEconomy(room.current).processed,validateHomeFurnitureActivities(room.current.homeFurnitureActivities),owner,latest.current.timeZone,new Date(),s.mode(owner));}
- function windowOkay(owner:TownCharacter){const s=latest.current.runtime();return homeFurnitureWindow(owner,new Date(),latest.current.timeZone,s.events);}
+ function windowOkay(owner:TownCharacter){if(!commitmentWindowAvailable(room.current,[owner],Date.now(),Date.now()+2*60000))return false;const s=latest.current.runtime();return homeFurnitureWindow(owner,new Date(),latest.current.timeZone,s.events);}
  useSceneTask(true,true,120_000,lease,async signal=>{
   const s=latest.current.runtime(),state=validateHomeFurnitureActivities(room.current.homeFurnitureActivities);if(!s.enabled||!s.ready||s.busy||active.current||document.visibilityState!=='visible')return;
   const owner=townCharacterIds.filter(id=>s.free(id)&&atImprovementHome(id,s.presence()[id])&&homeFurnitureDue(state,id)&&choices(id).length&&windowOkay(id)).sort((a,b)=>(state.attempts[a]??'').localeCompare(state.attempts[b]??''))[0];if(!owner)return;

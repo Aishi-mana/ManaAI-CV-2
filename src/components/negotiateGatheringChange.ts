@@ -1,3 +1,4 @@
+import {residentBookingAvailable} from '../core/residentCommitments';
 import {residentBoundaryAllows,withResidentBoundary} from '../core/residentBoundaries';
 import {declareGatheringPromise,reconcileGatheringPromises} from '../core/gatheringPromises';
 import {withGatheringPreference} from '../core/gatheringPreferences';
@@ -27,7 +28,7 @@ export async function negotiateGatheringChange(original:CharacterGathering,signa
   const c=get(),halfHour=Math.floor(Date.now()/1800000),eventKey=JSON.stringify(c.events);
   // Snapshot contents, since the scene recreates its event array on each animation update.
   if(!cached||cached.eventKey!==eventKey||cached.timeZone!==c.timeZone||cached.sheltering!==c.sheltering||cached.halfHour!==halfHour)cached={eventKey,timeZone:c.timeZone,sheltering:c.sheltering,halfHour,slots:gatheringAlternatives({...plan,style:plan.style??'relaxed'},c.timeZone,c.events,new Date(),c.sheltering)};
-  return cached.slots.filter(s=>Date.parse(s.startsAt)-Date.now()>=15*60_000);
+  return cached.slots.filter(s=>Date.parse(s.startsAt)-Date.now()>=15*60_000&&residentBookingAvailable(c.room,people,Date.parse(s.startsAt),Date.parse(s.endsAt),c.timeZone,plan.id));
  };
  const write=(message:GatheringChangeMessage)=>{if(message.decision==='decline'){const c=get();for(const other of people.filter(id=>id!==message.speaker))c.room.residentBoundaries=withResidentBoundary(c.room,message.speaker,other,plan.id+':'+message.speaker+':'+other).residentBoundaries;}plan={...declareGatheringPromise(withGatheringPreference(plan,message.speaker,message.preference,message.at),message.speaker,message.promise,message.text,new Date(message.at)),change:{...plan.change!,messages:[...plan.change!.messages,message].slice(-24)}};save(plan);};
  if(!plan.change!.candidate||!choices().some(s=>sameGatheringSlot(s,plan.change!.candidate!))){

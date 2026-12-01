@@ -1,0 +1,17 @@
+Manaverse busy-week commitment audit
+
+Seven-day calendar admission stress simulation using actual schedule, booking, validation and in-memory save/reopen recovery functions. Optimistic supplied acceptances are fixtures; no physical attendance or live model dialogue is simulated.
+
+Policy: {"adultBookingMinutes":90,"childBookingMinutes":45,"recoveryMinutes":15,"freeTimeChoiceMinutes":30}. Limits apply to formal optional bookings, not ordinary play, hobbies, family routines, work or festival participation. Native work/event windows remain separate constraints.
+
+{"date":"2026-11-29","restoredBreaks":true,"acceptedGatherings":14,"visitsAccepted":0,"refused":{"schedule":63,"loadOrRecovery":132},"minutesByResident":{"mana":30,"luna":60,"lyra":90,"orion":90,"atlas":90,"iris":90,"nova":90,"edda":90,"bram":90,"tessa":90,"mira":30},"limitsRespected":true,"childSupervision":true,"recoveryGaps":true,"completedGatherings":0}
+{"date":"2026-11-30","restoredBreaks":true,"acceptedGatherings":13,"visitsAccepted":0,"refused":{"schedule":148,"loadOrRecovery":48},"minutesByResident":{"mana":30,"luna":60,"lyra":90,"orion":90,"atlas":90,"iris":90,"nova":90,"edda":90,"bram":60,"tessa":60,"mira":30},"limitsRespected":true,"childSupervision":true,"recoveryGaps":true,"completedGatherings":0}
+{"date":"2026-12-01","restoredBreaks":true,"acceptedGatherings":9,"visitsAccepted":0,"refused":{"schedule":174,"loadOrRecovery":26},"minutesByResident":{"mana":30,"luna":60,"lyra":60,"orion":60,"atlas":60,"iris":60,"nova":60,"edda":60,"bram":30,"tessa":30,"mira":30},"limitsRespected":true,"childSupervision":true,"recoveryGaps":true,"completedGatherings":0}
+{"date":"2026-12-02","restoredBreaks":true,"acceptedGatherings":12,"visitsAccepted":0,"refused":{"schedule":150,"loadOrRecovery":47},"minutesByResident":{"mana":30,"luna":60,"lyra":90,"orion":90,"atlas":90,"iris":90,"nova":90,"edda":90,"bram":30,"tessa":30,"mira":30},"limitsRespected":true,"childSupervision":true,"recoveryGaps":true,"completedGatherings":0}
+{"date":"2026-12-03","restoredBreaks":true,"acceptedGatherings":12,"visitsAccepted":0,"refused":{"schedule":155,"loadOrRecovery":42},"minutesByResident":{"mana":30,"luna":60,"lyra":90,"orion":90,"atlas":90,"iris":90,"nova":90,"edda":90,"bram":30,"tessa":30,"mira":30},"limitsRespected":true,"childSupervision":true,"recoveryGaps":true,"completedGatherings":0}
+{"date":"2026-12-04","restoredBreaks":true,"acceptedGatherings":12,"visitsAccepted":0,"refused":{"schedule":155,"loadOrRecovery":42},"minutesByResident":{"mana":30,"luna":60,"lyra":90,"orion":90,"atlas":90,"iris":90,"nova":90,"edda":90,"bram":30,"tessa":30,"mira":30},"limitsRespected":true,"childSupervision":true,"recoveryGaps":true,"completedGatherings":0}
+{"date":"2026-12-05","restoredBreaks":true,"acceptedGatherings":12,"visitsAccepted":0,"refused":{"schedule":80,"loadOrRecovery":117},"minutesByResident":{"mana":30,"luna":60,"lyra":90,"orion":90,"atlas":90,"iris":90,"nova":90,"edda":90,"bram":30,"tessa":30,"mira":30},"limitsRespected":true,"childSupervision":true,"recoveryGaps":true,"completedGatherings":0}
+
+Save/reopen checkpoints: 98. Wallet unchanged: true. No invented completions: true.
+
+Hook regression tests additionally cover a visit too close to a gathering, late acceptance after another booking arrives, and a chosen rest break surviving reopening without another model request.

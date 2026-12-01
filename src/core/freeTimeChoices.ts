@@ -7,6 +7,15 @@ import {friendshipActivityProfile,sharedFriendCompanyMoments,friendActivityLabel
 
 export type FreeTimeMode='project'|'friends'|'quiet'|'rest';
 export type FreeTimeChoice={mode:FreeTimeMode;reason:string;basedOn:string[];createdAt:string;expiresAt:string;projectId?:string;preference?:string};
+export type FreeTimeChoices=Partial<Record<TownCharacter,FreeTimeChoice>>;
+export function validateFreeTimeChoices(raw:unknown,now=Date.now()):FreeTimeChoices{
+ if(!isRecord(raw))return {};const choices:FreeTimeChoices={};
+ for(const owner of townCharacterIds){const v=raw[owner];
+  if(!isRecord(v)||!['project','friends','quiet','rest'].includes(String(v.mode))||typeof v.reason!=='string'||!v.reason.trim()||v.reason.length>160||!Array.isArray(v.basedOn)||v.basedOn.length>3||v.basedOn.some(s=>typeof s!=='string'||s.length>4096)||typeof v.createdAt!=='string'||typeof v.expiresAt!=='string'||!Number.isFinite(Date.parse(v.createdAt))||Date.parse(v.createdAt)>now||Date.parse(v.expiresAt)-Date.parse(v.createdAt)!==30*60_000||Date.parse(v.expiresAt)<=now||v.projectId!==undefined&&(typeof v.projectId!=='string'||!v.projectId||v.projectId.length>220)||v.mode==='project'&&!v.projectId||v.preference!==undefined&&(typeof v.preference!=='string'||v.preference.length>10000))continue;
+  choices[owner]={mode:v.mode as FreeTimeMode,reason:v.reason.trim(),basedOn:v.basedOn as string[],createdAt:v.createdAt,expiresAt:v.expiresAt,...(typeof v.projectId==='string'?{projectId:v.projectId}:{}),...(typeof v.preference==='string'?{preference:v.preference}:{})};
+ }
+ return choices;
+}
 export type FreeTimeContext={sources:string[];project?:{id:string;title:string;activity:string};energy?:number;preference?:string};
 export const freeTimeLabels:Record<FreeTimeMode,string>={project:'Project time at its usual place',friends:'Time with friends',quiet:'A quiet break',rest:'A little rest'};
 export function freeTimeContext(owner:TownCharacter,core:readonly string[],goals:TownPersonalGoal[],shared:SharedMemory[],timeZone:string,now=new Date(),energy?:number):FreeTimeContext{

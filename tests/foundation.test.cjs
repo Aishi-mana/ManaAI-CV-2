@@ -7106,7 +7106,7 @@ test('free-time AI waits for a free actor and discards late choices after interr
  await run(new AbortController().signal);assert.equal(calls,1,'no repeated model calls while an intention is current');
  core=[];assert.equal(api.get('mana'),undefined);assert.equal(api.socialAllowed('mana'),true,'forgetting restores normal fallback');
  for(const interrupt of ['busy','forget','abort']){
-  core=['I like reading.'];free=true;options.room.current.townDecisionAttempts=undefined;const before=calls;const controller=new AbortController();
+  core=['I like reading.'];free=true;options.room.current.townDecisionAttempts=undefined;options.room.current.freeTimeChoices={};const before=calls;const controller=new AbortController();
   const late=hook.useFreeTimeChoices({...options,choose:async(_owner,context)=>{calls++;const choice=f.readFreeTimeChoice('{"mode":"quiet","reason":"A pause.","sourceIndexes":[0]}',context);if(interrupt==='busy')free=false;if(interrupt==='forget')core=[];if(interrupt==='abort')controller.abort();return choice;}});
   await run(controller.signal);assert.equal(calls,before+1,'the delayed choice was actually requested');assert.equal(late.get('mana'),undefined,interrupt);
  }

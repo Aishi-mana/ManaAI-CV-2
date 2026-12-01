@@ -1,3 +1,4 @@
+import {commitmentWindowAvailable} from '../core/residentCommitments';
 import {observedSceneDelta} from '../core/observedSceneTime';
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import {saveRoom,type RoomState,type RoomObject} from '../core/companionRoom';
@@ -31,7 +32,7 @@ export function useHomeImprovements(room:RefObject<RoomState>,timeZone:string,le
   const s=live.current.runtime(),now=Date.now();let j=travel.current;
   if(!s.enabled||document.visibilityState!=='visible'){if(j&&!j.ending)moving({...j,phase:'settling',elapsed:0,ending:true});return;}
   if(j&&delta===undefined&&!j.ending)j={...j,phase:'settling',elapsed:0,ending:true};
-  const windowOkay=(owner:TownCharacter)=>{const key=JSON.stringify([owner,Math.floor(now/60000),live.current.timeZone,s.events]);if(schedule.current.key!==key)schedule.current={key,okay:improvementWindow(owner,new Date(),live.current.timeZone,s.events)};return schedule.current.okay;};
+  const windowOkay=(owner:TownCharacter)=>{if(!commitmentWindowAvailable(room.current,[owner],now,j?.deadline??now+20*60000))return false;const key=JSON.stringify([owner,Math.floor(now/60000),live.current.timeZone,s.events]);if(schedule.current.key!==key)schedule.current={key,okay:improvementWindow(owner,new Date(),live.current.timeZone,s.events)};return schedule.current.okay;};
   if(!j){
    if(s.busy||s.sheltering||delta===undefined)return;
    const state=validateHomeImprovements(room.current.homeImprovements),wallet=roomEconomy(room.current);

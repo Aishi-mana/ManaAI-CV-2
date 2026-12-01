@@ -1,3 +1,4 @@
+import {commitmentWindowAvailable} from '../core/residentCommitments';
 import {residentBoundaryAllows,withResidentBoundary} from '../core/residentBoundaries';
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import {saveRoom,type RoomState} from '../core/companionRoom';
@@ -38,7 +39,7 @@ export function useResidentTeaching(room:RefObject<RoomState>,zone:string,lease:
    const def=teachingSubjects[subject],teacher=def.teacher,a=people[teacher];
    if(!(def.areas as readonly string[]).includes(s.area)||!a||a.area!==s.area||a.walking||a.blocked||!s.social(teacher)||['rest','project'].includes(s.mode(teacher)??'')||!(free(teacher)||teacher==='tessa'&&s.area==='workshop'&&s.onDutyTeacher?.()))return [];
    return townCharacterIds.flatMap(learner=>{
-    const b=people[learner];if(!residentBoundaryAllows(room.current,teacher,learner)||!lessonPair(subject,teacher,learner)||!(free(learner)||subject==='repairs'&&s.area==='workshop'&&s.onDutyLearner?.(learner)&&s.social(learner)&&!['rest','project'].includes(s.mode(learner)??''))||!b||b.area!==s.area||b.walking||b.blocked||Math.hypot(a.point.x-b.point.x,a.point.y-b.point.y)>30||supportSpaceActive(validateGentleCheckins(room.current.gentleCheckins),teacher,learner)||!windowOkay({teacher,learner,area:s.area})||records.some(l=>l.teacher===teacher&&l.learner===learner&&now-Date.parse(l.attemptedAt)<86400000))return [];
+    const b=people[learner];if(!commitmentWindowAvailable(room.current,[teacher,learner],now,now+3*60000)||!residentBoundaryAllows(room.current,teacher,learner)||!lessonPair(subject,teacher,learner)||!(free(learner)||subject==='repairs'&&s.area==='workshop'&&s.onDutyLearner?.(learner)&&s.social(learner)&&!['rest','project'].includes(s.mode(learner)??''))||!b||b.area!==s.area||b.walking||b.blocked||Math.hypot(a.point.x-b.point.x,a.point.y-b.point.y)>30||supportSpaceActive(validateGentleCheckins(room.current.gentleCheckins),teacher,learner)||!windowOkay({teacher,learner,area:s.area})||records.some(l=>l.teacher===teacher&&l.learner===learner&&now-Date.parse(l.attemptedAt)<86400000))return [];
     const tips=Object.keys(def.tips).filter(tip=>!records.some(l=>l.result==='completed'&&l.subject===subject&&l.learner===learner&&l.tip===tip));if(!tips.length)return [];
     const target=[-12,12,-16,16].flatMap(x=>[0,4,-4].map(y=>({x:a.point.x+x,y:a.point.y+y}))).find(p=>Object.entries(people).every(([id,v])=>id===learner||!v||v.area!==s.area||Math.hypot(p.x-v.point.x,p.y-v.point.y)>=10)&&manaverseWalkRoute(s.area,b.point,p,undefined,s.layout).length>0&&manaverseWalkRoute(s.area,p,b.point,undefined,s.layout).length>0);
     return target?[{subject,teacher,learner,area:s.area,from:{...b.point},host:{...a.point},target,tips}]:[];
