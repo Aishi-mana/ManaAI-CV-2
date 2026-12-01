@@ -1,3 +1,4 @@
+import type {ResidentAfternoons} from '../core/residentAfternoons';
 import type {ResidentLessons} from '../core/residentTeaching';
 import HomeImprovementCollection from './HomeImprovementCollection';
 import type {HomeImprovementGoal} from '../core/homeImprovements';
@@ -25,11 +26,11 @@ import {residentProfiles,type ResidentActivity,type ResidentId} from '../core/re
 import {chooseResidentFreeActivity,type ActivityPreferences} from '../core/activityPreferences';
 import {eveningWindDown,residentEveningActivity,eveningGoodnightPrompt,EVENING_TIDY_MS} from '../core/eveningWindDown';
 
-export default function ResidentRoom({lessons,managedVisitors=[],onMiraRoom,homeImprovements=[],managedStatus,managed=false,onPresence,restoreRoutine=false,eveningCompleted,onEveningComplete,preferences={},coreMemories=[],preferredPose,freeTimeMode,onActivityDone,keepsake,resident,shown,away,outdoors,leavingHome=false,onResidentExit,onStreet,timeZone,manaPresent,manaLeaving=false,onManaExit,lunaVisiting=false,lunaLeaving=false,onLunaExit,storyLine,upstairs=false,onStairs,onActivityStatus,sharingActivity=false,chat}:{lessons?:ResidentLessons;managedVisitors?:readonly string[];onMiraRoom?:()=>void;homeImprovements?:HomeImprovementGoal[];managedStatus?:string;managed?:boolean;onPresence?:(presence:import('../core/workforce').GatheringPresence)=>void;restoreRoutine?:boolean;eveningCompleted?:string;onEveningComplete?:(resident:ResidentId,key:string,outcome:string)=>void;preferences?:ActivityPreferences;coreMemories?:string[];preferredPose?:string;freeTimeMode?:FreeTimeMode;onActivityDone:(resident:ResidentId,pose:string)=>void;keepsake?:Keepsake;resident:ResidentId;shown:boolean;away:boolean;outdoors:boolean;leavingHome?:boolean;onResidentExit?:()=>void;onStreet:()=>void;timeZone:string;manaPresent:boolean;manaLeaving?:boolean;onManaExit?:()=>void;lunaVisiting?:boolean;lunaLeaving?:boolean;onLunaExit?:()=>void;storyLine?:string;upstairs?:boolean;onStairs?:()=>void;onActivityStatus:(status:string)=>void;sharingActivity?:boolean;
+export default function ResidentRoom({interests,lessons,managedVisitors=[],onMiraRoom,homeImprovements=[],managedStatus,managed=false,onPresence,restoreRoutine=false,eveningCompleted,onEveningComplete,preferences={},coreMemories=[],preferredPose,freeTimeMode,onActivityDone,keepsake,resident,shown,away,outdoors,leavingHome=false,onResidentExit,onStreet,timeZone,manaPresent,manaLeaving=false,onManaExit,lunaVisiting=false,lunaLeaving=false,onLunaExit,storyLine,upstairs=false,onStairs,onActivityStatus,sharingActivity=false,chat}:{interests?:ResidentAfternoons;lessons?:ResidentLessons;managedVisitors?:readonly string[];onMiraRoom?:()=>void;homeImprovements?:HomeImprovementGoal[];managedStatus?:string;managed?:boolean;onPresence?:(presence:import('../core/workforce').GatheringPresence)=>void;restoreRoutine?:boolean;eveningCompleted?:string;onEveningComplete?:(resident:ResidentId,key:string,outcome:string)=>void;preferences?:ActivityPreferences;coreMemories?:string[];preferredPose?:string;freeTimeMode?:FreeTimeMode;onActivityDone:(resident:ResidentId,pose:string)=>void;keepsake?:Keepsake;resident:ResidentId;shown:boolean;away:boolean;outdoors:boolean;leavingHome?:boolean;onResidentExit?:()=>void;onStreet:()=>void;timeZone:string;manaPresent:boolean;manaLeaving?:boolean;onManaExit?:()=>void;lunaVisiting?:boolean;lunaLeaving?:boolean;onLunaExit?:()=>void;storyLine?:string;upstairs?:boolean;onStairs?:()=>void;onActivityStatus:(status:string)=>void;sharingActivity?:boolean;
  chat?:{ready:boolean;onSend:(message:string,context:string,onReply:(reply:string)=>void,signal:AbortSignal)=>Promise<void>};
 }){
- const goalActivity=useRef({preferredPose,onActivityDone,preferences,coreMemories,freeTimeMode,lessons});
- goalActivity.current={preferredPose,onActivityDone,preferences,coreMemories,freeTimeMode,lessons};
+ const goalActivity=useRef({preferredPose,onActivityDone,preferences,coreMemories,freeTimeMode,lessons,interests});
+ goalActivity.current={preferredPose,onActivityDone,preferences,coreMemories,freeTimeMode,lessons,interests};
  const [chatOpen,setChatOpen]=useState(false);
  const [eveningLine,setEveningLine]=useState<string>();
  const eveningDone=useRef(eveningCompleted);
@@ -134,7 +135,7 @@ export default function ResidentRoom({lessons,managedVisitors=[],onMiraRoom,home
    const tidying=!!eveningKey&&eveningDone.current!==eveningKey;
    const choice:ResidentActivity=night
     ?(beforeBed??nightActivity)
-    :eveningKey?residentEveningActivity(resident,tidying):chooseResidentFreeActivity(resident,goalActivity.current.preferences,goalActivity.current.coreMemories,previousPose,goalActivity.current.preferredPose,Math.random(),goalActivity.current.freeTimeMode,goalActivity.current.lessons);
+    :eveningKey?residentEveningActivity(resident,tidying):chooseResidentFreeActivity(resident,goalActivity.current.preferences,goalActivity.current.coreMemories,previousPose,goalActivity.current.preferredPose,Math.random(),goalActivity.current.freeTimeMode,goalActivity.current.lessons,goalActivity.current.interests,timeZone);
    previousPose=choice.pose;
    walk(choice.position,()=>{
     setActivity(choice);

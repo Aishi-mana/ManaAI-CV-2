@@ -1,3 +1,4 @@
+import {interestRoutineContext} from '../core/interestRoutines';
 import {residentCommitmentContext} from '../core/residentCommitments';
 import {useRef,useState,type RefObject} from 'react';
 import type {RoomState} from '../core/companionRoom';
@@ -14,7 +15,7 @@ export function useFreeTimeChoices(options:Options){
  const [choices,setChoices]=useState<Partial<Record<TownCharacter,FreeTimeChoice>>>(()=>validateFreeTimeChoices(options.room.current.freeTimeChoices));
  const latest=useRef(options);latest.current=options;
  const decisions=useRef(choices);decisions.current=choices;
- const context=(owner:TownCharacter)=>{const s=latest.current,preference=s.preference?.(owner),base=freeTimeContext(owner,s.core(owner),s.room.current.personalGoals??[],s.room.current.sharedMemories??[],s.timeZone,new Date(),s.room.current.energy),workload=residentCommitmentContext(s.room.current,owner,s.timeZone);return {...base,sources:[...base.sources,workload].filter(Boolean),...(preference?{preference}:{})};};
+ const context=(owner:TownCharacter)=>{const s=latest.current,preference=s.preference?.(owner),base=freeTimeContext(owner,s.core(owner),s.room.current.personalGoals??[],s.room.current.sharedMemories??[],s.timeZone,new Date(),s.room.current.energy),workload=residentCommitmentContext(s.room.current,owner,s.timeZone);return {...base,sources:[...base.sources,interestRoutineContext(s.room.current.residentAfternoons,owner,s.timeZone),workload].filter(Boolean),...(preference?{preference}:{})};};
  const get=(owner:TownCharacter)=>effectiveFreeTimeChoice(decisions.current[owner],context(owner));
  const awake=()=>!roomSleepNight(new Date(),latest.current.timeZone)&&!eveningWindDown(new Date(),latest.current.timeZone);
  useSceneTask(options.enabled,options.ready,120_000,options.lease,async signal=>{

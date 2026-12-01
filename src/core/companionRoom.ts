@@ -1,3 +1,4 @@
+import {interestRoutineWeight} from './interestRoutines';
 import {validateSharedInterestResponses,type SharedInterestResponses} from './sharedInterestResponses';
 import {validateResidentAfternoons,type ResidentAfternoons} from './residentAfternoons';
 import {validateSocialOpportunities,type SocialOpportunities} from './socialOpportunities';
@@ -144,7 +145,7 @@ export function chooseRoomActivity(state:RoomState,now:Date,timeZone:string,roll
  if(stats.focus<=30){weights.read++;weights.think++;}
  if(stats.happiness<=35){weights.window++;weights.play++;}
  const project=freeTime?.mode==='project'?(state.personalGoals??[]).find(goal=>goal.id===freeTime.projectId&&!goal.completedAt):undefined;
- for(const activity of ROOM_ACTIVITIES)weights[activity]*=(freeTime?.mode==='rest'||freeTime?.mode==='project'?1:lessonActivityWeight(state.residentLessons,'mana',activity))*freeTimeActivityWeight(freeTime?.mode,activity,project?townGoalChoice(project).activity:undefined)*activityPreferenceWeight('mana',activity,state.activityPreferences??{},memories)*(state.lastActivity===activity? .6:1);
+ for(const activity of ROOM_ACTIVITIES)weights[activity]*=interestRoutineWeight(state.residentAfternoons,'mana',activity,timeZone,now.getTime(),freeTime?.mode)*(freeTime?.mode==='rest'||freeTime?.mode==='project'?1:lessonActivityWeight(state.residentLessons,'mana',activity))*freeTimeActivityWeight(freeTime?.mode,activity,project?townGoalChoice(project).activity:undefined)*activityPreferenceWeight('mana',activity,state.activityPreferences??{},memories)*(state.lastActivity===activity? .6:1);
  const choices=ROOM_ACTIVITIES.filter(activity=>available.includes(activity));
  let remaining=roll*choices.reduce((total,activity)=>total+weights[activity],0);
  for(const activity of choices){
