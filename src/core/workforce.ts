@@ -11,7 +11,7 @@ import type {ManaverseArea} from '../components/ManaverseMap';
 import type {OfficeLayout,StreetPoint} from './manaverseStreet';
 export const isMobileResident=(id:string):id is MobileResidentId=>(mobileResidentIds as readonly string[]).includes(id);
 export function residentEventPoint(id:MobileResidentId){return id==='mira'?{x:43,y:79}:[{x:18,y:65},{x:30,y:60},{x:44,y:66},{x:58,y:60},{x:18,y:86},{x:44,y:88},{x:78,y:86},{x:64,y:86}][mobileResidentIds.indexOf(id)];}
-export type StaffPlan={area:ManaverseArea;point:StreetPoint;pose:string;status:string;busy:boolean};
+export type StaffPlan={area:ManaverseArea;point:StreetPoint;pose:string;status:string;busy:boolean;facing?:number};
 export type TownWalkActor={id:TownCharacter;area:ManaverseArea;point:StreetPoint;facing:number;walking:boolean;pose:string;status:string;route?:StreetPoint[];routeKey?:string;transfer?:ManaverseArea;elapsed:number;from?:StreetPoint;hold:number;session:number;planKey?:string;blocked?:boolean;companion?:TownCharacter};
 export type StaffActor=TownWalkActor&{id:MobileResidentId};
 // Office geometry changes only when its saved layout changes. Avoid a path search
@@ -51,7 +51,7 @@ export function stepStaff<T extends TownWalkActor>(actor:T,plan:StaffPlan,dt:num
  const routeKey=JSON.stringify([plan.area,plan.point,layout,furniture]);
  // A cancelled destination or edited obstacle must invalidate the old walk before its next step.
  if(a.route?.length&&a.routeKey!==routeKey)a={...a,route:undefined,routeKey:undefined,from:undefined,transfer:undefined,walking:false,elapsed:0,hold:0};
- const blocked=(status:string)=>({actor:{...a,route:undefined,routeKey:undefined,from:undefined,transfer:undefined,walking:false,elapsed:0,hold:0,blocked:true,status}});
+ const blocked=(status:string)=>({actor:{...a,pose:'idle',route:undefined,routeKey:undefined,from:undefined,transfer:undefined,walking:false,elapsed:0,hold:0,blocked:true,status}});
  const beginWalk=(route:StreetPoint[],status:string,transfer?:ManaverseArea)=>{
   // Room paths can repeat their origin. Skip it and take the first step now so a moving target cannot starve progress.
   const remaining=route.slice(1);while(remaining.length&&Math.hypot(remaining[0].x-a.point.x,remaining[0].y-a.point.y)<.001)remaining.shift();
@@ -81,6 +81,7 @@ export function stepStaff<T extends TownWalkActor>(actor:T,plan:StaffPlan,dt:num
   return beginWalk(route,`${townCharacterName(a.id)} is walking to an activity.`);
  }
  a.walking=false;a.pose=plan.pose;a.status=plan.status;a.blocked=false;
+ if(plan.facing!==undefined)a.facing=plan.facing;
  a.hold=a.planKey===key?a.hold+dt:0;a.planKey=key;
  if(a.hold>=40_000&&plan.pose!=='sleep'){a.hold=0;a.session++;return {actor:a,completed:plan.pose};}
  return {actor:a};

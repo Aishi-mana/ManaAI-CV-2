@@ -289,6 +289,12 @@ export default function LivingSpace({managedStatus,managed=false,onPresence,petB
  },[present]);
  useEffect(()=>()=>cancelAnimationFrame(animation.current),[]);
  useEffect(()=>{
+  if(!managed)return;
+  cancelAnimationFrame(animation.current);
+  setWalking(false);setActivity(undefined);setChatLine(undefined);
+  lastScheduledActivity.current=undefined;
+ },[managed]);
+ useEffect(()=>{
   if(managed||!present||sleeping||walking||meeting||returning)return;
   if(activity){
    const timeout=window.setTimeout(()=>{
@@ -410,7 +416,7 @@ export default function LivingSpace({managedStatus,managed=false,onPresence,petB
    {present&&!managed&&renderSpeech?.(point,activityStatus)}
   </div>
   </SceneViewport>
-  <p role="status">{managed?(managedStatus??'Mana has a home visit in progress.'):!present?'Mana is in her bedroom.':activityStatus}</p>
+  <p role="status">{managed?(managedStatus??'Mana has a home visit in progress.'):!present?'Mana is elsewhere in town.':activityStatus}</p>
   <div className="living-visit-controls">
    <span role="status">{visitor.phase==='visiting'?`${visitor.name} is visiting.`:visitor.phase==='arriving'?`${visitor.name} is on the way.`:visitor.phase==='leaving'||visitor.phase==='heading-home'?`${visitor.name} is heading home.`:''}</span>
   </div>

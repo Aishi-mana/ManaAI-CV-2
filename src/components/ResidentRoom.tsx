@@ -206,7 +206,7 @@ export default function ResidentRoom({lessons,managedVisitors=[],onMiraRoom,home
     top:`${point.y}%`,
     zIndex:Math.round(point.y),
    }}>
-    {activity?.pose?<img className="visitor-idle" src={`./companion-room/${resident}-${activity.pose}.webp`} alt={name}/>:
+    {activity?.pose?<img className="visitor-idle" src={`./companion-room/${resident}-${activity.pose}.webp`} alt={name} style={{scale:`${inBed?1:facing} 1`}}/>:
      <ResidentSprite resident={resident} walking={walking} facing={facing} visible={shown}/>}
    </CharacterGesture>}
    {canChat&&chatOpen&&chat&&<RoomSpeech name={name} open onClose={()=>setChatOpen(false)} ready={chat.ready}
@@ -236,7 +236,7 @@ export default function ResidentRoom({lessons,managedVisitors=[],onMiraRoom,home
     label="Go to Manaverse Street" onClick={onStreet}/>}
   </div>
   </SceneViewport>
-  <p role="status">{away?`${name} is visiting Mana.`:outdoors?`${name} is walking around the street.`:activityStatus}</p>
+  <p role="status">{away?`${name} is visiting Mana.`:outdoors?`${name} is out in town.`:activityStatus}</p>
  </div>;
 }
 

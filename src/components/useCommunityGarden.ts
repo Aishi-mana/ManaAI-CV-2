@@ -21,7 +21,7 @@ export function useCommunityGarden(options:Options){
   if(next!==old)save(next);
  },[options.day,options.rain,options.settings.calendar]);
  function complete(actor:Gardener,task:GardenTask){
-  const s=latest.current,p=s.presence()[actor],target=gardenApproach(task.bed);
+  const s=latest.current,p=s.presence()[actor],target=gardenApproach(task.bed,task.action);
   if(!s.enabled||s.sheltering||document.visibilityState!=='visible'||p?.area!=='community-garden'||p.walking||Math.hypot(p.point.x-target.x,p.point.y-target.y)>.4)return false;
   const old=s.room.current.garden??validateCommunityGarden(undefined),result=completeGardenTask(old,task,actor,new Date().toISOString(),s.day);if(!result)return false;
   save(result.state);
@@ -50,7 +50,7 @@ export function useCommunityGarden(options:Options){
    const p=s.presence()[j.actor];
    if(j.phase==='returning'){if(p?.area==='park'){setJob(undefined);elapsed.current=0;}return;}
    if(s.sheltering||s.busy||s.day!==j.day||!s.allowed(j.actor)){elapsed.current=0;setJob({...j,phase:'returning'});return;}
-   const target=gardenApproach(j.task.bed),arrived=p?.area==='community-garden'&&!p.walking&&!p.blocked&&Math.hypot(p.point.x-target.x,p.point.y-target.y)<.4;
+   const target=gardenApproach(j.task.bed,j.task.action),arrived=p?.area==='community-garden'&&!p.walking&&!p.blocked&&Math.hypot(p.point.x-target.x,p.point.y-target.y)<.4;
    if(!arrived){elapsed.current=0;return;}
    if(j.phase==='going')setJob({...j,phase:'working'});
    elapsed.current+=dt;

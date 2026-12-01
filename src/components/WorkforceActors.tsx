@@ -1,7 +1,8 @@
 import {useEffect,useLayoutEffect,useRef,useState,type RefObject,type CSSProperties} from 'react';
 import {createPortal} from 'react-dom';
 import type {ManaverseArea} from './ManaverseMap';
-import {mobileResidentIds,residentArtRoot,residentProfiles,type MobileResidentId} from '../core/residentProfiles';
+import {mobileResidentIds,residentProfiles,type MobileResidentId} from '../core/residentProfiles';
+import TownActivitySprite from './TownActivitySprite';
 import type {OfficeLayout} from '../core/manaverseStreet';
 import {townCharacterName} from '../core/townCharacters';
 import type {StaffActor,GatheringPresence} from '../core/workforce';
@@ -34,7 +35,7 @@ function StaffFigure({stage,actor:a,chat,drop,pause,layout,group}:{stage:Element
  const anchor={'--thought-x':`${point.x}%`,'--thought-y':`${point.y-20}%`} as CSSProperties;
  return <>
   <CharacterGesture character={a.id} asleep={asleep} className={`companion-room-mana living-visitor workforce-actor ${a.id==='mira'?'mira-actor':''} ${asleep?'resident-in-bed':''}`} style={{left:`${point.x}%`,top:`${point.y}%`,zIndex:depth}} onDrop={!a.walking&&!asleep?point=>{if(manaverseWalkRoute(a.area,a.point,point,undefined,layout).length)drop(point);}:undefined}>
-   <span style={{display:'block',transform:`scaleX(${asleep?p.sleep.facing:a.facing})`}}><img className="visitor-idle" src={`${residentArtRoot(a.id)}/${a.id}-${pose}.webp`} alt={p.name} draggable={false}/></span>
+   <span style={{display:'block'}}><TownActivitySprite id={a.id} pose={pose} walking={a.walking} facing={asleep?p.sleep.facing:a.facing}/></span>
   </CharacterGesture>
   {!asleep&&!a.walking&&<button type="button" className="btn workforce-talk" aria-label={`Talk to ${p.name}`} style={{left:`${point.x}%`,top:`${point.y+1}%`,zIndex:depth+1}} onClick={()=>setOpen(v=>!v)}>•••</button>}
   {!open&&line&&<ActorSpeech stage={stage} speaker={a.id} line={line} ambient/>}

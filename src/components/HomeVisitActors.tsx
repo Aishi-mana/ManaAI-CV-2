@@ -8,12 +8,10 @@ import type {ManaverseArea} from './ManaverseMap';
 import {visitManagesActor,visitTogether,type HomeVisit,type VisitJourney} from '../core/homeVisits';
 import {townCharacterName} from '../core/townCharacters';
 import {isMobileResident} from '../core/workforce';
-import {residentArtRoot} from '../core/residentProfiles';
 import {sharedRoomActorDepth} from '../core/companionRoom';
 import {cafeActorDepth,officeActorDepth} from '../core/officeWalk';
 import CharacterGesture from './CharacterGesture';
-import ManaSprite from './ManaSprite';
-import ResidentSprite from './ResidentSprite';
+import TownActivitySprite from './TownActivitySprite';
 import {useSceneLine} from './SceneVoice';
 export default function HomeVisitActors({root,area,visit,journey,visible,joined,room,lease,ready,decide,onNoticed,timeZone}:{timeZone:string;room:RefObject<RoomState>;lease:RefObject<AbortController|undefined>;ready:boolean;decide:(owner:TownCharacter,prompt:string,signal:AbortSignal)=>Promise<string>;onNoticed:(goal:HomeImprovementGoal,visit:HomeVisit)=>void;root:RefObject<HTMLElement|null>;area:ManaverseArea;visit?:HomeVisit;journey?:VisitJourney;visible:boolean;joined:boolean}){
  const [stage,setStage]=useState<Element>();
@@ -27,10 +25,9 @@ export default function HomeVisitActors({root,area,visit,journey,visible,joined,
  const point=journey.actors[speaker]?.point;
  return createPortal(<>
   {[visit.host,visit.guest].map(id=>{const a=journey.actors[id];if(!a||a.area!==area||!visitManagesActor(journey,id))return null;const depth=area==='bedroom'||area==='living'?sharedRoomActorDepth({x:a.point.x*7.99,y:a.point.y*6.98}):area==='cafe'?cafeActorDepth(a.point):area==='office'?officeActorDepth(a.point):Math.round(a.point.y);
-   const pose=a.walking?`walk-${Math.floor(performance.now()/160)%2+1}`:a.pose==='read'?'read':a.pose==='think'?'think':'idle';
    const room=['bedroom','living','library','luna-home','lyra-room'].includes(area),base=isMobileResident(id)?'companion-room-mana living-visitor workforce-actor':room?'companion-room-mana living-visitor':'manaverse-street-actor';
    return <CharacterGesture key={id} character={id} className={`${base} home-visit-actor`} style={{left:`${a.point.x}%`,top:`${a.point.y}%`,zIndex:depth}}>
-    {id==='mana'?<ManaSprite walking={a.walking} facing={a.facing} pose={a.pose==='read'?'read':a.pose==='think'?'think':'idle'} visible/>:isMobileResident(id)?<img className="visitor-idle" src={`${residentArtRoot(id)}/${id}-${pose}.webp`} alt={townCharacterName(id)} style={{scale:`${a.facing} 1`}}/>:!a.walking&&journey.phase==='sharing'&&visit.activity!=='quiet'?<img className="visitor-idle" src={`./companion-room/${id}-${id==='luna'?'sketch':'read'}.webp`} alt={townCharacterName(id)} style={{scale:`${a.facing} 1`}}/>:<ResidentSprite resident={id} walking={a.walking} facing={a.facing} visible/>}
+    <TownActivitySprite id={id} walking={a.walking} facing={a.facing} pose={a.pose}/>
    </CharacterGesture>;
   })}
   {active&&line&&point&&<div className={`companion-room-thought scene-conversation-line${notice.line?' scene-home-improvement-line':''}`} role="status" data-speaker={speaker} style={{'--thought-x':`${point.x}%`,'--thought-y':`${point.y-18}%`} as CSSProperties}><p>{line}</p></div>}

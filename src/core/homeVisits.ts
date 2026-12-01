@@ -54,7 +54,9 @@ export function visitActorPlan(visit:HomeVisit,journey:VisitJourney,id:TownChara
  const returning=journey.phase==='returning',origin=journey.origins[id]!;
  const friend=townCharacterName(id===visit.host?visit.guest:visit.host);
  const status=returning?'Walking home after a visit.':journey.phase==='travelling'?id===visit.host?'Preparing to welcome a planned guest; shared time has not begun.':`On the way to visit ${friend}.`:journey.phase==='welcome'?`Welcoming ${friend}, who has actually arrived.`:journey.phase==='goodbye'?'Saying goodbye before the walk home.':`${homeVisitActivityLabels[visit.activity]} with ${friend}.`;
- return {area:returning?origin.area:visit.home,point:returning?origin.point:homeVisitSpot(visit.home,id===visit.host?'host':'guest'),pose:journey.phase==='sharing'?(visit.activity==='sketch'?'think':visit.activity==='read'?'read':'idle'):'idle',status,busy:false};
+ const point=returning?origin.point:homeVisitSpot(visit.home,id===visit.host?'host':'guest');
+ const partner=homeVisitSpot(visit.home,id===visit.host?'guest':'host');
+ return {area:returning?origin.area:visit.home,point,pose:journey.phase==='sharing'?(visit.activity==='sketch'?'sketch':visit.activity==='read'?'read':'idle'):'idle',...(!returning?{facing:partner.x<point.x?-1:1}:{}),status,busy:false};
 }
 export function visitTogether(visit:HomeVisit,journey:VisitJourney){return [visit.host,visit.guest].every(id=>{const a=journey.actors[id],p=homeVisitSpot(visit.home,id===visit.host?'host':'guest');return !!a&&a.area===visit.home&&!a.walking&&!a.blocked&&Math.hypot(a.point.x-p.x,a.point.y-p.y)<.4;});}
 export function visitManagesActor(journey:VisitJourney|undefined,id:TownCharacter){const a=journey?.actors[id],origin=journey?.origins[id];return !!a&&!(journey?.phase==='returning'&&origin&&a.area===origin.area&&!a.walking&&!a.blocked&&Math.hypot(a.point.x-origin.point.x,a.point.y-origin.point.y)<.1);}

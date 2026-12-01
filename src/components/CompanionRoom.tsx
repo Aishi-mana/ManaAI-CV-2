@@ -1690,7 +1690,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
  useEffect(()=>{if(!aishiJoining)setGardenAishiTask(undefined);},[aishiJoining]);
  function startAishiGardening(task:GardenTask){
   if(dive.playerArea!=='community-garden'||sheltering||aishiJoining||gardenJob?.task.bed===task.bed&&gardenJob.phase!=='returning')return;
-  if(dive.joinActivity('read',{area:'community-garden',point:gardenApproach(task.bed),facing:1,speaker:'Mana',activity:`Aishi is ${gardenTaskLabel(task).toLowerCase()} at the Community Garden.`,onComplete:()=>{garden.completeAsAishi(task);setGardenAishiTask(undefined);}}))setGardenAishiTask(task);
+  if(dive.joinActivity('read',{area:'community-garden',point:gardenApproach(task.bed,task.action),facing:1,speaker:'Mana',activity:`Aishi is ${gardenTaskLabel(task).toLowerCase()} at the Community Garden.`,onComplete:()=>{garden.completeAsAishi(task);setGardenAishiTask(undefined);}}))setGardenAishiTask(task);
  }
  function harvestPresence(){
   const people=gardenPresence(),stage=visibleScene(dive.root.current);

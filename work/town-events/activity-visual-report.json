@@ -1,0 +1,722 @@
+{
+  "residents": 11,
+  "uniqueRoutinePlans": 62,
+  "areas": [
+    "luna-home",
+    "mira-home",
+    "park",
+    "community-garden",
+    "garden-lane",
+    "residential-lane",
+    "square",
+    "district",
+    "orion-home",
+    "atlas-home",
+    "iris-home",
+    "nova-home",
+    "edda-home",
+    "bram-home",
+    "tessa-home",
+    "bedroom",
+    "living",
+    "street",
+    "library",
+    "lyra-room",
+    "town-hall",
+    "office",
+    "cafe",
+    "workshop",
+    "meeting-room",
+    "office-hallway",
+    "pantry",
+    "rest-area",
+    "aishi-office"
+  ],
+  "unreachable": [],
+  "missingArt": [],
+  "blockedMapConnections": [],
+  "plans": [
+    {
+      "id": "orion",
+      "area": "orion-home",
+      "point": {
+        "x": 65,
+        "y": 54
+      },
+      "pose": "sleep",
+      "status": "Orion is asleep in bed.",
+      "busy": true
+    },
+    {
+      "id": "orion",
+      "area": "orion-home",
+      "point": {
+        "x": 46,
+        "y": 59
+      },
+      "pose": "think",
+      "status": "Orion is working on a small idea at home.",
+      "busy": false
+    },
+    {
+      "id": "orion",
+      "area": "orion-home",
+      "point": {
+        "x": 23,
+        "y": 62
+      },
+      "pose": "window",
+      "status": "Orion is taking a quiet window break.",
+      "busy": false
+    },
+    {
+      "id": "orion",
+      "area": "office",
+      "point": {
+        "x": 17,
+        "y": 69.3
+      },
+      "pose": "think",
+      "status": "Orion is implementing a small feature at the office.",
+      "busy": true
+    },
+    {
+      "id": "orion",
+      "area": "cafe",
+      "point": {
+        "x": 41,
+        "y": 75
+      },
+      "pose": "idle",
+      "status": "Orion is taking a café break.",
+      "busy": false
+    },
+    {
+      "id": "orion",
+      "area": "workshop",
+      "point": {
+        "x": 47,
+        "y": 69
+      },
+      "pose": "think",
+      "status": "Orion is working on a small gadget at the Workshop.",
+      "busy": true
+    },
+    {
+      "id": "orion",
+      "area": "park",
+      "point": {
+        "x": 34,
+        "y": 74
+      },
+      "pose": "think",
+      "status": "Orion is taking a quiet park break.",
+      "busy": false
+    },
+    {
+      "id": "atlas",
+      "area": "atlas-home",
+      "point": {
+        "x": 65,
+        "y": 54
+      },
+      "pose": "sleep",
+      "status": "Atlas is asleep in bed.",
+      "busy": true
+    },
+    {
+      "id": "atlas",
+      "area": "atlas-home",
+      "point": {
+        "x": 46,
+        "y": 59
+      },
+      "pose": "read",
+      "status": "Atlas is reading at home.",
+      "busy": false
+    },
+    {
+      "id": "atlas",
+      "area": "atlas-home",
+      "point": {
+        "x": 23,
+        "y": 62
+      },
+      "pose": "window",
+      "status": "Atlas is taking a quiet window break.",
+      "busy": false
+    },
+    {
+      "id": "atlas",
+      "area": "office",
+      "point": {
+        "x": 27,
+        "y": 62.3
+      },
+      "pose": "read",
+      "status": "Atlas is reviewing a design at the office.",
+      "busy": true
+    },
+    {
+      "id": "atlas",
+      "area": "cafe",
+      "point": {
+        "x": 48,
+        "y": 75
+      },
+      "pose": "idle",
+      "status": "Atlas is taking a café break.",
+      "busy": false
+    },
+    {
+      "id": "atlas",
+      "area": "park",
+      "point": {
+        "x": 39,
+        "y": 74
+      },
+      "pose": "read",
+      "status": "Atlas is taking a quiet park break.",
+      "busy": false
+    },
+    {
+      "id": "iris",
+      "area": "iris-home",
+      "point": {
+        "x": 65,
+        "y": 54
+      },
+      "pose": "sleep",
+      "status": "Iris is asleep in bed.",
+      "busy": true
+    },
+    {
+      "id": "iris",
+      "area": "iris-home",
+      "point": {
+        "x": 46,
+        "y": 59
+      },
+      "pose": "read",
+      "status": "Iris is reading at home.",
+      "busy": false
+    },
+    {
+      "id": "iris",
+      "area": "iris-home",
+      "point": {
+        "x": 23,
+        "y": 62
+      },
+      "pose": "window",
+      "status": "Iris is taking a quiet window break.",
+      "busy": false
+    },
+    {
+      "id": "iris",
+      "area": "office",
+      "point": {
+        "x": 37,
+        "y": 55.3
+      },
+      "pose": "think",
+      "status": "Iris is writing documentation at the office.",
+      "busy": true
+    },
+    {
+      "id": "iris",
+      "area": "cafe",
+      "point": {
+        "x": 55,
+        "y": 75
+      },
+      "pose": "idle",
+      "status": "Iris is taking a café break.",
+      "busy": false
+    },
+    {
+      "id": "iris",
+      "area": "park",
+      "point": {
+        "x": 44,
+        "y": 74
+      },
+      "pose": "read",
+      "status": "Iris is taking a quiet park break.",
+      "busy": false
+    },
+    {
+      "id": "nova",
+      "area": "nova-home",
+      "point": {
+        "x": 65,
+        "y": 54
+      },
+      "pose": "sleep",
+      "status": "Nova is asleep in bed.",
+      "busy": true
+    },
+    {
+      "id": "nova",
+      "area": "nova-home",
+      "point": {
+        "x": 46,
+        "y": 59
+      },
+      "pose": "sketch",
+      "status": "Nova is sketching at home.",
+      "busy": false
+    },
+    {
+      "id": "nova",
+      "area": "nova-home",
+      "point": {
+        "x": 23,
+        "y": 62
+      },
+      "pose": "window",
+      "status": "Nova is taking a quiet window break.",
+      "busy": false
+    },
+    {
+      "id": "nova",
+      "area": "office",
+      "point": {
+        "x": 47,
+        "y": 48.3
+      },
+      "pose": "think",
+      "status": "Nova is reviewing a visual design at the office.",
+      "busy": true
+    },
+    {
+      "id": "nova",
+      "area": "cafe",
+      "point": {
+        "x": 62,
+        "y": 75
+      },
+      "pose": "idle",
+      "status": "Nova is taking a café break.",
+      "busy": false
+    },
+    {
+      "id": "nova",
+      "area": "park",
+      "point": {
+        "x": 49,
+        "y": 74
+      },
+      "pose": "sketch",
+      "status": "Nova is taking a quiet park break.",
+      "busy": false
+    },
+    {
+      "id": "edda",
+      "area": "edda-home",
+      "point": {
+        "x": 65,
+        "y": 54
+      },
+      "pose": "sleep",
+      "status": "Edda is asleep in bed.",
+      "busy": true
+    },
+    {
+      "id": "edda",
+      "area": "edda-home",
+      "point": {
+        "x": 46,
+        "y": 59
+      },
+      "pose": "read",
+      "status": "Edda is reading at home.",
+      "busy": false
+    },
+    {
+      "id": "edda",
+      "area": "edda-home",
+      "point": {
+        "x": 23,
+        "y": 62
+      },
+      "pose": "window",
+      "status": "Edda is taking a quiet window break.",
+      "busy": false
+    },
+    {
+      "id": "edda",
+      "area": "town-hall",
+      "point": {
+        "x": 39,
+        "y": 65
+      },
+      "pose": "think",
+      "status": "Edda is organizing the town ledger at Town Hall.",
+      "busy": true
+    },
+    {
+      "id": "edda",
+      "area": "cafe",
+      "point": {
+        "x": 40,
+        "y": 83
+      },
+      "pose": "idle",
+      "status": "Edda is taking a café break.",
+      "busy": false
+    },
+    {
+      "id": "edda",
+      "area": "park",
+      "point": {
+        "x": 54,
+        "y": 74
+      },
+      "pose": "read",
+      "status": "Edda is taking a quiet park break.",
+      "busy": false
+    },
+    {
+      "id": "bram",
+      "area": "bram-home",
+      "point": {
+        "x": 65,
+        "y": 54
+      },
+      "pose": "sleep",
+      "status": "Bram is asleep in bed.",
+      "busy": true
+    },
+    {
+      "id": "bram",
+      "area": "bram-home",
+      "point": {
+        "x": 46,
+        "y": 59
+      },
+      "pose": "read",
+      "status": "Bram is reading at home.",
+      "busy": false
+    },
+    {
+      "id": "bram",
+      "area": "bram-home",
+      "point": {
+        "x": 23,
+        "y": 62
+      },
+      "pose": "window",
+      "status": "Bram is taking a quiet window break.",
+      "busy": false
+    },
+    {
+      "id": "bram",
+      "area": "cafe",
+      "point": {
+        "x": 40,
+        "y": 50
+      },
+      "pose": "think",
+      "status": "Bram is tending the coffee station at the café.",
+      "busy": true
+    },
+    {
+      "id": "bram",
+      "area": "park",
+      "point": {
+        "x": 59,
+        "y": 74
+      },
+      "pose": "read",
+      "status": "Bram is taking a quiet park break.",
+      "busy": false
+    },
+    {
+      "id": "bram",
+      "area": "cafe",
+      "point": {
+        "x": 50,
+        "y": 83
+      },
+      "pose": "idle",
+      "status": "Bram is taking a café break.",
+      "busy": false
+    },
+    {
+      "id": "tessa",
+      "area": "tessa-home",
+      "point": {
+        "x": 65,
+        "y": 54
+      },
+      "pose": "sleep",
+      "status": "Tessa is asleep in bed.",
+      "busy": true
+    },
+    {
+      "id": "tessa",
+      "area": "tessa-home",
+      "point": {
+        "x": 46,
+        "y": 59
+      },
+      "pose": "think",
+      "status": "Tessa is working on a small idea at home.",
+      "busy": false
+    },
+    {
+      "id": "tessa",
+      "area": "tessa-home",
+      "point": {
+        "x": 23,
+        "y": 62
+      },
+      "pose": "window",
+      "status": "Tessa is taking a quiet window break.",
+      "busy": false
+    },
+    {
+      "id": "tessa",
+      "area": "workshop",
+      "point": {
+        "x": 62,
+        "y": 69
+      },
+      "pose": "think",
+      "status": "Tessa is working on a small mechanism at the workshop.",
+      "busy": true
+    },
+    {
+      "id": "tessa",
+      "area": "park",
+      "point": {
+        "x": 64,
+        "y": 74
+      },
+      "pose": "read",
+      "status": "Tessa is taking a quiet park break.",
+      "busy": false
+    },
+    {
+      "id": "tessa",
+      "area": "cafe",
+      "point": {
+        "x": 60,
+        "y": 83
+      },
+      "pose": "idle",
+      "status": "Tessa is taking a café break.",
+      "busy": false
+    },
+    {
+      "id": "mira",
+      "area": "mira-home",
+      "point": {
+        "x": 70,
+        "y": 65
+      },
+      "pose": "sleep",
+      "status": "Mira is asleep in her own bed.",
+      "busy": true
+    },
+    {
+      "id": "mira",
+      "area": "mira-home",
+      "point": {
+        "x": 39,
+        "y": 61
+      },
+      "pose": "sketch",
+      "status": "Mira is drawing little discoveries at her desk.",
+      "busy": false
+    },
+    {
+      "id": "mira",
+      "area": "mira-home",
+      "point": {
+        "x": 50,
+        "y": 77
+      },
+      "pose": "read",
+      "status": "Mira is looking through a picture book on her rug.",
+      "busy": false
+    },
+    {
+      "id": "mira",
+      "area": "mira-home",
+      "point": {
+        "x": 55,
+        "y": 73
+      },
+      "pose": "think",
+      "status": "Mira is thinking of a game to play.",
+      "busy": false
+    },
+    {
+      "id": "mira",
+      "area": "mira-home",
+      "point": {
+        "x": 51,
+        "y": 75
+      },
+      "pose": "play",
+      "status": "Mira is playing make-believe on her rug.",
+      "busy": false
+    },
+    {
+      "id": "luna",
+      "area": "luna-home",
+      "point": {
+        "x": 46,
+        "y": 54
+      },
+      "pose": "sketch",
+      "status": "Luna is sketching at her desk.",
+      "busy": false
+    },
+    {
+      "id": "luna",
+      "area": "luna-home",
+      "point": {
+        "x": 39,
+        "y": 55
+      },
+      "pose": "write",
+      "status": "Luna is writing down a little story.",
+      "busy": false
+    },
+    {
+      "id": "luna",
+      "area": "luna-home",
+      "point": {
+        "x": 23,
+        "y": 59
+      },
+      "pose": "window",
+      "status": "Luna is stargazing by the window.",
+      "busy": false
+    },
+    {
+      "id": "lyra",
+      "area": "library",
+      "point": {
+        "x": 34,
+        "y": 58
+      },
+      "pose": "read",
+      "status": "Lyra is reading by the window.",
+      "busy": false
+    },
+    {
+      "id": "lyra",
+      "area": "library",
+      "point": {
+        "x": 50,
+        "y": 52
+      },
+      "pose": "bottle",
+      "status": "Lyra is sorting her mysterious bottles.",
+      "busy": false
+    },
+    {
+      "id": "lyra",
+      "area": "library",
+      "point": {
+        "x": 15,
+        "y": 69
+      },
+      "pose": "think",
+      "status": "Lyra is looking at the framed note.",
+      "busy": false
+    },
+    {
+      "id": "mana",
+      "area": "bedroom",
+      "point": {
+        "x": 47.55944931163955,
+        "y": 89.11174785100286
+      },
+      "pose": "water",
+      "status": "Mana is watering the plant.",
+      "busy": false
+    },
+    {
+      "id": "mana",
+      "area": "bedroom",
+      "point": {
+        "x": 84.98122653316645,
+        "y": 63.75358166189111
+      },
+      "pose": "read",
+      "status": "Mana is reading.",
+      "busy": false
+    },
+    {
+      "id": "mana",
+      "area": "bedroom",
+      "point": {
+        "x": 68.71088861076345,
+        "y": 68.0515759312321
+      },
+      "pose": "play",
+      "status": "Mana is playing at the table.",
+      "busy": false
+    },
+    {
+      "id": "mana",
+      "area": "bedroom",
+      "point": {
+        "x": 78.47309136420526,
+        "y": 60.74498567335243
+      },
+      "pose": "sleep",
+      "status": "Mana is taking a nap.",
+      "busy": false
+    },
+    {
+      "id": "mana",
+      "area": "bedroom",
+      "point": {
+        "x": 34.4180225281602,
+        "y": 65.6160458452722
+      },
+      "pose": "bed",
+      "status": "Mana is sleeping in bed.",
+      "busy": false
+    },
+    {
+      "id": "mana",
+      "area": "bedroom",
+      "point": {
+        "x": 54.06758448060075,
+        "y": 47.994269340974206
+      },
+      "pose": "think",
+      "status": "Mana is thinking at her desk.",
+      "busy": false
+    },
+    {
+      "id": "mana",
+      "area": "bedroom",
+      "point": {
+        "x": 38.423028785982474,
+        "y": 46.99140401146131
+      },
+      "pose": "window",
+      "status": "Mana is looking out the window.",
+      "busy": false
+    },
+    {
+      "id": "mana",
+      "area": "bedroom",
+      "point": {
+        "x": 70.33792240300376,
+        "y": 50.71633237822349
+      },
+      "pose": "remember",
+      "status": "Mana is looking at the photo board.",
+      "busy": false
+    }
+  ]
+}

@@ -2,9 +2,8 @@ import {gardenPlotGeometry,gardenPlotStyle,gardenPlotOutline,gardenPlantSpots} f
 import {useEffect,useRef,useState} from 'react';
 import SceneViewport from './SceneViewport';
 import MapTransferArrow from './MapTransferArrow';
-import ManaSprite from './ManaSprite';
-import ResidentSprite from './ResidentSprite';
 import CharacterGesture from './CharacterGesture';
+import TownActivitySprite from './TownActivitySprite';
 import OutdoorPetBot from './OutdoorPetBot';
 import type {OutdoorPetPosition} from './useOutdoorPetWalk';
 import {useEntranceWalk} from './useEntranceWalk';
@@ -44,14 +43,15 @@ export default function CommunityGarden({shown,state,day,job,original,diving,bus
  </div>;
 }
 function OriginalGardener({actor,job,shown,onPresence,onExit}:{actor:Original;job:GardenJob;shown:boolean;onPresence:(actor:Original,p:GatheringPresence)=>void;onExit:(actor:Original)=>void}){
- const target=job.phase==='returning'?gardenEntry:gardenApproach(job.task.bed),walk=useEntranceWalk('community-garden',true,gardenEntry,target);
+ const target=job.phase==='returning'?gardenEntry:gardenApproach(job.task.bed,job.task.action),walk=useEntranceWalk('community-garden',true,gardenEntry,target);
+ const working=job.phase==='working'&&!walk.walking&&Math.hypot(walk.point.x-target.x,walk.point.y-target.y)<.4;
  const exited=useRef(false),latest=useRef({onPresence,onExit});latest.current={onPresence,onExit};
  useEffect(()=>{latest.current.onPresence(actor,{area:'community-garden',point:walk.point,walking:walk.walking});},[actor,walk.point,walk.walking]);
  useEffect(()=>{if(job.phase==='returning'&&!walk.walking&&Math.hypot(walk.point.x-gardenEntry.x,walk.point.y-gardenEntry.y)<.1&&!exited.current){exited.current=true;latest.current.onExit(actor);}},[actor,job.phase,walk.point,walk.walking]);
- const line=useSceneLine(shown&&job.phase==='working'&&!walk.walking?`You are in the Community Garden, ${gardenTaskLabel(job.task).toLowerCase()}. This gardening task is underway, not yet completed. Give one short present-moment thought in your own voice. Do not invent other people's presence or a harvest. Task ${job.id}.`:undefined,actor);
+ const line=useSceneLine(shown&&working?`You are in the Community Garden, ${gardenTaskLabel(job.task).toLowerCase()}. This gardening task is underway, not yet completed. Give one short present-moment thought in your own voice. Do not invent other people's presence or a harvest. Task ${job.id}.`:undefined,actor);
  return <>
   <CharacterGesture character={actor} className="manaverse-street-actor garden-actor" style={{left:`${walk.point.x}%`,top:`${walk.point.y}%`,zIndex:Math.round(walk.point.y)}}>
-   <span className={job.phase==='working'?'garden-working':''}>{actor==='mana'?<ManaSprite walking={walk.walking} facing={walk.facing} visible={shown} pose={job.phase==='working'?(job.task.action==='water'?'water':'think'):'idle'}/>:<ResidentSprite resident={actor} walking={walk.walking} facing={walk.facing} visible={shown}/>}</span>
+   <span className={working?'garden-working':''}><TownActivitySprite id={actor} walking={walk.walking} facing={working?1:walk.facing} visible={shown} pose={working?(actor==='mana'&&job.task.action==='water'?'water':'think'):'idle'}/></span>
   </CharacterGesture>
   {line&&<p className="manaverse-player-greeting" role="status" data-speaker={actor} style={{left:`${walk.point.x}%`,top:`${walk.point.y-20}%`}}>{line}</p>}
  </>;

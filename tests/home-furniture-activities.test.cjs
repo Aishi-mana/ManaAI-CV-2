@@ -71,7 +71,7 @@ test('planter checks, note writing and book tidying are distinct bounded moments
 });
 
 test('interruptions, lost ownership and hidden or suspended time return home without recording partial use',async()=>{
- for(const stop of [c=>c.opts.busy=true,c=>c.opts.mode=()=> 'rest',c=>c.room.current.economy.processed=[],c=>c.opts.events.push({id:'meeting',title:'Meeting',date:'2026-11-29',start:'20:10',end:'20:40'}),c=>{c.hide();c.show();},c=>c.tick(3600000)]){
+ for(const stop of [c=>c.opts.busy=true,c=>c.opts.mode=()=> 'rest',c=>c.opts.approach=()=>({...c.target,x:c.target.x+10}),c=>c.opts.approach=()=>undefined,c=>c.room.current.economy.processed=[],c=>c.opts.events.push({id:'meeting',title:'Meeting',date:'2026-11-29',start:'20:10',end:'20:40'}),c=>{c.hide();c.show();},c=>c.tick(3600000)]){
   const c=runtime();await c.run();for(let i=0;i<100&&c.session?.phase!=='using';i++)c.tick();assert.equal(c.session.phase,'using');c.tick();stop(c);finish(c);assert.equal(c.session,undefined);assert.equal(c.done.length,0);assert.equal(c.room.current.homeFurnitureActivities.uses.length,0);
  }
 });

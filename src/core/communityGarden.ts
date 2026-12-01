@@ -29,7 +29,12 @@ export function validateCommunityGarden(raw:unknown):CommunityGardenState{
  const stock=validateHarvestStock(value);
  return {beds,lastWorked,...stock,...(value.kitchen?{kitchen:validateCafeKitchen(value.kitchen,stock.deliveries)}:{}),harvests:typeof value.harvests==='number'&&Number.isFinite(value.harvests)?Math.max(0,Math.min(100000,Math.floor(value.harvests))):0};
 }
-export function gardenApproach(bed:GardenBedId):StreetPoint{return {x:gardenBeds.find(b=>b.id===bed)!.x,y:64};}
+export function gardenApproach(bed:GardenBedId,action?:GardenAction):StreetPoint{
+ const x=gardenBeds.find(b=>b.id===bed)!.x;
+ // The can pours to the right and below Mana's hand. Stand left of the bed,
+ // clear of its wooden edge, so the stream falls into its near-left soil.
+ return action==='water'?{x:x-12.5,y:56}:{x,y:64};
+}
 export function isGardenFloor({x,y}:StreetPoint){
  if(y>=78&&y<=99)return x>=36&&x<=64;
  return x>=5&&x<=95&&y>=34&&y<=78&&!gardenBeds.some(b=>Math.abs(x-b.x)<12.3&&y>=38&&y<=59.5);
@@ -70,5 +75,5 @@ export function completeGardenTask(state:CommunityGardenState,task:GardenTask,ac
 export function gardenTaskLabel(t:GardenTask){return t.action==='plant'?`Plant ${gardenCrops[t.crop!].name.toLowerCase()}`:t.action==='water'?'Water':t.action==='tend'?'Tend the soil':'Gather mature plants';}
 export function gardenJobPlan(job:GardenJob|undefined,actor:TownCharacter){
  if(!job||job.actor!==actor)return;
- return {area:job.phase==='returning'?'park' as const:'community-garden' as const,point:job.phase==='returning'?parkGardenGate:gardenApproach(job.task.bed),pose:job.phase==='working'?'think':'idle',status:job.phase==='returning'?'Returning from the Community Garden.':`${gardenTaskLabel(job.task)} at the Community Garden.`,busy:false};
+ return {area:job.phase==='returning'?'park' as const:'community-garden' as const,point:job.phase==='returning'?parkGardenGate:gardenApproach(job.task.bed,job.task.action),pose:job.phase==='working'?'think':'idle',facing:1,status:job.phase==='returning'?'Returning from the Community Garden.':job.phase==='going'?'Walking to the Community Garden bed.':`${gardenTaskLabel(job.task)} at the Community Garden.`,busy:false};
 }

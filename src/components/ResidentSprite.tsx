@@ -1,8 +1,10 @@
 import {useEffect,useState} from 'react';
 import {residentProfiles,type ResidentId} from '../core/residentProfiles';
+import {residentActivityArt} from '../core/residentActivityArt';
 
-export default function ResidentSprite({walking,facing,visible,resident='lyra'}:{walking:boolean;facing:number;visible:boolean;resident?:ResidentId}){
- const {avatar:idle,name,blink,step}=residentProfiles[resident];
+export default function ResidentSprite({walking,facing,visible,resident='lyra',pose='idle'}:{walking:boolean;facing:number;visible:boolean;resident?:ResidentId;pose?:string}){
+ const {name,avatar,blink,step}=residentProfiles[resident];
+ const idle=walking?avatar:residentActivityArt(resident,pose);
  const [frame,setFrame]=useState<string>(idle);
  useEffect(()=>{
   if(visible)for(const src of [idle,step,blink])new Image().src=src;
@@ -19,7 +21,7 @@ export default function ResidentSprite({walking,facing,visible,resident='lyra'}:
    clearTimeout(blinkEnd);
    setFrame(idle);
    if(motion.matches)return;
-   timer=walking?window.setInterval(()=>setFrame(walk[++index%walk.length]),180):
+   timer=walking?window.setInterval(()=>setFrame(walk[++index%walk.length]),180):pose!=='idle'?0:
     window.setInterval(()=>{
      setFrame(blink);
      blinkEnd=window.setTimeout(()=>setFrame(idle),145);
@@ -28,6 +30,6 @@ export default function ResidentSprite({walking,facing,visible,resident='lyra'}:
   schedule();
   motion.addEventListener('change',schedule);
   return ()=>{clearInterval(timer);clearTimeout(blinkEnd);motion.removeEventListener('change',schedule);};
- },[walking,visible,idle,step,blink]);
- return <img data-walking={walking||undefined} src={frame} style={{scale:`${facing} 1`}} alt={name}/>;
+ },[walking,visible,idle,step,blink,pose]);
+ return <img data-walking={walking||undefined} src={walking?(frame===step?step:avatar):pose==='idle'?(frame===blink?blink:avatar):idle} style={{scale:`${facing} 1`}} alt={name}/>;
 }

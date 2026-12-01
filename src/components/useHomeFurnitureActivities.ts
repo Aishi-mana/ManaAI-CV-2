@@ -37,7 +37,8 @@ export function useHomeFurnitureActivities(room:RefObject<RoomState>,timeZone:st
    if(!live.enabled||document.visibilityState!=='visible'){if(s.phase!=='returning')move({...s,phase:'returning',elapsed:0});return;}
    const key=JSON.stringify([s.actor.id,Math.floor(Date.now()/30000),latest.current.timeZone,live.events]);if(schedule.current.key!==key)schedule.current={key,okay:windowOkay(s.actor.id)};
    const source=choices(s.actor.id).find(c=>c.id===s!.choice.id),validSource=source&&source.goal.item===s.choice.goal.item&&source.goal.installedAt===s.choice.goal.installedAt&&source.goal.spot===s.choice.goal.spot&&source.goal.reason===s.choice.goal.reason;
-   if(s.phase!=='returning'&&(live.busy||!schedule.current.okay||!validSource||Date.now()>=s.deadline||!Number.isFinite(dt)||dt<=0||dt>2500))s={...s,phase:'returning',elapsed:0};
+   const approach=source&&live.approach(source),sameSpot=approach&&Math.hypot(approach.x-s.target.x,approach.y-s.target.y)<.1&&(approach.facing===undefined||approach.facing===s.facing);
+   if(s.phase!=='returning'&&(live.busy||!schedule.current.okay||!validSource||!sameSpot||Date.now()>=s.deadline||!Number.isFinite(dt)||dt<=0||dt>2500))s={...s,phase:'returning',elapsed:0};
    const delta=Number.isFinite(dt)?Math.max(0,Math.min(250,dt)):0;
    const actor=stepStaff(s.actor,homeFurnitureSessionPlan(s),delta,live.layout,s.actor.area==='bedroom'?live.objects:undefined).actor;s={...s,actor};
    const target=homeFurnitureSessionPlan(s).point,arrived=!actor.walking&&!actor.blocked&&actor.area===s.origin.area&&Math.hypot(actor.point.x-target.x,actor.point.y-target.y)<.1;

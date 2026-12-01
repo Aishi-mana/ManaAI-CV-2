@@ -1,0 +1,49 @@
+Visible activity audit — 2026-12-01
+
+Coverage
+11 residents, 29 connected maps, and 62 unique native routine targets.
+The repeatable audit checks a seven-day hourly workforce schedule, each home
+activity, Mana's actual bedroom activity definitions and placement helper,
+map connections, and available shared-activity sprite paths.
+All checked routine targets and map connections are reachable. No selected
+resident sprite path is missing. See activity-visual-report.json for details.
+
+Fixed
+- Shared home visits preserve drawing versus reading rather than substituting
+  thinking or choosing an activity purely from the character's identity.
+- Visits, lessons, owned-furniture use and workforce routines share one asset
+  resolver. Luna's sketch pose is no longer replaced by writing in a lesson.
+  Reading uses her existing open-notebook art; quiet thought uses neutral art.
+- Original residents' shared activity poses honor facing. Home visitors turn
+  toward their partner only after reaching the meeting spot.
+- Walking overrides activity artwork. A blocked destination clears the old
+  book, drawing or sleep pose rather than leaving it on a path.
+- Garden watering approaches are beside the beds, with Mana's can facing
+  into the soil. Player routing and completion checks use the same target.
+  Original gardeners only show work poses and thoughts at the actual target.
+- Garden travel status describes walking rather than claiming work underway.
+- Empty homes no longer claim that an absent resident is necessarily walking
+  on the street or in a particular other room.
+- A moved, mirrored or removed furniture target interrupts its use. Item
+  feedback requires the resident to be stationary, unblocked and at its target.
+- Native living-room movement and old activity props stop when another town
+  activity takes ownership of Mana. Managed activity captions and speech are
+  suppressed during walking or blocked travel.
+
+Verification and limits
+Automated checks exercise real route, plan and sprite-selection code, shared
+visit arrival, blocked travel and changed furniture targets. Home illustration
+contact sheets and original action sprites were visually inspected. This was
+not a live desktop walkthrough of every AI conversation or animation frame.
+Reachability is not a claim of pixel-perfect contact with illustrated furniture.
+
+Remaining art limitations
+Several residents lack dedicated watering, planting, repair, writing or seated
+sprites. Their existing thinking/notebook/standing art remains the closest
+available pose; no new action art or seated office animation was generated.
+Luna has an open-notebook writing sprite but no separate reading-only sprite;
+Lyra has no drawing sprite and uses her neutral thinking pose for practice.
+These are explicit art gaps rather than missing-image paths or false evidence
+that an activity was completed.
+
+Run: node scripts/manaverse-activity-visual-audit.cjs
