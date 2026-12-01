@@ -11,7 +11,7 @@ import type {TownCharacter} from '../core/residentRelationships';
 
 export type TownEventGridProps={homeVisits?:HomeVisitControls;sharedEvents?:SharedEventControls;
  onCancelCharacterGathering?:(id:string)=>void;
- gatheringSuggestion?:{request:()=>void;busy:boolean;status:string};
+ gatheringSuggestion?:{request:()=>void;requestInterest?:()=>void;busy:boolean;status:string};
  characterGatherings?:readonly CharacterGathering[];gatheringTimeZone?:string;
  townEventClock:TownEventCalendar['clock'];
  customTownEvents:readonly CustomTownEvent[];
@@ -49,7 +49,7 @@ export default function TownEventGrid({homeVisits,sharedEvents,onCancelCharacter
  return <>
   {homeVisits&&<HomeVisitList {...homeVisits}/>}
   {sharedEvents&&<SharedTownEventPanel {...sharedEvents}/>}
-  {gatheringSuggestion&&<section><button className="btn" disabled={gatheringSuggestion.busy} onClick={gatheringSuggestion.request}>{gatheringSuggestion.busy?'Considering invitations…':'Suggest a group plan'}</button>{gatheringSuggestion.status&&<p role="status">{gatheringSuggestion.status}</p>}</section>}
+  {gatheringSuggestion&&<section><button className="btn" disabled={gatheringSuggestion.busy} onClick={gatheringSuggestion.request}>{gatheringSuggestion.busy?'Considering invitations…':'Suggest a group plan'}</button>{gatheringSuggestion.requestInterest&&<button className="btn" disabled={gatheringSuggestion.busy} onClick={gatheringSuggestion.requestInterest}>Suggest sharing an interest</button>}{gatheringSuggestion.status&&<p role="status">{gatheringSuggestion.status}</p>}</section>}
   <div className="town-event-month">
    <button className="btn" type="button" aria-label="Previous month" onClick={()=>changeMonth(-1)}>‹</button>
    <strong aria-live="polite">{monthLabel.format(first)}</strong>

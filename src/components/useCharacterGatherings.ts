@@ -1,4 +1,5 @@
 import {groupTraditionSlots,groupTraditionGrounded} from '../core/groupTraditions';
+import {interestInvitationChoices,interestInvitationPrompt,readInterestInvitation,interestInvitationGrounded,type InterestInvitationChoice} from '../core/interestInvitations';
 import {residentGroupSlots,residentGroupProposalPrompt,readResidentGroupProposal} from '../core/residentGroupPlans';
 import {chooseSocialOpportunity,recordSocialOpportunity} from '../core/socialOpportunities';
 import {residentBookingAvailable} from '../core/residentCommitments';
@@ -24,7 +25,7 @@ import type {CustomTownEvent} from '../core/townEvents';
 import {useSceneTask} from './useSceneTask';
 import {friendshipRoutineOpportunities,friendshipRoutinePrompt,readFriendshipRoutineProposal,friendshipPlanStillGrounded} from '../core/friendshipRoutines';
 
-type Options={residentGroups?:boolean;preferenceContext?:(owner:TownCharacter)=>string;groupCafe?:boolean;extraPairs?:readonly import('../core/friendshipHabits').FriendshipPair[];room:RefObject<RoomState>;enabled:boolean;ready:boolean;busy:boolean;sheltering:boolean;timeZone:string;events:readonly CustomTownEvent[];lease:RefObject<AbortController|undefined>;socialAllowed:(owner:TownCharacter)=>boolean;free:(owner:TownCharacter)=>boolean;decide:(owner:TownCharacter,prompt:string,signal:AbortSignal)=>Promise<string>;start:(plan:CharacterGathering)=>boolean;running:(plan:CharacterGathering)=>boolean;cancel:(plan:CharacterGathering)=>void};
+type Options={interestInvites?:boolean;residentGroups?:boolean;preferenceContext?:(owner:TownCharacter)=>string;groupCafe?:boolean;extraPairs?:readonly import('../core/friendshipHabits').FriendshipPair[];room:RefObject<RoomState>;enabled:boolean;ready:boolean;busy:boolean;sheltering:boolean;timeZone:string;events:readonly CustomTownEvent[];lease:RefObject<AbortController|undefined>;socialAllowed:(owner:TownCharacter)=>boolean;free:(owner:TownCharacter)=>boolean;decide:(owner:TownCharacter,prompt:string,signal:AbortSignal)=>Promise<string>;start:(plan:CharacterGathering)=>boolean;running:(plan:CharacterGathering)=>boolean;cancel:(plan:CharacterGathering)=>void};
 export function useCharacterGatherings(options:Options){
  const [suggesting,setSuggesting]=useState(false),[suggestionStatus,setSuggestionStatus]=useState('');
  const manualRequest=useRef<AbortController|undefined>(undefined);
@@ -36,7 +37,7 @@ export function useCharacterGatherings(options:Options){
  useEffect(()=>()=>manualRequest.current?.abort(),[]);
  useEffect(()=>{if(!options.enabled)manualRequest.current?.abort();},[options.enabled]);
  function saveOne(plan:CharacterGathering){save(validateCharacterGatherings([...(latest.current.room.current.characterGatherings??[]).filter(p=>p.id!==plan.id),reconcileGatheringPromises(plan)]));}
- function grounded(plan:CharacterGathering){const s=latest.current;return groupTraditionGrounded(plan,s.room.current.characterGatherings??[],s.timeZone)&&friendshipPlanStillGrounded(plan,s.room.current.sharedMemories??[],Date.now(),s.room.current.personalGoals??[],s.room.current.characterGatherings??[],s.timeZone)&&afterEventPlanGrounded(plan,s.room.current.sharedTownEvents??[]);}
+ function grounded(plan:CharacterGathering){const s=latest.current;return interestInvitationGrounded(plan,s.room.current.residentAfternoons)&&groupTraditionGrounded(plan,s.room.current.characterGatherings??[],s.timeZone)&&friendshipPlanStillGrounded(plan,s.room.current.sharedMemories??[],Date.now(),s.room.current.personalGoals??[],s.room.current.characterGatherings??[],s.timeZone)&&afterEventPlanGrounded(plan,s.room.current.sharedTownEvents??[]);}
  function loadOkay(plan:CharacterGathering){return residentBookingAvailable(latest.current.room.current,gatheringParticipants(plan),Date.parse(plan.startsAt),Date.parse(plan.endsAt),latest.current.timeZone,plan.id);}
  function alternatives(plan:CharacterGathering){const s=latest.current;return gatheringAlternatives({...plan,style:plan.style??'relaxed'},s.timeZone,s.events,new Date(),s.sheltering).filter(slot=>(!plan.favor||slot.kind===plan.favor.activity)&&loadOkay({...plan,...slot,id:plan.id}));}
  async function answerInvitation(plan:CharacterGathering,signal:AbortSignal,context=''){
@@ -50,9 +51,37 @@ export function useCharacterGatherings(options:Options){
   if(answer.decision==='accept'&&!loadOkay(replied)){saveOne(requestGatheringChange(replied,'schedule',new Date()));return;}
   saveOne(answer.decision==='alternative'?requestGatheringChange(replied,differentGatheringPreferences(replied)?'preferences':'invitation',new Date(),answer.slot,{speaker:plan.guest,decision:'alternative',text:answer.text,slot:answer.slot,preference:answer.preference,promise:answer.promise,at:new Date().toISOString()}):answer.decision==='decline'?{...replied,status:'cancelled',reason:'The invitation was declined. Everyone keeps their own routine.'}:replied);
  }
- async function organize(signal:AbortSignal,forceGroup=false,forceSmall=false){
+ async function organizeInterest(signal:AbortSignal,choices:InterestInvitationChoice[],now:Date){
+  const s=latest.current,pair=chooseSocialOpportunity(s.room.current.sharedMemories??[],choices.map(c=>({first:c.host,second:c.guardian??c.guest})),s.room.current.socialOpportunities);if(!pair)return;
+  const offered=choices.filter(c=>[pair.first,pair.second].includes(c.host)&&[pair.first,pair.second].includes(c.guardian??c.guest)),host=offered[0].host;
+  const own=[...new Map([...offered,...choices].filter(c=>c.host===host).map(c=>[`${c.guest}:${c.topic}:${c.slot.kind}`,c])).values()].slice(0,12);
+  s.room.current={...s.room.current,gatheringProposedAt:now.toISOString(),socialOpportunities:recordSocialOpportunity(s.room.current.socialOpportunities,pair,now.getTime())};saveRoom(s.room.current);
+  const proposal=readInterestInvitation(await s.decide(host,interestInvitationPrompt(host,own)+(s.preferenceContext?.(host)??'')+townEconomyContext(s.room.current,host),signal),own);if(!proposal||signal.aborted)return;
+  const c=proposal.choice,guests=[c.guest,...(c.guardian?[c.guardian]:[])];
+  s.room.current={...s.room.current,socialOpportunities:recordSocialOpportunity(s.room.current.socialOpportunities,{first:host,second:c.guest},now.getTime())};saveRoom(s.room.current);
+  let plan:CharacterGathering={id:`interest-${host}-${c.guest}-${now.toISOString()}`,host,guest:c.guest,kind:c.slot.kind,title:'',message:proposal.text,reply:'Waiting for a reply.',createdAt:now.toISOString(),startsAt:c.slot.startsAt,endsAt:c.slot.endsAt,status:'planned',interestInvite:{topic:c.topic,sourceId:c.sourceId,reflectionAt:c.reflectionAt,friend:c.guest,reason:proposal.reason},...(c.guardian?{group:true,groupActivity:'lunch',groupReason:proposal.reason,guests,invitations:[]}: {})};
+  const valid=()=>{const o=latest.current;return !signal.aborted&&o.enabled&&!o.busy&&document.visibilityState==='visible'&&gatheringParticipants(plan).every(id=>o.free(id)&&o.socialAllowed(id)&&(id===host||residentBoundaryAllows(o.room.current,host,id)&&!supportSpaceActive(validateGentleCheckins(o.room.current.gentleCheckins),host,id)))&&Date.parse(plan.startsAt)-Date.now()>=15*60000&&(!o.sheltering||plan.kind==='cafe')&&gatheringPlanWindowAvailable(plan,o.timeZone,o.events)&&grounded(plan)&&!(o.room.current.characterGatherings??[]).some(p=>['planned','pending','going'].includes(p.status));};
+  if(!valid())return;
+  if(!c.guardian){const answer=await answerInvitation(plan,signal,' This is an optional invitation to share a subject your friend chose to disclose. You do not owe a lesson or already share this interest. A reading or café session does not prove teaching or new expertise.');if(!answer||!valid())return;savePairAnswer(plan,answer);return;}
+  const answers:{guest:TownCharacter;answer:GatheringAnswer}[]=[];
+  for(const guest of guests){if(!valid())return;const slots=alternatives(plan),answer=readGatheringAnswer(await s.decide(guest,gatheringAnswerPrompt(guest,plan,planSlot(plan),slots,s.timeZone)+' This outing needs both the named friend and Luna’s own agreement to accompany Mira. You may decline or offer a supplied alternative; this is not an automatic lesson, purchase, or obligation.',signal),slots);if(!answer||!valid())return;answers.push({guest,answer});if(answer.decision==='decline')break;}
+  const declined=answers.find(a=>a.answer.decision==='decline'),counter=answers.find(a=>a.answer.decision==='alternative');
+  const accepted=answers.filter(a=>a.answer.decision==='accept').map(a=>a.guest);
+  const participating=declined?accepted.filter(id=>id!=='mira'||host==='luna'||accepted.includes('luna')):guests;
+  plan={...plan,guest:answers[0].guest,guests:participating,invitations:answers.map(a=>({guest:a.guest,decision:a.answer.decision,accepted:a.answer.decision==='accept',reply:a.answer.text})),reply:answers[0].answer.text,status:declined?'cancelled':'planned',...(declined?{reason:'The friend or accompanying guardian declined. Nobody is expected to attend.'}:{})};
+  for(const {guest,answer} of answers)if(participating.includes(guest))plan=declareGatheringPromise(withGatheringPreference(plan,guest,answer.preference),guest,answer.promise,answer.text);
+  if(declined)latest.current.room.current=withResidentBoundary(latest.current.room.current,host,declined.guest,plan.id+':'+declined.guest);
+  else if(counter)plan=requestGatheringChange(plan,'invitation',new Date(),counter.answer.slot,{speaker:counter.guest,decision:'alternative',text:counter.answer.text,slot:counter.answer.slot,preference:counter.answer.preference,promise:counter.answer.promise,at:new Date().toISOString()});
+  else if(!loadOkay(plan))plan=requestGatheringChange(plan,'schedule',new Date());saveOne(plan);
+ }
+ async function organize(signal:AbortSignal,forceGroup=false,forceSmall=false,forceInterest=false){
   const s=latest.current,now=new Date(),clock=journalClock(now,s.timeZone),history=s.room.current.characterGatherings??[];
   if(!s.enabled||signal.aborted||s.busy||clock.time<'09:00'||clock.time>='19:00'||history.some(plan=>plan.status==='pending'||plan.status==='planned'||plan.status==='going')||!forceGroup&&(history.some(plan=>journalClock(new Date(plan.createdAt),s.timeZone).date===clock.date)||now.getTime()-Date.parse(s.room.current.gatheringProposedAt??'1970-01-01')<6*60*60_000))return;
+  if(s.interestInvites&&(forceInterest||!forceGroup&&Math.random()<.45)){
+   const pairs=[...availableFriendshipPairs(true,true),...(s.extraPairs??[])],choices=interestInvitationChoices(s.room.current,pairs,s.timeZone,s.events,now,s.sheltering).filter(c=>[c.host,c.guest,...(c.guardian?[c.guardian]:[])].every(id=>s.free(id)&&s.socialAllowed(id)&&(id===c.host||residentBoundaryAllows(s.room.current,c.host,id)&&!supportSpaceActive(validateGentleCheckins(s.room.current.gentleCheckins),c.host,id))));
+   if(choices.length){await organizeInterest(signal,choices,now);return;}
+  }
+  if(forceInterest)return;
   const eligiblePairs=[...availableFriendshipPairs(true,true),...(s.extraPairs??[])].filter(pair=>residentBoundaryAllows(s.room.current,pair.first,pair.second)&&!supportSpaceActive(validateGentleCheckins(s.room.current.gentleCheckins),pair.first,pair.second)&&s.socialAllowed(pair.first)&&s.socialAllowed(pair.second)&&s.free(pair.first)&&s.free(pair.second)&&gatheringSlots(pair.first,pair.second,s.timeZone,s.events,now).some(slot=>residentBookingAvailable(s.room.current,[pair.first,pair.second],Date.parse(slot.startsAt),Date.parse(slot.endsAt),s.timeZone)));
   const selectedPair=chooseSocialOpportunity(s.room.current.sharedMemories??[],eligiblePairs,s.room.current.socialOpportunities);if(!selectedPair)return;
   const candidates=[selectedPair];
@@ -214,7 +243,7 @@ export function useCharacterGatherings(options:Options){
      return plan;
     }
     if(plan.status!=='planned'&&plan.status!=='going')return plan;
-    const windowOkay=gatheringPlanWindowAvailable(plan,s.timeZone,s.events)&&loadOkay(plan),sourceOkay=plan.status!=='planned'||groupTraditionGrounded(plan,old,s.timeZone,now)&&friendshipPlanStillGrounded(plan,s.room.current.sharedMemories??[],now,s.room.current.personalGoals??[],old,s.timeZone)&&afterEventPlanGrounded(plan,s.room.current.sharedTownEvents??[],now);
+    const windowOkay=gatheringPlanWindowAvailable(plan,s.timeZone,s.events)&&loadOkay(plan),sourceOkay=plan.status!=='planned'||interestInvitationGrounded(plan,s.room.current.residentAfternoons,now)&&groupTraditionGrounded(plan,old,s.timeZone,now)&&friendshipPlanStillGrounded(plan,s.room.current.sharedMemories??[],now,s.room.current.personalGoals??[],old,s.timeZone)&&afterEventPlanGrounded(plan,s.room.current.sharedTownEvents??[],now);
     const expired=now>=Date.parse(plan.endsAt)||plan.status==='planned'&&now>Date.parse(plan.startsAt)+10*60_000;
     const interrupted=plan.status==='going'&&(!s.enabled||document.visibilityState!=='visible'||now<Date.parse(plan.startedAt!));
     const stopped=plan.status==='going'&&(!s.running(plan)||interrupted);
@@ -245,14 +274,14 @@ export function useCharacterGatherings(options:Options){
   const shared=next.filter((p,i)=>p.collaboration&&p.status==='completed'&&old[i].status==='going').map(p=>` ${p.host} and ${p.guest} finished a shared digital page, “${p.collaboration!.title}”, with one original line from each. Both are credited; no physical item was created.`).join('');
   return shared+next.filter((p,i)=>p.favor&&p.status==='completed'&&old[i].status==='going').map(p=>` ${p.favor!.offeredFrom?`${p.host} offered ${p.guest}`:`${p.host} asked ${p.guest} for`} ${p.favor!.activity==='read'?'reading/review help':'sketching help'} on an unfinished personal project, and they completed the agreed help session together. This session does not mean the project is finished.`).join('');
  }
- async function suggestCafe(){
+ async function suggestCafe(interest=false){
   const s=latest.current;if(suggesting)return;
   if(!s.enabled||!s.ready||s.busy){setSuggestionStatus('Try when the town is awake, the model is ready, and current activities have finished.');return;}
   if(s.lease.current){setSuggestionStatus('The model is busy. Try again in a moment.');return;}
   if((s.room.current.characterGatherings??[]).some(p=>p.status==='pending'||p.status==='planned'||p.status==='going')){setSuggestionStatus('There is already a gathering planned.');return;}
-  const controller=new AbortController();manualRequest.current=controller;s.lease.current=controller;setSuggesting(true);setSuggestionStatus(s.residentGroups?'A resident is considering a small group plan…':'A character is considering a café gathering…');
+  const controller=new AbortController();manualRequest.current=controller;s.lease.current=controller;setSuggesting(true);setSuggestionStatus(interest?'A resident is considering sharing an explored interest…':s.residentGroups?'A resident is considering a small group plan…':'A character is considering a café gathering…');
   const timeout=window.setTimeout(()=>controller.abort(),90_000);const before=s.room.current.characterGatherings?.length??0;
-  try{await abortableRequest(controller.signal,()=>organize(controller.signal,true,!!s.residentGroups));const added=(latest.current.room.current.characterGatherings??[]).slice(before);setSuggestionStatus(added.some(p=>p.status==='planned')?'A group plan was agreed. See the plan below.':added.some(p=>p.status==='pending')?'A friend offered an alternative. The change is waiting for agreement from everyone.':added.length?'There were not enough acceptances this time.':'No new plan this time. Friends may be busy or prefer another day.');}
+  try{await abortableRequest(controller.signal,()=>organize(controller.signal,true,!interest&&!!s.residentGroups,interest));const added=(latest.current.room.current.characterGatherings??[]).slice(before);setSuggestionStatus(added.some(p=>p.status==='planned')?'A group plan was agreed. See the plan below.':added.some(p=>p.status==='pending')?'A friend offered an alternative. The change is waiting for agreement from everyone.':added.length?'There were not enough acceptances this time.':interest?'No invitation this time. A resident needs an exploration they still want to share and a free friend.':'No new plan this time. Friends may be busy or prefer another day.');}
   catch{setSuggestionStatus('Could not arrange a gathering just now. You can try again.');}
   finally{window.clearTimeout(timeout);if(s.lease.current===controller)s.lease.current=undefined;if(manualRequest.current===controller)manualRequest.current=undefined;setSuggesting(false);}
  }
@@ -262,7 +291,7 @@ export function useCharacterGatherings(options:Options){
   if(plan.status==='going')s.cancel(plan);
   save(old.map(p=>p.id===id?{...p,status:'cancelled' as const,reason:'Cancelled from the town plans.'}:p));
  }
- return {plans,record,prepare,cancelPlan,suggestion:{request:()=>void suggestCafe(),busy:suggesting,status:suggestionStatus}};
+ return {plans,record,prepare,cancelPlan,suggestion:{request:()=>void suggestCafe(),requestInterest:options.interestInvites?()=>void suggestCafe(true):undefined,busy:suggesting,status:suggestionStatus}};
 }
 
 function candidatesForGroup(options:Options){return [...availableFriendshipPairs(true,true),...(options.extraPairs??[])].flatMap(pair=>[pair.first,pair.second]).filter(id=>options.socialAllowed(id)&&options.free(id));}

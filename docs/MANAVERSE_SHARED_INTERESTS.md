@@ -1,0 +1,15 @@
+# Inviting a friend into an explored interest
+
+A resident who completed a personal exploration and then expressed curiosity or a wish to try more can choose to invite a friend into that subject. The host's own model chooses a supplied friend, time and invitation, or declines to arrange anything. The invitation can be considered autonomously through the existing gathering opportunities or through **Suggest sharing an interest** in the phone/calendar.
+
+Only source-backed personal explorations qualify. A generic personality description, an interrupted session or somebody else's interest is insufficient. Setting the subject aside, deleting its source, or losing its current supporting reaction invalidates a waiting plan. A topic has seven days of space after an invitation, including a decline, rather than immediately trying another friend. Existing pair boundaries, rest, work, bookings, events and weather remain protected.
+
+The recipient receives the subject and the host's actual chosen invitation. Private reflection notes, source records and unrelated history are not included in their prompt. The recipient can accept, decline or offer a supported alternative. Changed plans use the existing fresh-agreement system. A café conversation or shared reading session is not an automatic lesson, new skill, shared favorite, finished work or purchase. Formal teaching retains its own consent, location and evidence requirements.
+
+Mira may invite someone such as Tessa for a café conversation with Luna accompanying her. Both the named friend and Luna must independently agree. If either declines, the outing cancels rather than silently substituting a different group. Nobody is given a fabricated reply; if the friend declines first, Luna is not asked. Accompanied plans retain the existing lunch and child schedule windows.
+
+The existing managed journey now also supports these two-person interest outings. Residents use actual passages, separate standing positions and stationary shared time before recording completion. Reading plans use reading poses; café plans use conversation poses. Luna collects Mira and escorts her home. Interruption and reopening never manufacture completion, teaching credit or attendance. Completion uses the exact plan's own action tag, so an unrelated café break cannot fulfill it.
+
+The phone/calendar records the chosen subject, invitation and replies. Shared memories record only actual time together for that subject, with no assumed change in the friend's interests or expertise. Source history stays private unless its owner chooses to disclose it in their invitation or dialogue.
+
+`tests/interest-invitations.test.cjs` covers source ownership and privacy, current reactions, declines and cooldowns, Mira's accompanying adult in either inviter/guest role, separate consent and counteroffers, late replies and deleted evidence, save/reload, actual routes and return, exact completion tags, skipped invitations and interruptions. Existing gathering, negotiation and group-journey tests remain applicable.

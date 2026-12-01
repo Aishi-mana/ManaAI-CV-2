@@ -1,7 +1,7 @@
 import type {GroupTradition} from './groupTraditions';
 import {residentProfiles} from './residentProfiles';
 import {journalClock} from './clock';
-import {characterWindowAvailable,gatheringKindsForPair,type GatheringKind,type GatheringSlot,type CharacterGathering} from './characterGatherings';
+import {gatheringParticipants,characterWindowAvailable,gatheringKindsForPair,type GatheringKind,type GatheringSlot,type CharacterGathering} from './characterGatherings';
 import {townCharacterName,type TownCharacter} from './townCharacters';
 import type {CustomTownEvent} from './townEvents';
 export type ResidentGroupActivity='lunch'|'park'|'creative';
@@ -29,4 +29,4 @@ export function readResidentGroupProposal(raw:string,slots:readonly ResidentGrou
  if(slot.tradition&&(v.guests.length!==slot.available.length||slot.available.some(id=>!v.guests.includes(id))))return;
  if(typeof v.text!=='string'||!v.text.trim()||v.text.length>200||typeof v.reason!=='string'||!v.reason.trim()||v.reason.length>160)return;return {slot,guests:v.guests as TownCharacter[],text:v.text.trim(),reason:v.reason.trim()};}catch{return;}}
 export function residentGroupArea(plan:Pick<CharacterGathering,'kind'>){return plan.kind==='cafe'?'cafe' as const:'park' as const;}
-export function residentGroupPoint(plan:CharacterGathering,id:TownCharacter){const people=[plan.host,...plan.guests??[]],index=people.indexOf(id);return (plan.kind==='cafe'?[{x:44,y:72},{x:56,y:72},{x:36,y:80},{x:64,y:80}]:[{x:35,y:67},{x:47,y:67},{x:35,y:78},{x:47,y:78}])[index];}
+export function residentGroupPoint(plan:CharacterGathering,id:TownCharacter){const people=gatheringParticipants(plan),index=people.indexOf(id);return (plan.kind==='cafe'?[{x:44,y:72},{x:56,y:72},{x:36,y:80},{x:64,y:80}]:[{x:35,y:67},{x:47,y:67},{x:35,y:78},{x:47,y:78}])[index];}
