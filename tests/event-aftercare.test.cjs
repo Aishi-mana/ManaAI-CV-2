@@ -42,7 +42,7 @@ test('recollections need nearby stationary company and bounded persistent cooldo
 });
 test('ordinary chat keeps completed attendance in view even when several future stories are queued',()=>{
  const queued=['spring-picnic','summer-music','autumn-harvest'].map((id,i)=>e.createSharedTownEvent(id,`2027-0${i+4}-12`,now));
- const context=e.sharedEventContext([event(),...queued],'mana');assert.match(context,/Winter Lantern Festival/);assert.match(context,/"youAttended":true/);assert.match(e.sharedEventContext([event()],'lyra'),/"youAttended":false/);
+ const context=e.sharedEventContext([event(),...queued],'mana',now.getTime());assert.match(context,/Winter Lantern Festival/);assert.match(context,/"youAttended":true/);assert.match(e.sharedEventContext([event()],'lyra',now.getTime()),/"youAttended":false/);
 });
 function organizer(decide){
  let clock=now.getTime(),run,tick,started=0;const effects=[],calls=[],room={current:{sharedTownEvents:[event()]}};

@@ -4579,8 +4579,8 @@ test('Lyra’s scene prompt includes her visits and relevant recorded encounters
  const learned=readRememberingReply('{"reply":"I’ll remember.","memory":"Aishi collects bookmarks."}');
  const saved=validateRoom(JSON.parse(JSON.stringify({lyraCoreMemories:[learned.memory],petBotMemory:['Aishi likes blue LEDs.']})));
  const prompt=residentPrompt('lyra','Aishi is reading by the library window.',['beanbag-chat'],[
-  {date:'2026-11-18',activity:'Mana and Lyra read by the park pond.'},
-  {date:'2026-11-18',activity:'Mana and Luna sketched by the park pond.'},
+  {date:'2026-11-18',activity:'Mana and Lyra read by the park pond.',participants:['mana','lyra']},
+  {date:'2026-11-18',activity:'Mana and Luna sketched by the park pond.',participants:['mana','luna']},
  ],saved.lyraCoreMemories,true);
  assert.match(prompt,/You are Lyra/);
  assert.match(prompt,/library window/);
@@ -4597,8 +4597,8 @@ test('Luna’s saved core memories and encounters stay separate from Lyra’s',(
  const {validateRoom}=load('src/core/companionRoom.ts');
  const saved=validateRoom(JSON.parse(JSON.stringify({lunaCoreMemories:['Aishi sketches with charcoal.'],lyraCoreMemories:['Aishi collects bookmarks.']})));
  const prompt=residentPrompt('luna','Aishi is sketching by the pond.',['while-mana-slept'],[
-  {date:'2026-11-18',activity:'Mana and Luna sketched by the pond.'},
-  {date:'2026-11-18',activity:'Mana and Lyra read together.'},
+  {date:'2026-11-18',activity:'Mana and Luna sketched by the pond.',participants:['mana','luna']},
+  {date:'2026-11-18',activity:'Mana and Lyra read together.',participants:['mana','lyra']},
  ],saved.lunaCoreMemories,true);
  assert.match(prompt,/You are Luna/);
  assert.match(prompt,/sketches with charcoal/);

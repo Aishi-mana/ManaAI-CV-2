@@ -1,7 +1,8 @@
 export const CORE_MEMORY_LIMIT = 16;
+export type SceneActivityEvidence={date:string;activity:string;recordedAt?:string;participants?:readonly string[]};
 
-export function residentScenePrompt(name:string,personality:string,context:string,visits:readonly string[],events:readonly {date:string;activity:string}[],coreMemories:readonly string[],remembering:boolean){
- const memories=events.filter(event=>event.activity.toLowerCase().split(/[^a-z]+/).includes(name.toLowerCase())).slice(-5);
+export function residentScenePrompt(name:string,personality:string,context:string,visits:readonly string[],events:readonly SceneActivityEvidence[],coreMemories:readonly string[],remembering:boolean){
+ const memories=events.filter(event=>event.participants?.includes(name.toLowerCase())&&(!event.recordedAt||Date.parse(event.recordedAt)<=Date.now())).slice(-5);
  const visitFacts=[
   ...(visits.includes('beanbag-chat')?['You have chatted with Mana by her beanbag.']:[]),
   ...(visits.includes('quiet-company')?['You have spent a quiet break with Mana by her beanbag.']:[]),

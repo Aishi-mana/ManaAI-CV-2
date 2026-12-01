@@ -209,7 +209,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
  onAskGroupToJoin:(host:RoomContact,activity:'sketch'|'read',memories:SharedMemory[],signal:AbortSignal)=>Promise<{accepted:boolean;text:string}|undefined>;
  onChooseInvitation:(owner:MemoryInvitation['owner'],choices:MemoryInvitation[],signal:AbortSignal)=>Promise<{choice:MemoryInvitation;text:string}|undefined>;
  onForgetManaMemory:(id:string)=>void;
- episodes:Episode[];memories:Memory[];visible:boolean;timeZone:string;onActivity:(action:string,title:string,outcome:string)=>void;
+ episodes:Episode[];memories:Memory[];visible:boolean;timeZone:string;onActivity:(action:string,title:string,outcome:string,participants?:readonly SharedMemory['with'][])=>void;
  projects:readonly DevProject[];onOpenGameDev:(entry:GameDevEntry)=>void;
  events:RecordedEvent[];onEditingChange:(editing:boolean)=>void;
  canGenerateFurniture:boolean;beforeFurnitureGeneration:(cpu:boolean)=>Promise<()=>Promise<void>>;
@@ -710,7 +710,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
    setActivityKeepsakes(nextKeepsakes);
   }
   personalGoals.record(`activity-${Date.now()}-${action}`,action,outcome,participants??['mana']);
-  recordActivity(action,title,outcome);
+  recordActivity(action,title,outcome,participants??['mana']);
   if(action!=='bedtime'&&visible&&area===manaArea&&(!participants||participants.includes('mana'))){
    setActivityReaction({area,context:`React naturally to the activity you just completed. Recorded outcome: ${outcome} (event time ${Date.now()})`});
   }

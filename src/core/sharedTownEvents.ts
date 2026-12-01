@@ -105,7 +105,8 @@ export function advanceFestivalSession(previous:FestivalSession|undefined,event:
  const completed=state.elapsed>=(sharedEventDefinitions[event.definition].durationMs??(event.definition==='autumn-harvest'?120_000:40_000))&&(people.filter(id=>id!=='aishi').length===townCharacterIds.length||clock.time>='18:10');
  return {state,completed,attendees:completed?people.filter(id=>id!=='aishi'||state.aishi>=15_000):[]};
 }
-export function sharedEventContext(events:readonly SharedTownEvent[],owner:TownCharacter){
+export function sharedEventContext(events:readonly SharedTownEvent[],owner:TownCharacter,now=Date.now()){
+ events=events.filter(e=>Date.parse(e.createdAt)<=now&&(!e.completedAt||Date.parse(e.completedAt)<=now)&&e.tasks.every(t=>!t.completedAt||Date.parse(t.completedAt)<=now));
  const completed=events.filter(e=>e.status==='completed').slice().sort((a,b)=>Number(!!b.attendees?.includes(owner))-Number(!!a.attendees?.includes(owner))||(b.completedAt??'').localeCompare(a.completedAt??'')).slice(0,2);
  const upcoming=events.filter(e=>e.status!=='completed'&&e.status!=='missed').slice().sort((a,b)=>a.date.localeCompare(b.date)).slice(0,1);
  const relevant=completed.length||upcoming.length?[...completed,...upcoming]:events.slice(-2);

@@ -78,7 +78,7 @@ test('Aishi only gains a festival memory after actually spending time at his spo
  for(let i=0;i<80;i++)result=e.advanceFestivalSession(result?.state,event,people,500,{date:event.date,time:'18:10'},true);
  assert.ok(result.attendees.includes('aishi'));
  const declined={...event,aishi:'declined'};assert.ok(!e.eventAttendees(declined,people).includes('aishi'));
- const context=e.sharedEventContext([{...event,status:'completed',attendees:['edda','tessa','bram']}],'mana');assert.match(context,/"youAttended":false/);assert.match(context,/An invitation is not attendance/);
+ const context=e.sharedEventContext([{...event,status:'completed',attendees:['edda','tessa','bram']}],'mana',Date.parse('2026-12-22T00:00:00Z'));assert.match(context,/"youAttended":false/);assert.match(context,/An invitation is not attendance/);
 });
 test('all festival and preparation targets are reachable through the existing walking floors',()=>{
  const nav=load('src/core/manaverseNavigation.ts'),passage=load('src/core/manaversePassage.ts');

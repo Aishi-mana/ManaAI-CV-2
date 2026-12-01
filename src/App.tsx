@@ -329,9 +329,9 @@ export default function App() {
     ...chatArchives.map(a=>({id:a.id,kind:'archive' as const,title:a.title,outcome:'Conversation archived.'})),
   ],[goals,work,playtests,sharedActivities,diary,thoughts,chatArchives]);
   const previousEventSources=useRef(eventSources);
-  function recordRoomActivity(action:string,title:string,outcome:string){
+  function recordRoomActivity(action:string,title:string,outcome:string,participants?:readonly import('./core/residentRelationships').SharedMemory['with'][]){
     const history=loadEvents();
-    const next=appendRoomEvent(history,action,title,outcome,journalRef.current.timeZone);
+    const next=appendRoomEvent(history,action,title,outcome,journalRef.current.timeZone,new Date(),participants);
     if(next===history)return;
     saveEvents(next);
     setEvents(next);
@@ -862,8 +862,8 @@ export default function App() {
     const devState=gameDevRef.current;
     const gameActivity=devState.diary?devState.notes.filter(note=>note.diaryText&&journalClock(new Date(note.createdAt),sourceState.timeZone).date===date)
       .map(note=>({title:devState.projects.find(project=>project.id===note.projectId)?.title??'Game project',activity:note.diaryText!})):[];
-    const roomActivity=roomEventSources(loadEvents(),sourceState.timeZone).filter(event=>event.date===date)
-      .map(({title,activity})=>({title,activity}));
+    const roomActivity=roomEventSources(loadEvents(),sourceState.timeZone).filter(event=>event.date===date&&Date.parse(event.recordedAt)<=Date.now())
+      .map(({title,activity,participants})=>({title,activity,...(participants?{participants}:{participation:'not recorded'})}));
     const favorite=roomActivity.length?favoriteRoomActivity(loadRoom()):undefined;
     const sourceMemories = [...memories].sort((a,b) => Number(b.pinned)-Number(a.pinned) || b.importance-a.importance).slice(0,4).map((m) => ({ ...m,content:m.content.slice(0,1000) }));
     const writingState = companion.state;

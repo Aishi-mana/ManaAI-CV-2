@@ -87,7 +87,7 @@ export type ResidentId=keyof typeof legacyResidentProfiles;
 export type ResidentHome=(typeof residentProfiles)[ResidentId]['home'];
 export const residentIds=Object.keys(legacyResidentProfiles) as ResidentId[];
 
-export function residentPrompt(resident:AllResidentId,context:string,visits:readonly string[],events:readonly {date:string;activity:string}[],coreMemories:readonly string[]=[],remembering=false){
+export function residentPrompt(resident:AllResidentId,context:string,visits:readonly string[],events:readonly import('./sceneMemory').SceneActivityEvidence[],coreMemories:readonly string[]=[],remembering=false){
  const profile=residentProfiles[resident];
  return residentScenePrompt(profile.name,`${profile.description} ${profile.voice}`,context,visits,events,coreMemories,remembering);
 }
