@@ -1,3 +1,4 @@
+import {chooseSocialOpportunity,recordSocialOpportunity} from '../core/socialOpportunities';
 import {residentBookingAvailable} from '../core/residentCommitments';
 import {residentBoundaryAllows,withResidentBoundary} from '../core/residentBoundaries';
 import {abortableRequest} from '../core/abortableRequest';
@@ -14,7 +15,7 @@ import {townEconomyContext} from '../core/townEconomy';
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import {saveRoom,type RoomState} from '../core/companionRoom';
 import {journalClock} from '../core/clock';
-import {chooseFriendshipPair,availableFriendshipPairs} from '../core/friendshipHabits';
+import {availableFriendshipPairs} from '../core/friendshipHabits';
 import {gatheringSlots,gatheringWindowAvailable,gatheringParticipants,gatheringPlanWindowAvailable,cafeGroupSlots,cafeGroupProposalPrompt,readCafeGroupProposal,gatheringProposalPrompt,readGatheringProposal,validateCharacterGatherings,finishCharacterGathering,type CharacterGathering} from '../core/characterGatherings';
 import type {TownCharacter} from '../core/townCharacters';
 import type {CustomTownEvent} from '../core/townEvents';
@@ -50,11 +51,13 @@ export function useCharacterGatherings(options:Options){
  async function organize(signal:AbortSignal,forceGroup=false){
   const s=latest.current,now=new Date(),clock=journalClock(now,s.timeZone),history=s.room.current.characterGatherings??[];
   if(!s.enabled||signal.aborted||s.busy||clock.time<'09:00'||clock.time>='19:00'||history.some(plan=>plan.status==='pending'||plan.status==='planned'||plan.status==='going')||!forceGroup&&(history.some(plan=>journalClock(new Date(plan.createdAt),s.timeZone).date===clock.date)||now.getTime()-Date.parse(s.room.current.gatheringProposedAt??'1970-01-01')<6*60*60_000))return;
-  const candidates=[...availableFriendshipPairs(true,true),...(s.extraPairs??[])].filter(pair=>residentBoundaryAllows(s.room.current,pair.first,pair.second)&&!supportSpaceActive(validateGentleCheckins(s.room.current.gentleCheckins),pair.first,pair.second)&&s.socialAllowed(pair.first)&&s.socialAllowed(pair.second)&&s.free(pair.first)&&s.free(pair.second));
+  const eligiblePairs=[...availableFriendshipPairs(true,true),...(s.extraPairs??[])].filter(pair=>residentBoundaryAllows(s.room.current,pair.first,pair.second)&&!supportSpaceActive(validateGentleCheckins(s.room.current.gentleCheckins),pair.first,pair.second)&&s.socialAllowed(pair.first)&&s.socialAllowed(pair.second)&&s.free(pair.first)&&s.free(pair.second)&&gatheringSlots(pair.first,pair.second,s.timeZone,s.events,now).some(slot=>residentBookingAvailable(s.room.current,[pair.first,pair.second],Date.parse(slot.startsAt),Date.parse(slot.endsAt),s.timeZone)));
+  const selectedPair=chooseSocialOpportunity(s.room.current.sharedMemories??[],eligiblePairs,s.room.current.socialOpportunities);if(!selectedPair)return;
+  const candidates=[selectedPair];
   const collaborations=!forceGroup&&Math.random()>.92?collaborationChoices(candidates,s.room.current.sharedMemories??[],history,s.timeZone,s.events,now,s.sheltering):[];
   if(collaborations.length){
    const selected=collaborations[Math.floor(Math.random()*collaborations.length)],host=selected.host,guest=selected.guest,slots=collaborations.filter(c=>c.host===host&&c.guest===guest).map(c=>c.slot);
-   s.room.current={...s.room.current,gatheringProposedAt:now.toISOString()};saveRoom(s.room.current);
+   s.room.current={...s.room.current,gatheringProposedAt:now.toISOString(),socialOpportunities:recordSocialOpportunity(s.room.current.socialOpportunities,selectedPair,now.getTime())};saveRoom(s.room.current);
    const raw=await s.decide(host,collaborationPrompt(host,guest,slots)+(s.preferenceContext?.(host)??''),signal),proposal=readGatheringProposal(raw,slots);if(!proposal||signal.aborted)return;
    let draft;try{draft=JSON.parse(raw.trim().replace(/^```(?:json)?\s*|\s*```$/gi,''));}catch{return;}
    const own=readContribution(raw);if(!own)return;
@@ -72,7 +75,7 @@ export function useCharacterGatherings(options:Options){
   const favors=!forceGroup&&Math.random()>=.75?(offers.length?offers:favorChoices(s.room.current.personalGoals??[],candidates,history,s.timeZone,s.events,now,s.sheltering)):[];
   if(favors.length){
    const hosts=[...new Set(favors.map(c=>c.host))],host=hosts[Math.floor(Math.random()*hosts.length)],choices=favors.filter(c=>c.host===host);
-   s.room.current={...s.room.current,gatheringProposedAt:now.toISOString()};saveRoom(s.room.current);
+   s.room.current={...s.room.current,gatheringProposedAt:now.toISOString(),socialOpportunities:recordSocialOpportunity(s.room.current.socialOpportunities,selectedPair,now.getTime())};saveRoom(s.room.current);
    const raw=await s.decide(host,(choices[0].offeredFrom?helpOfferPrompt(choices):favorRequestPrompt(choices))+(s.preferenceContext?.(host)??''),signal);
    let reason='';try{const parsed=JSON.parse(raw.trim().replace(/^```(?:json)?\s*|\s*```$/gi,''));if(typeof parsed.reason==='string'&&parsed.reason.trim()&&parsed.reason.length<=160)reason=parsed.reason.trim();}catch{return;}
    const proposal=readGatheringProposal(raw,choices.map(c=>({...c.slot,id:c.id})));if(!proposal||!reason||signal.aborted)return;
@@ -87,7 +90,7 @@ export function useCharacterGatherings(options:Options){
   const followups=!forceGroup&&Math.random()<.5?afterEventChoices(s.room.current.sharedTownEvents??[],candidates,history,s.timeZone,s.events,now,s.sheltering):[];
   if(followups.length){
    const hosts=[...new Set(followups.map(c=>c.host))],host=hosts[Math.floor(Math.random()*hosts.length)],choices=followups.filter(c=>c.host===host);
-   s.room.current={...s.room.current,gatheringProposedAt:now.toISOString()};saveRoom(s.room.current);
+   s.room.current={...s.room.current,gatheringProposedAt:now.toISOString(),socialOpportunities:recordSocialOpportunity(s.room.current.socialOpportunities,selectedPair,now.getTime())};saveRoom(s.room.current);
    const raw=await s.decide(host,promisePrompt(host)+afterEventPlanPrompt(choices)+(s.preferenceContext?.(host)??'')+townEconomyContext(s.room.current,host),signal);
    const proposal=readGatheringProposal(raw,choices.map(c=>({...c.slot,id:c.id})));if(!proposal||signal.aborted)return;
    const choice=choices.find(c=>c.id===proposal.slot.id)!;if(!choice)return;
@@ -101,7 +104,7 @@ export function useCharacterGatherings(options:Options){
   const familiar=!forceGroup&&Math.random()<.5?friendshipRoutineOpportunities(s.room.current.sharedMemories??[],candidates,history,s.timeZone,s.events,now,s.sheltering,s.room.current.personalGoals??[]):[];
   if(familiar.length){
    const hosts=[...new Set(familiar.map(c=>c.host))],host=hosts[Math.floor(Math.random()*hosts.length)],choices=familiar.filter(c=>c.host===host);
-   s.room.current={...s.room.current,gatheringProposedAt:now.toISOString()};saveRoom(s.room.current);
+   s.room.current={...s.room.current,gatheringProposedAt:now.toISOString(),socialOpportunities:recordSocialOpportunity(s.room.current.socialOpportunities,selectedPair,now.getTime())};saveRoom(s.room.current);
    const proposal=readFriendshipRoutineProposal(await s.decide(host,promisePrompt(host)+friendshipRoutinePrompt(choices)+(s.preferenceContext?.(host)??'')+townEconomyContext(s.room.current,host),signal),choices);
    if(!proposal||signal.aborted)return;
    const {choice}=proposal,guest=choice.guest;
@@ -112,10 +115,10 @@ export function useCharacterGatherings(options:Options){
    if(!reply||!validNow()||!grounded(plan))return;
    savePairAnswer(plan,reply);return;
   }
-  const pair=chooseFriendshipPair(s.room.current.sharedMemories??[],candidates);if(!pair)return;
+  const pair=selectedPair;
   const host=Math.random()<.5?pair.first:pair.second,guest=host===pair.first?pair.second:pair.first;
   const slots=gatheringSlots(host,guest,s.timeZone,s.events,now).filter(slot=>residentBookingAvailable(s.room.current,[host,guest],Date.parse(slot.startsAt),Date.parse(slot.endsAt),s.timeZone));if(!slots.length)return;
-  s.room.current={...s.room.current,gatheringProposedAt:now.toISOString()};saveRoom(s.room.current);
+  s.room.current={...s.room.current,gatheringProposedAt:now.toISOString(),socialOpportunities:recordSocialOpportunity(s.room.current.socialOpportunities,selectedPair,now.getTime())};saveRoom(s.room.current);
   if(s.groupCafe&&(forceGroup||!history[history.length-1]?.group)){
    const candidates=[...new Set(candidatesForGroup(s))].filter(id=>id!==host&&residentBoundaryAllows(s.room.current,host,id)&&!supportSpaceActive(validateGentleCheckins(s.room.current.gentleCheckins),host,id));
    const groupSlots=cafeGroupSlots(host,candidates,s.timeZone,s.events,now).map(slot=>({...slot,available:slot.available.filter(id=>residentBookingAvailable(s.room.current,[host,id],Date.parse(slot.startsAt),Date.parse(slot.endsAt),s.timeZone))})).filter(slot=>slot.available.length>=2);

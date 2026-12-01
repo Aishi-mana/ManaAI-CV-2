@@ -1,3 +1,4 @@
+import {chooseSocialOpportunity,recordSocialOpportunity} from '../core/socialOpportunities';
 import {residentBookingAvailable} from '../core/residentCommitments';
 import {residentBoundaryAllows,withResidentBoundary} from '../core/residentBoundaries';
 import {abortableRequest} from '../core/abortableRequest';
@@ -7,7 +8,6 @@ import {validateGentleCheckins} from '../core/gentleCheckins';
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import {saveRoom,type RoomState,type RoomObject} from '../core/companionRoom';
 import {townCharacterIds,townCharacterName,type TownCharacter} from '../core/townCharacters';
-import {chooseFriendshipPair} from '../core/friendshipHabits';
 import {stepStaff,type GatheringPresence} from '../core/workforce';
 import {advanceVisitPhase,homeVisitPairActivities,homeVisitActivityLabels,homeVisitSpot,homeVisitWindowAvailable,isAtOwnHome,publicHome,startVisitJourney,validateHomeVisits,visitActorPlan,visitTogether,visitManagesActor,type HomeVisit,type VisitJourney} from '../core/homeVisits';
 import type {OfficeLayout} from '../core/manaverseStreet';
@@ -29,9 +29,9 @@ export function useHomeVisits(room:RefObject<RoomState>,timeZone:string,lease:Re
   if(signal.aborted||!s.enabled||!s.ready||s.busy||s.sheltering||travel.current||old.some(v=>['agreed','travelling','sharing','returning'].includes(v.status))||!force&&now.getTime()-Date.parse(room.current.homeVisitAttemptAt??'1970-01-01')<60*60_000)return;
   const people=s.presence(),eligible=townCharacterIds.filter(id=>s.free(id)&&s.socialAllowed(id)&&isAtOwnHome(id,people[id]));
   const pairs=eligible.flatMap((first,i)=>eligible.slice(i+1).filter(second=>residentBoundaryAllows(room.current,first,second)&&!supportSpaceActive(validateGentleCheckins(room.current.gentleCheckins),first,second)&&homeVisitWindowAvailable(first,second,now,live.current.timeZone,s.events)&&residentBookingAvailable(room.current,[first,second],now.getTime(),now.getTime()+20*60000,live.current.timeZone)&&!old.some(v=>[v.host,v.guest].includes(first)&&[v.host,v.guest].includes(second)&&now.getTime()-Date.parse(v.createdAt)<48*60*60_000)).map(second=>({first,second})));
-  const pair=chooseFriendshipPair(room.current.sharedMemories??[],pairs);if(!pair)return;
+  const pair=chooseSocialOpportunity(room.current.sharedMemories??[],pairs,room.current.socialOpportunities);if(!pair)return;
   const host=Math.random()<.5?pair.first:pair.second,guest=pair.first===host?pair.second:pair.first,activities=homeVisitPairActivities(host,guest);
-  room.current={...room.current,homeVisitAttemptAt:now.toISOString()};saveRoom(room.current);
+  room.current={...room.current,homeVisitAttemptAt:now.toISOString(),socialOpportunities:recordSocialOpportunity(room.current.socialOpportunities,pair,now.getTime())};saveRoom(room.current);
   const read=(raw:string):Record<string,unknown>|undefined=>{try{const v:unknown=JSON.parse(raw.trim().replace(/^```(?:json)?\s*|\s*```$/gi,''));return isRecord(v)?v:undefined;}catch{return;}};
   const proposal=read(await s.decide(guest,`You are ${townCharacterName(guest)}. You are free at home and may ask ${townCharacterName(host)} whether you can stop by their home now for a short visit. Choose ONLY an activity from ${JSON.stringify(activities)} or null to keep your own routine. Return ONLY JSON {"activity":"supplied activity or null","text":"your direct question to your friend, max 180 characters"}. Quiet means peaceful company; read means reading together; sketch means sketching together. Do not claim acceptance, arrival, an available item, prepared drinks, gifts or finished work. A visit must fit the next 20 minutes; both people will walk normally and return before their commitments. No assistant framing.`,signal));
   const valid=()=>{const o=live.current.runtime(),people=o.presence();return !signal.aborted&&residentBookingAvailable(room.current,[host,guest],Date.now(),Date.now()+20*60000,live.current.timeZone)&&residentBoundaryAllows(room.current,host,guest)&&o.enabled&&!o.busy&&!o.sheltering&&!travel.current&&!supportSpaceActive(validateGentleCheckins(room.current.gentleCheckins),host,guest)&&document.visibilityState==='visible'&&[host,guest].every(id=>o.free(id)&&o.socialAllowed(id)&&isAtOwnHome(id,people[id]))&&homeVisitWindowAvailable(host,guest,new Date(),live.current.timeZone,o.events)&&!(room.current.homeVisits??[]).some(v=>['agreed','travelling','sharing','returning'].includes(v.status));};

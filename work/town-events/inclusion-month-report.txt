@@ -1,0 +1,19 @@
+Manaverse inclusion audit — simulated month
+
+Two seeded 30-day invitation simulations through the actual gathering hook and actual in-memory save/load. Earlier history heavily favors two established pairs. Current work, quiet/rest choices, declines and supervision remain enforced. The comparison disables only consideration rotation. Accepted plans are interrupted as fixtures; no completed friendship or attendance is invented.
+
+Pair lottery comparison
+Model consultations: {"mana":9,"luna":24,"lyra":0,"orion":9,"atlas":0,"iris":9,"nova":0,"edda":2,"bram":3,"tessa":1,"mira":4}
+Received reply opportunities: {"mana":6,"luna":12,"lyra":0,"orion":5,"atlas":0,"iris":4,"nova":0,"edda":1,"bram":2,"tessa":0,"mira":1}
+Pairs considered: {"mana":5,"luna":25,"lyra":0,"orion":9,"atlas":0,"iris":10,"nova":0,"edda":2,"bram":3,"tessa":1,"mira":5}
+Boundary violations: 0; unavailable residents asked: 0; unsupervised child plans: 0; duplicate reload requests: 0.
+Earlier memories unchanged: true; wallet unchanged: true; fabricated completions: 0.
+
+Resident consideration rotation
+Model consultations: {"mana":8,"luna":14,"lyra":13,"orion":4,"atlas":3,"iris":3,"nova":3,"edda":3,"bram":3,"tessa":3,"mira":4}
+Received reply opportunities: {"mana":7,"luna":9,"lyra":4,"orion":0,"atlas":3,"iris":2,"nova":2,"edda":3,"bram":0,"tessa":0,"mira":1}
+Pairs considered: {"mana":4,"luna":9,"lyra":19,"orion":4,"atlas":4,"iris":3,"nova":3,"edda":3,"bram":3,"tessa":3,"mira":5}
+Boundary violations: 0; unavailable residents asked: 0; unsupervised child plans: 0; duplicate reload requests: 0.
+Earlier memories unchanged: true; wallet unchanged: true; fabricated completions: 0.
+
+A consideration is not an invitation, agreement or friendship. A model may wait or decline. This checks opportunity routing with scripted replies, not live dialogue tone or guaranteed equal social outcomes.
