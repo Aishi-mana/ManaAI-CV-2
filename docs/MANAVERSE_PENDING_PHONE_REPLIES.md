@@ -1,0 +1,9 @@
+# Mana's pending replies to newer residents
+
+Newer residents use the workforce phone thread system, including Edda, Bram, Tessa and Mira. Previously, their check-in flow attempted both messages in one run. If a check-in's second model turn was interrupted, the incoming message remained saved, but there was no independent queue for Mana's missing reply. Unread-message and check-in cooldown rules then prevented a new run from repairing that exchange.
+
+The background phone task now considers each thread's latest unanswered incoming message before offering another check-in. Mana replies once through her own model when available; the contact does not need to be free to receive it. Existing sleep, model lease, hidden-app, player-interruption and support-space rules still apply. Older unanswered threads retain their actual timestamps so the prompt does not treat their contents as today's events. Future-dated messages wait.
+
+Reply attempts are saved per incoming message before requesting the model. Failures have five minutes between attempts and a maximum of three automatic attempts for that message; manual conversation remains available. Reopening preserves those attempts. A newly arrived message in the same thread invalidates an older pending result. Replying appends only Mana's real text, never another fabricated contact message, an invitation acceptance or a physical event. Player unread markers remain independent of whether Mana has replied.
+
+`tests/workforce-pending-replies.test.cjs` covers every newer resident, unread and currently-working contacts, a failed second turn, retries and reopening, once-only saved replies, late/interrupted output, future and older messages, sleep and requests for space. The existing workforce phone tests retain coverage of ordinary manual exchanges and proactive check-ins.

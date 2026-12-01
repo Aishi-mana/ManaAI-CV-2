@@ -16,7 +16,7 @@ export function workforcePhonePrompt(contact:MobileResidentId,speaker:'mana'|Mob
 export function readWorkforceText(raw:string){try{const value=JSON.parse(raw.trim().replace(/^```(?:json)?\s*|\s*```$/gi,''));return typeof value.text==='string'&&value.text.trim().length<=240?value.text.trim():'';}catch{return '';}}
 
 
-export type WorkforcePhoneState={read:Partial<Record<MobileResidentId,string>>;attempts:Partial<Record<MobileResidentId,string>>;attemptAt?:string};
+export type WorkforcePhoneState={read:Partial<Record<MobileResidentId,string>>;attempts:Partial<Record<MobileResidentId,string>>;attemptAt?:string;replyAttempts?:Partial<Record<MobileResidentId,{messageId:string;at:string;count:number}>>};
 export function validateWorkforcePhoneState(raw:unknown,messages:readonly WorkforceMessage[]):WorkforcePhoneState{
  const read:WorkforcePhoneState['read']={},attempts:WorkforcePhoneState['attempts']={};
  if(isRecord(raw))for(const id of mobileResidentIds){
@@ -24,7 +24,15 @@ export function validateWorkforcePhoneState(raw:unknown,messages:readonly Workfo
   if(typeof key==='string'&&messages.some(m=>m.id===key&&m.contact===id&&m.from===id))read[id]=key;
   if(typeof at==='string'&&Number.isFinite(Date.parse(at)))attempts[id]=at;
  }
- return {read,attempts,...(isRecord(raw)&&typeof raw.attemptAt==='string'&&Number.isFinite(Date.parse(raw.attemptAt))?{attemptAt:raw.attemptAt}:{})};
+ const replyAttempts:NonNullable<WorkforcePhoneState['replyAttempts']>={};
+ if(isRecord(raw)&&isRecord(raw.replyAttempts))for(const id of mobileResidentIds){const v=raw.replyAttempts[id];if(isRecord(v)&&typeof v.messageId==='string'&&messages.some(m=>m.id===v.messageId&&m.contact===id&&m.from===id)&&typeof v.at==='string'&&Number.isFinite(Date.parse(v.at))&&Number.isInteger(v.count)&&Number(v.count)>=1&&Number(v.count)<=3)replyAttempts[id]={messageId:v.messageId,at:v.at,count:Number(v.count)};}
+ return {read,attempts,...(Object.keys(replyAttempts).length?{replyAttempts}:{}),...(isRecord(raw)&&typeof raw.attemptAt==='string'&&Number.isFinite(Date.parse(raw.attemptAt))?{attemptAt:raw.attemptAt}:{})};
+}
+/** Finish an interrupted conversation before considering a new check-in. Player unread markers are independent. */
+export function workforcePendingReplies(messages:readonly WorkforceMessage[],state:WorkforcePhoneState,now=Date.now()){
+ return mobileResidentIds.flatMap(id=>{const last=[...messages].reverse().find(m=>m.contact===id);if(!last||Date.parse(last.at)>now||last.from!==id||now-Date.parse(last.at)<2000)return [];
+  const tried=state.replyAttempts?.[id];return tried?.messageId===last.id&&(tried.count>=3||now-Date.parse(tried.at)<5*60000)?[]:[last];
+ }).sort((a,b)=>a.at.localeCompare(b.at));
 }
 export function workforceUnreadContacts(messages:readonly WorkforceMessage[],state:WorkforcePhoneState){
  return mobileResidentIds.filter(id=>{const last=[...messages].reverse().find(m=>m.contact===id&&m.from===id);return last&&state.read[id]!==last.id;});

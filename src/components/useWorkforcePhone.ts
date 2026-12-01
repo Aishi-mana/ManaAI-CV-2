@@ -4,7 +4,7 @@ import {supportPreferenceContext} from '../core/supportPreferences';
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import {saveRoom,type RoomState} from '../core/companionRoom';
 import {useSceneTask} from './useSceneTask';
-import {workforcePhonePrompt,workforceCheckInPrompt,workforceCheckInCandidates,workforceUnreadContacts,validateWorkforcePhoneState,readWorkforceText,validateWorkforcePhone,type WorkforcePhoneState} from '../core/workforcePhone';
+import {workforcePendingReplies,workforcePhonePrompt,workforceCheckInPrompt,workforceCheckInCandidates,workforceUnreadContacts,validateWorkforcePhoneState,readWorkforceText,validateWorkforcePhone,type WorkforcePhoneState} from '../core/workforcePhone';
 import type {MobileResidentId} from '../core/residentProfiles';
 type Background={enabled:boolean;ready:boolean;lease:RefObject<AbortController|undefined>;canStart:()=>boolean;free:(id:MobileResidentId)=>boolean};
 export function useWorkforcePhone(room:RefObject<RoomState>,write:(speaker:'mana'|MobileResidentId,prompt:string,signal:AbortSignal)=>Promise<string>,context:(id:MobileResidentId,speaker:'mana'|MobileResidentId)=>string,available:(id:MobileResidentId)=>boolean,background?:Background){
@@ -36,8 +36,24 @@ export function useWorkforcePhone(room:RefObject<RoomState>,write:(speaker:'mana
  }
  useSceneTask(!!background?.enabled,!!background?.ready&&!busy,60_000,background?.lease??fallbackLease,async signal=>{
   const options=latest.current.background;
-  if(!options?.enabled||request.current||Date.now()-entered.current<90_000||!options.canStart())return;
+  if(!options?.enabled||request.current||Date.now()-entered.current<10_000||!options.canStart())return;
   const history=room.current.workforcePhone??[],current=metadata();
+  const pending=workforcePendingReplies(history,current).find(m=>latest.current.available(m.contact)&&!supportSpaceActive(validateGentleCheckins(room.current.gentleCheckins),'mana',m.contact));
+  if(pending){
+   const id=pending.contact,previous=current.replyAttempts?.[id],count=previous?.messageId===pending.id?previous.count+1:1;
+   changeState({...current,replyAttempts:{...current.replyAttempts,[id]:{messageId:pending.id,at:new Date().toISOString(),count}}});
+   const c=new AbortController(),abort=()=>c.abort();if(signal.aborted)return;signal.addEventListener('abort',abort,{once:true});request.current=c;setBusy(true);
+   const allowed=()=>!c.signal.aborted&&document.visibilityState==='visible'&&!!latest.current.background?.enabled&&latest.current.background.canStart()&&latest.current.available(id)&&!supportSpaceActive(validateGentleCheckins(room.current.gentleCheckins),'mana',id)&&(room.current.workforcePhone??[]).filter(m=>m.contact===id).slice(-1)[0]?.id===pending.id;
+   try{
+    if(!allowed())return;const support=supportPreferenceContext(room.current,'mana',id);
+    const text=readWorkforceText(await latest.current.write('mana',workforceCheckInPrompt(id,'mana',room.current.workforcePhone??[],latest.current.context(id,'mana'),false)+support,c.signal));
+    if(!text||!allowed()||supportPreferenceContext(room.current,'mana',id)!==support)return;
+    const next=validateWorkforcePhone([...(room.current.workforcePhone??[]),{id:crypto.randomUUID(),contact:id,from:'mana',at:new Date().toISOString(),text}]);room.current={...room.current,workforcePhone:next};saveRoom(room.current);setMessages(next);
+   }catch{if(!c.signal.aborted)setStatus(count<3?'Mana will try replying when she is free again.':'Mana could not finish this reply. You can continue the conversation from the phone.');}
+   finally{signal.removeEventListener('abort',abort);if(request.current===c){request.current=undefined;setBusy(false);}}
+   return;
+  }
+  if(Date.now()-entered.current<90_000)return;
   const id=workforceCheckInCandidates(history,current).find(id=>!supportSpaceActive(validateGentleCheckins(room.current.gentleCheckins),'mana',id)&&latest.current.available(id)&&options.free(id));if(!id)return;
   const at=new Date().toISOString();changeState({...current,attemptAt:at,attempts:{...current.attempts,[id]:at}});
   const c=new AbortController(),abort=()=>c.abort();if(signal.aborted)return;signal.addEventListener('abort',abort,{once:true});request.current=c;setBusy(true);

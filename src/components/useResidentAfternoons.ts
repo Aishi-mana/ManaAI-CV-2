@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import {saveRoom,type RoomState,type RoomObject} from '../core/companionRoom';
-import {afternoonDue,afternoonOptions,afternoonPrompt,afternoonWindow,readAfternoonChoice,validateResidentAfternoons,type ResidentAfternoon} from '../core/residentAfternoons';
+import {afternoonContext,afternoonDue,afternoonOptions,afternoonPrompt,afternoonWindow,readAfternoonChoice,validateResidentAfternoons,type ResidentAfternoon} from '../core/residentAfternoons';
 import {townCharacterIds,type TownCharacter} from '../core/townCharacters';
 import {stepStaff,type TownWalkActor,type GatheringPresence} from '../core/workforce';
 import {returnActivitySpot} from '../core/returnActivitySpot';
@@ -9,11 +9,13 @@ import type {CustomTownEvent} from '../core/townEvents';
 import type {OfficeLayout} from '../core/manaverseStreet';
 import type {FreeTimeMode} from '../core/freeTimeChoices';
 import {useSceneTask} from './useSceneTask';
+import {reflectionDue,interestReflectionPrompt,readInterestReflection} from '../core/residentInterests';
+import {characterWindowAvailable} from '../core/characterGatherings';
 
 type Session={plan:ResidentAfternoon;actor:TownWalkActor;origin:GatheringPresence;phase:'walking'|'using'|'returning';elapsed:number};
 type Options={enabled:boolean;ready:boolean;busy:boolean;sheltering:boolean;events:readonly CustomTownEvent[];objects:readonly RoomObject[];layout?:OfficeLayout;presence:()=>Partial<Record<TownCharacter,GatheringPresence>>;free:(id:TownCharacter)=>boolean;mode:(id:TownCharacter)=>FreeTimeMode|undefined;interests:(id:TownCharacter)=>string[];decide:(id:TownCharacter,prompt:string,signal:AbortSignal)=>Promise<string>;done:(plan:ResidentAfternoon)=>void};
 export function useResidentAfternoons(room:RefObject<RoomState>,zone:string,lease:RefObject<AbortController|undefined>,runtime:()=>Options){
- const latest=useRef({runtime,zone});latest.current={runtime,zone};const active=useRef<Session|undefined>(undefined),[session,setSession]=useState<Session>();
+ const latest=useRef({runtime,zone});latest.current={runtime,zone};const active=useRef<Session|undefined>(undefined),[session,setSession]=useState<Session>();const [,refresh]=useState(0);
  const state=()=>validateResidentAfternoons(room.current.residentAfternoons);
  const move=(s:Session|undefined)=>{active.current=s;setSession(s);};
  const put=(p:ResidentAfternoon)=>{const saved=state();room.current={...room.current,residentAfternoons:{...saved,plans:[...saved.plans.filter(row=>row.id!==p.id),p].slice(-120)}};saveRoom(room.current);};
@@ -22,10 +24,17 @@ export function useResidentAfternoons(room:RefObject<RoomState>,zone:string,leas
  useEffect(()=>{const saved=state();if(saved.plans.some(p=>p.status==='doing')){room.current={...room.current,residentAfternoons:{...saved,plans:saved.plans.map(p=>p.status==='doing'?{...p,status:'interrupted' as const,endedAt:new Date(Math.max(Date.parse(p.createdAt),Math.min(Date.now(),Date.parse(p.deadline)))).toISOString()}:p)}};saveRoom(room.current);}},[]);
  useSceneTask(true,true,120000,lease,async signal=>{
   const s=latest.current.runtime(),saved=state();if(!s.enabled||!s.ready||s.busy||active.current||document.visibilityState!=='visible')return;
+  const reflection=reflectionDue(saved).find(p=>s.free(p.owner)&&s.mode(p.owner)!=='rest'&&characterWindowAvailable([p.owner],new Date().toISOString(),new Date(Date.now()+60000).toISOString(),latest.current.zone,s.events));
+  if(reflection){
+   const snapshot=JSON.stringify(reflection);room.current={...room.current,residentAfternoons:{...saved,interestAttempts:[...(saved.interestAttempts??[]),reflection.id].slice(-120)}};saveRoom(room.current);
+   const reaction=readInterestReflection(await s.decide(reflection.owner,interestReflectionPrompt(reflection),signal),reflection),live=latest.current.runtime(),current=state();
+   if(!reaction||signal.aborted||!live.enabled||live.busy||active.current||document.visibilityState!=='visible'||!live.free(reflection.owner)||live.mode(reflection.owner)==='rest'||JSON.stringify(current.plans.find(p=>p.id===reflection.id))!==snapshot||!characterWindowAvailable([reflection.owner],new Date().toISOString(),new Date(Date.now()+60000).toISOString(),latest.current.zone,live.events))return;
+   room.current={...room.current,residentAfternoons:validateResidentAfternoons({...current,interests:[...(current.interests??[]),reaction]})};saveRoom(room.current);refresh(n=>n+1);return;
+  }
   const ids=townCharacterIds.filter(id=>s.free(id)&&afternoonDue(saved,id,latest.current.zone)&&afternoonWindow(room.current,id,latest.current.zone,s.events)&&choices(id).length).sort((a,b)=>(saved.attempts[a]??'').localeCompare(saved.attempts[b]??'')),owner=ids[0];if(!owner)return;
   const options=choices(owner),interests=s.interests(owner),signature=JSON.stringify({options,interests,energy:owner==='mana'?room.current.energy:undefined});
   room.current={...room.current,residentAfternoons:{...saved,attempts:{...saved.attempts,[owner]:new Date().toISOString()}}};saveRoom(room.current);
-  const answer=readAfternoonChoice(await s.decide(owner,afternoonPrompt(owner,options,saved.plans,interests,room.current.energy)+townEconomyContext(room.current,owner),signal),options),live=latest.current.runtime();
+  const answer=readAfternoonChoice(await s.decide(owner,afternoonPrompt(owner,options,saved.plans,interests,room.current.energy)+afternoonContext(saved,owner,Date.now(),latest.current.zone)+townEconomyContext(room.current,owner),signal),options),live=latest.current.runtime();
   if(!answer||signal.aborted||!live.enabled||live.busy||active.current||document.visibilityState!=='visible'||!live.free(owner)||!afternoonWindow(room.current,owner,latest.current.zone,live.events)||signature!==JSON.stringify({options:choices(owner),interests:live.interests(owner),energy:owner==='mana'?room.current.energy:undefined}))return;
   const origin=live.presence()[owner];if(!origin||origin.walking||origin.blocked)return;
   const at=new Date().toISOString(),plan:ResidentAfternoon={id:'afternoon:'+owner+':'+at,owner,...answer,createdAt:at,deadline:new Date(Date.now()+20*60000).toISOString(),status:'doing'};
