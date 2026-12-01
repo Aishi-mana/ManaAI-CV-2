@@ -1,8 +1,12 @@
 import {townCharacterName} from '../core/townCharacters';
 import type {ResidentAfternoons} from '../core/residentAfternoons';
-import {interestSummary} from '../core/residentInterests';
+import {interestSummary,interestNote} from '../core/residentInterests';
 export default function ResidentAfternoonPlans({state,timeZone}:{state?:ResidentAfternoons;timeZone:string}){
  const plans=state?.plans.slice(-12).reverse()??[];
  const format=new Intl.DateTimeFormat(undefined,{timeZone,dateStyle:'medium',timeStyle:'short'});
- return <section aria-label="Residents' own afternoon plans"><h4>A little time for themselves</h4><p>Residents choose freely when their afternoon is available.</p>{plans.length?plans.map(p=><article className="town-project-card" key={p.id}><strong>{townCharacterName(p.owner)} · {p.choice.title}</strong><p>{p.reason}</p><small>{format.format(new Date(p.createdAt))} · {p.choice.area==='park'?'Park':'At home'}<br/>{p.status==='doing'?'On the way / spending time':p.status==='completed'?'Finished a short session':'Interrupted · Did not finish'}{p.choice.continueFrom?' · Revisiting an earlier plan':''}</small>{p.choice.interest&&state&&interestSummary(state,p.owner,timeZone).filter(r=>r.topic===p.choice.interest).map(r=><p key={r.topic}>Now: {r.status} · {r.reason}</p>)}</article>):<p>No personal afternoon plans yet.</p>}</section>;
+ return <section aria-label="Residents' own afternoon plans"><h4>A little time for themselves</h4><p>Residents choose freely when their afternoon is available.</p>{plans.length?plans.map(p=>{
+  const previous=p.choice.step&&state?.plans.find(source=>source.id===p.choice.step!.sourceId&&source.owner===p.owner&&source.status==='completed');
+  const note=state&&p.status==='completed'&&interestNote(state,p.owner,p.id);
+  return <article className="town-project-card" key={p.id}><strong>{townCharacterName(p.owner)} · {p.choice.title}</strong><p>{p.reason}</p><small>{format.format(new Date(p.createdAt))} · {p.choice.area==='park'?'Park':'At home'}<br/>{p.status==='doing'?'On the way / spending time':p.status==='completed'?'Finished a short session':'Interrupted · Did not finish'}{p.choice.continueFrom?' · Revisiting an earlier plan':''}</small>{previous&&<p>Returning to: {previous.choice.title}</p>}{note&&<p><strong>A thought to keep</strong><br/>{note}</p>}{p.choice.interest&&state&&interestSummary(state,p.owner,timeZone).filter(r=>r.topic===p.choice.interest).map(r=><p key={r.topic}>Now: {r.status} · {r.reason}</p>)}</article>;
+ }):<p>No personal afternoon plans yet.</p>}</section>;
 }
