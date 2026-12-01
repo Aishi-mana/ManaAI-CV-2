@@ -72,14 +72,14 @@ test('every character can host or visit Mana using the same doors and return exa
  }
 });
 function visitHarness(decide,initial=[]){
- let at=now.getTime(),clock=0,task,tick,index=0;const states=[],effects=[],receipts=[],notifications=[];
+ let at=now.getTime(),clock=0,task,tick,index=0;const states=[],effects=[],receipts=[],notifications=[],timeouts=new Map(),lease={current:undefined};
  class ClockDate extends Date{constructor(...args){super(...(args.length?args:[at]));}static now(){return at;}}
  const react={useRef:current=>({current}),useState:initial=>{const i=index++;states[i]=typeof initial==='function'?initial():initial;return [states[i],value=>{states[i]=typeof value==='function'?value(states[i]):value;}];},useEffect:fn=>effects.push(fn)};
  const room={current:{homeVisits:initial}},source={mana:atHome('mana'),orion:atHome('orion')},math=Object.create(Math);math.random=()=>.1;
  const runtime={enabled:true,ready:true,busy:false,sheltering:false,events:[],objects:load('src/core/companionRoom.ts').ROOM_OBJECTS,presence:()=>({...source,...states[1]?.actors}),free:id=>id==='mana'||id==='orion',socialAllowed:()=>true,decide,done:(...args)=>receipts.push(args),notify:v=>notifications.push(v)};
- const local=loader({react,'./useSceneTask':{useSceneTask:(_e,_r,_i,_l,fn)=>{task=fn;}},'../core/companionRoom':{saveRoom(){}}},{Date:ClockDate,Math:math,document:{visibilityState:'visible'},performance:{now:()=>clock},window:{setInterval:fn=>{tick=fn;return 1;},clearInterval(){}}});
- const api=local('src/components/useHomeVisits.ts').useHomeVisits(room,zone,{current:undefined},()=>runtime);effects.forEach(fn=>fn());
- return {room,api,runtime,receipts,notifications,states,run:(signal=new AbortController().signal)=>task(signal),step:(count=1)=>{for(let i=0;i<count;i++){clock+=150;at+=150;tick();}},journey:()=>states[1],jump:ms=>{clock+=ms;at+=ms;tick();}};
+ const local=loader({react,'./useSceneTask':{useSceneTask:(_e,_r,_i,_l,fn)=>{task=fn;}},'../core/companionRoom':{saveRoom(){}}},{Date:ClockDate,Math:math,document:{visibilityState:'visible'},performance:{now:()=>clock},window:{setInterval:fn=>{tick=fn;return 1;},clearInterval(){},setTimeout:fn=>{timeouts.set(timeouts.size+1,fn);return timeouts.size;},clearTimeout:id=>timeouts.delete(id)}});
+ const api=local('src/components/useHomeVisits.ts').useHomeVisits(room,zone,lease,()=>runtime);effects.forEach(fn=>fn());
+ return {room,api,runtime,receipts,notifications,states,lease,expire:()=>[...timeouts.values()].forEach(fn=>fn()),run:(signal=new AbortController().signal)=>task(signal),step:(count=1)=>{for(let i=0;i<count;i++){clock+=150;at+=150;tick();}},journey:()=>states[1],jump:ms=>{clock+=ms;at+=ms;tick();}};
 }
 const agree=async(_owner,prompt)=>prompt.includes('may ask')?'{"activity":"quiet","text":"May I come over for a quiet break?"}':'{"accepted":true,"text":"Yes, come over.","inviteAishi":true,"aishiText":"Aishi, you may join our quiet visit if you like."}';
 test('live home visits ask both models, walk in, share once, say goodbye and return before releasing control',async()=>{
@@ -113,7 +113,7 @@ test('a waiting host and an unarrived guest never describe a shared activity as 
 test('managed workforce actors stay paused at their actual source feet until the visit hands them back',()=>{
  let tick,clock=0,latest;const react={useRef:current=>({current}),useState:initial=>{latest=typeof initial==='function'?initial():initial;return [latest,v=>{latest=v;}];},useEffect:fn=>fn()};
  class ClockDate extends Date{constructor(...args){super(...(args.length?args:[now.getTime()]));}static now(){return now.getTime();}}
- const local=loader({react},{Date:ClockDate,document:{visibilityState:'visible'},performance:{now:()=>clock},window:{setInterval:fn=>{tick=fn;return 1;},clearInterval(){}}}),managed=['orion'],done=[];
+ const local=loader({react},{Date:ClockDate,document:{visibilityState:'visible'},performance:{now:()=>clock},window:{setInterval:fn=>{tick=fn;return 1;},clearInterval(){},setTimeout:fn=>{timeouts.set(timeouts.size+1,fn);return timeouts.size;},clearTimeout:id=>timeouts.delete(id)}}),managed=['orion'],done=[];
  local('src/components/useWorkforce.ts').useWorkforce(zone,false,undefined,undefined,false,(id)=>done.push(id),undefined,undefined,undefined,undefined,undefined,undefined,undefined,managed);
  const origin=JSON.parse(JSON.stringify(latest.orion));for(let i=0;i<500;i++){clock+=150;tick();}assert.deepEqual(JSON.parse(JSON.stringify(latest.orion)),origin);assert.ok(!done.includes('orion'));
  managed.splice(0);clock+=150;tick();assert.equal(latest.orion.area,origin.area);assert.equal(latest.orion.walking,true,'resuming uses a walk, never a new spawn');
@@ -124,4 +124,12 @@ test('prolonged rain cannot turn a short visit into an unplanned overnight stay'
 });
 test('a suspended visit tick cannot finish the last fraction of a shared activity',async()=>{
  const t=visitHarness(agree);await t.run();for(let i=0;i<5000&&t.journey()?.phase!=='sharing';i++)t.step();assert.equal(t.journey().phase,'sharing');t.journey().elapsed=59900;t.jump(60000);assert.equal(t.receipts.length,0);assert.notEqual(t.journey()?.phase,'sharing');for(let i=0;i<5000&&t.journey();i++)t.step();assert.equal(t.receipts.length,0);assert.equal(t.room.current.homeVisits[0].sharedAt,undefined);assert.equal(t.journey(),undefined);
+});
+
+test('a timed-out manual visit releases its slot even when the model ignores abort, and its late reply cannot create a visit',async()=>{
+ let release;const t=visitHarness(()=>new Promise(r=>release=r));t.api.suggestion.request();assert.ok(t.lease.current);t.expire();await new Promise(r=>setImmediate(r));assert.equal(t.lease.current,undefined);assert.equal(t.states[2],false);release('{"activity":"quiet","text":"May I stop by?"}');await new Promise(r=>setImmediate(r));assert.equal(t.room.current.homeVisits.length,0);assert.equal(t.receipts.length,0);
+});
+
+test('a new request for space overrides a visit reply that was already in flight',async()=>{
+ let release;const t=visitHarness(async(owner,prompt)=>prompt.includes('may ask')?agree(owner,prompt):new Promise(r=>release=r));const waiting=t.run();for(let i=0;i<8&&!release;i++)await Promise.resolve();assert.ok(release);const at=now.toISOString();t.room.current.gentleCheckins=[{sourceId:'needs-space-now',owner:'mana',friend:'orion',attemptedAt:at,completedAt:at,reply:'space',replyText:'I would like some space now.',openingText:'Would quiet company help?',offeredSupport:'quiet-company',acceptedSupport:'space',supportState:'completed',supportFinishedAt:at}];release('{"accepted":true,"text":"Yes, come over."}');await waiting;assert.equal(t.room.current.homeVisits.length,0);assert.equal(t.journey(),undefined);
 });

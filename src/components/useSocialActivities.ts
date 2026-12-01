@@ -1,3 +1,4 @@
+import {abortableRequest} from '../core/abortableRequest';
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import {memoryInvitations,residentFriendChoices,friendshipInvitationChoices,type MemoryInvitation} from '../core/memoryInvitations';
 import {parkGroupJoinPoint,type AishiActivity} from '../core/aishiActivities';
@@ -140,7 +141,7 @@ export function useSocialActivities(options:SocialOptions){
   setGroupJoinReply(undefined);
   const deadline=window.setTimeout(()=>controller.abort(),30_000);
   try{
-   const reply=await onAskGroupToJoin(group.host,group.activity,current.current.sharedMemories??[],controller.signal);
+   const reply=await abortableRequest(controller.signal,()=>onAskGroupToJoin(group.host,group.activity,current.current.sharedMemories??[],controller.signal));
    const currentGroup=groupJoinGate.current;
    if(controller.signal.aborted||!reply||!currentGroup||currentGroup.at!==group.at){
     if(currentGroup?.at===group.at)setGroupJoinError('Couldn’t finish the reply. Try asking again.');

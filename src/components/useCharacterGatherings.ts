@@ -1,3 +1,4 @@
+import {abortableRequest} from '../core/abortableRequest';
 import {supportSpaceActive} from '../core/supportFollowthrough';
 import {validateGentleCheckins} from '../core/gentleCheckins';
 import {collaborationChoices,collaborationPrompt,validateCollaboration,readContribution,collaborationContext} from '../core/collaborativeCreations';
@@ -216,7 +217,7 @@ export function useCharacterGatherings(options:Options){
   if((s.room.current.characterGatherings??[]).some(p=>p.status==='pending'||p.status==='planned'||p.status==='going')){setSuggestionStatus('There is already a gathering planned.');return;}
   const controller=new AbortController();manualRequest.current=controller;s.lease.current=controller;setSuggesting(true);setSuggestionStatus('A character is considering a café gathering…');
   const timeout=window.setTimeout(()=>controller.abort(),90_000);const before=s.room.current.characterGatherings?.length??0;
-  try{await organize(controller.signal,true);const added=(latest.current.room.current.characterGatherings??[]).slice(before);setSuggestionStatus(added.some(p=>p.status==='planned')?'A café gathering was agreed. See the plan below.':added.some(p=>p.status==='pending')?'A friend offered an alternative. The change is waiting for agreement from everyone.':added.length?'There were not enough acceptances this time.':'No new plan this time. Friends may be busy or prefer another day.');}
+  try{await abortableRequest(controller.signal,()=>organize(controller.signal,true));const added=(latest.current.room.current.characterGatherings??[]).slice(before);setSuggestionStatus(added.some(p=>p.status==='planned')?'A café gathering was agreed. See the plan below.':added.some(p=>p.status==='pending')?'A friend offered an alternative. The change is waiting for agreement from everyone.':added.length?'There were not enough acceptances this time.':'No new plan this time. Friends may be busy or prefer another day.');}
   catch{setSuggestionStatus('Could not arrange a gathering just now. You can try again.');}
   finally{window.clearTimeout(timeout);if(s.lease.current===controller)s.lease.current=undefined;if(manualRequest.current===controller)manualRequest.current=undefined;setSuggesting(false);}
  }

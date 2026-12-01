@@ -115,3 +115,8 @@ test('the café menu offers only today’s real portions and distinguishes an ab
  const today=text(view(props));assert.match(today,/Garden carrot soup/);assert.match(today,/3 serving/);assert.match(today,/Character responses are not ready/);assert.doesNotMatch(today,/Bram is away/);
  props.day='2026-07-11';assert.doesNotMatch(text(view(props)),/Take a seat and order/);assert.match(text(view(props)),/No fresh servings/);
 });
+
+test('external order signals cannot bypass another request and cancelled consent never spends or serves',async()=>{
+ let calls=0;const t=harness(cooked(),async()=>{calls++;return '{"accepted":true,"text":"Yes."}';}),other=new AbortController(),external=new AbortController();t.p.mana.point=k.cafeMealSeat;t.options.lease.current=other;await t.auto(external.signal);assert.equal(calls,0);assert.equal(t.options.lease.current,other);
+ let release;const waiting=harness(cooked(),()=>new Promise(r=>release=r)),signal=new AbortController();waiting.p.mana.point=k.cafeMealSeat;const pending=waiting.auto(signal.signal);assert.ok(waiting.options.lease.current);signal.abort();await pending;assert.equal(waiting.options.lease.current,undefined);release('{"accepted":true,"text":"Yes, I will serve it."}');await new Promise(r=>setImmediate(r));assert.equal(waiting.options.room.current.garden.kitchen.batches[0].remaining,3);assert.equal(waiting.options.room.current.economy,undefined);
+});

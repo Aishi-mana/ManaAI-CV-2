@@ -4133,7 +4133,7 @@ test('Aishi hangouts wait for both arrivals, complete once, and discard late or 
  const actor={dataset:{},style:{left:'70%',top:'30%'},getBoundingClientRect:()=>({left:120,width:60,height:100,bottom:200}),querySelector:()=>({getAttribute:()=>null})};
  const root={querySelector:selector=>selector.includes('manaverse-player')?{getBoundingClientRect:()=>({left:100,width:60,height:100,bottom:200})}:selector.includes('Interact with Luna')?actor:null};
  const doc={visibilityState:'visible'};
- const load=loader({react,'../core/companionRoom':{roomSleepNight:()=>false},'../core/eveningWindDown':{eveningWindDown:()=>undefined}},{document:doc,window:{setInterval:fn=>{pulse=fn;return 1;}},clearInterval(){}});
+ const load=loader({react,'../core/companionRoom':{roomSleepNight:()=>false},'../core/eveningWindDown':{eveningWindDown:()=>undefined}},{document:doc,window:{setInterval:fn=>{pulse=fn;return 1;},setTimeout:()=>2,clearTimeout(){}},clearInterval(){}});
  const {useAishiHangouts,nearbyHangoutCharacters}=load('src/components/useAishiHangouts.ts');
  const options={enabled:true,ready:true,busy:false,sheltering:false,timeZone:'Asia/Singapore',root:{current:root},lease:{current:undefined},hangout:undefined,setHangout:value=>options.hangout=value,area:'luna-home',point:{x:50,y:80},walking:false,joining:false,ownerReady:()=>ready,context:()=> 'Luna is free.',ask:async()=>answer,go:next=>{options.area=next;options.walking=true;},join:value=>{scene=value;options.joining=true;options.walking=true;return true;},stop:()=>options.joining=false,onComplete:value=>completed.push(value)};
  function render(){cursor=0;effects=[];const ui=useAishiHangouts(options);effects.forEach(fn=>fn());return ui;}

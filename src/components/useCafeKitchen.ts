@@ -1,3 +1,4 @@
+import {abortableRequest} from '../core/abortableRequest';
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import {CAFE_SERVING_PRICE,chargeActor,economyPatch,roomEconomy,spendableCoins} from '../core/townEconomy';
 import {saveRoom,type RoomState} from '../core/companionRoom';
@@ -30,19 +31,19 @@ export function useCafeKitchen(options:Options){
  useEffect(()=>{if(!options.enabled)active.current?.abort();},[options.enabled]);
  useEffect(()=>{if(!line)return;const timer=window.setTimeout(()=>setLine(undefined),8000);return ()=>window.clearTimeout(timer);},[line]);
  async function request(kind:'cook'|'eat',id:string,actor:Gardener='aishi',external?:AbortSignal){
-  const s=latest.current;if(kind==='cook'&&s.cookingReserved)return false;if(!allowed()||!s.ready||jobRef.current||active.current||!bramAtKitchen(s.presence())||!external&&s.lease.current)return false;
+  const s=latest.current;if(kind==='cook'&&s.cookingReserved)return false;if(!allowed()||!s.ready||jobRef.current||active.current||!bramAtKitchen(s.presence())||(s.lease.current&&s.lease.current.signal!==external))return false;
   const g=garden(),k=validateCafeKitchen(g.kitchen,g.deliveries),source=kind==='cook'?availableCafeIngredients(g,new Date().toISOString()).find(d=>d.id===id):undefined,batch=kind==='eat'?k.batches.find(b=>b.id===id&&b.day===s.day&&b.remaining>0):undefined;
   if(kind==='cook'&&!source||kind==='eat'&&(!batch||!cafeDinerPresent(s.presence(),actor)||actor!=='aishi'&&!s.free(actor)))return false;
   if(kind==='eat'&&spendableCoins(roomEconomy(s.room.current),s.room.current.personalGoals??[],actor,s.room.current.homeImprovements?.goals)<CAFE_SERVING_PRICE){setMessage('Not enough available coins. Project and home-improvement savings stay protected.');return false;}
   const recipe=(source?.crop??batch?.recipe) as CafeRecipe;
-  const controller=new AbortController();active.current=controller;const abort=()=>controller.abort();external?.addEventListener('abort',abort,{once:true});if(external?.aborted)abort();if(!external)s.lease.current=controller;
+  const controller=new AbortController();active.current=controller;const abort=()=>controller.abort();external?.addEventListener('abort',abort,{once:true});if(external?.aborted)abort();if(!s.lease.current)s.lease.current=controller;
   const timeout=window.setTimeout(abort,90_000);setPending(true);setMessage('');
   try{
    const speaker=kind==='cook'||actor==='aishi'?'bram':actor as TownCharacter;
    const prompt=kind==='cook'?`You are Bram, at your café station. A real basket of ${source!.crop} was delivered by ${name(source!.owner)}, planted by ${name(source!.grower)}. Decide whether to prepare three servings of ${cafeRecipes[recipe].name}: ${cafeRecipes[recipe].description} Only this delivered crop and water are used. Preparation has NOT happened yet. Give a brief intention, not completed cooking.`:
     `A real batch of ${cafeRecipes[recipe].name} has been prepared at the café from ${name(batch!.source.grower)}'s garden crop, delivered by ${name(batch!.source.owner)}. ${actor==='aishi'?'Aishi asks for a serving. You are Bram; decide whether to serve it.':`You are ${name(actor)}, seated for a café break. Decide whether you want one serving.`} There are ${batch!.remaining} servings left. Nobody has eaten this serving yet. Do not invent companions, payments, ingredients, recipes or past meals.`;
    const budget=kind==='eat'?` One serving costs ${CAFE_SERVING_PRICE} coins, charged only when served. Available coins: ${spendableCoins(roomEconomy(s.room.current),s.room.current.personalGoals??[],actor,s.room.current.homeImprovements?.goals)}. Decide with this budget in mind.`:'';
-   const text=reply(await s.decide(speaker,`${prompt}${budget} Return ONLY JSON {"accepted":true or false,"text":"one brief in-character line"}.`,controller.signal));
+   const text=reply(await abortableRequest(controller.signal,()=>s.decide(speaker,`${prompt}${budget} Return ONLY JSON {"accepted":true or false,"text":"one brief in-character line"}.`,controller.signal)));
    if(!text||controller.signal.aborted||!allowed()||latest.current.day!==s.day||!bramAtKitchen(latest.current.presence())||jobRef.current)return false;
    if(kind==='cook'){
     if(latest.current.cookingReserved)return false;

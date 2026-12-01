@@ -1,3 +1,4 @@
+import {abortableRequest} from '../core/abortableRequest';
 import {useEffect,useRef,type RefObject} from 'react';
 
 // Background scene features share the model with chat and with each other.
@@ -13,7 +14,7 @@ export function useSceneTask(enabled:boolean,ready:boolean,interval:number,lease
    lease.current=controller;
    active=controller;
    const timeout=window.setTimeout(()=>controller.abort(),90_000);
-   void latest.current.run(controller.signal).catch(()=>{
+   void abortableRequest(controller.signal,()=>latest.current.run(controller.signal)).catch(()=>{
     // Background work can try at its next scheduled opportunity.
    }).finally(()=>{
     window.clearTimeout(timeout);
@@ -21,6 +22,8 @@ export function useSceneTask(enabled:boolean,ready:boolean,interval:number,lease
     if(active===controller)active=undefined;
    });
   },interval);
-  return ()=>{window.clearInterval(timer);active?.abort();};
+  const hidden=()=>{if(document.visibilityState!=='visible')active?.abort();};
+  document.addEventListener?.('visibilitychange',hidden);
+  return ()=>{window.clearInterval(timer);document.removeEventListener?.('visibilitychange',hidden);active?.abort();};
  },[enabled,interval,lease]);
 }

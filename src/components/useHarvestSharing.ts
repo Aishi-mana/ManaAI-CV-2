@@ -1,3 +1,4 @@
+import {abortableRequest} from '../core/abortableRequest';
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import {GIFT_WRAP_PRICE,HARVEST_PRICE,chargeActor,economyPatch,postCoins,roomEconomy} from '../core/townEconomy';
 import {saveRoom,type RoomState} from '../core/companionRoom';
@@ -23,22 +24,22 @@ export function useHarvestSharing(options:Options){
  function valid(b:HarvestLot,to:TownCharacter){const s=latest.current;return s.enabled&&!s.busy&&document.visibilityState==='visible'&&s.awake(to)&&(b.owner==='aishi'||s.awake(b.owner)&&s.free(b.owner))&&canShareHarvest(b,to,s.presence());}
  async function share(id:string,to:TownCharacter,externalSignal?:AbortSignal){
   const s=latest.current,b=s.room.current.garden?.stock?.find(b=>b.id===id);
-  if(!b||!valid(b,to)||active.current||!s.ready||(!externalSignal&&s.lease.current)){if(b?.owner==='aishi')setMessage('The offer could not finish. Your basket is still yours. Try again when you are together and ready.');return false;}
+  if(!b||!valid(b,to)||active.current||!s.ready||(s.lease.current&&s.lease.current.signal!==externalSignal)){if(b?.owner==='aishi')setMessage('The offer could not finish. Your basket is still yours. Try again when you are together and ready.');return false;}
   const controller=new AbortController();active.current=controller;
   const abort=()=>controller.abort();externalSignal?.addEventListener('abort',abort,{once:true});
   if(externalSignal?.aborted)controller.abort();
-  if(!externalSignal)s.lease.current=controller;
+  if(!s.lease.current)s.lease.current=controller;
   const timer=window.setTimeout(abort,90_000);setPending(true);setMessage('');
   try{
    const crop=gardenCrops[b.crop].name.toLowerCase(),kind=b.crop==='lavender'?'a lavender gift to display here at home':'garden produce for the café';
    const fact=`${name(b.owner)} is offering ${crop} to ${name(to)} as ${kind}. Planted by ${name(b.grower)}, harvested by ${name(b.owner)} at ${b.at}. ${b.crop==='lavender'?'The giver pays 2 coins for wrapping only if accepted.':'The café pays the grower 6 coins only if accepted.'} Both are physically together in ${harvestDestination(b.crop,to)}. This is only an offer; nothing has changed hands yet. Do not invent recipes, meals, prior gifts, or anyone else's presence.`;
    const lines:HarvestExchange['lines']=[];
    if(b.owner!=='aishi'){
-    const offer=decision(await s.decide(b.owner,`${fact} Decide for yourself whether to offer it. Return ONLY JSON {"offer":true or false,"reply":"one short in-character line to the recipient"}.`,controller.signal),'offer');
+    const offer=decision(await abortableRequest(controller.signal,()=>s.decide(b.owner as TownCharacter,`${fact} Decide for yourself whether to offer it. Return ONLY JSON {"offer":true or false,"reply":"one short in-character line to the recipient"}.`,controller.signal)),'offer');
     if(!offer)return false;lines.push({actor:b.owner,text:offer});
    }
    if(controller.signal.aborted||!valid(b,to))return false;
-   const reply=decision(await latest.current.decide(to,`${fact} Decide for yourself whether to accept. Return ONLY JSON {"accept":true or false,"reply":"one short in-character line to the giver"}.`,controller.signal),'accept');
+   const reply=decision(await abortableRequest(controller.signal,()=>latest.current.decide(to,`${fact} Decide for yourself whether to accept. Return ONLY JSON {"accept":true or false,"reply":"one short in-character line to the giver"}.`,controller.signal)),'accept');
    if(!reply||controller.signal.aborted||!valid(b,to)){setMessage('The basket was not shared. It stays with its owner.');return false;}
    const now=latest.current,result=deliverHarvest(validateCommunityGarden(now.room.current.garden),id,to,now.presence(),new Date().toISOString());
    if(!result)return false;

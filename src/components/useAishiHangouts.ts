@@ -1,3 +1,4 @@
+import {abortableRequest} from '../core/abortableRequest';
 import {townCharacterIds} from '../core/townCharacters';
 import {uid} from '../core/types';
 import {useEffect,useRef,useState,type RefObject} from 'react';
@@ -60,11 +61,11 @@ export function useAishiHangouts(options:Options){
   if(!canInvitePhone()||signal?.aborted||!remote&&!nearbyHangoutCharacters(state.root.current).includes(owner))return;
   const controller=new AbortController();request.current=controller;remoteRequest.current=remote;state.lease.current=controller;setPending(owner);setMessage('');
   const abort=()=>controller.abort();signal?.addEventListener('abort',abort,{once:true});
-  const deadline=Date.now()+90_000,timer=remote?window.setTimeout(abort,90_000):undefined;
+  const deadline=Date.now()+90_000,timer=window.setTimeout(abort,90_000);
   try{
    const context=state.context(owner)+(remote?` Schedule availability: ${state.remoteAvailable?.(owner)?'free':'busy'}. This is a remote phone invitation.`:'');
-   const answer=await state.ask(owner,kind,context,controller.signal,remote);
-   if(controller.signal.aborted||remote&&Date.now()>=deadline||!allowed()||latest.current.sheltering||latest.current.walking||!remote&&!nearbyHangoutCharacters(latest.current.root.current).includes(owner))return;
+   const answer=await abortableRequest(controller.signal,()=>state.ask(owner,kind,context,controller.signal,remote));
+   if(controller.signal.aborted||Date.now()>=deadline||!allowed()||latest.current.sheltering||latest.current.walking||!remote&&!nearbyHangoutCharacters(latest.current.root.current).includes(owner))return;
    if(!answer){setMessage('No reply yet. You can ask again when the AI is available.');return;}
    if(answer.accepted&&remote&&!latest.current.remoteAvailable?.(owner)){setMessage('Their plans changed before the invitation could be confirmed.');return;}
    if(!remote||!answer.accepted)setMessage(`${hangoutName(owner)}: ${answer.text}`);

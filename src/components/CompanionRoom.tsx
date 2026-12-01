@@ -1,3 +1,5 @@
+import {abortableRequest} from '../core/abortableRequest';
+import {useSceneRequestScope} from './useSceneRequestScope';
 import {collectManagedTownActors,townActivityBusy,type TownActivityKind} from '../core/townActivityOwnership';
 import {useResidentTeaching} from './useResidentTeaching';
 import {useResidentTownProjects} from './useResidentTownProjects';
@@ -753,6 +755,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
   const outcomes={sketch:'Aishi and Luna sketched together by the park pond.',read:'Aishi and Lyra read together by the library window.',tinker:'Aishi and Mana fitted gears together at the Workshop workbench.'};
   onActivity('aishi-'+id,aishiActivities[id].label,outcomes[id],['aishi',partner[id]]);
  });
+ useSceneRequestScope(invitationRequest,`${area}:${dive.playerArea??''}:${manaSpeechRoom??''}`,visible&&!editing&&!sleeping);
  function residentMapArea(contact:AllResidentId,outing:typeof lunaOuting):ManaverseArea{
   if(actorManaged(contact))return managedActor(contact)!.area;
   if(gardenInside===contact)return 'community-garden';
@@ -1829,7 +1832,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
   const controller=new AbortController();cafeGroupRequest.current=controller;invitationRequest.current=controller;setCafeGroupAsking(true);
   const timeout=window.setTimeout(()=>controller.abort(),45_000);
   try{
-   const reply=readGatheringReply(await onGatheringDecision(plan.host,`You are ${townCharacterName(plan.host)}, hosting a café gathering. Present friends: ${cafeSession.arrived.map(townCharacterName).join(', ')}. Aishi is here and asks to join. Decide freely. Return only JSON {"accepted":true or false,"text":"short direct reply to Aishi"}. Do not claim he already joined, served drinks, gifts or past events.`,controller.signal));
+   const reply=readGatheringReply(await abortableRequest(controller.signal,()=>onGatheringDecision(plan.host,`You are ${townCharacterName(plan.host)}, hosting a café gathering. Present friends: ${cafeSession.arrived.map(townCharacterName).join(', ')}. Aishi is here and asks to join. Decide freely. Return only JSON {"accepted":true or false,"text":"short direct reply to Aishi"}. Do not claim he already joined, served drinks, gifts or past events.`,controller.signal)));
    const live=cafeGroupLive.current;if(controller.signal.aborted||!reply||live.plan?.id!==plan.id||current.current.characterGatherings?.find(p=>p.id===plan.id)?.status!=='going'||live.dive.playerArea!=='cafe'||!live.together)return;setCafeGroupMessage(reply.text);
    if(reply.accepted&&live.dive.joinActivity('read',{area:'cafe',point:cafeGroupAishiPoint,facing:1,speaker:townCharacterName(plan.host) as import('./useManaversePlayer').JoinedActivityScene['speaker'],activity:'Aishi is joining the café gathering.',onComplete:()=>{}}))setCafeGroupJoined(plan.id);
   }catch{if(!controller.signal.aborted)setCafeGroupMessage('Could not ask just now. Try again in a moment.');}

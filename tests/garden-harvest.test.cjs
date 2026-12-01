@@ -100,3 +100,8 @@ test('sharing memories show the real delivery map in the sketchbook',()=>{
  const days=sketch.townSketchbookDays([],[{id:id+':bram:aishi',owner:'bram',with:'aishi',at:later,activity:'Sharing the garden harvest',fact:'Aishi handed carrots to Bram at the Coffee Shop.'}],'UTC',Date.parse(later)+1000);
  assert.equal(days[0].moments[0].area,'cafe');assert.equal(JSON.stringify([...days[0].moments[0].people].sort()),'["aishi","bram"]');
 });
+
+test('external harvest signals respect slot ownership and cancelled handoffs leave stock and coins unchanged',async()=>{
+ const t=harness(),other=new AbortController(),external=new AbortController();t.options.lease.current=other;assert.equal(await t.api.share(t.id,'bram',external.signal),false);assert.equal(t.options.lease.current,other);
+ let release;const late=harness('aishi',()=>new Promise(r=>release=r)),c=new AbortController(),pending=late.api.share(late.id,'bram',c.signal);assert.ok(late.options.lease.current);c.abort();assert.equal(await pending,false);assert.equal(late.options.lease.current,undefined);release('{"accept":true,"reply":"Thank you!"}');await new Promise(r=>setImmediate(r));assert.equal(late.options.room.current.garden.stock.length,1);assert.equal(late.done.length,0);
+});
