@@ -1,0 +1,19 @@
+Resident conversation knowledge audit — 2026-12-01
+Residents: 11; direct-news audience checks: 121; unauthorized knowledge: 0; missing direct knowledge: 0.
+Speaker-specific workforce phone checks: 16; other-speaker private context leaks: 0.
+Correction available to actual listener: true; available to uninvolved friend: false.
+
+Repairs
+- Workforce phone prompts receive the current speaker’s own state and core memories, not the contact’s private data. Peer phone context also omits third-party and unattributed legacy core facts.
+- Phone history is thread-specific and excludes future messages; quoted claims remain attributed statements.
+- A shared activity at a similar time no longer reveals another resident’s private project title or goal.
+- Ambient project questions/replies become heard knowledge only after their matching visible speech turn finishes. Cancellation, hiding and stale receipts do not teach a listener.
+- Ordinary Aishi chat receives only shared memories involving Aishi; private friend-news context is scoped to the named pair. Private and unattributed town-log records remain archived but are withheld from that conversation context.
+- Delivered news and follow-up corrections use actual words, not hidden current project or wallet state. Privacy requests stay with the pair.
+- Conservative room-chat parsing rejects clear questions, rumours, hypothetical or temporary statements as sources of lasting core memories.
+
+Limits
+This is a deterministic data-flow and lifecycle audit with scripted model output, not live-model fact-entailment testing.
+Existing free-text core memories cannot reliably reconstruct who originally said every fact. They remain in the owning resident’s store.
+News is not automatically forwarded between friends. A correction reaches only the recipient who actually received it; friendship alone grants no knowledge or redistribution permission.
+Natural-language truthfulness remains model-dependent. The code bounds supplied evidence and source attribution; it does not prove every generated sentence is true.

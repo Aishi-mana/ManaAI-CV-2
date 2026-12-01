@@ -77,8 +77,8 @@ export function phoneMessagePrompt(message:PhoneMessage,history:readonly PhoneMe
  const name=ROOM_CONTACTS[message.contact].name;
  const speaker=message.from==='mana'?'Mana':name;
  const recipient=message.from==='mana'?name:'Mana';
- const recent=history.filter(item=>item.contact===message.contact&&item.text).slice(-6)
-  .map(item=>({from:item.from==='mana'?'Mana':name,text:item.text}));
+ const recent=history.filter(item=>item.contact===message.contact&&item.text&&Date.parse(item.at)<=Date.parse(message.at)).slice(-6)
+  .map(item=>({from:item.from==='mana'?'Mana':name,text:item.text,at:item.at}));
  return `Write a short text message as ${speaker} to ${recipient}. Output a JSON object with just a string named text. Its value is exactly what ${recipient} should see, at most 240 characters. Start in character, with no explanation, label, or stage direction. The event is the only factual source for this message. Preserve its purpose and schedule. Do not add gifts, games, or other activities, commitments, or shared memories unless the event detail explicitly includes them. Use earlier messages only to infer tone and what you are replying to. Use fresh wording.
 This event ${invitationKinds.has(message.kind)?'is only an invitation for a future visit or meetup. Nobody has arrived, visited, or completed it yet. Ask about meeting; never thank someone for an already completed visit.':'describes only the recorded action; do not turn earlier invitations into completed visits.'}
 Event: ${JSON.stringify({kind:message.kind,intent:PHONE_MESSAGES[message.kind].replace(/Luna/g,name),detail:message.detail,scheduledTime})}

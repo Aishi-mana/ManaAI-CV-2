@@ -27,6 +27,8 @@ import {readRememberingReply} from './core/sceneMemory';
 import {favoriteRoomActivity,loadRoom,saveRoom,ROOM_ACTIVITY_FURNITURE} from './core/companionRoom';
 import {recallPartner,chooseSharedMoment,sharedMomentRecallPrompt} from './core/sharedMomentRecall';
 import {PROJECT_NEWS_EVENT,projectForSharedMoment,projectFollowupAllowed,projectFollowupPrompt,projectFollowupReplyPrompt,rememberProjectReply} from './core/projectFollowups';
+import {SCENE_SPEECH_DELIVERED,deliveredProjectSpeech,type PendingProjectSpeech} from './core/sceneSpeechReceipt';
+import {newsKnowledgeContext} from './core/newsKnowledge';
 import { canRecoverStarCollector, developmentAttempts, developmentDue, developmentRequest, GAME_DEV_LIMIT, genreGameDescription, loadGameDev, newDevProject, playSlot, saveGameDev, type GameDevState } from "./core/gameDev";
 import { STAR_COLLECTOR_MARKER, STAR_COLLECTOR_REQUEST, STAR_COLLECTOR_STARTER } from "./core/starCollectorCheck";
 import { canRouteToWeb, shouldSearchWeb, webSearchCommand } from "./core/webSearch";
@@ -157,6 +159,23 @@ const STATUS_LABEL = {
 export default function App() {
   const personalFactAttempts=useRef<Partial<Record<SceneSpeaker,number>>>({});
   const projectFollowupTurn=useRef<{speaker:SceneSpeaker;partner:SceneSpeaker;projectId:string;line:string;at:number}|undefined>(undefined);
+  const projectSpeechDrafts=useRef<PendingProjectSpeech[]>([]);
+  useEffect(()=>{
+    const heard=(event:Event)=>{
+      const draft=deliveredProjectSpeech(projectSpeechDrafts.current,(event as CustomEvent).detail);
+      if(!draft)return;
+      projectSpeechDrafts.current=projectSpeechDrafts.current.filter(p=>p!==draft);
+      const room=loadRoom(),goal=room.personalGoals?.find(g=>g.id===draft.projectId&&g.owner===(draft.kind==='answer'?draft.speaker:draft.partner));
+      if(!goal)return;
+      if(draft.kind==='question')projectFollowupTurn.current={speaker:draft.speaker,partner:draft.partner,projectId:draft.projectId,line:draft.line,at:Date.now()};
+      else{
+        saveRoom({...room,sharedMemories:rememberProjectReply(room.sharedMemories??[],goal,draft.partner,draft.line)});
+        window.dispatchEvent(new Event(PROJECT_NEWS_EVENT));projectFollowupTurn.current=undefined;
+      }
+    };
+    window.addEventListener(SCENE_SPEECH_DELIVERED,heard);
+    return ()=>{window.removeEventListener(SCENE_SPEECH_DELIVERED,heard);projectSpeechDrafts.current=[];};
+  },[]);
   const [showSinging,setShowSinging]=useState(false);
   const [coverHandoff,setCoverHandoff]=useState<CoverHandoff|null>(null);
   const [translationHandoff,setTranslationHandoff]=useState<TranslationHandoff|null>(null);
@@ -418,7 +437,7 @@ export default function App() {
       await streamChat({port:llama.port,temperature:.65,signal:controller.signal,maxTokens:120,
         messages:petBotMessages(memory,message,roomContext,!message),onToken:token=>{text+=token;}});
       controller.signal.throwIfAborted();
-      const result=readRememberingReply(text);
+      const result=readRememberingReply(text,message);
       const reply=cleanReply(result.reply,'Pet Bot').text.trim();
       if(!reply)throw Error('Pet Bot returned an empty reply.');
       return {reply,memory:message?result.memory:undefined};
@@ -478,7 +497,7 @@ export default function App() {
       if(!quickGreeting&&channel!=='invitation'&&channel!=='creation'){
         const room=loadRoom();
         const preferenceCore=speaker==='mana'?manaPreferenceMemories(memories):room[residentProfiles[speaker].memory.coreKey]??[];
-        system+=(privateScene?'':sharedMemoryContext(room.sharedMemories??[],speaker))+townGoalContext(room.personalGoals??[],speaker,new Date(),journalRef.current.timeZone)+townFamilyContext()+characterGatheringContext(room.characterGatherings??[],speaker)+sharedEventContext(room.sharedTownEvents??[],speaker)+homeVisitContext(room.homeVisits??[],speaker)+townEconomyContext(room,speaker)+eventHomeDisplayContext(room.eventHomeDisplays,room.sharedTownEvents??[],speaker)+activityPreferenceContext(speaker,room.activityPreferences??{},preferenceCore)+friendshipHabitContext(speaker,room.sharedMemories??[]);
+        system+=(privateScene?partner?newsKnowledgeContext(room,speaker,partner):'':channel==='phone'?'':sharedMemoryContext(room.sharedMemories??[],speaker,'aishi'))+townGoalContext(room.personalGoals??[],speaker,new Date(),journalRef.current.timeZone)+townFamilyContext()+characterGatheringContext(room.characterGatherings??[],speaker)+sharedEventContext(room.sharedTownEvents??[],speaker)+homeVisitContext(room.homeVisits??[],speaker)+townEconomyContext(room,speaker)+eventHomeDisplayContext(room.eventHomeDisplays,room.sharedTownEvents??[],speaker)+activityPreferenceContext(speaker,room.activityPreferences??{},preferenceCore)+friendshipHabitContext(speaker,room.sharedMemories??[]);
       }
       if(replyProject&&pending)system+=projectFollowupReplyPrompt(pending.line,replyProject);
       else if(followup)system+=projectFollowupPrompt(followup,recall);
@@ -492,13 +511,10 @@ export default function App() {
       const line=cleanReply(text,speaker==='mana'?settings.charName:residentProfiles[speaker].name).text.trim().slice(0,200);
       if(quickGreeting&&/\b(?:new game|game (?:I|we) (?:made|built)|(?:made|built|created|finished|making|building)\b[^.!?]{0,30}\bgame)\b/i.test(line))return '';
       if(privateScene&&/\b(?:Aishi|avatar|new character)\b/i.test(line))return '';
-      if(line&&replyProject&&partner){
-        const room=loadRoom();
-        saveRoom({...room,sharedMemories:rememberProjectReply(room.sharedMemories??[],replyProject,partner,line)});
-        window.dispatchEvent(new Event(PROJECT_NEWS_EVENT));
-        projectFollowupTurn.current=undefined;
+      if(line&&partner&&(replyProject||followup)){
+        const draft:PendingProjectSpeech={kind:replyProject?'answer':'question',speaker,partner,projectId:(replyProject??followup)!.id,context,line,at:Date.now()};
+        projectSpeechDrafts.current=[...projectSpeechDrafts.current.filter(p=>Date.now()-p.at<120_000),draft].slice(-24);
       }
-      else if(line&&followup&&partner)projectFollowupTurn.current={speaker,partner,projectId:followup.id,line,at:Date.now()};
       if(recall&&line){
         const room=loadRoom();
         saveRoom({...room,sharedMemories:room.sharedMemories?.map(memory=>memory.id===recall.id?{...memory,lastRecallOfferedAt:new Date().toISOString()}:memory)});
@@ -2046,7 +2062,7 @@ export default function App() {
       + clockContext(new Date(now), journalRef.current.timeZone, history, companion.state.lastConversationAt)
       + internalStateContext(stateForReply)
       + memoryContext(memories, text, recentUserText, settings.charName, settings.userName, replyMemories)
-      + (lessonFocus||social?'':episodeContext(episodes,text)+roomEventContext(events,journalRef.current.timeZone,text,!!room)+sharedMemoryContext(loadRoom().sharedMemories??[],'mana')+townGoalContext(loadRoom().personalGoals??[],'mana',new Date(),journalRef.current.timeZone)+townFamilyContext()+characterGatheringContext(loadRoom().characterGatherings??[],'mana')+sharedEventContext(loadRoom().sharedTownEvents??[],'mana')+homeVisitContext(loadRoom().homeVisits??[],'mana')+townEconomyContext(loadRoom(),'mana')+eventHomeDisplayContext(loadRoom().eventHomeDisplays,loadRoom().sharedTownEvents??[],'mana'))
+      + (lessonFocus||social?'':episodeContext(episodes,text)+roomEventContext(events,journalRef.current.timeZone,text,!!room)+sharedMemoryContext(loadRoom().sharedMemories??[],'mana','aishi')+townGoalContext(loadRoom().personalGoals??[],'mana',new Date(),journalRef.current.timeZone)+townFamilyContext()+characterGatheringContext(loadRoom().characterGatherings??[],'mana')+sharedEventContext(loadRoom().sharedTownEvents??[],'mana')+homeVisitContext(loadRoom().homeVisits??[],'mana')+townEconomyContext(loadRoom(),'mana')+eventHomeDisplayContext(loadRoom().eventHomeDisplays,loadRoom().sharedTownEvents??[],'mana'))
       + narrativeGuide
       + (social?socialReplyContext(social):'')
       + (room?`\nThe user is speaking to your mini avatar in Manaverse. Current scene: ${room.context}. Answer in one or two short sentences for a speech bubble. Use your normal shared memories and do not invent what happened in the room.`:'')
@@ -2312,7 +2328,7 @@ export default function App() {
        }}
        onManaThought={speakInRoom} onManaRoomChat={(message,context,onReply)=>send(message,undefined,{context,onReply})}
        onResidentRoomChat={async(resident,message,context,signal)=>{
-        const result=readRememberingReply(await speakInRoom(context,signal,resident,message));
+        const result=readRememberingReply(await speakInRoom(context,signal,resident,message),message);
         return {...result,reply:cleanReply(result.reply,residentProfiles[resident].name).text.trim()};
        }}
        onAishiPhoneReply={async(contact,history,context,signal)=>{

@@ -7,7 +7,7 @@ import {useSceneTask} from './useSceneTask';
 import {workforcePhonePrompt,workforceCheckInPrompt,workforceCheckInCandidates,workforceUnreadContacts,validateWorkforcePhoneState,readWorkforceText,validateWorkforcePhone,type WorkforcePhoneState} from '../core/workforcePhone';
 import type {MobileResidentId} from '../core/residentProfiles';
 type Background={enabled:boolean;ready:boolean;lease:RefObject<AbortController|undefined>;canStart:()=>boolean;free:(id:MobileResidentId)=>boolean};
-export function useWorkforcePhone(room:RefObject<RoomState>,write:(speaker:'mana'|MobileResidentId,prompt:string,signal:AbortSignal)=>Promise<string>,context:(id:MobileResidentId)=>string,available:(id:MobileResidentId)=>boolean,background?:Background){
+export function useWorkforcePhone(room:RefObject<RoomState>,write:(speaker:'mana'|MobileResidentId,prompt:string,signal:AbortSignal)=>Promise<string>,context:(id:MobileResidentId,speaker:'mana'|MobileResidentId)=>string,available:(id:MobileResidentId)=>boolean,background?:Background){
  const [messages,setMessages]=useState(()=>room.current.workforcePhone??[]),[busy,setBusy]=useState(false),[status,setStatus]=useState('');
  const [state,setState]=useState(()=>validateWorkforcePhoneState(room.current.workforcePhoneState,room.current.workforcePhone??[]));
  const request=useRef<AbortController|undefined>(undefined),latest=useRef({write,context,available,background});latest.current={write,context,available,background};
@@ -22,7 +22,7 @@ export function useWorkforcePhone(room:RefObject<RoomState>,write:(speaker:'mana
   for(const speaker of [first,first==='mana'?id:'mana'] as const){
    if(!allowed()||c.signal.aborted)return;
    const history=room.current.workforcePhone??[],baseline=history[history.length-1]?.id;
-   const prompt=automatic?workforceCheckInPrompt(id,speaker,history,latest.current.context(id),speaker===first):workforcePhonePrompt(id,speaker,history,latest.current.context(id));
+   const prompt=automatic?workforceCheckInPrompt(id,speaker,history,latest.current.context(id,speaker),speaker===first):workforcePhonePrompt(id,speaker,history,latest.current.context(id,speaker));
    const support=supportPreferenceContext(room.current,speaker,speaker==='mana'?id:'mana');
    const text=readWorkforceText(await latest.current.write(speaker,prompt+support,c.signal));
    if(c.signal.aborted||!allowed()||supportPreferenceContext(room.current,speaker,speaker==='mana'?id:'mana')!==support||(room.current.workforcePhone??[])[(room.current.workforcePhone??[]).length-1]?.id!==baseline)return;

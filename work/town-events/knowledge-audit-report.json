@@ -1,0 +1,973 @@
+{
+  "residents": 11,
+  "audienceChecks": 121,
+  "unauthorizedKnowledge": 0,
+  "missingDirectKnowledge": 0,
+  "phoneChecks": 16,
+  "phoneLeaks": 0,
+  "correctionVisibleToListener": true,
+  "correctionVisibleToStranger": false,
+  "matrix": [
+    {
+      "owner": "mana",
+      "listener": "luna",
+      "viewer": "mana",
+      "knows": true,
+      "allowed": true
+    },
+    {
+      "owner": "mana",
+      "listener": "luna",
+      "viewer": "luna",
+      "knows": true,
+      "allowed": true
+    },
+    {
+      "owner": "mana",
+      "listener": "luna",
+      "viewer": "lyra",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "mana",
+      "listener": "luna",
+      "viewer": "orion",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "mana",
+      "listener": "luna",
+      "viewer": "atlas",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "mana",
+      "listener": "luna",
+      "viewer": "iris",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "mana",
+      "listener": "luna",
+      "viewer": "nova",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "mana",
+      "listener": "luna",
+      "viewer": "edda",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "mana",
+      "listener": "luna",
+      "viewer": "bram",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "mana",
+      "listener": "luna",
+      "viewer": "tessa",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "mana",
+      "listener": "luna",
+      "viewer": "mira",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "luna",
+      "listener": "lyra",
+      "viewer": "mana",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "luna",
+      "listener": "lyra",
+      "viewer": "luna",
+      "knows": true,
+      "allowed": true
+    },
+    {
+      "owner": "luna",
+      "listener": "lyra",
+      "viewer": "lyra",
+      "knows": true,
+      "allowed": true
+    },
+    {
+      "owner": "luna",
+      "listener": "lyra",
+      "viewer": "orion",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "luna",
+      "listener": "lyra",
+      "viewer": "atlas",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "luna",
+      "listener": "lyra",
+      "viewer": "iris",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "luna",
+      "listener": "lyra",
+      "viewer": "nova",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "luna",
+      "listener": "lyra",
+      "viewer": "edda",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "luna",
+      "listener": "lyra",
+      "viewer": "bram",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "luna",
+      "listener": "lyra",
+      "viewer": "tessa",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "luna",
+      "listener": "lyra",
+      "viewer": "mira",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "lyra",
+      "listener": "orion",
+      "viewer": "mana",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "lyra",
+      "listener": "orion",
+      "viewer": "luna",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "lyra",
+      "listener": "orion",
+      "viewer": "lyra",
+      "knows": true,
+      "allowed": true
+    },
+    {
+      "owner": "lyra",
+      "listener": "orion",
+      "viewer": "orion",
+      "knows": true,
+      "allowed": true
+    },
+    {
+      "owner": "lyra",
+      "listener": "orion",
+      "viewer": "atlas",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "lyra",
+      "listener": "orion",
+      "viewer": "iris",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "lyra",
+      "listener": "orion",
+      "viewer": "nova",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "lyra",
+      "listener": "orion",
+      "viewer": "edda",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "lyra",
+      "listener": "orion",
+      "viewer": "bram",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "lyra",
+      "listener": "orion",
+      "viewer": "tessa",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "lyra",
+      "listener": "orion",
+      "viewer": "mira",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "orion",
+      "listener": "atlas",
+      "viewer": "mana",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "orion",
+      "listener": "atlas",
+      "viewer": "luna",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "orion",
+      "listener": "atlas",
+      "viewer": "lyra",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "orion",
+      "listener": "atlas",
+      "viewer": "orion",
+      "knows": true,
+      "allowed": true
+    },
+    {
+      "owner": "orion",
+      "listener": "atlas",
+      "viewer": "atlas",
+      "knows": true,
+      "allowed": true
+    },
+    {
+      "owner": "orion",
+      "listener": "atlas",
+      "viewer": "iris",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "orion",
+      "listener": "atlas",
+      "viewer": "nova",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "orion",
+      "listener": "atlas",
+      "viewer": "edda",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "orion",
+      "listener": "atlas",
+      "viewer": "bram",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "orion",
+      "listener": "atlas",
+      "viewer": "tessa",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "orion",
+      "listener": "atlas",
+      "viewer": "mira",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "atlas",
+      "listener": "iris",
+      "viewer": "mana",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "atlas",
+      "listener": "iris",
+      "viewer": "luna",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "atlas",
+      "listener": "iris",
+      "viewer": "lyra",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "atlas",
+      "listener": "iris",
+      "viewer": "orion",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "atlas",
+      "listener": "iris",
+      "viewer": "atlas",
+      "knows": true,
+      "allowed": true
+    },
+    {
+      "owner": "atlas",
+      "listener": "iris",
+      "viewer": "iris",
+      "knows": true,
+      "allowed": true
+    },
+    {
+      "owner": "atlas",
+      "listener": "iris",
+      "viewer": "nova",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "atlas",
+      "listener": "iris",
+      "viewer": "edda",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "atlas",
+      "listener": "iris",
+      "viewer": "bram",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "atlas",
+      "listener": "iris",
+      "viewer": "tessa",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "atlas",
+      "listener": "iris",
+      "viewer": "mira",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "iris",
+      "listener": "nova",
+      "viewer": "mana",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "iris",
+      "listener": "nova",
+      "viewer": "luna",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "iris",
+      "listener": "nova",
+      "viewer": "lyra",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "iris",
+      "listener": "nova",
+      "viewer": "orion",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "iris",
+      "listener": "nova",
+      "viewer": "atlas",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "iris",
+      "listener": "nova",
+      "viewer": "iris",
+      "knows": true,
+      "allowed": true
+    },
+    {
+      "owner": "iris",
+      "listener": "nova",
+      "viewer": "nova",
+      "knows": true,
+      "allowed": true
+    },
+    {
+      "owner": "iris",
+      "listener": "nova",
+      "viewer": "edda",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "iris",
+      "listener": "nova",
+      "viewer": "bram",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "iris",
+      "listener": "nova",
+      "viewer": "tessa",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "iris",
+      "listener": "nova",
+      "viewer": "mira",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "nova",
+      "listener": "edda",
+      "viewer": "mana",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "nova",
+      "listener": "edda",
+      "viewer": "luna",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "nova",
+      "listener": "edda",
+      "viewer": "lyra",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "nova",
+      "listener": "edda",
+      "viewer": "orion",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "nova",
+      "listener": "edda",
+      "viewer": "atlas",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "nova",
+      "listener": "edda",
+      "viewer": "iris",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "nova",
+      "listener": "edda",
+      "viewer": "nova",
+      "knows": true,
+      "allowed": true
+    },
+    {
+      "owner": "nova",
+      "listener": "edda",
+      "viewer": "edda",
+      "knows": true,
+      "allowed": true
+    },
+    {
+      "owner": "nova",
+      "listener": "edda",
+      "viewer": "bram",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "nova",
+      "listener": "edda",
+      "viewer": "tessa",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "nova",
+      "listener": "edda",
+      "viewer": "mira",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "edda",
+      "listener": "bram",
+      "viewer": "mana",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "edda",
+      "listener": "bram",
+      "viewer": "luna",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "edda",
+      "listener": "bram",
+      "viewer": "lyra",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "edda",
+      "listener": "bram",
+      "viewer": "orion",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "edda",
+      "listener": "bram",
+      "viewer": "atlas",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "edda",
+      "listener": "bram",
+      "viewer": "iris",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "edda",
+      "listener": "bram",
+      "viewer": "nova",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "edda",
+      "listener": "bram",
+      "viewer": "edda",
+      "knows": true,
+      "allowed": true
+    },
+    {
+      "owner": "edda",
+      "listener": "bram",
+      "viewer": "bram",
+      "knows": true,
+      "allowed": true
+    },
+    {
+      "owner": "edda",
+      "listener": "bram",
+      "viewer": "tessa",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "edda",
+      "listener": "bram",
+      "viewer": "mira",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "bram",
+      "listener": "tessa",
+      "viewer": "mana",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "bram",
+      "listener": "tessa",
+      "viewer": "luna",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "bram",
+      "listener": "tessa",
+      "viewer": "lyra",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "bram",
+      "listener": "tessa",
+      "viewer": "orion",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "bram",
+      "listener": "tessa",
+      "viewer": "atlas",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "bram",
+      "listener": "tessa",
+      "viewer": "iris",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "bram",
+      "listener": "tessa",
+      "viewer": "nova",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "bram",
+      "listener": "tessa",
+      "viewer": "edda",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "bram",
+      "listener": "tessa",
+      "viewer": "bram",
+      "knows": true,
+      "allowed": true
+    },
+    {
+      "owner": "bram",
+      "listener": "tessa",
+      "viewer": "tessa",
+      "knows": true,
+      "allowed": true
+    },
+    {
+      "owner": "bram",
+      "listener": "tessa",
+      "viewer": "mira",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "tessa",
+      "listener": "mira",
+      "viewer": "mana",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "tessa",
+      "listener": "mira",
+      "viewer": "luna",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "tessa",
+      "listener": "mira",
+      "viewer": "lyra",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "tessa",
+      "listener": "mira",
+      "viewer": "orion",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "tessa",
+      "listener": "mira",
+      "viewer": "atlas",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "tessa",
+      "listener": "mira",
+      "viewer": "iris",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "tessa",
+      "listener": "mira",
+      "viewer": "nova",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "tessa",
+      "listener": "mira",
+      "viewer": "edda",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "tessa",
+      "listener": "mira",
+      "viewer": "bram",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "tessa",
+      "listener": "mira",
+      "viewer": "tessa",
+      "knows": true,
+      "allowed": true
+    },
+    {
+      "owner": "tessa",
+      "listener": "mira",
+      "viewer": "mira",
+      "knows": true,
+      "allowed": true
+    },
+    {
+      "owner": "mira",
+      "listener": "mana",
+      "viewer": "mana",
+      "knows": true,
+      "allowed": true
+    },
+    {
+      "owner": "mira",
+      "listener": "mana",
+      "viewer": "luna",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "mira",
+      "listener": "mana",
+      "viewer": "lyra",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "mira",
+      "listener": "mana",
+      "viewer": "orion",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "mira",
+      "listener": "mana",
+      "viewer": "atlas",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "mira",
+      "listener": "mana",
+      "viewer": "iris",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "mira",
+      "listener": "mana",
+      "viewer": "nova",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "mira",
+      "listener": "mana",
+      "viewer": "edda",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "mira",
+      "listener": "mana",
+      "viewer": "bram",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "mira",
+      "listener": "mana",
+      "viewer": "tessa",
+      "knows": false,
+      "allowed": false
+    },
+    {
+      "owner": "mira",
+      "listener": "mana",
+      "viewer": "mira",
+      "knows": true,
+      "allowed": true
+    }
+  ],
+  "phone": [
+    {
+      "contact": "orion",
+      "speaker": "mana",
+      "ownCore": true,
+      "leakedOtherCore": false,
+      "leakedOtherStatus": false
+    },
+    {
+      "contact": "orion",
+      "speaker": "orion",
+      "ownCore": true,
+      "leakedOtherCore": false,
+      "leakedOtherStatus": false
+    },
+    {
+      "contact": "atlas",
+      "speaker": "mana",
+      "ownCore": true,
+      "leakedOtherCore": false,
+      "leakedOtherStatus": false
+    },
+    {
+      "contact": "atlas",
+      "speaker": "atlas",
+      "ownCore": true,
+      "leakedOtherCore": false,
+      "leakedOtherStatus": false
+    },
+    {
+      "contact": "iris",
+      "speaker": "mana",
+      "ownCore": true,
+      "leakedOtherCore": false,
+      "leakedOtherStatus": false
+    },
+    {
+      "contact": "iris",
+      "speaker": "iris",
+      "ownCore": true,
+      "leakedOtherCore": false,
+      "leakedOtherStatus": false
+    },
+    {
+      "contact": "nova",
+      "speaker": "mana",
+      "ownCore": true,
+      "leakedOtherCore": false,
+      "leakedOtherStatus": false
+    },
+    {
+      "contact": "nova",
+      "speaker": "nova",
+      "ownCore": true,
+      "leakedOtherCore": false,
+      "leakedOtherStatus": false
+    },
+    {
+      "contact": "edda",
+      "speaker": "mana",
+      "ownCore": true,
+      "leakedOtherCore": false,
+      "leakedOtherStatus": false
+    },
+    {
+      "contact": "edda",
+      "speaker": "edda",
+      "ownCore": true,
+      "leakedOtherCore": false,
+      "leakedOtherStatus": false
+    },
+    {
+      "contact": "bram",
+      "speaker": "mana",
+      "ownCore": true,
+      "leakedOtherCore": false,
+      "leakedOtherStatus": false
+    },
+    {
+      "contact": "bram",
+      "speaker": "bram",
+      "ownCore": true,
+      "leakedOtherCore": false,
+      "leakedOtherStatus": false
+    },
+    {
+      "contact": "tessa",
+      "speaker": "mana",
+      "ownCore": true,
+      "leakedOtherCore": false,
+      "leakedOtherStatus": false
+    },
+    {
+      "contact": "tessa",
+      "speaker": "tessa",
+      "ownCore": true,
+      "leakedOtherCore": false,
+      "leakedOtherStatus": false
+    },
+    {
+      "contact": "mira",
+      "speaker": "mana",
+      "ownCore": true,
+      "leakedOtherCore": false,
+      "leakedOtherStatus": false
+    },
+    {
+      "contact": "mira",
+      "speaker": "mira",
+      "ownCore": true,
+      "leakedOtherCore": false,
+      "leakedOtherStatus": false
+    }
+  ]
+}

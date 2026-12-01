@@ -29,7 +29,7 @@ export function appendEvents(history:RecordedEvent[],sources:EventSource[],now=n
  return [...history,...sources.map(s=>({...s,eventId:uid(),recordedAt:now.toISOString()}))];
 }
 
-export function appendRoomEvent(history:RecordedEvent[],action:string,title:string,outcome:string,timeZone:string,now=new Date(),participants?:EventSource['participants']){
+export function appendRoomEvent(history:RecordedEvent[],action:string,title:string,outcome:string,timeZone:string,now=new Date(),participants:EventSource['participants']=['mana']){
  const date=journalClock(now,timeZone).date;
  const id=`room-${date}-${action}`;
  if(history.some(event=>event.kind==='activity'&&event.id===id))return history;
@@ -45,7 +45,7 @@ export function roomEventContext(history:RecordedEvent[],timeZone:string,query:s
  const specific=/\b(?:luna|lyra|pet bot|town square|workshop|park|library|coffee shop|living space|bedroom)\b/i;
  const topic=query.match(specific)?.[0];
  if(!inRoom&&!topic&&!/\b(?:manaverse|what did you do|what have you been up to|how was your day)\b/i.test(query))return '';
- const recent=roomEventSources(history,timeZone).filter(event=>Date.parse(event.recordedAt)<=Date.now()&&(!event.participants||event.participants.includes('mana'))).reverse();
+ const recent=roomEventSources(history,timeZone).filter(event=>Date.parse(event.recordedAt)<=Date.now()&&event.participants?.includes('mana')&&(event.participants.length===1||event.participants.includes('aishi'))).reverse();
  const selected=topic?recent.filter(event=>`${event.title} ${event.activity}`.toLowerCase().includes(topic.toLowerCase())):recent;
  if(!selected.length)return '';
  const activity=selected.slice(0,5).map(({date,activity,participants})=>({date,activity,...(participants?{participants}:{participation:'not recorded'})}));

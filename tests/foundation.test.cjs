@@ -3799,7 +3799,9 @@ test('project followups require shared project work, respect completion and leav
  const memory={id:'shared',owner:'mana',with:'luna',at:at.toISOString(),activity:'Sketching',fact:'We sketched by the pond.'};
  assert.equal(f.projectForSharedMoment([goal],memory,now),undefined);
  goal=g.progressTownGoals([goal],'session','aishi-group-sketch','Finished',['mana','luna','aishi'],at)[0];
- assert.equal(f.projectForSharedMoment([goal],memory,now).id,goal.id);
+ assert.equal(f.projectForSharedMoment([goal],memory,now),undefined,'coincident work does not disclose a private goal');
+ const disclosed={...memory,activity:`project-update:${goal.id}`,fact:'Luna told me she is working on a sketch project.'};
+ assert.equal(f.projectForSharedMoment([goal],disclosed,now).id,goal.id);
  assert.equal(f.projectForSharedMoment([goal],{...memory,with:'lyra'},now),undefined);
  assert.equal(f.projectForSharedMoment([goal],{...memory,activity:'Quiet company',fact:'Rested together.'},now),undefined);
  assert.equal(f.projectForSharedMoment([goal],{...memory,at:new Date(now+60_000).toISOString()},now),undefined);
@@ -3807,10 +3809,10 @@ test('project followups require shared project work, respect completion and leav
  assert.equal(f.projectFollowupAllowed('Your shared activity is Reading by the pond.'),false);
  assert.equal(f.projectFollowupAllowed('You just crossed paths.'),true);
  assert.equal(f.projectFollowupPrompt(goal),'');
- assert.match(f.projectFollowupPrompt(goal,memory),/You do not know about other sessions or the current total/);
+ assert.equal(f.projectFollowupPrompt(goal,memory),'','a private goal is not a source for an uninformed friend');
  const complete={...goal,evidence:['one','two','three'],completedAt:new Date(now-30*60_000).toISOString()};
  assert.doesNotMatch(f.projectFollowupPrompt(complete,memory),/You were present for the recorded final work session/);
- assert.match(f.projectFollowupPrompt(complete,{...memory,at:complete.completedAt}),/briefly congratulate/);
+ assert.equal(f.projectFollowupPrompt(complete,{...memory,at:complete.completedAt}),'','matching a completion timestamp does not prove it was announced');
  assert.equal(f.projectForSharedMoment([complete],memory,now+8*24*60*60_000),undefined);
  assert.match(f.projectFollowupReplyPrompt('How is it going?',complete),/"completed":true/);
 });

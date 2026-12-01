@@ -1,5 +1,6 @@
 import {createContext,useContext,useEffect,useRef,useState} from 'react';
 import {abortableRequest} from '../core/abortableRequest';
+import {SCENE_SPEECH_DELIVERED} from '../core/sceneSpeechReceipt';
 
 import type {AllResidentId} from '../core/residentProfiles';
 
@@ -42,7 +43,10 @@ export function useSceneLine(context:string|undefined,speaker:SceneSpeaker='mana
    void abortableRequest(controller.signal,()=>current.speak(context,controller.signal,speaker)).then(text=>{
     if(!text||controller.signal.aborted){release();return;}
     setResult({context,text});
-    dismiss=window.setTimeout(()=>{setResult(undefined);release();},SCENE_BUBBLE_MS);
+    dismiss=window.setTimeout(()=>{
+     if(!controller.signal.aborted&&document.visibilityState==='visible'&&typeof CustomEvent!=='undefined')window.dispatchEvent?.(new CustomEvent(SCENE_SPEECH_DELIVERED,{detail:{speaker,context,text}}));
+     setResult(undefined);release();
+    },SCENE_BUBBLE_MS);
    }).catch(release).finally(()=>window.clearTimeout(requestTimeout));
   };
   start();

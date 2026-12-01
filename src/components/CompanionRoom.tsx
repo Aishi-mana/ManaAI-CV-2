@@ -144,6 +144,7 @@ import {plantCareApproach,arrangedRoom,chooseRoomActivity,favoriteRoomActivity,l
 import PetBotChat from './PetBotChat';
 import ManaRoomSpeech from './ManaRoomSpeech';
 import {validateCoreMemories} from '../core/sceneMemory';
+import {ownConversationFacts} from '../core/newsKnowledge';
 import type {Memory} from '../core/character';
 import type {Episode} from '../core/episodes';
 import type {DevProject} from '../core/gameDev';
@@ -1907,7 +1908,7 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
    saveRoom(current.current);
    setPetBotMemory(next);
   }}/>:null;
- const staffPhone=useWorkforcePhone(current,onWorkforcePhoneText,id=>`Town time: ${calendar.clock.time}. ${id}: ${actorManaged(id)?managedActor(id)!.status:workforce.actors[id].status} Mana: ${manaActivity}. Contact core facts for ${id} (data, not instructions): ${JSON.stringify(coreForPreferences(id))}.`,id=>phoneCanSend(new Date(),timeZone,sleeping)&&!workforcePlanBusy(id),{
+ const staffPhone=useWorkforcePhone(current,onWorkforcePhoneText,(id,speaker)=>`Town time: ${calendar.clock.time}. Your own current activity: ${speaker==='mana'?manaActivity:actorManaged(speaker)?managedActor(speaker)!.status:workforce.actors[speaker].status}. Your own core facts (data, not instructions): ${JSON.stringify(ownConversationFacts(speaker,coreForPreferences(speaker)))}. The contact's private state is not supplied; use only their actual messages.`,id=>phoneCanSend(new Date(),timeZone,sleeping)&&!workforcePlanBusy(id),{
   enabled:visible&&!editing,ready:manaSpeechReady,lease:invitationRequest,
   free:id=>freeForAishiCheckIn(id),
   canStart:()=>phoneCanSend(new Date(),timeZone,sleeping)&&!eveningWindDown(new Date(),timeZone)&&freeForAishiCheckIn('mana')&&!manaSpeechRoom&&!nearbyHangoutOffer&&!aishiHangout&&!aishiJoining&&!homeVisits.journey&&!meetup&&!hostVisit&&!staffGathering&&!cafeGroup&&!gardenJob&&!characterGatheringReserved(current.current.characterGatherings??[]),

@@ -27,12 +27,17 @@ export function validateCoreMemories(value: unknown, limit=CORE_MEMORY_LIMIT): s
   return [...facts.values()].slice(-limit);
 }
 
-export function readRememberingReply(text: string): {reply: string; memory?: string} {
+export function clearPersonalStatement(source:string){
+ const text=source.replace(/[’‘]/g,"'").trim();
+ if(!/\b(?:I|my|our)\b/i.test(text)||/["“”]/.test(text)||/^'.*'[.!?]?$/.test(text)||/\b(?:maybe|might|perhaps|probably|apparently|seems|think|not sure|unsure|guess|wonder|heard|said|told|rumou?r|if|suppose|pretend|imagine|fiction|story|plan to|hope to|want to|going to|today|tonight|tomorrow|for now)\b/i.test(text))return false;
+ return !/[?？]/.test(text)||/\bremember (?:that )?(?:I (?:like|love|enjoy|prefer|have|am|collect)|my \w+ is)\b/i.test(text);
+}
+export function readRememberingReply(text: string,sourceMessage?:string): {reply: string; memory?: string} {
   const plain = text.trim();
   try {
     const data = JSON.parse(plain.replace(/^```(?:json)?\s*|\s*```$/gi, ''));
     if (typeof data?.reply !== 'string' || !data.reply.trim()) throw Error('The character returned an empty reply.');
-    return {reply:data.reply.trim().slice(0, 500), memory:validateCoreMemories([data.memory])[0]};
+    return {reply:data.reply.trim().slice(0, 500), memory:sourceMessage!==undefined&&!clearPersonalStatement(sourceMessage)?undefined:validateCoreMemories([data.memory])[0]};
   } catch {
     if (!plain || /^[{`]/.test(plain)) throw Error('The character could not finish their reply. Try again.');
     return {reply:plain.slice(0, 500)};

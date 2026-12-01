@@ -43,7 +43,7 @@ test('legacy unattributed text stays in history without being promoted to a resi
  assert.doesNotMatch(scene.residentScenePrompt('Luna','Gentle','At home',[],sources,[],false),/mentioned in Mana/);
  const saved=events.validateEvents([{id:'room-2026-11-30-story',kind:'activity',title:'A story',outcome:sources[0].activity,eventId:'legacy',recordedAt:past}]);
  assert.equal(events.roomEventSources(saved,'Asia/Singapore').length,1);
- assert.match(events.roomEventContext(saved,'Asia/Singapore','Manaverse'),/participation.*not recorded/);
+ assert.equal(events.roomEventContext(saved,'Asia/Singapore','Manaverse'),'','unattributed archive records are not conversational knowledge');
 });
 
 test('Mana’s activity context excludes other residents’ private activities',()=>{
