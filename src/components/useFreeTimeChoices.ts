@@ -1,6 +1,7 @@
 import {useRef,useState,type RefObject} from 'react';
 import type {RoomState} from '../core/companionRoom';
-import {roomSleepNight} from '../core/companionRoom';
+import {roomSleepNight,saveRoom} from '../core/companionRoom';
+import {nextTownDecisionOwner,recordTownDecisionAttempt} from '../core/townDecisionFairness';
 import {eveningWindDown} from '../core/eveningWindDown';
 import {townCharacterIds,type TownCharacter} from '../core/townCharacters';
 import {freeTimeContext,effectiveFreeTimeChoice,freeTimeSocialAllowed,type FreeTimeChoice,type FreeTimeContext} from '../core/freeTimeChoices';
@@ -10,7 +11,6 @@ type Options={room:RefObject<RoomState>;enabled:boolean;ready:boolean;timeZone:s
 /** Session-only intentions, never completion evidence or a second movement controller. */
 export function useFreeTimeChoices(options:Options){
  const [choices,setChoices]=useState<Partial<Record<TownCharacter,FreeTimeChoice>>>({});
- const attempts=useRef<Partial<Record<TownCharacter,number>>>({});
  const latest=useRef(options);latest.current=options;
  const decisions=useRef(choices);decisions.current=choices;
  const context=(owner:TownCharacter)=>{const s=latest.current;return freeTimeContext(owner,s.core(owner),s.room.current.personalGoals??[],s.room.current.sharedMemories??[],s.timeZone,new Date(),s.room.current.energy);};
@@ -18,9 +18,9 @@ export function useFreeTimeChoices(options:Options){
  const awake=()=>!roomSleepNight(new Date(),latest.current.timeZone)&&!eveningWindDown(new Date(),latest.current.timeZone);
  useSceneTask(options.enabled,options.ready,120_000,options.lease,async signal=>{
   const s=latest.current;if(!s.enabled||!awake())return;
-  const owner=townCharacterIds.find(owner=>s.free(owner)&&!get(owner)&&Date.now()-(attempts.current[owner]??0)>=30*60_000);
+  const owner=nextTownDecisionOwner(s.room.current.townDecisionAttempts,'freeTime',townCharacterIds.filter(owner=>s.free(owner)&&!get(owner)));
   if(!owner)return;
-  const before=context(owner);attempts.current[owner]=Date.now();
+  const before=context(owner);s.room.current={...s.room.current,townDecisionAttempts:recordTownDecisionAttempt(s.room.current.townDecisionAttempts,'freeTime',owner)};saveRoom(s.room.current);
   const choice=await s.choose(owner,before,signal);
   if(signal.aborted||!latest.current.enabled||!awake()||!latest.current.free(owner)||document.visibilityState!=='visible'||!choice)return;
   // A changed or forgotten source while thinking invalidates the proposed intention.

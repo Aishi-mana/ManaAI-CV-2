@@ -1,0 +1,54 @@
+MANAVERSE: 30-DAY BALANCE AUDIT
+2026-12-01 through 2026-12-30 (Asia/Singapore)
+
+- Isolated deterministic simulation of production core rules and decision hooks; no live save or model is used.
+- Decision queues remount after a validated reload every day. Scarce mode gives each queue four AI opportunities per day; normal mode gives 24.
+- Free-time AI fixtures rotate friends, quiet and rest. Goal-queue fixtures deliberately decline to test starvation without forcing acceptance.
+- Economic scenario assumes 22 observed minutes at each available scheduled job, at most one supported project session per day, a project-free day every fifth day, one daily café purchase attempt, and an optional 96-coin lamp goal for adults and Mana. Mira has no solo home-shopping goal.
+- Project choices, successful work sessions and purchases are scripted fixtures. These are conditional progression bounds, not a prediction of live AI choices or offline earnings. Garden sales and other incidental income are omitted. No home installation or artifact generation is inferred.
+- Social scenarios use production availability and weighted choices with three fixed seeds, at most one scripted consensual gathering per day. They omit travel duration and ambient family/support conversations.
+
+AI OPPORTUNITIES (scarce, daily reloads)
+Resident | Free-time before -> after | Goal offer before -> after
+mana | 120 -> 12 | 0 -> 10
+luna | 0 -> 11 | 120 -> 11
+lyra | 0 -> 11 | 0 -> 11
+orion | 0 -> 11 | 0 -> 11
+atlas | 0 -> 11 | 0 -> 11
+iris | 0 -> 11 | 0 -> 11
+nova | 0 -> 11 | 0 -> 11
+edda | 0 -> 11 | 0 -> 11
+bram | 0 -> 11 | 0 -> 11
+tessa | 0 -> 11 | 0 -> 11
+mira | 0 -> 9 | 0 -> 11
+
+CONDITIONAL ECONOMY AND PROJECT PROGRESSION
+Resident | Work income | Projects finished | Project sessions | Cafe purchases | Lamp purchased on day | Ending coins
+mana | 1056 | 3 | 9 | 30 | 1 | 964
+luna | 0 | 7 | 22 | 12 | 11 | 8
+lyra | 1056 | 7 | 22 | 29 | 1 | 1004
+orion | 1056 | 5 | 15 | 29 | 2 | 944
+atlas | 1056 | 8 | 24 | 29 | 1 | 1024
+iris | 1056 | 7 | 23 | 29 | 1 | 1004
+nova | 1056 | 7 | 23 | 29 | 1 | 996
+edda | 1056 | 7 | 23 | 29 | 1 | 1004
+bram | 1248 | 7 | 23 | 29 | 1 | 1196
+tessa | 1248 | 6 | 18 | 29 | 2 | 1144
+mira | 0 | 6 | 18 | 30 | not purchased | 24
+Coin conservation: {"initial":1000,"minted":11288,"final":12288,"conserved":true}
+Receipt journal: 200; durable payment proofs: 1284
+
+SCRIPTED FRIENDSHIP VARIETY
+Seed 7: 30 gatherings, 20 pairs, largest pair share 23.3%, longest repeated pair 2; activities {"read":7,"sketch":9,"cafe":14}; attendance {"mana":7,"luna":15,"lyra":7,"orion":7,"atlas":2,"iris":4,"nova":4,"edda":0,"bram":3,"tessa":4,"mira":7}
+Seed 23: 30 gatherings, 19 pairs, largest pair share 23.3%, longest repeated pair 1; activities {"read":6,"sketch":10,"cafe":14}; attendance {"mana":9,"luna":15,"lyra":5,"orion":3,"atlas":6,"iris":4,"nova":1,"edda":3,"bram":4,"tessa":3,"mira":7}
+Seed 101: 30 gatherings, 16 pairs, largest pair share 20.0%, longest repeated pair 2; activities {"read":11,"sketch":12,"cafe":7}; attendance {"mana":7,"luna":12,"lyra":7,"orion":6,"atlas":3,"iris":5,"nova":6,"edda":5,"bram":2,"tessa":1,"mira":6}
+
+FESTIVAL AND FOLLOW-UP BOUNDS
+{"completed":true,"attendees":11,"supplyCost":30,"followupOptions":4,"optionsAfterOneReservedPlan":0,"repeatedPairRecallAllowed":false,"optionsAfterRecallWindow":0}
+
+INTERPRETATION
+The fixed-order scarce queue starved later residents. Persisted least-recently-asked selection repairs opportunity coverage without forcing any AI acceptance.
+The project-and-treat loop exposed a supply shortfall after a home purchase for a resident without job income. A small materials reserve now prevents discretionary purchases from exhausting the next project kit; it does not mint coins or charge twice for supplies.
+Workers accumulate spare coins in this active-play scenario. Prices and wages are unchanged; future optional spending goals may be more useful than simply raising prices.
+Social attendance varies with availability and seed. A resident can miss formal gatherings in a sparse one-gathering-per-day month; family time, spontaneous visits and support are outside this model. This is not proof of live social neglect.
+The winter event fixture scripts preparation consent and real attendance checks. Follow-up limits survive reload and the recollection window expires. No live model dialogue, actual navigation, ambient scheduler contention or live player attention is predicted.

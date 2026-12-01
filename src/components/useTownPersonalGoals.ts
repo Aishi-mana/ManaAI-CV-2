@@ -1,6 +1,7 @@
 import {validateProjectCreation,type ProjectCreation} from '../core/projectCreations';
 import {roomEconomy,economyPatch,postCoins,projectSupplyKey,projectSupplyPrice,townEconomyContext} from '../core/townEconomy';
 import {townCharacterIds} from '../core/townCharacters';
+import {nextTownDecisionOwner,recordTownDecisionAttempt} from '../core/townDecisionFairness';
 import {useRef,useState,type RefObject} from 'react';
 import {saveRoom,roomSleepNight,type RoomState} from '../core/companionRoom';
 import {canChooseTownGoal,townDailyIntention,progressTownGoals,townGoalChoice,validateTownPersonalGoals,startTownProject,townProjectMilestone,type TownPersonalGoal,type TownGoalId} from '../core/townPersonalGoals';
@@ -11,14 +12,13 @@ import {useSceneTask} from './useSceneTask';
 export function useTownPersonalGoals(room:RefObject<RoomState>,enabled:boolean,ready:boolean,lease:RefObject<AbortController|undefined>,
  choose:(owner:TownCharacter,memories:SharedMemory[],signal:AbortSignal,budget:string)=>Promise<TownPersonalGoal|undefined>,options:{timeZone?:string;onMilestone?:(milestone:ReturnType<typeof townProjectMilestone>)=>void;onCompleted?:(goal:TownPersonalGoal)=>void;onCreated?:(goal:TownPersonalGoal)=>void;create?:(goal:TownPersonalGoal,signal:AbortSignal)=>Promise<ProjectCreation|undefined>}={}){
  const [goals,setGoals]=useState(()=>room.current.personalGoals??[]);
- const attempts=useRef<Partial<Record<TownCharacter,number>>>({});
  const current=useRef({enabled,options});current.current={enabled,options};
  useSceneTask(enabled,ready,60_000,lease,async signal=>{
   const zone=options.timeZone??'Asia/Singapore';
   if(roomSleepNight(new Date(),zone)||eveningWindDown(new Date(),zone))return;
-  const owner=[...townCharacterIds.filter(id=>id!=='mana'),'mana' as const].find(owner=>canChooseTownGoal(room.current.personalGoals??[],owner)&&Date.now()-(attempts.current[owner]??0)>30*60_000);
+  const owner=nextTownDecisionOwner(room.current.townDecisionAttempts,'goals',[...townCharacterIds.filter(id=>id!=='mana'),'mana' as const].filter(owner=>canChooseTownGoal(room.current.personalGoals??[],owner)));
   if(!owner)return;
-  attempts.current[owner]=Date.now();
+  room.current={...room.current,townDecisionAttempts:recordTownDecisionAttempt(room.current.townDecisionAttempts,'goals',owner)};saveRoom(room.current);
   const goal=await choose(owner,room.current.sharedMemories??[],signal,townEconomyContext(room.current,owner)+' Project supply budgets: reading notes 5 coins, sketches 6, bottle labels 4, workshop parts 12. Choose an affordable goal or deliberately save toward it. Supplies are charged only when work advances.');
   if(signal.aborted||!goal||!current.current.enabled||roomSleepNight(new Date(),current.current.options.timeZone??'Asia/Singapore')||eveningWindDown(new Date(),current.current.options.timeZone??'Asia/Singapore')||goal.owner!==owner||!canChooseTownGoal(room.current.personalGoals??[],owner))return;
   const next=validateTownPersonalGoals([...(room.current.personalGoals??[]),goal]);

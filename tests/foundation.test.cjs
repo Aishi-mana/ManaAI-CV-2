@@ -7095,7 +7095,7 @@ test('free-time choices bias supported activities without turning home ideas int
 test('free-time AI waits for a free actor and discards late choices after interruptions or forgetting',async()=>{
  let run,free=true,enabled=true,core=['I like reading.'],calls=0;
  const react={useRef:current=>({current}),useState:initial=>[typeof initial==='function'?initial():initial,()=>{}]};
- const load=loader({react,'./useSceneTask':{useSceneTask:(_e,_r,_i,_l,task)=>{run=task;}},'../core/companionRoom':{roomSleepNight:()=>false},'../core/eveningWindDown':{eveningWindDown:()=>undefined}},{document:{visibilityState:'visible'}});
+ const load=loader({react,'./useSceneTask':{useSceneTask:(_e,_r,_i,_l,task)=>{run=task;}},'../core/companionRoom':{roomSleepNight:()=>false,saveRoom(){}},'../core/eveningWindDown':{eveningWindDown:()=>undefined}},{document:{visibilityState:'visible'}});
  const f=load('src/core/freeTimeChoices.ts'),hook=load('src/components/useFreeTimeChoices.ts');
  const options={room:{current:{}},enabled,ready:true,timeZone:'Asia/Singapore',lease:{current:undefined},core:()=>core,free:owner=>free&&owner==='mana',choose:async(_owner,context)=>{calls++;return f.readFreeTimeChoice('{"mode":"rest","reason":"A little pause.","sourceIndexes":[0]}',context);}};
  const api=hook.useFreeTimeChoices(options);
@@ -7104,9 +7104,9 @@ test('free-time AI waits for a free actor and discards late choices after interr
  await run(new AbortController().signal);assert.equal(calls,1,'no repeated model calls while an intention is current');
  core=[];assert.equal(api.get('mana'),undefined);assert.equal(api.socialAllowed('mana'),true,'forgetting restores normal fallback');
  for(const interrupt of ['busy','forget','abort']){
-  core=['I like reading.'];free=true;const controller=new AbortController();
-  const late=hook.useFreeTimeChoices({...options,choose:async(_owner,context)=>{const choice=f.readFreeTimeChoice('{"mode":"quiet","reason":"A pause.","sourceIndexes":[0]}',context);if(interrupt==='busy')free=false;if(interrupt==='forget')core=[];if(interrupt==='abort')controller.abort();return choice;}});
-  await run(controller.signal);assert.equal(late.get('mana'),undefined,interrupt);
+  core=['I like reading.'];free=true;options.room.current.townDecisionAttempts=undefined;const before=calls;const controller=new AbortController();
+  const late=hook.useFreeTimeChoices({...options,choose:async(_owner,context)=>{calls++;const choice=f.readFreeTimeChoice('{"mode":"quiet","reason":"A pause.","sourceIndexes":[0]}',context);if(interrupt==='busy')free=false;if(interrupt==='forget')core=[];if(interrupt==='abort')controller.abort();return choice;}});
+  await run(controller.signal);assert.equal(calls,before+1,'the delayed choice was actually requested');assert.equal(late.get('mana'),undefined,interrupt);
  }
 });
 

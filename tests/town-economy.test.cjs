@@ -53,6 +53,19 @@ test('insufficient project funds stay reserved until earnings fill the goal',()=
  let state=e.validateTownEconomy(undefined,3);assert.equal(e.projectSavings(state,[goal],'mana').saved,3);state=e.postCoins(state,receipt('wage','earnings','mana',12));assert.equal(e.projectSavings(state,[goal],'mana').saved,12);assert.equal(e.spendableCoins(state,[goal],'mana'),3);
  assert.equal(e.projectSavings(state,[{...goal,completedAt:at}],'mana'),undefined);
 });
+
+test('treats and home purchases cannot spend the next project kit after a paid session or completed project',()=>{
+ const lunar={id:'luna-sketch',owner:'luna',choice:'sketch-collection',reason:'Sketching.',createdAt:at,evidence:['one'],sessions:[{eventId:'one',at,action:'home-sketch'}]};
+ let wallet=e.validateTownEconomy(undefined);wallet={...wallet,balances:{...wallet.balances,luna:10}};
+ assert.equal(e.projectSavings(wallet,[lunar],'luna'),undefined);assert.equal(e.projectSupplyReserve(wallet,[lunar],'luna'),6);assert.equal(e.spendableCoins(wallet,[lunar],'luna'),4);
+ const room={economy:wallet,personalGoals:[lunar]},paid=e.chargeActor(room,'luna','cafe-till',4,'last-treat','Treat',at);assert.equal(paid.balances.luna,6);
+ assert.equal(e.chargeActor({...room,economy:paid},'luna','cafe-till',4,'too-much','Treat',at),undefined);
+ const lamp={id:'luna-lamp',owner:'luna',item:'lamp',spot:'left',createdAt:at,reason:'A warm lamp.'};
+ const tight={...wallet,balances:{...wallet.balances,luna:100}};assert.equal(e.purchaseHomeImprovement({...room,economy:tight},lamp,at),undefined);
+ const enough={...wallet,balances:{...wallet.balances,luna:102}},purchase=e.purchaseHomeImprovement({...room,economy:enough},lamp,at);assert.equal(purchase.economy.balances.luna,6);
+ const supplies=e.postCoins(purchase.economy,{id:'next-project-kit',from:'luna',to:'supplies',amount:6,note:'Actual next project supplies',at});assert.equal(supplies.balances.luna,0,'the reserve is spendable on supplies, not an unspendable floor');
+ assert.equal(e.projectSupplyReserve(wallet,[{...lunar,completedAt:at}],'luna'),6);assert.equal(e.projectSupplyReserve(wallet,[],'luna'),0,'no invented project before a character chooses one');
+});
 test('festival supply charges are separate and repeat-safe',()=>{
  const state=e.validateTownEconomy(undefined),r=receipt('festival:one:frames','festival','supplies',12),paid=e.postCoins(state,r);assert.equal(paid.balances.festival,108);assert.equal(paid.balances.mana,100);assert.equal(e.postCoins(paid,r),paid);
  assert.equal(e.postCoins({...state,balances:{...state.balances,festival:2}},r),undefined);

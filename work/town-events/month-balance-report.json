@@ -1,0 +1,374 @@
+{
+  "period": {
+    "from": "2026-12-01",
+    "through": "2026-12-30",
+    "days": 30,
+    "timeZone": "Asia/Singapore"
+  },
+  "assumptions": [
+    "Isolated deterministic simulation of production core rules and decision hooks; no live save or model is used.",
+    "Decision queues remount after a validated reload every day. Scarce mode gives each queue four AI opportunities per day; normal mode gives 24.",
+    "Free-time AI fixtures rotate friends, quiet and rest. Goal-queue fixtures deliberately decline to test starvation without forcing acceptance.",
+    "Economic scenario assumes 22 observed minutes at each available scheduled job, at most one supported project session per day, a project-free day every fifth day, one daily café purchase attempt, and an optional 96-coin lamp goal for adults and Mana. Mira has no solo home-shopping goal.",
+    "Project choices, successful work sessions and purchases are scripted fixtures. These are conditional progression bounds, not a prediction of live AI choices or offline earnings. Garden sales and other incidental income are omitted. No home installation or artifact generation is inferred.",
+    "Social scenarios use production availability and weighted choices with three fixed seeds, at most one scripted consensual gathering per day. They omit travel duration and ambient family/support conversations."
+  ],
+  "queues": {
+    "beforeScarce": {
+      "days": 30,
+      "opportunitiesPerQueuePerDay": 4,
+      "freeTime": {
+        "mana": 120,
+        "luna": 0,
+        "lyra": 0,
+        "orion": 0,
+        "atlas": 0,
+        "iris": 0,
+        "nova": 0,
+        "edda": 0,
+        "bram": 0,
+        "tessa": 0,
+        "mira": 0
+      },
+      "goalOffers": {
+        "mana": 0,
+        "luna": 120,
+        "lyra": 0,
+        "orion": 0,
+        "atlas": 0,
+        "iris": 0,
+        "nova": 0,
+        "edda": 0,
+        "bram": 0,
+        "tessa": 0,
+        "mira": 0
+      },
+      "eligibleFreeTimeWindows": {
+        "mana": 120,
+        "luna": 120,
+        "lyra": 120,
+        "orion": 120,
+        "atlas": 120,
+        "iris": 120,
+        "nova": 120,
+        "edda": 120,
+        "bram": 120,
+        "tessa": 120,
+        "mira": 60
+      },
+      "modes": {
+        "friends": 40,
+        "quiet": 40,
+        "rest": 40
+      }
+    },
+    "afterScarce": {
+      "days": 30,
+      "opportunitiesPerQueuePerDay": 4,
+      "freeTime": {
+        "mana": 12,
+        "luna": 11,
+        "lyra": 11,
+        "orion": 11,
+        "atlas": 11,
+        "iris": 11,
+        "nova": 11,
+        "edda": 11,
+        "bram": 11,
+        "tessa": 11,
+        "mira": 9
+      },
+      "goalOffers": {
+        "mana": 10,
+        "luna": 11,
+        "lyra": 11,
+        "orion": 11,
+        "atlas": 11,
+        "iris": 11,
+        "nova": 11,
+        "edda": 11,
+        "bram": 11,
+        "tessa": 11,
+        "mira": 11
+      },
+      "eligibleFreeTimeWindows": {
+        "mana": 120,
+        "luna": 120,
+        "lyra": 120,
+        "orion": 120,
+        "atlas": 120,
+        "iris": 120,
+        "nova": 120,
+        "edda": 120,
+        "bram": 120,
+        "tessa": 120,
+        "mira": 60
+      },
+      "modes": {
+        "friends": 43,
+        "quiet": 43,
+        "rest": 34
+      }
+    },
+    "afterNormal": {
+      "days": 30,
+      "opportunitiesPerQueuePerDay": 24,
+      "freeTime": {
+        "mana": 55,
+        "luna": 55,
+        "lyra": 55,
+        "orion": 55,
+        "atlas": 55,
+        "iris": 55,
+        "nova": 54,
+        "edda": 54,
+        "bram": 54,
+        "tessa": 54,
+        "mira": 54
+      },
+      "goalOffers": {
+        "mana": 54,
+        "luna": 55,
+        "lyra": 55,
+        "orion": 55,
+        "atlas": 55,
+        "iris": 55,
+        "nova": 55,
+        "edda": 54,
+        "bram": 54,
+        "tessa": 54,
+        "mira": 54
+      },
+      "eligibleFreeTimeWindows": {
+        "mana": 720,
+        "luna": 720,
+        "lyra": 720,
+        "orion": 720,
+        "atlas": 720,
+        "iris": 720,
+        "nova": 720,
+        "edda": 720,
+        "bram": 720,
+        "tessa": 720,
+        "mira": 720
+      },
+      "modes": {
+        "friends": 204,
+        "quiet": 198,
+        "rest": 198
+      }
+    }
+  },
+  "progression": {
+    "days": 30,
+    "residents": {
+      "mana": {
+        "wages": 1056,
+        "projects": 3,
+        "projectSessions": 9,
+        "cafePurchases": 30,
+        "homePurchasedDay": 1,
+        "restDays": 6,
+        "startingCoins": 100,
+        "endingCoins": 964
+      },
+      "luna": {
+        "wages": 0,
+        "projects": 7,
+        "projectSessions": 22,
+        "cafePurchases": 12,
+        "homePurchasedDay": 11,
+        "restDays": 6,
+        "startingCoins": 60,
+        "endingCoins": 8
+      },
+      "lyra": {
+        "wages": 1056,
+        "projects": 7,
+        "projectSessions": 22,
+        "cafePurchases": 29,
+        "homePurchasedDay": 1,
+        "restDays": 6,
+        "startingCoins": 60,
+        "endingCoins": 1004
+      },
+      "orion": {
+        "wages": 1056,
+        "projects": 5,
+        "projectSessions": 15,
+        "cafePurchases": 29,
+        "homePurchasedDay": 2,
+        "restDays": 6,
+        "startingCoins": 60,
+        "endingCoins": 944
+      },
+      "atlas": {
+        "wages": 1056,
+        "projects": 8,
+        "projectSessions": 24,
+        "cafePurchases": 29,
+        "homePurchasedDay": 1,
+        "restDays": 6,
+        "startingCoins": 60,
+        "endingCoins": 1024
+      },
+      "iris": {
+        "wages": 1056,
+        "projects": 7,
+        "projectSessions": 23,
+        "cafePurchases": 29,
+        "homePurchasedDay": 1,
+        "restDays": 6,
+        "startingCoins": 60,
+        "endingCoins": 1004
+      },
+      "nova": {
+        "wages": 1056,
+        "projects": 7,
+        "projectSessions": 23,
+        "cafePurchases": 29,
+        "homePurchasedDay": 1,
+        "restDays": 6,
+        "startingCoins": 60,
+        "endingCoins": 996
+      },
+      "edda": {
+        "wages": 1056,
+        "projects": 7,
+        "projectSessions": 23,
+        "cafePurchases": 29,
+        "homePurchasedDay": 1,
+        "restDays": 6,
+        "startingCoins": 60,
+        "endingCoins": 1004
+      },
+      "bram": {
+        "wages": 1248,
+        "projects": 7,
+        "projectSessions": 23,
+        "cafePurchases": 29,
+        "homePurchasedDay": 1,
+        "restDays": 6,
+        "startingCoins": 60,
+        "endingCoins": 1196
+      },
+      "tessa": {
+        "wages": 1248,
+        "projects": 6,
+        "projectSessions": 18,
+        "cafePurchases": 29,
+        "homePurchasedDay": 2,
+        "restDays": 6,
+        "startingCoins": 60,
+        "endingCoins": 1144
+      },
+      "mira": {
+        "wages": 0,
+        "projects": 6,
+        "projectSessions": 18,
+        "cafePurchases": 30,
+        "homePurchasedDay": null,
+        "restDays": 6,
+        "startingCoins": 60,
+        "endingCoins": 24
+      }
+    },
+    "totalCoins": {
+      "initial": 1000,
+      "minted": 11288,
+      "final": 12288,
+      "conserved": true
+    },
+    "retainedReceipts": 200,
+    "retainedPaymentProofs": 1284
+  },
+  "social": [
+    {
+      "seed": 7,
+      "scriptedGatherings": 30,
+      "residents": {
+        "mana": 7,
+        "luna": 15,
+        "lyra": 7,
+        "orion": 7,
+        "atlas": 2,
+        "iris": 4,
+        "nova": 4,
+        "edda": 0,
+        "bram": 3,
+        "tessa": 4,
+        "mira": 7
+      },
+      "distinctPairs": 20,
+      "largestPairShare": 0.23333333333333334,
+      "longestConsecutivePair": 2,
+      "activities": {
+        "read": 7,
+        "sketch": 9,
+        "cafe": 14
+      },
+      "childRestriction": "Mira is eligible only with Luna and within her supported daytime window; family time is not counted here."
+    },
+    {
+      "seed": 23,
+      "scriptedGatherings": 30,
+      "residents": {
+        "mana": 9,
+        "luna": 15,
+        "lyra": 5,
+        "orion": 3,
+        "atlas": 6,
+        "iris": 4,
+        "nova": 1,
+        "edda": 3,
+        "bram": 4,
+        "tessa": 3,
+        "mira": 7
+      },
+      "distinctPairs": 19,
+      "largestPairShare": 0.23333333333333334,
+      "longestConsecutivePair": 1,
+      "activities": {
+        "read": 6,
+        "sketch": 10,
+        "cafe": 14
+      },
+      "childRestriction": "Mira is eligible only with Luna and within her supported daytime window; family time is not counted here."
+    },
+    {
+      "seed": 101,
+      "scriptedGatherings": 30,
+      "residents": {
+        "mana": 7,
+        "luna": 12,
+        "lyra": 7,
+        "orion": 6,
+        "atlas": 3,
+        "iris": 5,
+        "nova": 6,
+        "edda": 5,
+        "bram": 2,
+        "tessa": 1,
+        "mira": 6
+      },
+      "distinctPairs": 16,
+      "largestPairShare": 0.2,
+      "longestConsecutivePair": 2,
+      "activities": {
+        "read": 11,
+        "sketch": 12,
+        "cafe": 7
+      },
+      "childRestriction": "Mira is eligible only with Luna and within her supported daytime window; family time is not counted here."
+    }
+  ],
+  "festival": {
+    "completed": true,
+    "attendees": 11,
+    "supplyCost": 30,
+    "followupOptions": 4,
+    "optionsAfterOneReservedPlan": 0,
+    "repeatedPairRecallAllowed": false,
+    "optionsAfterRecallWindow": 0
+  }
+}
