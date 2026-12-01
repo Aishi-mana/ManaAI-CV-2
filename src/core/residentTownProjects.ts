@@ -1,3 +1,4 @@
+import {validatePavilionCare,type PavilionCareRecord} from './pavilionCare';
 import {isRecord} from './validation';
 import {isTownCharacter,townCharacterName,type TownCharacter} from './townCharacters';
 import {journalClock} from './clock';
@@ -7,7 +8,7 @@ export type TownProjectRole='plan'|'build'|'decorate'|'fund';
 export type TownProjectSession={id:string;actor:TownCharacter;stage:number;day:string;startedAt:string;completedAt:string};
 export type TownProjectMember={actor:TownCharacter;roles:TownProjectRole[];at:string;reason:string;leftAt?:string};
 export type ResidentTownProject={definition:'reading-pavilion';leader:TownCharacter;reason:string;proposedAt:string;members:TownProjectMember[];sessions:TownProjectSession[];completedAt?:string};
-export type ResidentTownProjects={project?:ResidentTownProject;checked:Partial<Record<TownCharacter,string>>;uses:{id:string;actors:TownCharacter[];kind:'read'|'quiet';at:string}[]};
+export type ResidentTownProjects={care?:PavilionCareRecord[];project?:ResidentTownProject;checked:Partial<Record<TownCharacter,string>>;uses:{id:string;actors:TownCharacter[];kind:'read'|'quiet';at:string}[]};
 export const childResident=(id:TownCharacter)=>id==='mana'||id==='mira';
 export const projectRoles=(id:TownCharacter):TownProjectRole[]=>childResident(id)?['decorate','fund']:['plan','build','decorate','fund'];
 const date=(v:unknown):v is string=>typeof v==='string'&&Number.isFinite(Date.parse(v));
@@ -28,7 +29,8 @@ export function validateResidentTownProjects(raw:unknown,paid:readonly string[]=
  project={definition:'reading-pavilion',leader:p.leader,reason:p.reason.trim(),proposedAt:p.proposedAt,members,sessions,...(complete&&date(p.completedAt)&&Date.parse(p.completedAt)>=Date.parse(sessions[sessions.length-1].completedAt)&&Date.parse(p.completedAt)<=now?{completedAt:p.completedAt}:{})};
  }
  if(project?.completedAt&&Array.isArray(v.uses))for(const u of v.uses.slice(-120))if(isRecord(u)&&typeof u.id==='string'&&u.id.length>0&&u.id.length<=220&&!uses.some(v=>v.id===u.id)&&Array.isArray(u.actors)&&u.actors.length>=1&&u.actors.length<=2&&u.actors.every(isTownCharacter)&&new Set(u.actors).size===u.actors.length&&['read','quiet'].includes(String(u.kind))&&date(u.at)&&Date.parse(u.at)>=Date.parse(project.completedAt)&&Date.parse(u.at)<=now)uses.push({id:u.id,actors:u.actors as TownCharacter[],kind:u.kind as 'read'|'quiet',at:u.at});
- return {checked,uses,...(project?{project}:{})};
+ const care=project?.completedAt?validatePavilionCare(v.care,uses,paid,now):[];
+ return {checked,uses,...(care.length?{care}:{}),...(project?{project}:{})};
 }
 export function townProjectStage(p:ResidentTownProject){return townProjectDefinitions[p.definition].stages.findIndex((s,i)=>p.sessions.filter(v=>v.stage===i).length<s.sessions);}
 export function canTownProjectWork(p:ResidentTownProject,id:TownCharacter,zone:string,now=Date.now()){

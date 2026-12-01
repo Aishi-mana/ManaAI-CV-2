@@ -2455,6 +2455,8 @@ body:has(.scene-chat-portal) .scene-speech-layer { display: none; }
 .park-pavilion-site{position:absolute;left:73%;top:61%;width:29%;z-index:60;pointer-events:none;transform:translate(-50%,-100%)}
 .park-pavilion-art,.park-pavilion-progress{display:block;width:100%;height:auto}
 .park-pavilion-progress{width:78%;margin:auto}
-.companion-room[data-lighting="night"] .park-pavilion-art{filter:brightness(.55) saturate(.8)}
+.companion-room[data-lighting="night"] .park-pavilion-art,.companion-room[data-lighting="night"] .pavilion-care-details{filter:brightness(.55) saturate(.8)}
 .resident-town-project-board{padding:16px;border:1px solid var(--border,#ded3ed);border-radius:16px;margin:12px 0;background:var(--panel,#fff9fc)}
 .resident-town-project-board progress{width:min(100%,360px)}
+
+.pavilion-care-details{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
