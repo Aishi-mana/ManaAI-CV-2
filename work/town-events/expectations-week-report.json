@@ -1,0 +1,179 @@
+{
+  "method": "Seven virtual days using the actual repair scene, saved-room validation, in-memory save/load and simulated speech-display timers. Plans and model replies are explicit fixtures; no live model tone or browser UI is evaluated.",
+  "rows": [
+    {
+      "label": "Missed window without an observed arrival creates no blamed absence",
+      "day": 1,
+      "modelCalls": 0,
+      "publicMemories": 0,
+      "worries": []
+    },
+    {
+      "label": "Withdrawn preparation remains a released obligation",
+      "day": 2,
+      "modelCalls": 0,
+      "publicMemories": 0,
+      "worries": []
+    },
+    {
+      "label": "Ordinary decline assessed as okay without a public conversation",
+      "day": 3,
+      "modelCalls": 1,
+      "publicMemories": 0,
+      "worries": []
+    },
+    {
+      "label": "Brief acknowledgment leaves the owner’s concern open across reopening",
+      "day": 4,
+      "modelCalls": 4,
+      "publicMemories": 0,
+      "worries": [
+        {
+          "pair": [
+            "orion",
+            "mana"
+          ],
+          "status": "open",
+          "attempts": 1,
+          "shownLines": 3
+        }
+      ]
+    },
+    {
+      "label": "Interrupted conversation keeps only the opening actually shown",
+      "day": 5,
+      "modelCalls": 4,
+      "publicMemories": 0,
+      "worries": [
+        {
+          "pair": [
+            "orion",
+            "mana"
+          ],
+          "status": "open",
+          "attempts": 1,
+          "shownLines": 3
+        },
+        {
+          "pair": [
+            "atlas",
+            "luna"
+          ],
+          "status": "open",
+          "attempts": 1,
+          "shownLines": 1
+        }
+      ]
+    },
+    {
+      "label": "Later discussion uses recorded context; only the owner closes their concern",
+      "day": 6,
+      "modelCalls": 3,
+      "publicMemories": 1,
+      "worries": [
+        {
+          "pair": [
+            "orion",
+            "mana"
+          ],
+          "status": "open",
+          "attempts": 1,
+          "shownLines": 3
+        },
+        {
+          "pair": [
+            "atlas",
+            "luna"
+          ],
+          "status": "resolved",
+          "attempts": 2,
+          "shownLines": 3
+        }
+      ]
+    },
+    {
+      "label": "Space request ends questioning even if reopening interrupts its display",
+      "day": 7,
+      "modelCalls": 3,
+      "publicMemories": 1,
+      "worries": [
+        {
+          "pair": [
+            "orion",
+            "mana"
+          ],
+          "status": "open",
+          "attempts": 1,
+          "shownLines": 3
+        },
+        {
+          "pair": [
+            "atlas",
+            "luna"
+          ],
+          "status": "resolved",
+          "attempts": 2,
+          "shownLines": 3
+        },
+        {
+          "pair": [
+            "nova",
+            "iris"
+          ],
+          "status": "let-go",
+          "attempts": 1,
+          "shownLines": 0
+        }
+      ]
+    },
+    {
+      "label": "Late assessment after reopening creates no new concern or resolution",
+      "day": 7,
+      "modelCalls": 1,
+      "publicMemories": 1,
+      "worries": [
+        {
+          "pair": [
+            "orion",
+            "mana"
+          ],
+          "status": "open",
+          "attempts": 1,
+          "shownLines": 3
+        },
+        {
+          "pair": [
+            "atlas",
+            "luna"
+          ],
+          "status": "resolved",
+          "attempts": 2,
+          "shownLines": 3
+        },
+        {
+          "pair": [
+            "nova",
+            "iris"
+          ],
+          "status": "let-go",
+          "attempts": 1,
+          "shownLines": 0
+        }
+      ]
+    }
+  ],
+  "saves": 13,
+  "continuedFromShownLine": true,
+  "resolutions": [
+    {
+      "fact": "Atlas and Luna talked about an earlier preparation promise. Atlas chose to leave their own concern there after the conversation.",
+      "people": [
+        "atlas",
+        "luna"
+      ]
+    }
+  ],
+  "walletUnchanged": true,
+  "withdrawnSourceCount": 0,
+  "missedSourceCount": 0
+}
