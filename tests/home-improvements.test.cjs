@@ -87,3 +87,9 @@ test('a commitment interrupts before payment and walks back instead of leaving a
 test('late AI choices after leaving home or starting another activity are discarded and attempts persist',async()=>{
  const h=runtime('edda');h.room.current.homeImprovements.goals=[];h.opts.decide=async()=>{h.opts.busy=true;return '{"item":"lamp","spot":"left","reason":"A warm desk."}';};await h.run();assert.equal(h.room.current.homeImprovements.goals.length,0);assert.ok(h.room.current.homeImprovements.checked.edda);
 });
+
+test('a suspended tick cannot finish a nearly completed purchase or placement; paid inventory remains reusable',()=>{
+ const pending=runtime('iris');pending.tick();for(let i=0;i<5000&&pending.journey?.phase!=='buying';i++)pending.tick();assert.equal(pending.journey.phase,'buying');pending.journey.elapsed=4900;pending.tick(60000);assert.equal(pending.room.current.economy.receipts.length,0);assert.equal(pending.room.current.homeImprovements.goals[0].purchasedAt,undefined);assert.equal(pending.completed.length,0);
+ const paid=runtime('iris',104,true);paid.tick();paid.tick();assert.equal(paid.journey.phase,'placing');paid.journey.elapsed=14900;paid.tick(60000);assert.equal(paid.room.current.homeImprovements.goals[0].installedAt,undefined);assert.equal(paid.completed.length,0);assert.equal(paid.room.current.economy.balances.iris,104);assert.ok(paid.room.current.homeImprovements.goals[0].purchasedAt);
+ for(let i=0;i<125;i++)paid.tick();assert.ok(paid.room.current.homeImprovements.goals[0].installedAt);assert.equal(paid.completed.length,1);assert.equal(paid.room.current.economy.balances.iris,104);assert.equal(paid.room.current.economy.receipts.length,0);
+});

@@ -1,3 +1,4 @@
+import {observedSceneDelta} from './observedSceneTime';
 import {isRecord} from './validation';
 import {journalClock} from './clock';
 import {roomSleepNight} from './companionRoom';
@@ -55,10 +56,11 @@ export function visitActorPlan(visit:HomeVisit,journey:VisitJourney,id:TownChara
 }
 export function visitTogether(visit:HomeVisit,journey:VisitJourney){return [visit.host,visit.guest].every(id=>{const a=journey.actors[id],p=homeVisitSpot(visit.home,id===visit.host?'host':'guest');return !!a&&a.area===visit.home&&!a.walking&&!a.blocked&&Math.hypot(a.point.x-p.x,a.point.y-p.y)<.4;});}
 export function visitManagesActor(journey:VisitJourney|undefined,id:TownCharacter){const a=journey?.actors[id],origin=journey?.origins[id];return !!a&&!(journey?.phase==='returning'&&origin&&a.area===origin.area&&!a.walking&&!a.blocked&&Math.hypot(a.point.x-origin.point.x,a.point.y-origin.point.y)<.1);}
-export function advanceVisitPhase(visit:HomeVisit,journey:VisitJourney,dt:number,visible:boolean,allowed:boolean,aishiPresent:boolean){
+export function advanceVisitPhase(visit:HomeVisit,journey:VisitJourney,dt:number,visible:boolean,allowed:boolean,aishiPresent:boolean):{journey:VisitJourney;completed:boolean;returned:boolean}{
  let next={...journey},completed=false,returned=false;
  if(!visible)return {journey:{...next,elapsed:0,aishiElapsed:0},completed,returned};
- const delta=Math.max(0,Math.min(250,dt)),together=visitTogether(visit,next);
+ const delta=observedSceneDelta(dt,250),together=visitTogether(visit,next);
+ if(delta===undefined)return {journey:{...next,phase:next.phase==='returning'?'returning':together?'goodbye':'returning',elapsed:0,aishiElapsed:0,ending:next.ending??'The visit was interrupted during a pause.'},completed,returned};
  if(!allowed&&!['goodbye','returning'].includes(next.phase))next={...next,phase:together?'goodbye':'returning',elapsed:0,ending:'The visit ended in time for another commitment.'};
  if(next.phase==='returning'){
   returned=[visit.host,visit.guest].every(id=>{const a=next.actors[id]!,p=next.origins[id]!;return a.area===p.area&&!a.walking&&!a.blocked&&Math.hypot(a.point.x-p.point.x,a.point.y-p.point.y)<.4;});

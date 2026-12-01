@@ -79,7 +79,7 @@ function visitHarness(decide,initial=[]){
  const runtime={enabled:true,ready:true,busy:false,sheltering:false,events:[],objects:load('src/core/companionRoom.ts').ROOM_OBJECTS,presence:()=>({...source,...states[1]?.actors}),free:id=>id==='mana'||id==='orion',socialAllowed:()=>true,decide,done:(...args)=>receipts.push(args),notify:v=>notifications.push(v)};
  const local=loader({react,'./useSceneTask':{useSceneTask:(_e,_r,_i,_l,fn)=>{task=fn;}},'../core/companionRoom':{saveRoom(){}}},{Date:ClockDate,Math:math,document:{visibilityState:'visible'},performance:{now:()=>clock},window:{setInterval:fn=>{tick=fn;return 1;},clearInterval(){}}});
  const api=local('src/components/useHomeVisits.ts').useHomeVisits(room,zone,{current:undefined},()=>runtime);effects.forEach(fn=>fn());
- return {room,api,runtime,receipts,notifications,states,run:(signal=new AbortController().signal)=>task(signal),step:(count=1)=>{for(let i=0;i<count;i++){clock+=150;at+=150;tick();}},journey:()=>states[1]};
+ return {room,api,runtime,receipts,notifications,states,run:(signal=new AbortController().signal)=>task(signal),step:(count=1)=>{for(let i=0;i<count;i++){clock+=150;at+=150;tick();}},journey:()=>states[1],jump:ms=>{clock+=ms;at+=ms;tick();}};
 }
 const agree=async(_owner,prompt)=>prompt.includes('may ask')?'{"activity":"quiet","text":"May I come over for a quiet break?"}':'{"accepted":true,"text":"Yes, come over.","inviteAishi":true,"aishiText":"Aishi, you may join our quiet visit if you like."}';
 test('live home visits ask both models, walk in, share once, say goodbye and return before releasing control',async()=>{
@@ -121,4 +121,7 @@ test('managed workforce actors stay paused at their actual source feet until the
 test('prolonged rain cannot turn a short visit into an unplanned overnight stay',async()=>{
  const x=visitHarness(agree);await x.run();for(let i=0;i<3000&&x.journey()?.phase!=='goodbye';i++)x.step();x.runtime.sheltering=true;
  for(let i=0;i<8000&&x.journey();i++)x.step();assert.equal(x.journey(),undefined);assert.equal(x.room.current.homeVisits[0].status,'completed');assert.ok(Date.parse(x.room.current.homeVisits[0].returnedAt)<=Date.parse(x.room.current.homeVisits[0].deadline));assert.equal(x.receipts.length,1);
+});
+test('a suspended visit tick cannot finish the last fraction of a shared activity',async()=>{
+ const t=visitHarness(agree);await t.run();for(let i=0;i<5000&&t.journey()?.phase!=='sharing';i++)t.step();assert.equal(t.journey().phase,'sharing');t.journey().elapsed=59900;t.jump(60000);assert.equal(t.receipts.length,0);assert.notEqual(t.journey()?.phase,'sharing');for(let i=0;i<5000&&t.journey();i++)t.step();assert.equal(t.receipts.length,0);assert.equal(t.room.current.homeVisits[0].sharedAt,undefined);assert.equal(t.journey(),undefined);
 });

@@ -1,3 +1,4 @@
+import {observedSceneDelta} from '../core/observedSceneTime';
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import {saveRoom,type RoomState,type RoomObject} from '../core/companionRoom';
 import {atImprovementHome,homeImprovementCatalog,homePurchaseKey,improvementChoiceDue,improvementChoicePrompt,improvementJourneyPlan,improvementWindow,readImprovementChoice,startImprovementJourney,validateHomeImprovements,type HomeImprovementGoal,type ImprovementJourney} from '../core/homeImprovements';
@@ -25,12 +26,13 @@ export function useHomeImprovements(room:RefObject<RoomState>,timeZone:string,le
  });
  const schedule=useRef({key:'',okay:false});
  useEffect(()=>{let previous=performance.now();const timer=window.setInterval(()=>{
-  const stamp=performance.now(),dt=Math.max(0,Math.min(250,stamp-previous));previous=stamp;
-  const s=live.current.runtime(),now=Date.now();if(!s.enabled||document.visibilityState!=='visible')return;
-  let j=travel.current;
+  const stamp=performance.now(),delta=observedSceneDelta(stamp-previous,250),dt=delta??0;previous=stamp;
+  const s=live.current.runtime(),now=Date.now();let j=travel.current;
+  if(!s.enabled||document.visibilityState!=='visible'){if(j&&!j.ending)moving({...j,phase:'settling',elapsed:0,ending:true});return;}
+  if(j&&delta===undefined&&!j.ending)j={...j,phase:'settling',elapsed:0,ending:true};
   const windowOkay=(owner:TownCharacter)=>{const key=JSON.stringify([owner,Math.floor(now/60000),live.current.timeZone,s.events]);if(schedule.current.key!==key)schedule.current={key,okay:improvementWindow(owner,new Date(),live.current.timeZone,s.events)};return schedule.current.okay;};
   if(!j){
-   if(s.busy||s.sheltering)return;
+   if(s.busy||s.sheltering||delta===undefined)return;
    const state=validateHomeImprovements(room.current.homeImprovements),wallet=roomEconomy(room.current);
    const goal=state.goals.find(g=>!g.cancelledAt&&!g.installedAt&&s.free(g.owner)&&atImprovementHome(g.owner,s.presence()[g.owner])&&(g.purchasedAt&&wallet.processed.includes(homePurchaseKey(g))||homeImprovementSavings(wallet,room.current.personalGoals??[],state.goals,g.owner)?.saved===homeImprovementCatalog[g.item].price)&&windowOkay(g.owner));
    if(goal){const owned=wallet.processed.includes(homePurchaseKey(goal)),next=startImprovementJourney(owned?goal:{...goal,purchasedAt:undefined},s.presence()[goal.owner]!);if(next)moving(next);}return;

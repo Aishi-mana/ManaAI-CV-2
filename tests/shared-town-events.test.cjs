@@ -143,3 +143,9 @@ test('accepted festival preparations wait for funding and reuse paid supplies on
  await h.run();assert.equal(h.room.current.economy.receipts.length,0);assert.ok(h.room.current.sharedTownEvents[0].tasks.find(t=>t.id==='frames').acceptedAt);assert.equal(h.room.current.sharedTownEvents[0].tasks.find(t=>t.id==='frames').completedAt,undefined);
  h.room.current.economy.balances.festival=12;await h.run();assert.equal(h.room.current.economy.balances.festival,0);assert.equal(h.room.current.economy.balances.supplies,12);await h.run();assert.equal(h.room.current.economy.receipts.length,1);
 });
+
+test('festival attendance resets after suspension instead of completing from a capped offline tick',()=>{
+ const event=gathering(),people=presence(event),clock={date:event.date,time:'18:10'};let progress;
+ for(let i=0;i<79;i++)progress=e.advanceFestivalSession(progress,event,people,500,clock,true).state;
+ const resumed=e.advanceFestivalSession(progress,event,people,60000,clock,true);assert.equal(resumed.completed,false);assert.equal(resumed.state.elapsed,0);assert.equal(resumed.attendees.length,0);
+});

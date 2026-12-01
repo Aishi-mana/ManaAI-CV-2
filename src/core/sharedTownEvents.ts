@@ -1,3 +1,4 @@
+import {observedSceneDelta} from './observedSceneTime';
 import {parkStops,parkRoamStops} from './manaversePark';
 import {isRecord} from './validation';
 import {journalClock} from './clock';
@@ -98,8 +99,9 @@ export type FestivalSession={key:string;cohort:string;elapsed:number;aishi:numbe
 export function advanceFestivalSession(previous:FestivalSession|undefined,event:SharedTownEvent,presence:Partial<Record<TownCharacter|'aishi',GatheringPresence>>,dt:number,clock:{date:string;time:string},visible:boolean){
  const people=eventAttendees(event,presence),cohort=people.filter(id=>id!=='aishi').join(':'),key=event.id+event.venue;
  const state=previous?.key===key&&previous.cohort===cohort?{...previous}:{key,cohort,elapsed:0,aishi:0};
- if(!visible||event.definition==='summer-music'&&!summerMusicEvening.tasks.every(task=>event.tasks.some(saved=>saved.id===task.id&&saved.completedAt))||event.status!=='gathering'||clock.date!==event.date||clock.time<'18:00'||clock.time>='20:00'||people.filter(id=>id!=='aishi').length<3||!(sharedEventDefinitions[event.definition].requiredAttendees??['edda']).every(id=>people.includes(id)))return {state:{...state,elapsed:0,aishi:0},attendees:[] as (TownCharacter|'aishi')[],completed:false};
- const delta=Math.max(0,Math.min(500,dt));state.elapsed+=delta;state.aishi=people.includes('aishi')?state.aishi+delta:0;
+ const delta=observedSceneDelta(dt,500);
+ if(delta===undefined||!visible||event.definition==='summer-music'&&!summerMusicEvening.tasks.every(task=>event.tasks.some(saved=>saved.id===task.id&&saved.completedAt))||event.status!=='gathering'||clock.date!==event.date||clock.time<'18:00'||clock.time>='20:00'||people.filter(id=>id!=='aishi').length<3||!(sharedEventDefinitions[event.definition].requiredAttendees??['edda']).every(id=>people.includes(id)))return {state:{...state,elapsed:0,aishi:0},attendees:[] as (TownCharacter|'aishi')[],completed:false};
+ state.elapsed+=delta;state.aishi=people.includes('aishi')?state.aishi+delta:0;
  const completed=state.elapsed>=(sharedEventDefinitions[event.definition].durationMs??(event.definition==='autumn-harvest'?120_000:40_000))&&(people.filter(id=>id!=='aishi').length===townCharacterIds.length||clock.time>='18:10');
  return {state,completed,attendees:completed?people.filter(id=>id!=='aishi'||state.aishi>=15_000):[]};
 }

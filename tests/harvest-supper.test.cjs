@@ -64,7 +64,7 @@ function runtime(count=4,funds=120){
 }
 test('live supper preparation saves food and payment atomically after observed cooking, then records real attendance',async()=>{
  const t=runtime();assert.equal(t.api.cookingSupper,true);await t.run();assert.equal(t.calls,1);assert.equal(t.room.current.economy.balances.festival,108);t.step(79);assert.equal(t.room.current.garden.kitchen,undefined);t.step(1);const event=t.room.current.sharedTownEvents.find(e=>e.definition==='autumn-harvest');assert.equal(event.supper.sources.length,4);assert.equal(t.room.current.garden.kitchen.used.length,4);assert.equal(events.validateSharedTownEvents([event]).length,1);assert.equal(t.done.length,1);assert.match(t.done[0][2],/grown by luna/);
- await t.run();assert.equal(t.room.current.economy.receipts.length,1);t.gather();t.step(239);assert.equal(t.done.length,2);assert.match(t.done[1][1],/Autumn Harvest Supper/);assert.doesNotMatch(t.done[1][2],/lanterns/);assert.equal(JSON.stringify(t.done[1][3]),'["mana","luna","edda"]');
+ await t.run();assert.equal(t.room.current.economy.receipts.length,1);t.gather();t.step(239);assert.equal(t.done.length,1,'the jump to gathering grants no attendance time');t.step(1);assert.equal(t.done.length,2);assert.match(t.done[1][1],/Autumn Harvest Supper/);assert.doesNotMatch(t.done[1][2],/lanterns/);assert.equal(JSON.stringify(t.done[1][3]),'["mana","luna","edda"]');
 });
 test('missing produce and insufficient funds wait without consuming baskets or fabricating cooking',async()=>{
  const missing=runtime(3);await missing.run();assert.equal(missing.calls,0);assert.equal(missing.room.current.economy.receipts.length,0);assert.equal(missing.room.current.garden.kitchen,undefined);
@@ -74,4 +74,8 @@ test('postponing an unfinished cook resets its visible work and reuses paid supp
  const t=runtime();await t.run();t.step(60);t.jump('2026-11-30T10:00:00Z');assert.equal(t.room.current.garden.kitchen,undefined);assert.equal(t.room.current.sharedTownEvents.find(e=>e.definition==='autumn-harvest').date,'2026-12-01');
  t.jump('2026-12-01T08:00:00Z');await t.run();await t.run();t.step(20);assert.equal(t.room.current.garden.kitchen,undefined,'yesterday’s partial cooking cannot finish today’s task');t.step(60);assert.equal(t.room.current.garden.kitchen.used.length,4);assert.equal(t.room.current.economy.receipts.length,1);
  const restored=load('src/core/companionRoom.ts').validateRoom(JSON.parse(JSON.stringify(t.room.current)));assert.equal(restored.sharedTownEvents.find(e=>e.definition==='autumn-harvest').supper.sources.length,4);assert.equal(kitchen.availableCafeIngredients(restored.garden,'2026-12-01T08:01:00Z').length,0);
+});
+
+test('suspending near the end of cooking preserves ingredients and paid supplies but requires fresh observed work',async()=>{
+ const t=runtime();await t.run();t.step(79);assert.equal(t.room.current.garden.kitchen,undefined);t.jump('2026-11-30T08:02:00Z');assert.equal(t.room.current.garden.kitchen,undefined);assert.equal(t.done.length,0);const balance=t.room.current.economy.balances.festival;await t.run();t.step(79);assert.equal(t.room.current.garden.kitchen,undefined);t.step(1);assert.equal(t.room.current.garden.kitchen.used.length,4);assert.equal(t.room.current.economy.balances.festival,balance);assert.equal(t.room.current.economy.receipts.length,1);
 });

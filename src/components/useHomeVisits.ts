@@ -1,3 +1,4 @@
+import {observedSceneDelta} from '../core/observedSceneTime';
 import {supportSpaceActive} from '../core/supportFollowthrough';
 import {validateGentleCheckins} from '../core/gentleCheckins';
 import {useEffect,useRef,useState,type RefObject} from 'react';
@@ -39,7 +40,7 @@ export function useHomeVisits(room:RefObject<RoomState>,timeZone:string,lease:Re
  }
  useSceneTask(true,true,300_000,lease,signal=>propose(signal));
  useEffect(()=>{let previous=performance.now();const timer=window.setInterval(()=>{
-  const now=performance.now(),dt=Math.min(250,now-previous);previous=now;let j=travel.current;if(!j)return;
+  const now=performance.now(),gap=now-previous,dt=observedSceneDelta(gap,250)??0;previous=now;let j=travel.current;if(!j)return;
   const s=live.current.runtime(),v=room.current.homeVisits?.find(v=>v.id===j!.id);if(!v){moving(undefined);return;}
   if(!s.enabled||document.visibilityState!=='visible'){j.elapsed=0;j.aishiElapsed=0;return;}
   const key=`${v.id}:${Math.floor(Date.now()/60_000)}:${live.current.timeZone}:${JSON.stringify(s.events)}`;
@@ -47,7 +48,7 @@ export function useHomeVisits(room:RefObject<RoomState>,timeZone:string,lease:Re
   const allowed=!s.busy&&(!s.sheltering||visitTogether(v,j))&&Date.now()<Date.parse(v.deadline)-5*60_000&&scheduleCheck.current.available;
   const actors={...j.actors};for(const id of [v.host,v.guest]){const a=actors[id]!,plan=visitActorPlan(v,j,id)!;if(id===v.guest&&j.phase==='returning'&&s.sheltering&&a.area===v.home&&Date.now()<Date.parse(v.deadline)-5*60_000){actors[id]={...a,status:'Sheltering inside until the weather clears.'};continue;}actors[id]=stepStaff(a,plan,dt,s.layout,a.area==='bedroom'?s.objects:undefined).actor;}
   j={...j,actors};const aishi=s.presence().aishi,target=homeVisitSpot(v.home,'aishi'),joined=!!v.aishi?.acceptedAt&&aishi?.area===v.home&&!aishi.walking&&Math.hypot(aishi.point.x-target.x,aishi.point.y-target.y)<1;
-  const result=advanceVisitPhase(v,j,dt,true,allowed,joined);j=result.journey;
+  const result=advanceVisitPhase(v,j,gap,true,allowed,joined);j=result.journey;
   if(result.completed){const withAishi=j.aishiElapsed>=15_000,stamp=new Date().toISOString();replace({...v,status:'returning',sharedAt:stamp,...(withAishi&&v.aishi?{aishi:{...v.aishi,joinedAt:stamp}}:{})});
    const fact=`${townCharacterName(v.host)} and ${townCharacterName(v.guest)} ${v.activity==='read'?'read together':v.activity==='sketch'?'sketched together':'shared quiet company'} at ${townCharacterName(v.host)}’s home.${withAishi?' Aishi joined their shared activity.':''}`;
    s.done(`home-visit-${v.id}`,homeVisitActivityLabels[v.activity],fact,[v.host,v.guest,...(withAishi?['aishi' as const]:[])]);

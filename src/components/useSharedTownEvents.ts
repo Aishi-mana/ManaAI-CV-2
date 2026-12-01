@@ -1,3 +1,4 @@
+import {observedSceneDelta} from '../core/observedSceneTime';
 import {harvestSupperIngredients,prepareHarvestSupper,harvestSupperMenu} from '../core/harvestSupper';
 import {validateCommunityGarden} from '../core/communityGarden';
 import {useEffect,useRef,useState,type RefObject} from 'react';
@@ -52,10 +53,10 @@ export function useSharedTownEvents(room:RefObject<RoomState>,timeZone:string,ru
   setJob({event:event.id,task:task.id,date:event.date});
  });
  useEffect(()=>{let previous=performance.now();const timer=window.setInterval(()=>{
-  const now=performance.now(),dt=Math.min(500,now-previous);previous=now;const s=live.current.runtime(),clock=journalClock(new Date(),live.current.timeZone);
+  const now=performance.now(),delta=observedSceneDelta(now-previous,500),dt=delta??0;previous=now;const s=live.current.runtime(),clock=journalClock(new Date(),live.current.timeZone);
   const old=room.current.sharedTownEvents??[];const next=advanceSharedTownEvents(old,clock,s.shelter);if(next.some((e,i)=>e!==old[i]))save(next);
   const event=nextSharedEvent(next.filter(e=>!['completed','missed'].includes(e.status)),clock.date),j=live.current.job;
-  if(!s.enabled||s.busy||document.visibilityState!=='visible'){progress.current.elapsed=0;progress.current.aishi=0;if(j)setJob(undefined);return;}
+  if(!s.enabled||s.busy||document.visibilityState!=='visible'||delta===undefined){progress.current.elapsed=0;progress.current.aishi=0;if(j)setJob(undefined);return;}
   if(j&&(!event||event.id!==j.event||event.date!==j.date||!availableEventTasks(event).some(t=>t.id===j.task))){setJob(undefined);progress.current.elapsed=0;progress.current.aishi=0;return;}
   if(!event)return;
   if(event.status==='gathering'){

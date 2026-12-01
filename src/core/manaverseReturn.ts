@@ -52,10 +52,13 @@ export function currentReturnTargets(room:RoomState,timeZone:string,now=new Date
  return {...Object.fromEntries(mobileResidentIds.map(id=>[id,workforcePlan(id,now,timeZone,shelter,room.officeLayout).area])),mana,luna:resident('luna'),lyra:resident('lyra')};
 }
 export function prepareManaverseReturn(room:RoomState,state:ManaverseReturnState,timeZone:string,now=new Date()){
- const checkpoint=state.checkpoint,elapsed=checkpoint?now.getTime()-Date.parse(checkpoint.at):0;
+ const checkpoint=state.checkpoint;
+ // The room carries its own recovery watermark, including if the separate checkpoint write was interrupted.
+ const recovered=Date.parse(room.manaverseRecoveredThrough??''),from=checkpoint?Math.max(Date.parse(checkpoint.at),Number.isFinite(recovered)&&recovered<=now.getTime()?recovered:-Infinity):0;
+ const elapsed=checkpoint?now.getTime()-from:0;
  if(!checkpoint||!Number.isFinite(elapsed)||elapsed<MIN_MANAVERSE_AWAY_MS)return {room,state,reconciled:false,targets:undefined as ReturnTargets|undefined};
  const zoneChanged=checkpoint.timeZone!==timeZone;
- const energyAdded=zoneChanged?0:Math.max(0,Math.min(100-(room.energy??100),Math.floor(scheduledRestMinutes(Date.parse(checkpoint.at),now.getTime(),timeZone,room.skipSleepNight)/480*35)));
+ const energyAdded=zoneChanged?0:Math.max(0,Math.min(100-(room.energy??100),Math.floor(scheduledRestMinutes(from,now.getTime(),timeZone,room.skipSleepNight)/480*35)));
  const night=roomSleepNight(now,timeZone),sleeping=!!night&&room.skipSleepNight!==night;
  let missedGatherings=0,expiredVisits=0;
  const characterGatherings=room.characterGatherings?.map(plan=>{
@@ -73,8 +76,8 @@ export function prepareManaverseReturn(room:RoomState,state:ManaverseReturnState
  const pondSketch=room.pondSketch?.status==='invited'?{...room.pondSketch,status:'deferred' as const,updatedAt:now.toISOString()}:room.pondSketch;
  const returnClock=journalClock(now,timeZone);
  const sharedTownEvents=room.sharedTownEvents?.map(event=>advanceSharedTownEvent(event,returnClock,weatherNeedsShelter(townWeather(returnClock,room.weather??DEFAULT_TOWN_WEATHER))));
- const next:RoomState={...room,...(sharedTownEvents?{sharedTownEvents}:{}),...(pondSketch?{pondSketch}:{}),...(energyAdded?{energy:(room.energy??100)+energyAdded}:{}),sleep:sleeping?{night:night!,startedAt:now.toISOString()}:undefined,...(phoneMessages?{phoneMessages}:{}),...(characterGatherings?{characterGatherings}:{})};
+ const next:RoomState={...room,manaverseRecoveredThrough:now.toISOString(),...(sharedTownEvents?{sharedTownEvents}:{}),...(pondSketch?{pondSketch}:{}),...(energyAdded?{energy:(room.energy??100)+energyAdded}:{}),sleep:sleeping?{night:night!,startedAt:now.toISOString()}:undefined,...(phoneMessages?{phoneMessages}:{}),...(characterGatherings?{characterGatherings}:{})};
  const targets=currentReturnTargets(next,timeZone,now);
- const report:AwayReport={from:checkpoint.at,to:now.toISOString(),timeZone,energyAdded,missedGatherings,expiredVisits,targets,sleeping,zoneChanged};
- return {room:next,state:{...state,report},reconciled:true,targets};
+ const report:AwayReport={from:new Date(from).toISOString(),to:now.toISOString(),timeZone,energyAdded,missedGatherings,expiredVisits,targets,sleeping,zoneChanged};
+ return {room:next,state:{...state,checkpoint:{at:now.toISOString(),timeZone},report},reconciled:true,targets};
 }
