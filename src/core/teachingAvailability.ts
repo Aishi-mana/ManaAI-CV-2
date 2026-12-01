@@ -1,3 +1,4 @@
+import {scheduleWindowAvailable} from './scheduleWindow';
 import {characterWindowAvailable} from './characterGatherings';
 import {workforcePlan} from './workforce';
 import type {TownCharacter} from './townCharacters';
@@ -9,10 +10,10 @@ export function teachingWindowAvailable(pair:{teacher:TownCharacter;learner:Town
  const learningAtWork=teachingAtWork&&pair.learner==='orion'&&onDutyLearner;
  const dutyIds=[...(teachingAtWork?['tessa' as const]:[]),...(learningAtWork?['orion' as const]:[])];
  // Paused artwork cannot establish that a job is still in progress at closing time.
- for(let at=now;at<=end;at+=60000)for(const id of dutyIds){
+ if(!scheduleWindowAvailable(now,end,at=>dutyIds.every(id=>{
   const plan=workforcePlan(id,new Date(at),zone);
-  if(plan.area!=='workshop'||!plan.busy)return false;
- }
+  return plan.area==='workshop'&&plan.busy;
+ })))return false;
  const freeIds=[...(teachingAtWork?[]:[pair.teacher]),...(learningAtWork?[]:[pair.learner])];
  return characterWindowAvailable(freeIds,new Date(now).toISOString(),new Date(end).toISOString(),zone,events);
 }

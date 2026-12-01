@@ -1,3 +1,4 @@
+import {scheduleWindowAvailable} from './scheduleWindow';
 import {validateCollaboration,type Collaboration} from './collaborativeCreations';
 import {supervisedPair} from './townFamilies';
 import {validateGatheringPromises,reconcileGatheringPromises,gatheringPromiseContext,type GatheringPromise} from './gatheringPromises';
@@ -59,14 +60,14 @@ function validateFriendshipRoutinePlan(item:Record<string,unknown>):FriendshipRo
 export function characterWindowAvailable(people:readonly TownCharacter[],startsAt:string,endsAt:string,timeZone:string,events:readonly CustomTownEvent[]){
  if(!Number.isFinite(Date.parse(startsAt))||!Number.isFinite(Date.parse(endsAt))||Date.parse(endsAt)<=Date.parse(startsAt))return false;
  if(people.includes('mira')&&(journalClock(new Date(startsAt),timeZone).time<'09:00'||journalClock(new Date(endsAt),timeZone).time>='17:00'))return false;
- for(let at=Date.parse(startsAt);at<=Date.parse(endsAt);at+=60_000){
+ return scheduleWindowAvailable(Date.parse(startsAt),Date.parse(endsAt),at=>{
   const clock=journalClock(new Date(at),timeZone);
   if(clock.time<'10:00'||clock.time>='20:00'||townEventCalendar(new Date(at),timeZone,events).active.length)return false;
   if(people.some(id=>isMobileResident(id)&&workforcePlan(id,new Date(at),timeZone).busy))return false;
   if(people.includes('lyra')&&residentOfficeHours('lyra',clock))return false;
   if(people.includes('mana')&&['office','workshop'].includes(manaRoutine(clock).place))return false;
- }
- return true;
+  return true;
+ });
 }
 export function gatheringWindowAvailable(host:TownCharacter,guest:TownCharacter,startsAt:string,endsAt:string,timeZone:string,events:readonly CustomTownEvent[]){
  if(host===guest||!supervisedPair(host,guest))return false;
@@ -111,7 +112,7 @@ export function characterGatheringContext(plans:readonly CharacterGathering[],ow
 }
 
 export function characterGatheringReserved(plans:readonly CharacterGathering[],now=Date.now()){
- return plans.some(plan=>plan.status==='going'||plan.status==='planned'&&Date.parse(plan.startsAt)-now<=15*60_000&&Date.parse(plan.endsAt)>now);
+ return plans.some(plan=>Date.parse(plan.createdAt)<=now&&Date.parse(plan.endsAt)>now&&(plan.status==='going'&&Date.parse(plan.startedAt??'')<=now||plan.status==='planned'&&Date.parse(plan.startsAt)-now<=15*60_000));
 }
 
 function validateCafeGroupFields(item:Record<string,unknown>):Pick<CharacterGathering,'group'|'guests'|'invitations'|'attendees'>|undefined{

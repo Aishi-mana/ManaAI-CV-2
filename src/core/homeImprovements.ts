@@ -1,3 +1,4 @@
+import {scheduleWindowAvailable} from './scheduleWindow';
 import {isRecord} from './validation';
 import {isTownCharacter,townCharacterName,type TownCharacter} from './townCharacters';
 import {residentProfiles} from './residentProfiles';
@@ -49,9 +50,10 @@ export function readImprovementChoice(raw:string,state:HomeImprovementState,owne
 export function atImprovementHome(owner:TownCharacter,p:GatheringPresence|undefined){return !!p&&p.area===improvementHome(owner)&&!p.walking&&!p.blocked;}
 export function improvementWindow(owner:TownCharacter,now:Date,timeZone:string,events:readonly CustomTownEvent[]){
  if(owner==='mira')return false;
- for(let at=now.getTime();at<=now.getTime()+20*60000;at+=60000){const when=new Date(at),clock=journalClock(when,timeZone);
+ return scheduleWindowAvailable(now.getTime(),now.getTime()+20*60000,at=>{const when=new Date(at),clock=journalClock(when,timeZone);
   if(clock.time<'09:00'||clock.time>='20:00'||townEventCalendar(when,timeZone,events).active.length|| (owner==='mana'?['office','workshop'].includes(manaRoutine(clock).place):isMobileResident(owner)?workforcePlan(owner,when,timeZone).busy:!!residentOutingSlot(owner,clock)))return false;
- }return true;
+  return true;
+ });
 }
 export type ImprovementJourney={id:string;actor:TownWalkActor;origin:GatheringPresence;phase:'outbound'|'buying'|'returning'|'placing'|'settling';elapsed:number;deadline:number;ending?:boolean};
 export function startImprovementJourney(goal:HomeImprovementGoal,p:GatheringPresence,now=Date.now()):ImprovementJourney|undefined{

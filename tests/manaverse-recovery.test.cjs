@@ -33,6 +33,17 @@ function loader(mocks = {}, globals = {}) {
 
 const values=new Map(),storage={readStored:key=>values.get(key)??null,writeStored:(key,value)=>values.set(key,value)},load=loader({'./persistence':storage}),roomApi=load('src/core/companionRoom.ts'),ret=load('src/core/manaverseReturn.ts'),economy=load('src/core/townEconomy.ts'),home=load('src/core/homeImprovements.ts');
 const zone='Asia/Singapore',from='2026-11-23T14:00:00.000Z',now=new Date('2026-11-24T00:00:00Z');
+
+test('return recovery postpones an unfinished festival around another reserved evening',()=>{
+ const events=load('src/core/sharedTownEvents.ts'),created=new Date('2026-12-01T00:00:00Z');
+ const first=events.createSharedTownEvent('winter-lantern','2026-12-21',created),second={...first,id:'other-evening',date:'2026-12-22'};
+ const result=ret.prepareManaverseReturn({energy:100,sharedTownEvents:[first,second]},{checkpoint:{at:'2026-12-21T09:55:00Z',timeZone:zone}},zone,new Date('2026-12-21T10:05:00Z'));
+ assert.equal(result.reconciled,true);assert.equal(result.room.sharedTownEvents[0].date,'2026-12-23');
+ assert.equal(result.room.sharedTownEvents[1].date,'2026-12-22');
+ assert.equal(result.room.sharedTownEvents.some(e=>e.status==='completed'),false);
+ const again=ret.prepareManaverseReturn(result.room,result.state,zone,new Date('2026-12-21T10:06:00Z'));
+ assert.equal(again.reconciled,false);assert.equal(again.room.sharedTownEvents[0].date,'2026-12-23');
+});
 function completedLesson(){return {id:'real-reading-lesson',subject:'reading',teacher:'lyra',learner:'mana',area:'library',tip:'pause',attemptedAt:'2026-11-23T05:00:00Z',agreedAt:'2026-11-23T05:00:10Z',offer:'Would you like to pause after each passage?',reply:'Yes, please.',startedAt:'2026-11-23T05:01:00Z',completedAt:'2026-11-23T05:01:45Z',result:'completed'};}
 function savedTown(){
  const goal={id:'a-real-lamp',owner:'mana',item:'lamp',spot:'left',reason:'A warm place to read.',createdAt:'2026-11-22T10:00:00Z'},paid=economy.purchaseHomeImprovement({economy:economy.validateTownEconomy(undefined)},goal,'2026-11-23T05:30:00Z');

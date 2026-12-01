@@ -1,4 +1,4 @@
-import {advanceSharedTownEvent} from './sharedTownEvents';
+import {advanceSharedTownEvents} from './sharedTownEvents';
 import {isRecord} from './validation';
 import {journalClock,validTimeZone} from './clock';
 import {readStored,writeStored} from './persistence';
@@ -75,7 +75,7 @@ export function prepareManaverseReturn(room:RoomState,state:ManaverseReturnState
  });
  const pondSketch=room.pondSketch?.status==='invited'?{...room.pondSketch,status:'deferred' as const,updatedAt:now.toISOString()}:room.pondSketch;
  const returnClock=journalClock(now,timeZone);
- const sharedTownEvents=room.sharedTownEvents?.map(event=>advanceSharedTownEvent(event,returnClock,weatherNeedsShelter(townWeather(returnClock,room.weather??DEFAULT_TOWN_WEATHER))));
+ const sharedTownEvents=room.sharedTownEvents?advanceSharedTownEvents(room.sharedTownEvents,returnClock,weatherNeedsShelter(townWeather(returnClock,room.weather??DEFAULT_TOWN_WEATHER))):undefined;
  const next:RoomState={...room,manaverseRecoveredThrough:now.toISOString(),...(sharedTownEvents?{sharedTownEvents}:{}),...(pondSketch?{pondSketch}:{}),...(energyAdded?{energy:(room.energy??100)+energyAdded}:{}),sleep:sleeping?{night:night!,startedAt:now.toISOString()}:undefined,...(phoneMessages?{phoneMessages}:{}),...(characterGatherings?{characterGatherings}:{})};
  const targets=currentReturnTargets(next,timeZone,now);
  const report:AwayReport={from:new Date(from).toISOString(),to:now.toISOString(),timeZone,energyAdded,missedGatherings,expiredVisits,targets,sleeping,zoneChanged};

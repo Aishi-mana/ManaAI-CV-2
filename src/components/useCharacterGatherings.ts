@@ -170,10 +170,10 @@ export function useCharacterGatherings(options:Options){
   await organize(signal);
  });
  useEffect(()=>{
-  if(!options.enabled)return;
   const tick=()=>{
-   if(document.visibilityState!=='visible')return;
    const s=latest.current,old=s.room.current.characterGatherings??[],now=Date.now();let changed=false;
+   // React state updates are deferred: do not start a second saved plan in this same tick.
+   let activityClaimed=old.some(plan=>plan.status==='going');
    const next=old.map(plan=>{
     if(plan.status==='pending'){
      if(!grounded(plan)||!plan.change||now>=Date.parse(plan.change.expiresAt)||plan.change.attempts>=3&&now-Date.parse(plan.change.attemptedAt??plan.change.requestedAt)>=10*60_000){changed=true;return {...plan,status:'cancelled' as const,reason:'No mutually agreed alternative was found in time.'};}
@@ -182,16 +182,17 @@ export function useCharacterGatherings(options:Options){
     if(plan.status!=='planned'&&plan.status!=='going')return plan;
     const windowOkay=gatheringPlanWindowAvailable(plan,s.timeZone,s.events),sourceOkay=plan.status!=='planned'||friendshipPlanStillGrounded(plan,s.room.current.sharedMemories??[],now,s.room.current.personalGoals??[],old,s.timeZone)&&afterEventPlanGrounded(plan,s.room.current.sharedTownEvents??[],now);
     const expired=now>=Date.parse(plan.endsAt)||plan.status==='planned'&&now>Date.parse(plan.startsAt)+10*60_000;
-    const stopped=plan.status==='going'&&!s.running(plan);
+    const interrupted=plan.status==='going'&&(!s.enabled||document.visibilityState!=='visible'||now<Date.parse(plan.startedAt!));
+    const stopped=plan.status==='going'&&(!s.running(plan)||interrupted);
     if(stopped||expired||!windowOkay||!sourceOkay||now>=Date.parse(plan.startsAt)-30*60_000&&s.sheltering&&plan.kind!=='cafe'){
      changed=true;
      if(plan.status==='planned'&&sourceOkay&&(expired||!windowOkay||s.sheltering&&plan.kind!=='cafe'))return requestGatheringChange(plan,!windowOkay||expired?'schedule':'weather',new Date(now));
      if(plan.status==='going')s.cancel(plan);
-     return {...plan,status:'cancelled' as const,reason:!sourceOkay?'The shared experiences behind this free-time choice are no longer available.':stopped?'The shared activity ended before completion.':expired?'The available time passed.':!windowOkay?'Another town event or schedule now takes priority.':'Outdoor weather needs shelter.'};
+     return {...plan,status:'cancelled' as const,reason:!sourceOkay?'The shared experiences behind this free-time choice are no longer available.':interrupted?'The scene or clock changed before the gathering finished.':stopped?'The shared activity ended before completion.':expired?'The available time passed.':!windowOkay?'Another town event or schedule now takes priority.':'Outdoor weather needs shelter.'};
     }
-    if(plan.status==='planned'&&now>=Date.parse(plan.startsAt)&&!s.busy&&gatheringParticipants(plan).every(id=>s.free(id))){
+    if(plan.status==='planned'&&s.enabled&&document.visibilityState==='visible'&&!activityClaimed&&now>=Date.parse(plan.startsAt)&&!s.busy&&gatheringParticipants(plan).every(id=>s.free(id))){
      const going={...plan,status:'going' as const,startedAt:new Date(now).toISOString()};
-     if(s.start(going)){changed=true;return going;}
+     if(s.start(going)){activityClaimed=true;changed=true;return going;}
     }
     return plan;
    });if(changed)save(next);

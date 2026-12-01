@@ -1,3 +1,4 @@
+import {scheduleWindowAvailable} from './scheduleWindow';
 import {observedSceneDelta} from './observedSceneTime';
 import {isRecord} from './validation';
 import {journalClock} from './clock';
@@ -26,11 +27,12 @@ export function homeVisitSpot(home:ManaverseArea,role:'host'|'guest'|'aishi'):St
 export function homeVisitWindowAvailable(host:TownCharacter,guest:TownCharacter,now:Date,timeZone:string,events:readonly CustomTownEvent[],until=new Date(now.getTime()+20*60_000)){
  if(host==='mira'||guest==='mira')return false; // Family company uses the supervised native walker, not a solo visit journey.
  if(host===guest||!Number.isFinite(now.getTime())||!Number.isFinite(until.getTime())||until<=now||until.getTime()-now.getTime()>25*60_000)return false;
- for(let at=now.getTime();at<=until.getTime();at+=60_000){
+ return scheduleWindowAvailable(now.getTime(),until.getTime(),at=>{
   const when=new Date(at),clock=journalClock(when,timeZone);
   if(clock.time<'09:00'||clock.time>='21:30'||roomSleepNight(when,timeZone)||townEventCalendar(when,timeZone,events).active.length)return false;
   if([host,guest].some(id=>id==='mana'?!['bedroom','living'].includes(manaRoutine(clock).place):isMobileResident(id)?workforcePlan(id,when,timeZone).busy:!!residentOutingSlot(id,clock)))return false;
- }return true;
+  return true;
+ });
 }
 export function validateHomeVisits(raw:unknown):HomeVisit[]{
  if(!Array.isArray(raw))return [];const seen=new Set<string>();
