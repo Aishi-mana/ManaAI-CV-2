@@ -1,3 +1,4 @@
+import {groupActivityAllows,residentGroupPeopleAllowed,residentGroupTitles,type ResidentGroupActivity} from './residentGroupPlans';
 import {scheduleWindowAvailable} from './scheduleWindow';
 import {validateCollaboration,type Collaboration} from './collaborativeCreations';
 import {supervisedPair} from './townFamilies';
@@ -18,7 +19,7 @@ import {friendshipHabitContext} from './friendshipHabits';
 export type GatheringKind='sketch'|'read'|'cafe';
 export type FriendshipRoutinePlan={basis:'company'|'sketch'|'read';mode:'lunch'|'familiar';sources:string[];lastTogether:string;reason:string;projects?:string[];habit?:{time:string;sessions:number}};
 export type TownFavor={offeredFrom?:string;projectId:string;activity:'read'|'sketch';reason:string};
-export type CharacterGathering={collaboration?:Collaboration;favor?:TownFavor;id:string;host:TownCharacter;guest:TownCharacter;kind:GatheringKind;style?:GatheringStyle;preferences?:GatheringPreference[];promises?:GatheringPromise[];title:string;message:string;reply:string;createdAt:string;startsAt:string;endsAt:string;status:'planned'|'going'|'completed'|'cancelled'|'pending';change?:GatheringChange;group?:true;guests?:TownCharacter[];invitations?:GatheringInvitation[];attendees?:(TownCharacter|'aishi')[];startedAt?:string;completedAt?:string;reason?:string;friendship?:FriendshipRoutinePlan;afterEvent?:{eventId:string;definition:string}};
+export type CharacterGathering={groupActivity?:ResidentGroupActivity;groupReason?:string;collaboration?:Collaboration;favor?:TownFavor;id:string;host:TownCharacter;guest:TownCharacter;kind:GatheringKind;style?:GatheringStyle;preferences?:GatheringPreference[];promises?:GatheringPromise[];title:string;message:string;reply:string;createdAt:string;startsAt:string;endsAt:string;status:'planned'|'going'|'completed'|'cancelled'|'pending';change?:GatheringChange;group?:true;guests?:TownCharacter[];invitations?:GatheringInvitation[];attendees?:(TownCharacter|'aishi')[];startedAt?:string;completedAt?:string;reason?:string;friendship?:FriendshipRoutinePlan;afterEvent?:{eventId:string;definition:string}};
 export type GatheringInvitation={decision?:'accept'|'decline'|'alternative';guest:TownCharacter;accepted:boolean;reply:string};
 export const gatheringParticipants=(plan:CharacterGathering):TownCharacter[]=>[plan.host,...(plan.group?plan.guests??[]:[plan.guest])];
 export type GatheringSlot={id:string;kind:GatheringKind;startsAt:string;endsAt:string;style?:GatheringStyle};
@@ -47,7 +48,7 @@ export function validateCharacterGatherings(raw:unknown):CharacterGathering[]{
   if(item.favor!==undefined&&(!favor||item.kind!==favor.activity||isRecord(f)&&f.offeredFrom!==undefined&&!favor.offeredFrom))return [];
   const collaboration=validateCollaboration(item.collaboration,item.host as TownCharacter,item.guest as TownCharacter,String(item.kind));if(item.collaboration!==undefined&&(!collaboration||item.group||favor||friendship||afterEvent))return [];
   seen.add(item.id);
-  return [{...(collaboration?{collaboration}:{}),...(favor?{favor}:{}),...(promises.length?{promises}:{}),...(isGatheringStyle(item.style)?{style:item.style}:{}),...(preferences.length?{preferences}:{}),...(change?{change}:{}),id:item.id,host:item.host as TownCharacter,guest:item.guest as TownCharacter,kind:item.kind as GatheringKind,title:item.group===true?'A café gathering with friends':gatheringTitles[item.kind as GatheringKind],message:item.message.trim(),reply:item.reply.trim(),createdAt:item.createdAt as string,startsAt:item.startsAt as string,endsAt:item.endsAt as string,status:item.status as CharacterGathering['status'],...(group??{}),...(friendship?{friendship}:{}),...(afterEvent?{afterEvent}:{}),...(started?{startedAt:started}:{}),...(completed?{completedAt:completed}:{}),...(typeof item.reason==='string'?{reason:item.reason.slice(0,180)}:{})}];
+  return [{...(collaboration?{collaboration}:{}),...(favor?{favor}:{}),...(promises.length?{promises}:{}),...(isGatheringStyle(item.style)?{style:item.style}:{}),...(preferences.length?{preferences}:{}),...(change?{change}:{}),id:item.id,host:item.host as TownCharacter,guest:item.guest as TownCharacter,kind:item.kind as GatheringKind,title:item.group===true?(group?.groupActivity?residentGroupTitles[group.groupActivity]:'A café gathering with friends'):gatheringTitles[item.kind as GatheringKind],message:item.message.trim(),reply:item.reply.trim(),createdAt:item.createdAt as string,startsAt:item.startsAt as string,endsAt:item.endsAt as string,status:item.status as CharacterGathering['status'],...(group??{}),...(friendship?{friendship}:{}),...(afterEvent?{afterEvent}:{}),...(started?{startedAt:started}:{}),...(completed?{completedAt:completed}:{}),...(typeof item.reason==='string'?{reason:item.reason.slice(0,180)}:{})}];
  });
 }
 function validateFriendshipRoutinePlan(item:Record<string,unknown>):FriendshipRoutinePlan|undefined{
@@ -101,7 +102,7 @@ export function readGatheringReply(raw:string){try{const value:unknown=JSON.pars
 export function finishCharacterGathering(plans:CharacterGathering[],action:string,outcome:string,participants:readonly string[],now=new Date()){
  const people=[...new Set(participants)];
  return plans.map(plan=>{
-  const matches=plan.group?action===`cafe-group-${plan.id}`:plan.kind==='cafe'?action==='cafe-meetup':['park-meetup','resident-park-meetup'].includes(action)&&(plan.kind==='sketch'?outcome.includes('sketched'):outcome.includes('read together'));
+  const matches=plan.group?action===(plan.groupActivity?`resident-group-${plan.id}`:`cafe-group-${plan.id}`):plan.kind==='cafe'?action==='cafe-meetup':['park-meetup','resident-park-meetup'].includes(action)&&(plan.kind==='sketch'?outcome.includes('sketched'):outcome.includes('read together'));
   return plan.status==='going'&&plan.startedAt&&now.getTime()>=Date.parse(plan.startedAt)&&now.getTime()<=Date.parse(plan.endsAt)&&people.includes(plan.host)&&(plan.group?people.filter(id=>gatheringParticipants(plan).includes(id as TownCharacter)).length>=3:people.includes(plan.guest))&&matches?reconcileGatheringPromises({...plan,status:'completed' as const,completedAt:now.toISOString(),...(plan.group?{attendees:people.filter(id=>id==='aishi'||gatheringParticipants(plan).includes(id as TownCharacter)) as (TownCharacter|'aishi')[]}: {})}):plan;
  });
 }
@@ -115,27 +116,30 @@ export function characterGatheringReserved(plans:readonly CharacterGathering[],n
  return plans.some(plan=>Date.parse(plan.createdAt)<=now&&Date.parse(plan.endsAt)>now&&(plan.status==='going'&&Date.parse(plan.startedAt??'')<=now||plan.status==='planned'&&Date.parse(plan.startsAt)-now<=15*60_000));
 }
 
-function validateCafeGroupFields(item:Record<string,unknown>):Pick<CharacterGathering,'group'|'guests'|'invitations'|'attendees'>|undefined{
+function validateCafeGroupFields(item:Record<string,unknown>):Pick<CharacterGathering,'group'|'guests'|'invitations'|'attendees'|'groupActivity'|'groupReason'>|undefined{
  if(item.group!==true)return;
- if(item.kind!=='cafe'||!Array.isArray(item.guests)||item.guests.length>4||new Set(item.guests).size!==item.guests.length||item.guests.some(id=>!townCharacterIds.includes(id as TownCharacter)||id===item.host))return;
+ const activity=item.groupActivity as ResidentGroupActivity|undefined;
+ if(activity!==undefined&&(!Object.prototype.hasOwnProperty.call(residentGroupTitles,activity)||!groupActivityAllows(activity,item.kind as GatheringKind)||typeof item.groupReason!=='string'||!item.groupReason.trim()||item.groupReason.length>160))return;
+ if((!activity&&item.kind!=='cafe')||!Array.isArray(item.guests)||item.guests.length>(activity?3:4)||new Set(item.guests).size!==item.guests.length||item.guests.some(id=>!townCharacterIds.includes(id as TownCharacter)||id===item.host))return;
  if(item.status!=='cancelled'&&item.guests.length<2)return;
  if(!Array.isArray(item.invitations)||item.invitations.length<2||item.invitations.length>4)return;
- const guests=item.guests as TownCharacter[];
+ const guests=item.guests as TownCharacter[];if(activity&&!residentGroupPeopleAllowed(item.host as TownCharacter,guests,item.kind as GatheringKind))return;
  const invites:GatheringInvitation[]=[];
  for(const raw of item.invitations){
   if(!isRecord(raw)||!townCharacterIds.includes(raw.guest as TownCharacter)||raw.guest===item.host||invites.some(i=>i.guest===raw.guest)||typeof raw.accepted!=='boolean'||typeof raw.reply!=='string'||!raw.reply.trim()||raw.reply.length>240)return;
   if(raw.decision!==undefined&&!['accept','decline','alternative'].includes(String(raw.decision)))return;
   invites.push({...(raw.decision?{decision:raw.decision as GatheringInvitation['decision']}:{}),guest:raw.guest as TownCharacter,accepted:raw.accepted,reply:raw.reply.trim()});
  }
+ const agreedInvites=invites.filter(i=>i.accepted&&!(activity&&i.guest==='mira'&&item.host!=='luna'&&!guests.includes('luna')));
  const unagreedChange=item.status==='pending'||item.status==='cancelled'&&isRecord(item.change);
  if(!invites.some(i=>i.guest===item.guest)||guests.some(id=>!invites.some(i=>i.guest===id)))return;
- if(unagreedChange?invites.some(i=>i.accepted&&!guests.includes(i.guest)):invites.filter(i=>i.accepted).length!==item.guests.length||invites.some(i=>i.accepted!==guests.includes(i.guest)))return;
+ if(unagreedChange?agreedInvites.some(i=>!guests.includes(i.guest)):agreedInvites.length!==item.guests.length||agreedInvites.some(i=>!guests.includes(i.guest)))return;
  let attendees:(TownCharacter|'aishi')[]|undefined;
  if(item.status==='completed'){
   if(!Array.isArray(item.attendees)||new Set(item.attendees).size!==item.attendees.length||!item.attendees.includes(item.host)||item.attendees.filter(id=>id!=='aishi').length<3||item.attendees.some(id=>id!=='aishi'&&id!==item.host&&!guests.includes(id)))return;
   attendees=item.attendees as (TownCharacter|'aishi')[];
  }
- return {group:true,guests:item.guests as TownCharacter[],invitations:invites,...(attendees?{attendees}:{})};
+ return {group:true,...(activity?{groupActivity:activity,groupReason:(item.groupReason as string).trim()}:{}),guests:item.guests as TownCharacter[],invitations:invites,...(attendees?{attendees}:{})};
 }
 export type CafeGroupSlot=GatheringSlot&{available:TownCharacter[]};
 export function cafeGroupSlots(host:TownCharacter,candidates:TownCharacter[],timeZone:string,events:readonly CustomTownEvent[],now=new Date()):CafeGroupSlot[]{
@@ -155,4 +159,4 @@ export function readCafeGroupProposal(raw:string,slots:CafeGroupSlot[]){
  try{const value:unknown=JSON.parse(raw.trim().replace(/^```(?:json)?\s*|\s*```$/gi,''));if(!isRecord(value)||typeof value.id!=='string'||typeof value.text!=='string'||!value.text.trim()||value.text.length>200||!Array.isArray(value.guests)||value.guests.length<2||value.guests.length>4||new Set(value.guests).size!==value.guests.length)return;
  const slot=slots.find(s=>s.id===value.id),declaration=readGatheringDeclaration(value);if(!slot||!declaration||value.guests.some(id=>!slot.available.includes(id as TownCharacter)))return;return {slot,guests:value.guests as TownCharacter[],text:value.text.trim(),...declaration};}catch{return;}
 }
-export function gatheringPlanWindowAvailable(plan:CharacterGathering,timeZone:string,events:readonly CustomTownEvent[]){return gatheringParticipants(plan).filter(id=>id!==plan.host).every(id=>gatheringWindowAvailable(plan.host,id,plan.startsAt,plan.endsAt,timeZone,events));}
+export function gatheringPlanWindowAvailable(plan:CharacterGathering,timeZone:string,events:readonly CustomTownEvent[]){if(plan.groupActivity){const time=journalClock(new Date(plan.startsAt),timeZone).time;if(plan.groupActivity==='lunch'&&(time<'11:30'||time>'13:00')||plan.groupActivity==='creative'&&(time<'14:00'||time>='17:00')||plan.groupActivity==='park'&&(time<'10:00'||time>='17:00'))return false;return groupActivityAllows(plan.groupActivity,plan.kind)&&residentGroupPeopleAllowed(plan.host,plan.guests??[],plan.kind)&&characterWindowAvailable(gatheringParticipants(plan),plan.startsAt,plan.endsAt,timeZone,events);}return gatheringParticipants(plan).filter(id=>id!==plan.host).every(id=>gatheringWindowAvailable(plan.host,id,plan.startsAt,plan.endsAt,timeZone,events));}

@@ -260,7 +260,7 @@ export default function RoomPhone({eventKeepsakes=[],economyRoom,homeVisits,shar
     {screen==='plans'&&<div className="room-phone-list room-phone-plans">
      <TownDailyIntentions goals={personalGoals} timeZone={timeZone} now={now}/>
      <WhileAway report={awayReport}/>
-     {gatheringSuggestion&&<section><button className="btn" disabled={gatheringSuggestion.busy} onClick={gatheringSuggestion.request}>{gatheringSuggestion.busy?'Considering invitations…':'Suggest a café gathering'}</button>{gatheringSuggestion.status&&<p role="status">{gatheringSuggestion.status}</p>}</section>}
+     {gatheringSuggestion&&<section><button className="btn" disabled={gatheringSuggestion.busy} onClick={gatheringSuggestion.request}>{gatheringSuggestion.busy?'Considering invitations…':'Suggest a group plan'}</button>{gatheringSuggestion.status&&<p role="status">{gatheringSuggestion.status}</p>}</section>}
      {homeVisits&&<HomeVisitList {...homeVisits}/>}
      {sharedEvents&&<SharedTownEventPanel {...sharedEvents}/>}<CharacterGatheringList onCancel={onCancelCharacterGathering} plans={characterGatherings} timeZone={timeZone}/>
      {economyRoom&&<ResidentTownProjectBoard room={economyRoom}/>}

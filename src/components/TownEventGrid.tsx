@@ -49,7 +49,7 @@ export default function TownEventGrid({homeVisits,sharedEvents,onCancelCharacter
  return <>
   {homeVisits&&<HomeVisitList {...homeVisits}/>}
   {sharedEvents&&<SharedTownEventPanel {...sharedEvents}/>}
-  {gatheringSuggestion&&<section><button className="btn" disabled={gatheringSuggestion.busy} onClick={gatheringSuggestion.request}>{gatheringSuggestion.busy?'Considering invitations…':'Suggest a café gathering'}</button>{gatheringSuggestion.status&&<p role="status">{gatheringSuggestion.status}</p>}</section>}
+  {gatheringSuggestion&&<section><button className="btn" disabled={gatheringSuggestion.busy} onClick={gatheringSuggestion.request}>{gatheringSuggestion.busy?'Considering invitations…':'Suggest a group plan'}</button>{gatheringSuggestion.status&&<p role="status">{gatheringSuggestion.status}</p>}</section>}
   <div className="town-event-month">
    <button className="btn" type="button" aria-label="Previous month" onClick={()=>changeMonth(-1)}>‹</button>
    <strong aria-live="polite">{monthLabel.format(first)}</strong>

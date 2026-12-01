@@ -1,3 +1,4 @@
+import {residentGroupSlots,residentGroupProposalPrompt,readResidentGroupProposal} from '../core/residentGroupPlans';
 import {chooseSocialOpportunity,recordSocialOpportunity} from '../core/socialOpportunities';
 import {residentBookingAvailable} from '../core/residentCommitments';
 import {residentBoundaryAllows,withResidentBoundary} from '../core/residentBoundaries';
@@ -22,7 +23,7 @@ import type {CustomTownEvent} from '../core/townEvents';
 import {useSceneTask} from './useSceneTask';
 import {friendshipRoutineOpportunities,friendshipRoutinePrompt,readFriendshipRoutineProposal,friendshipPlanStillGrounded} from '../core/friendshipRoutines';
 
-type Options={preferenceContext?:(owner:TownCharacter)=>string;groupCafe?:boolean;extraPairs?:readonly import('../core/friendshipHabits').FriendshipPair[];room:RefObject<RoomState>;enabled:boolean;ready:boolean;busy:boolean;sheltering:boolean;timeZone:string;events:readonly CustomTownEvent[];lease:RefObject<AbortController|undefined>;socialAllowed:(owner:TownCharacter)=>boolean;free:(owner:TownCharacter)=>boolean;decide:(owner:TownCharacter,prompt:string,signal:AbortSignal)=>Promise<string>;start:(plan:CharacterGathering)=>boolean;running:(plan:CharacterGathering)=>boolean;cancel:(plan:CharacterGathering)=>void};
+type Options={residentGroups?:boolean;preferenceContext?:(owner:TownCharacter)=>string;groupCafe?:boolean;extraPairs?:readonly import('../core/friendshipHabits').FriendshipPair[];room:RefObject<RoomState>;enabled:boolean;ready:boolean;busy:boolean;sheltering:boolean;timeZone:string;events:readonly CustomTownEvent[];lease:RefObject<AbortController|undefined>;socialAllowed:(owner:TownCharacter)=>boolean;free:(owner:TownCharacter)=>boolean;decide:(owner:TownCharacter,prompt:string,signal:AbortSignal)=>Promise<string>;start:(plan:CharacterGathering)=>boolean;running:(plan:CharacterGathering)=>boolean;cancel:(plan:CharacterGathering)=>void};
 export function useCharacterGatherings(options:Options){
  const [suggesting,setSuggesting]=useState(false),[suggestionStatus,setSuggestionStatus]=useState('');
  const manualRequest=useRef<AbortController|undefined>(undefined);
@@ -48,12 +49,33 @@ export function useCharacterGatherings(options:Options){
   if(answer.decision==='accept'&&!loadOkay(replied)){saveOne(requestGatheringChange(replied,'schedule',new Date()));return;}
   saveOne(answer.decision==='alternative'?requestGatheringChange(replied,differentGatheringPreferences(replied)?'preferences':'invitation',new Date(),answer.slot,{speaker:plan.guest,decision:'alternative',text:answer.text,slot:answer.slot,preference:answer.preference,promise:answer.promise,at:new Date().toISOString()}):answer.decision==='decline'?{...replied,status:'cancelled',reason:'The invitation was declined. Everyone keeps their own routine.'}:replied);
  }
- async function organize(signal:AbortSignal,forceGroup=false){
+ async function organize(signal:AbortSignal,forceGroup=false,forceSmall=false){
   const s=latest.current,now=new Date(),clock=journalClock(now,s.timeZone),history=s.room.current.characterGatherings??[];
   if(!s.enabled||signal.aborted||s.busy||clock.time<'09:00'||clock.time>='19:00'||history.some(plan=>plan.status==='pending'||plan.status==='planned'||plan.status==='going')||!forceGroup&&(history.some(plan=>journalClock(new Date(plan.createdAt),s.timeZone).date===clock.date)||now.getTime()-Date.parse(s.room.current.gatheringProposedAt??'1970-01-01')<6*60*60_000))return;
   const eligiblePairs=[...availableFriendshipPairs(true,true),...(s.extraPairs??[])].filter(pair=>residentBoundaryAllows(s.room.current,pair.first,pair.second)&&!supportSpaceActive(validateGentleCheckins(s.room.current.gentleCheckins),pair.first,pair.second)&&s.socialAllowed(pair.first)&&s.socialAllowed(pair.second)&&s.free(pair.first)&&s.free(pair.second)&&gatheringSlots(pair.first,pair.second,s.timeZone,s.events,now).some(slot=>residentBookingAvailable(s.room.current,[pair.first,pair.second],Date.parse(slot.startsAt),Date.parse(slot.endsAt),s.timeZone)));
   const selectedPair=chooseSocialOpportunity(s.room.current.sharedMemories??[],eligiblePairs,s.room.current.socialOpportunities);if(!selectedPair)return;
   const candidates=[selectedPair];
+  if(s.residentGroups&&(forceSmall||!forceGroup&&Math.random()<.45)){
+   const host=selectedPair.first==='mira'||selectedPair.second==='mira'?'luna':Math.random()<.5?selectedPair.first:selectedPair.second;
+   const slots=residentGroupSlots(host,candidatesForGroup(s).filter(id=>residentBoundaryAllows(s.room.current,host,id)&&!supportSpaceActive(validateGentleCheckins(s.room.current.gentleCheckins),host,id)),s.timeZone,s.events,now,s.sheltering).map(slot=>({...slot,available:slot.available.filter(id=>residentBookingAvailable(s.room.current,[host,id],Date.parse(slot.startsAt),Date.parse(slot.endsAt),s.timeZone))})).filter(slot=>slot.available.length>=2);
+   if(slots.length){
+    s.room.current={...s.room.current,gatheringProposedAt:now.toISOString(),socialOpportunities:recordSocialOpportunity(s.room.current.socialOpportunities,selectedPair,now.getTime())};saveRoom(s.room.current);
+    const proposal=readResidentGroupProposal(await s.decide(host,residentGroupProposalPrompt(host,slots)+(s.preferenceContext?.(host)??'')+townEconomyContext(s.room.current,host),signal),slots,host);if(!proposal||signal.aborted)return;
+    let plan:CharacterGathering={id:'resident-group-'+host+'-'+now.toISOString(),host,guest:proposal.guests[0],group:true,groupActivity:proposal.slot.activity,groupReason:proposal.reason,guests:proposal.guests,invitations:[],kind:proposal.slot.kind,title:'',message:proposal.text,reply:'Waiting for replies.',createdAt:now.toISOString(),startsAt:proposal.slot.startsAt,endsAt:proposal.slot.endsAt,status:'planned'};
+    const valid=()=>{const o=latest.current;return !signal.aborted&&o.enabled&&!o.busy&&document.visibilityState==='visible'&&(!o.sheltering||plan.kind==='cafe')&&gatheringPlanWindowAvailable(plan,o.timeZone,o.events)&&Date.parse(plan.startsAt)-Date.now()>=15*60000&&[host,...proposal.guests].every(id=>o.free(id)&&o.socialAllowed(id)&&(id===host||residentBoundaryAllows(o.room.current,host,id)||answers.some(a=>a.guest===id&&a.answer.decision==='decline')))&&!(o.room.current.characterGatherings??[]).some(p=>['planned','pending','going'].includes(p.status));};
+    const answers:{guest:TownCharacter;answer:GatheringAnswer}[]=[];
+    for(const guest of proposal.guests){if(!valid())return;const alternativesForGroup=alternatives(plan),answer=readGatheringAnswer(await s.decide(guest,gatheringAnswerPrompt(guest,plan,planSlot(plan),alternativesForGroup,s.timeZone)+' This is a small resident-led group plan. A smaller group is only confirmed after everyone remaining agrees freshly. '+(s.preferenceContext?.(guest)??''),signal),alternativesForGroup);if(!answer||!valid())return;answers.push({guest,answer});if(answer.decision==='decline'){s.room.current=withResidentBoundary(s.room.current,host,guest,plan.id+':'+guest);saveRoom(s.room.current);}}
+    let guests=answers.filter(a=>a.answer.decision!=='decline').map(a=>a.guest);if(host!=='luna'&&!guests.includes('luna'))guests=guests.filter(id=>id!=='mira');
+    for(const a of answers)if(a.answer.decision==='decline')s.room.current=withResidentBoundary(s.room.current,host,a.guest,plan.id+':'+a.guest);
+    const counter=answers.find(a=>a.answer.decision==='alternative'&&guests.includes(a.guest));
+    plan={...plan,guest:guests[0]??proposal.guests[0],guests,invitations:answers.map(a=>({guest:a.guest,decision:a.answer.decision,accepted:a.answer.decision==='accept',reply:a.answer.text})),reply:answers.find(a=>a.guest===(guests[0]??proposal.guests[0]))!.answer.text,status:guests.length>=2?'planned':'cancelled',...(guests.length<2?{reason:'Fewer than three residents chose this plan.'}:{})};
+    if(guests.length<2)plan={...plan,guests:guests.filter(id=>answers.find(a=>a.guest===id)?.answer.decision==='accept')};
+    for(const {guest,answer} of answers)if(plan.guests?.includes(guest))plan=declareGatheringPromise(withGatheringPreference(plan,guest,answer.preference),guest,answer.promise,answer.text);
+    if(guests.length>=2&&(counter||guests.length!==proposal.guests.length))plan=requestGatheringChange(plan,'invitation',new Date(),counter?.answer.slot??planSlot(plan),counter?{speaker:counter.guest,decision:'alternative',text:counter.answer.text,slot:counter.answer.slot,preference:counter.answer.preference,promise:counter.answer.promise,at:new Date().toISOString()}:undefined);
+    if(plan.status==='planned'&&!loadOkay(plan))plan=requestGatheringChange(plan,'schedule',new Date());saveOne(plan);return;
+   }
+  }
+  if(forceSmall)return;
   const collaborations=!forceGroup&&Math.random()>.92?collaborationChoices(candidates,s.room.current.sharedMemories??[],history,s.timeZone,s.events,now,s.sheltering):[];
   if(collaborations.length){
    const selected=collaborations[Math.floor(Math.random()*collaborations.length)],host=selected.host,guest=selected.guest,slots=collaborations.filter(c=>c.host===host&&c.guest===guest).map(c=>c.slot);
@@ -226,9 +248,9 @@ export function useCharacterGatherings(options:Options){
   if(!s.enabled||!s.ready||s.busy){setSuggestionStatus('Try when the town is awake, the model is ready, and current activities have finished.');return;}
   if(s.lease.current){setSuggestionStatus('The model is busy. Try again in a moment.');return;}
   if((s.room.current.characterGatherings??[]).some(p=>p.status==='pending'||p.status==='planned'||p.status==='going')){setSuggestionStatus('There is already a gathering planned.');return;}
-  const controller=new AbortController();manualRequest.current=controller;s.lease.current=controller;setSuggesting(true);setSuggestionStatus('A character is considering a café gathering…');
+  const controller=new AbortController();manualRequest.current=controller;s.lease.current=controller;setSuggesting(true);setSuggestionStatus(s.residentGroups?'A resident is considering a small group plan…':'A character is considering a café gathering…');
   const timeout=window.setTimeout(()=>controller.abort(),90_000);const before=s.room.current.characterGatherings?.length??0;
-  try{await abortableRequest(controller.signal,()=>organize(controller.signal,true));const added=(latest.current.room.current.characterGatherings??[]).slice(before);setSuggestionStatus(added.some(p=>p.status==='planned')?'A café gathering was agreed. See the plan below.':added.some(p=>p.status==='pending')?'A friend offered an alternative. The change is waiting for agreement from everyone.':added.length?'There were not enough acceptances this time.':'No new plan this time. Friends may be busy or prefer another day.');}
+  try{await abortableRequest(controller.signal,()=>organize(controller.signal,true,!!s.residentGroups));const added=(latest.current.room.current.characterGatherings??[]).slice(before);setSuggestionStatus(added.some(p=>p.status==='planned')?'A group plan was agreed. See the plan below.':added.some(p=>p.status==='pending')?'A friend offered an alternative. The change is waiting for agreement from everyone.':added.length?'There were not enough acceptances this time.':'No new plan this time. Friends may be busy or prefer another day.');}
   catch{setSuggestionStatus('Could not arrange a gathering just now. You can try again.');}
   finally{window.clearTimeout(timeout);if(s.lease.current===controller)s.lease.current=undefined;if(manualRequest.current===controller)manualRequest.current=undefined;setSuggesting(false);}
  }
