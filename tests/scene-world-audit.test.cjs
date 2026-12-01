@@ -53,3 +53,14 @@ test('panel fit changes only with panel width, independently of controls and mov
  panel.clientHeight=650;resize();assert.equal(Number(values['--scene-fit-scale']),680/900);
  panel.clientWidth=1200;resize();assert.equal(Number(values['--scene-fit-scale']),1);cleanup();assert.equal(Object.keys(values).length,0);
 });
+
+test('street movement leaves framing to the shared camera instead of starting a second follower',()=>{
+ let effects=0;const jsx=(type,props)=>({type,props});const View=()=>null;
+ const Street=loader({react:{createContext:()=>({}),useContext:()=>()=>{},useState:v=>[typeof v==='function'?v():v,()=>{}],useRef:v=>({current:v}),useEffect:()=>effects++},'react/jsx-runtime':{jsx,jsxs:jsx},'./SceneViewport':{default:View,ScenePanContext:{} ,__esModule:true}})('src/components/ManaverseStreet.tsx').default;
+ for(const area of ['street','square','district']){
+  const tree=Street({residents:[],manaPosition:{x:60,y:70},manaTrip:{from:{x:60,y:70},to:{x:80,y:70},started:0,duration:1000},follow:true,onDrop(){},door(){},square:area==='square',district:area==='district'});
+  const find=node=>{if(!node||typeof node!=='object')return; if(node.type===View)return node;for(const child of [node.props?.children].flat(Infinity)){const found=find(child);if(found)return found;}};
+  assert.equal(find(tree).props.focus,undefined,area+' must not independently reframe Mana');
+ }
+ assert.equal(effects,0,'street camera must not run a separate movement clock');
+});

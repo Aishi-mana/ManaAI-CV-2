@@ -10,8 +10,8 @@ import {TownWeatherEffects} from './TownWeather';
 import TownFestivities from './TownFestivities';
 import type {TownEventCalendar} from '../core/townEvents';
 import {activeDecorationObjects,townFestivities,type TownDecorationSettings} from '../core/townFestivities';
-import {useEffect,useRef,useState} from 'react';
-import SceneViewport from './SceneViewport';
+import {useContext,useEffect,useRef,useState} from 'react';
+import SceneViewport,{ScenePanContext} from './SceneViewport';
 import MapTransferArrow from './MapTransferArrow';
 import ResidentSprite from './ResidentSprite';
 import ManaSprite from './ManaSprite';
@@ -104,6 +104,7 @@ export default function ManaverseStreet({lanternScene,petBot,manaPosition,manaTr
  onDistrict?:()=>void;district?:boolean;onNavigate?:(area:ManaverseArea)=>void;onBuilding?:(building:TownBuilding)=>void;
 }){
  const plaza=square||district;
+ const onPan=useContext(ScenePanContext);
  const [showDecorations,setShowDecorations]=useState(false);
  const decorationTheme=square?townFestivities(activeEvents,decorations,calendarDate):undefined;
  const visibleDecorations=square?activeDecorationObjects(activeEvents,decorations,calendarDate):[];
@@ -111,7 +112,6 @@ export default function ManaverseStreet({lanternScene,petBot,manaPosition,manaTr
  const restingResident=residents.find(resident=>!resident.trip);
  const festivalReaction=encounter?undefined:manaPosition&&!manaTrip?{speaker:'mana' as const,point:manaPosition}:
   restingResident?{speaker:restingResident.contact,point:restingResident.position}:undefined;
- const {point}=useStreetWalk(follow?manaTrip:undefined,manaPosition??streetOverview);
  const actor=(id:StreetCharacter,position:StreetPoint,trip?:StreetTrip)=>{
   const guest=id==='mana'?undefined:id;
   const first=encounter?.first===id;
@@ -124,9 +124,9 @@ export default function ManaverseStreet({lanternScene,petBot,manaPosition,manaTr
  };
  return <div className="companion-room-body manaverse-outside">
   {eventTitle&&<p role="status">{eventTitle} · Happening now</p>}
-  {decorationTheme?.active&&<button className="btn" type="button" onClick={()=>setShowDecorations(value=>!value)}>
+  {decorationTheme?.active&&<button className="btn" type="button" onClick={()=>{onPan();setShowDecorations(value=>!value);}}>
    {showDecorations?'Return to map view':'View decorations'}</button>}
-  <SceneViewport className="street-viewport" focus={showDecorations&&decorationTheme?.active?decorationFocus:follow&&manaPosition?point:undefined}>
+  <SceneViewport className="street-viewport" focus={showDecorations&&decorationTheme?.active?decorationFocus:undefined}>
   <div className={plaza?'manaverse-street manaverse-square':'manaverse-street'} role="group" aria-label={district?'Second Street':square?'Town Square':'Manaverse Street'}>
    <img className="manaverse-street-art" src={`./companion-room/manaverse-${district?'second-street':square?'square':'street'}.webp`} alt="" draggable={false}/>
    <WinterScenery area={district?'district':square?'square':'street'}/>

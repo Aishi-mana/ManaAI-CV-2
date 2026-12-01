@@ -159,14 +159,6 @@ export default function DistrictInterior({
  if(building==='meeting-room')manaPosition.zIndex=meetingRoomActorDepth(manaSpot);
  if(isWalkableOfficeRoom(building))manaPosition.zIndex=officeRoomActorDepth(building,manaSpot);
  const title=isOfficeRoom(building)?officeRooms[building].name:townBuildings[building].name;
- function centerOnMana(){
-  const viewport=view.current;
-  const artwork=scene.current;
-  if(!shown||draftLayout||!follow||!viewport||!artwork)return;
-  viewport.scrollLeft=manaSpot.x/100*artwork.offsetWidth-viewport.clientWidth/2;
-  viewport.scrollTop=manaSpot.y/100*artwork.offsetHeight-viewport.clientHeight*.72;
- }
- useEffect(centerOnMana,[shown,follow,manaSpot.x,manaSpot.y]);
  // Watching a room also opens at its entrance, instead of retaining a remote scroll position.
  useLayoutEffect(()=>{
   if(!shown||follow)return;
@@ -228,8 +220,7 @@ export default function DistrictInterior({
     if(!event.currentTarget.hasPointerCapture(event.pointerId))drag.current=undefined;
    }}>
   <div ref={scene} className={`district-interior district-interior-${building}`}>
-   <img className="district-interior-shell" src={`./companion-room/cartoon/${interior}.webp`} alt="" draggable={false}
-    onLoad={centerOnMana}/>
+   <img className="district-interior-shell" src={`./companion-room/cartoon/${interior}.webp`} alt="" draggable={false}/>
    {building==='meeting-room'&&(['table','console','plant'] as const).map(piece=>
     <img key={piece} className={`meeting-room-foreground meeting-room-foreground-${piece}`}
      src={`./companion-room/cartoon/${interior}.webp`} alt="" aria-hidden="true" draggable={false}/>)}

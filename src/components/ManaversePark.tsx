@@ -53,12 +53,6 @@ export default function ManaversePark({townProject,lanternScene,onNavigate,frien
   view.current.scrollLeft=initial.x/100*map.current.offsetWidth-view.current.clientWidth/2;
   view.current.scrollTop=initial.y/100*map.current.offsetHeight-view.current.clientHeight*.65;
  },[]);
- useEffect(()=>{
-  if(!follow||!point||!view.current||!map.current)return;
-  const viewport=view.current;
-  viewport.scrollLeft=point.x/100*map.current.offsetWidth-viewport.clientWidth/2;
-  viewport.scrollTop=point.y/100*map.current.offsetHeight-viewport.clientHeight*.65;
- },[follow,point]);
  function pan(event:PointerEvent<HTMLDivElement>){
   const start=drag.current;
   if(!start||start.id!==event.pointerId)return;
