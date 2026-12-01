@@ -9,6 +9,7 @@ import {journalClock} from '../core/clock';
 import type {CustomTownEvent} from '../core/townEvents';
 import type {OfficeLayout} from '../core/manaverseStreet';
 import {useSceneTask} from './useSceneTask';
+import {returnActivitySpot} from '../core/returnActivitySpot';
 
 type Runtime={enabled:boolean;ready:boolean;busy:boolean;sheltering:boolean;events:readonly CustomTownEvent[];layout?:OfficeLayout;objects:readonly RoomObject[];presence:()=>Partial<Record<TownCharacter|'aishi',GatheringPresence>>;free:(id:TownCharacter)=>boolean;decide:(id:TownCharacter,prompt:string,signal:AbortSignal)=>Promise<string>;done?:(goal:HomeImprovementGoal)=>void};
 export function useHomeImprovements(room:RefObject<RoomState>,timeZone:string,lease:RefObject<AbortController|undefined>,runtime:()=>Runtime){
@@ -41,6 +42,7 @@ export function useHomeImprovements(room:RefObject<RoomState>,timeZone:string,le
   const allowed=!s.busy&&!s.sheltering&&windowOkay(goal.owner)&&now<j.deadline-5*60000;
   if(!allowed&&!j.ending)j={...j,phase:'settling',elapsed:0,ending:true};
   if(s.sheltering&&j.actor.area==='workshop'&&now<j.deadline-5*60000){moving({...j,actor:{...j.actor,status:'Sheltering at the workshop before walking home.'}});return;}
+  if(j.phase==='returning'||j.phase==='settling')j={...j,origin:{...j.origin,point:returnActivitySpot(j.actor,j.origin,s.layout,j.actor.area==='bedroom'?s.objects:undefined)}};
   const actor=stepStaff(j.actor,improvementJourneyPlan(j),dt,s.layout,j.actor.area==='bedroom'?s.objects:undefined).actor;j={...j,actor};
   const target=improvementJourneyPlan(j),arrived=actor.area===target.area&&!actor.walking&&!actor.blocked&&Math.hypot(actor.point.x-target.point.x,actor.point.y-target.point.y)<.4;
   if(!arrived){j.elapsed=0;moving(j);return;}

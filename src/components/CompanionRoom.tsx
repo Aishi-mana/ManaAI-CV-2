@@ -744,7 +744,20 @@ export default function CompanionRoom({episodes,memories,visible,timeZone,onActi
  },originalGatheringPresence,cafeGroup,gardenJob,festival.assignments,managedCharacters,{guardian:()=>homeVisitPresence().luna,peer:()=>homeVisitPresence().mana,eventOuting:familyEvent.outing,together:(familyArea,withMana)=>{
   const id=`family-mira-luna-${journalClock(new Date(),timeZone).date}-${familyArea}${withMana?'-mana':''}`;if((current.current.sharedMemories??[]).some(m=>m.id.startsWith(id+':')))return;
   onActivity(id,'Time with her big sister',`${withMana?'Mana, Mira and Luna':'Mira and Luna'} spent a little time together at ${manaversePlaces[familyArea]}.`,withMana?['mira','luna','mana']:['mira','luna']);
- }});
+ }},managedActors);
+ const previousManagedMana=useRef<ReturnType<typeof managedActor>>(undefined);
+ const [,refreshManagedPosition]=useState(0);
+ useLayoutEffect(()=>{
+  const owned=managedActor('mana');if(owned){previousManagedMana.current=owned;return;}
+  const last=previousManagedMana.current;if(!last)return;previousManagedMana.current=undefined;
+  if(last.area==='lyra-room')return;
+  setManaArea(last.area);
+  if(last.area==='bedroom'){
+   const next=roomPosition(last.point.x*7.99,last.point.y*6.98,objects);current.current.position=next;setPosition(next);setFacing(last.facing);setSprite(idle);
+  }else if(last.area==='living'){
+   current.current.livingPosition=roomPosition(last.point.x*7.99,last.point.y*6.98,livingFurnishings);setStatus('Mana is resuming her routine.');refreshManagedPosition(value=>value+1);
+  }else{setOfficePosition(last.point);setManaStreetPosition(last.point);}
+ },[managedActor('mana')]);
  const dive=useManaversePlayer(area,setArea,{bedroom:objects,living:livingFurnishings},officeLayout,setAishiJoining,id=>{
   if(groupJoining){
    if(friendMeetup?.at!==groupJoining.at||id!==groupJoining.activity)return;

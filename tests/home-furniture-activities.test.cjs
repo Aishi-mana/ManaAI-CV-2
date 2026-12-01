@@ -59,6 +59,13 @@ function runtime(owner='orion',item='lamp',start=base,kind){
 }
 const finish=c=>{for(let i=0;i<1500&&c.session;i++)c.tick();};
 
+test('moved furniture blocks the old return feet but interrupted use releases on reachable nearby floor',async()=>{
+ const c=runtime('mana'),wallet=JSON.stringify(c.room.current.economy);await c.run();assert.ok(c.session);
+ for(let i=0;i<300&&c.session?.phase!=='using';i++)c.tick();assert.equal(c.session?.phase,'using');
+ const x=c.origin.point.x*7.99,y=c.origin.point.y*6.98;c.opts.objects=[{id:'desk',image:'desk.webp',x:x-30,y:y-40,width:60,footprint:{left:x-24,right:x+24,top:y-24,bottom:y+24}}];c.opts.busy=true;
+ finish(c);assert.equal(c.session,undefined);assert.equal(c.done.length,0);assert.equal(c.room.current.homeFurnitureActivities.uses.length,0);assert.equal(JSON.stringify(c.room.current.economy),wallet);
+});
+
 test('adult residents walk to the desk, use an owned lamp, and walk back to the paused feet before resuming',async()=>{
  for(const owner of load('src/core/townCharacters.ts').townCharacterIds.filter(id=>id!=='mira')){const c=runtime(owner),before=JSON.stringify(c.room.current.economy);await c.run();assert.ok(c.session,owner+' chose a use');assert.equal(c.session.phase,'walking');let using=false,returning=false;
   for(let i=0;i<1500&&c.session;i++){c.tick();if(!c.session)break;assert.equal(c.session.actor.area,c.origin.area,'home use never transfers maps');if(c.session.phase==='using'){using=true;assert.ok(Math.hypot(c.session.actor.point.x-c.target.x,c.session.actor.point.y-c.target.y)<.1);assert.equal(c.session.actor.walking,false);assert.equal(c.session.actor.facing,-1,'look toward the left-side desk item rather than the previous walking direction');}if(c.session.phase==='returning')returning=true;}

@@ -11,6 +11,7 @@ import type {ManaverseArea} from './ManaverseMap';
 import type {OfficeLayout,StreetPoint} from '../core/manaverseStreet';
 import type {CustomTownEvent} from '../core/townEvents';
 import {useSceneTask} from './useSceneTask';
+import {returnActivitySpot} from '../core/returnActivitySpot';
 
 type Choice={subject:TeachingSubject;teacher:TownCharacter;learner:TownCharacter;area:ManaverseArea;from:StreetPoint;host:StreetPoint;target:StreetPoint;tips:string[]};
 export type TeachingSession={id:string;choice:Choice;actors:Partial<Record<TownCharacter,TownWalkActor>>;phase:'walking'|'demo'|'practice'|'returning';elapsed:number;deadline:number;startedAt?:string;completed:boolean;modes:[string|undefined,string|undefined]};
@@ -71,7 +72,8 @@ export function useResidentTeaching(room:RefObject<RoomState>,zone:string,lease:
    const key=JSON.stringify([c.teacher,c.learner,c.area,Math.floor(Date.now()/15000),latest.current.zone,s.events,s.onDutyTeacher?.(),s.onDutyLearner?.(c.learner)]);if(schedule.current.key!==key)schedule.current={key,okay:windowOkay(c)};
    const record=state().lessons.find(l=>l.id===j!.id),okay=!!record&&record.result==='accepted'&&s.enabled&&!s.busy&&s.area===c.area&&(!s.sheltering||c.area!=='park')&&document.visibilityState==='visible'&&!document.querySelector('.scene-chat-portal,.room-phone-overlay')&&schedule.current.okay&&Date.now()<j.deadline&&dt>0&&dt<=2500&&[c.teacher,c.learner].every((id,i)=>s.mode(id)===j!.modes[i])&&!supportSpaceActive(validateGentleCheckins(room.current.gentleCheckins),c.teacher,c.learner);
    if(j.phase!=='returning'&&!okay)j=returning(j);if(!s.enabled||document.visibilityState!=='visible'){move(j);return;}
-   const learner=j.actors[c.learner]!,target=j.phase==='returning'?c.from:c.target,pose=j.phase==='practice'?teachingSubjects[c.subject].pose:'idle';
+   if(j.phase==='returning')j={...j,choice:{...j.choice,from:returnActivitySpot(j.actors[c.learner]!,{area:c.area,point:c.from,walking:false},s.layout)}};
+   const learner=j.actors[c.learner]!,target=j.phase==='returning'?j.choice.from:c.target,pose=j.phase==='practice'?teachingSubjects[c.subject].pose:'idle';
    const a=stepStaff(learner,{area:c.area,point:target,pose,status:j.phase==='returning'?'Returning to the usual routine.':j.phase==='practice'?`Practicing ${c.subject} with ${townCharacterName(c.teacher)}.`:'Walking over for a little lesson.',busy:false},Math.max(0,Math.min(250,Number.isFinite(dt)?dt:0)),s.layout).actor;
    const teacher={...j.actors[c.teacher]!,pose:j.phase==='practice'?pose:'idle',facing:c.target.x<c.host.x?-1:1,status:`Sharing a small ${c.subject} lesson with ${townCharacterName(c.learner)}.`};
    if(!a.walking&&j.phase!=='returning')a.facing=c.host.x<a.point.x?-1:1;

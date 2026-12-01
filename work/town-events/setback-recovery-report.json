@@ -1,0 +1,75 @@
+{
+  "method": "Isolated actual route planners, movement, recovery hooks and in-memory save/load. No live saves or model calls.",
+  "timeline": [
+    {
+      "label": "Initial save and reopen",
+      "at": "2026-11-29T12:10:00.000Z",
+      "newSharedMemories": 0,
+      "earnedCoins": false,
+      "completedLessons": 0
+    },
+    {
+      "label": "Original return spot blocked by moved furniture",
+      "originalReachable": false,
+      "alternateReachable": true,
+      "changedTarget": true,
+      "walkSteps": 10,
+      "completedActivities": 0,
+      "area": "bedroom"
+    },
+    {
+      "label": "Save after the blocked return and clear-floor handoff",
+      "at": "2026-11-29T12:10:00.000Z",
+      "newSharedMemories": 0,
+      "earnedCoins": false,
+      "completedLessons": 0
+    },
+    {
+      "label": "Save while a visit and accepted lesson are unfinished",
+      "at": "2026-11-29T12:10:00.000Z",
+      "newSharedMemories": 0,
+      "earnedCoins": false,
+      "completedLessons": 0
+    },
+    {
+      "label": "Reopen: release unfinished visit and lesson without completion",
+      "at": "2026-11-29T12:10:00.000Z",
+      "newSharedMemories": 0,
+      "earnedCoins": false,
+      "completedLessons": 0
+    },
+    {
+      "label": "Runtime ownership after reopen",
+      "visit": "cancelled",
+      "lesson": "interrupted",
+      "visitManaged": false,
+      "lessonManaged": false,
+      "leaseHeld": false
+    },
+    {
+      "label": "Save with a later gathering still planned",
+      "at": "2026-11-29T12:10:00.000Z",
+      "newSharedMemories": 0,
+      "earnedCoins": false,
+      "completedLessons": 0
+    },
+    {
+      "label": "Reopen after the gathering window passed",
+      "at": "2026-11-29T14:10:00.000Z",
+      "newSharedMemories": 0,
+      "earnedCoins": false,
+      "completedLessons": 0
+    },
+    {
+      "label": "Repeat save and reopen: no resurrection or duplicate rewards",
+      "at": "2026-11-29T14:10:00.000Z",
+      "newSharedMemories": 0,
+      "earnedCoins": false,
+      "completedLessons": 0
+    }
+  ],
+  "expiredGathering": "cancelled",
+  "balancesPreserved": true,
+  "paymentProofsPreserved": true,
+  "oldMemoryPreserved": true
+}

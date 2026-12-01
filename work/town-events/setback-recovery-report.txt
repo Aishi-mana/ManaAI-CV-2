@@ -1,0 +1,24 @@
+Manaverse unfinished-situation recovery audit
+
+Isolated actual route planners, movement, recovery hooks and in-memory save/load. No live saves or model calls.
+
+Findings and fixes:
+- Nearby hangouts now expire after ten minutes, including when the invited resident never arrives.
+- Blocked return feet are re-planned to reachable floor in the same destination room.
+- Returning and settling journeys retain individual actor ownership without globally blocking unrelated activities.
+- Native routines inherit managed feet and reset stale completion progress on handoff.
+
+Consecutive-setback simulation:
+{"label":"Initial save and reopen","at":"2026-11-29T12:10:00.000Z","newSharedMemories":0,"earnedCoins":false,"completedLessons":0}
+{"label":"Original return spot blocked by moved furniture","originalReachable":false,"alternateReachable":true,"changedTarget":true,"walkSteps":10,"completedActivities":0,"area":"bedroom"}
+{"label":"Save after the blocked return and clear-floor handoff","at":"2026-11-29T12:10:00.000Z","newSharedMemories":0,"earnedCoins":false,"completedLessons":0}
+{"label":"Save while a visit and accepted lesson are unfinished","at":"2026-11-29T12:10:00.000Z","newSharedMemories":0,"earnedCoins":false,"completedLessons":0}
+{"label":"Reopen: release unfinished visit and lesson without completion","at":"2026-11-29T12:10:00.000Z","newSharedMemories":0,"earnedCoins":false,"completedLessons":0}
+{"label":"Runtime ownership after reopen","visit":"cancelled","lesson":"interrupted","visitManaged":false,"lessonManaged":false,"leaseHeld":false}
+{"label":"Save with a later gathering still planned","at":"2026-11-29T12:10:00.000Z","newSharedMemories":0,"earnedCoins":false,"completedLessons":0}
+{"label":"Reopen after the gathering window passed","at":"2026-11-29T14:10:00.000Z","newSharedMemories":0,"earnedCoins":false,"completedLessons":0}
+{"label":"Repeat save and reopen: no resurrection or duplicate rewards","at":"2026-11-29T14:10:00.000Z","newSharedMemories":0,"earnedCoins":false,"completedLessons":0}
+
+Missed gathering: cancelled. Existing balances preserved: true. Payment proofs preserved: true. Earlier memory preserved: true.
+
+Limits: isolated simulation and hook regression tests, not live UI or live AI validation. A sealed route between maps still requires a clear passage. The fallback only picks reachable floor in the destination room; it never invents a door crossing or completed activity.

@@ -12,6 +12,7 @@ import type {OfficeLayout} from '../core/manaverseStreet';
 import type {CustomTownEvent} from '../core/townEvents';
 import {isRecord} from '../core/validation';
 import {useSceneTask} from './useSceneTask';
+import {returnActivitySpot} from '../core/returnActivitySpot';
 type Runtime={enabled:boolean;ready:boolean;busy:boolean;sheltering:boolean;events:readonly CustomTownEvent[];layout?:OfficeLayout;objects:readonly RoomObject[];presence:()=>Partial<Record<TownCharacter|'aishi',GatheringPresence>>;free:(id:TownCharacter)=>boolean;socialAllowed:(id:TownCharacter)=>boolean;decide:(id:TownCharacter,prompt:string,signal:AbortSignal)=>Promise<string>;done:(id:string,title:string,fact:string,people:(TownCharacter|'aishi')[])=>void;notify:(visit:HomeVisit)=>void};
 export function useHomeVisits(room:RefObject<RoomState>,timeZone:string,lease:RefObject<AbortController|undefined>,runtime:()=>Runtime){
  const [visits,setVisits]=useState(()=>validateHomeVisits(room.current.homeVisits)),[journey,setJourney]=useState<VisitJourney>(),[pending,setPending]=useState(false),[message,setMessage]=useState('');
@@ -47,6 +48,7 @@ export function useHomeVisits(room:RefObject<RoomState>,timeZone:string,lease:Re
   const key=`${v.id}:${Math.floor(Date.now()/60_000)}:${live.current.timeZone}:${JSON.stringify(s.events)}`;
   if(scheduleCheck.current.key!==key)scheduleCheck.current={key,available:homeVisitWindowAvailable(v.host,v.guest,new Date(),live.current.timeZone,s.events,new Date(Math.max(Date.now()+1000,Date.parse(v.deadline))))};
   const allowed=!s.busy&&(!s.sheltering||visitTogether(v,j))&&Date.now()<Date.parse(v.deadline)-5*60_000&&scheduleCheck.current.available;
+  if(j.phase==='returning')for(const id of [v.host,v.guest]){const origin:GatheringPresence=j.origins[id]!;j={...j,origins:{...j.origins,[id]:{...origin,point:returnActivitySpot(j.actors[id]!,origin,s.layout,j.actors[id]?.area==='bedroom'?s.objects:undefined)}}};}
   const actors={...j.actors};for(const id of [v.host,v.guest]){const a=actors[id]!,plan=visitActorPlan(v,j,id)!;if(id===v.guest&&j.phase==='returning'&&s.sheltering&&a.area===v.home&&Date.now()<Date.parse(v.deadline)-5*60_000){actors[id]={...a,status:'Sheltering inside until the weather clears.'};continue;}actors[id]=stepStaff(a,plan,dt,s.layout,a.area==='bedroom'?s.objects:undefined).actor;}
   j={...j,actors};const aishi=s.presence().aishi,target=homeVisitSpot(v.home,'aishi'),joined=!!v.aishi?.acceptedAt&&aishi?.area===v.home&&!aishi.walking&&!aishi.blocked&&Math.hypot(aishi.point.x-target.x,aishi.point.y-target.y)<1;
   const result=advanceVisitPhase(v,j,gap,true,allowed,joined);j=result.journey;

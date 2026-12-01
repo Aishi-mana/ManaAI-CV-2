@@ -289,6 +289,10 @@ export default function LivingSpace({managedStatus,managed=false,onPresence,petB
  },[present]);
  useEffect(()=>()=>cancelAnimationFrame(animation.current),[]);
  useEffect(()=>{
+  if(managed||!present||Math.hypot(position.u-current.current.u,position.v-current.current.v)<.0001)return;
+  cancelAnimationFrame(animation.current);current.current=position;setFeet(position);setWalking(false);setActivity(undefined);lastScheduledActivity.current=undefined;
+ },[managed,present,position]);
+ useEffect(()=>{
   if(!managed)return;
   cancelAnimationFrame(animation.current);
   setWalking(false);setActivity(undefined);setChatLine(undefined);

@@ -53,7 +53,7 @@ export function useAishiHangouts(options:Options){
  },[tick,options.enabled,options.busy,options.sheltering,options.hangout,pending]);
  function canInvitePhone(){const s=latest.current;return allowed()&&s.ready&&!s.sheltering&&!active.current&&!request.current&&!s.lease.current&&!s.walking&&!s.joining;}
  function startHangout(owner:TownCharacter,kind:AishiHangoutKind,text:string,expires?:number){
-  const next:AishiHangout={id:uid(),owner,kind,phase:'travelling',reply:text,...(expires?{expires}:{})};active.current=next;latest.current.setHangout(next);stable.current=undefined;attempts.current={key:'',count:0};setMessage(`${hangoutName(owner)}: ${text}`);return next;
+  const next:AishiHangout={id:uid(),owner,kind,phase:'travelling',reply:text,expires:expires??Date.now()+10*60_000};active.current=next;latest.current.setHangout(next);stable.current=undefined;attempts.current={key:'',count:0};setMessage(`${hangoutName(owner)}: ${text}`);return next;
  }
  async function invite(owner:TownCharacter,kind:AishiHangoutKind,remote=false,signal?:AbortSignal):Promise<PhoneHangoutReply|undefined>{
   const state=latest.current;

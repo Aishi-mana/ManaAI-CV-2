@@ -5,6 +5,7 @@ import type {SharedMemory} from './residentRelationships';
 import {gatheringWindowAvailable} from './characterGatherings';
 import {manaverseWalkRoute} from './manaverseNavigation';
 import {stepStaff,type GatheringPresence,type TownWalkActor} from './workforce';
+import {returnActivitySpot} from './returnActivitySpot';
 import type {OfficeLayout,StreetPoint} from './manaverseStreet';
 import type {CustomTownEvent} from './townEvents';
 import type {FreeTimeMode} from './freeTimeChoices';
@@ -33,6 +34,7 @@ export type QuietSession={support?:{sourceId:string;kind:'quiet-company'|'listen
 export function startQuietSession(id:string,choice:QuietChoice,now=Date.now()):QuietSession{const actor=(id:TownCharacter,point:StreetPoint):TownWalkActor=>({id,area:choice.area,point:{...point},walking:false,facing:1,pose:'idle',status:'Choosing a quiet moment nearby.',elapsed:0,hold:0,session:0});return {id,choice,actors:{[choice.first]:actor(choice.first,choice.from),[choice.second]:actor(choice.second,choice.host)},phase:'walking',elapsed:0,deadline:now+120000,completed:false};}
 export function returnQuietSession(s:QuietSession):QuietSession{const a=s.actors[s.choice.first]!;return {...s,phase:'returning',elapsed:0,actors:{...s.actors,[a.id]:{...a,route:undefined,from:undefined,transfer:undefined,walking:false,elapsed:0}}};}
 export function stepQuietSession(s:QuietSession,dt:number,layout?:OfficeLayout):{session?:QuietSession;finished?:true}{
+ if(s.phase==='returning')s={...s,choice:{...s.choice,from:returnActivitySpot(s.actors[s.choice.first]!,{area:s.choice.area,point:s.choice.from,walking:false},layout)}};
  const c=s.choice,first=s.actors[c.first]!;const target=s.phase==='returning'?c.from:c.target,pose=s.phase==='together'&&c.area==='library'&&s.support?.kind!=='listen'?'read':'idle';
  const status=s.phase==='together'&&s.support?.kind==='listen'?(s.listening?`Listening to ${townCharacterName(c.second)}.`:'Waiting quietly to listen.'):s.phase==='returning'?'Returning to the usual free-time routine.':s.phase==='together'?`Quiet ${c.area==='library'?'reading':'company'} with ${townCharacterName(c.second)}.`:'Walking over for a quiet moment nearby.';
  const a=stepStaff(first,{area:c.area,point:target,pose:c.first==='luna'?'idle':pose,status,busy:false},dt,layout).actor;

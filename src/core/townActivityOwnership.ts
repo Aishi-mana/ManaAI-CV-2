@@ -4,7 +4,7 @@ import type {TownWalkActor} from './workforce';
 export const townActivityKinds=['teaching','project','quiet','visits','improvements','furniture'] as const;
 export type TownActivityKind=typeof townActivityKinds[number];
 export function townActivityBusy(sessions:Record<TownActivityKind,unknown>,except?:TownActivityKind){
- return townActivityKinds.some(kind=>kind!==except&&!!sessions[kind]);
+ return townActivityKinds.some(kind=>{const session=sessions[kind];return kind!==except&&!!session&&!(typeof session==='object'&&'phase' in session&&(session.phase==='returning'||session.phase==='settling'));});
 }
 type ActorGroup={actors?:Partial<Record<TownCharacter,TownWalkActor>>;owns?:(id:TownCharacter)=>boolean};
 /** Priority order is explicit; the actor list, visibility and camera use the same winner. */

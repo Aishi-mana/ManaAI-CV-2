@@ -11,6 +11,7 @@ import type {FreeTimeMode} from '../core/freeTimeChoices';
 import type {CustomTownEvent} from '../core/townEvents';
 import type {OfficeLayout} from '../core/manaverseStreet';
 import {useSceneTask} from './useSceneTask';
+import {returnActivitySpot} from '../core/returnActivitySpot';
 
 type Runtime={enabled:boolean;ready:boolean;busy:boolean;events:readonly CustomTownEvent[];objects:readonly RoomObject[];layout?:OfficeLayout;presence:()=>Partial<Record<TownCharacter|'aishi',GatheringPresence>>;free:(id:TownCharacter)=>boolean;mode:(id:TownCharacter)=>FreeTimeMode|undefined;approach:(choice:HomeFurnitureOption)=>HomeFurnitureApproach|undefined;decide:(id:TownCharacter,prompt:string,signal:AbortSignal)=>Promise<string>;done:(use:HomeFurnitureUse,choice:HomeFurnitureOption)=>void};
 export function useHomeFurnitureActivities(room:RefObject<RoomState>,timeZone:string,lease:RefObject<AbortController|undefined>,runtime:()=>Runtime){
@@ -40,6 +41,7 @@ export function useHomeFurnitureActivities(room:RefObject<RoomState>,timeZone:st
    const approach=source&&live.approach(source),sameSpot=approach&&Math.hypot(approach.x-s.target.x,approach.y-s.target.y)<.1&&(approach.facing===undefined||approach.facing===s.facing);
    if(s.phase!=='returning'&&(live.busy||!schedule.current.okay||!validSource||!sameSpot||Date.now()>=s.deadline||!Number.isFinite(dt)||dt<=0||dt>2500))s={...s,phase:'returning',elapsed:0};
    const delta=Number.isFinite(dt)?Math.max(0,Math.min(250,dt)):0;
+   if(s.phase==='returning')s={...s,origin:{...s.origin,point:returnActivitySpot(s.actor,s.origin,live.layout,s.actor.area==='bedroom'?live.objects:undefined)}};
    const actor=stepStaff(s.actor,homeFurnitureSessionPlan(s),delta,live.layout,s.actor.area==='bedroom'?live.objects:undefined).actor;s={...s,actor};
    const target=homeFurnitureSessionPlan(s).point,arrived=!actor.walking&&!actor.blocked&&actor.area===s.origin.area&&Math.hypot(actor.point.x-target.x,actor.point.y-target.y)<.1;
    if(!arrived){s.elapsed=0;move(s);return;}
