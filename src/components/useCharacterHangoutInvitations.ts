@@ -17,7 +17,7 @@ export function useCharacterHangoutInvitations(options:Options){
  const change=(offer:CharacterHangoutOffer|undefined)=>{active.current=offer;latest.current.setOffer(offer);};
  const allowed=(owner:TownCharacter)=>{
   const s=latest.current;
-  return s.enabled&&!s.walking&&document.visibilityState==='visible'&&!roomSleepNight(new Date(),s.timeZone)&&!eveningWindDown(new Date(),s.timeZone)&&s.free(owner)&&!s.root.current?.querySelector('.companion-room-body:not([hidden]) .scene-open-chat')&&nearbyHangoutCharacters(s.root.current).includes(owner);
+  return s.enabled&&!s.walking&&document.visibilityState==='visible'&&!roomSleepNight(new Date(),s.timeZone)&&!eveningWindDown(new Date(),s.timeZone)&&s.free(owner)&&!document.querySelector?.('.scene-open-chat')&&nearbyHangoutCharacters(s.root.current).includes(owner);
  };
  useSceneTask(options.enabled,options.ready,30_000,options.lease,async signal=>{
   const s=latest.current,last=Date.parse(s.room.current.hangoutInvitedAt??'');

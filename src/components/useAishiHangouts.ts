@@ -33,11 +33,11 @@ export function useAishiHangouts(options:Options){
  const stable=useRef<{id:string;x:number;y:number;count:number}|undefined>(undefined);
  const attempts=useRef({key:'',count:0});
  const remoteRequest=useRef(false);
- const allowed=()=>{const state=latest.current;return state.enabled&&!state.busy&&document.visibilityState==='visible'&&!roomSleepNight(new Date(),state.timeZone)&&!eveningWindDown(new Date(),state.timeZone);};
+ const allowed=()=>{const state=latest.current;return state.enabled&&!state.busy&&!document.querySelector?.('.scene-open-chat')&&document.visibilityState==='visible'&&!roomSleepNight(new Date(),state.timeZone)&&!eveningWindDown(new Date(),state.timeZone);};
  function cancel(reason='Hangout cancelled. No completed moment was recorded.'){
   request.current?.abort();if(latest.current.lease.current===request.current)latest.current.lease.current=undefined;
   request.current=undefined;setPending(undefined);
-  if(active.current?.phase==='sharing')latest.current.stop();
+  if(active.current)latest.current.stop();
   active.current=undefined;latest.current.setHangout(undefined);setMessage(reason);
  }
  useEffect(()=>{
@@ -67,7 +67,7 @@ export function useAishiHangouts(options:Options){
    const answer=await abortableRequest(controller.signal,()=>state.ask(owner,kind,context,controller.signal,remote));
    if(controller.signal.aborted||Date.now()>=deadline||!allowed()||latest.current.sheltering||latest.current.walking||!remote&&!nearbyHangoutCharacters(latest.current.root.current).includes(owner))return;
    if(!answer){setMessage('No reply yet. You can ask again when the AI is available.');return;}
-   if(answer.accepted&&remote&&!latest.current.remoteAvailable?.(owner)){setMessage('Their plans changed before the invitation could be confirmed.');return;}
+   if(answer.accepted&&latest.current.remoteAvailable?.(owner)===false){setMessage('Their plans changed before the invitation could be confirmed.');return;}
    if(!remote||!answer.accepted)setMessage(`${hangoutName(owner)}: ${answer.text}`);
    if(answer.accepted&&!remote){const next=startHangout(owner,kind,answer.text);return {...answer,hangoutId:next.id};}
    return answer;
@@ -76,11 +76,11 @@ export function useAishiHangouts(options:Options){
  }
  function acceptOffer(owner:TownCharacter,kind:AishiHangoutKind,text:string){
   const state=latest.current;
-  if(owner==='mira'||!allowed()||state.sheltering||active.current||request.current||state.walking||state.joining||!nearbyHangoutCharacters(state.root.current).includes(owner))return false;
+  if(owner==='mira'||!allowed()||!state.ready||state.lease.current||state.remoteAvailable?.(owner)===false||state.sheltering||active.current||request.current||state.walking||state.joining||!nearbyHangoutCharacters(state.root.current).includes(owner))return false;
   startHangout(owner,kind,text);return true;
  }
  function startPhoneHangout(owner:TownCharacter,kind:AishiHangoutKind,text:string){
-  const s=latest.current;if(owner==='mira'||!allowed()||s.sheltering||active.current||request.current||s.walking||s.joining||!s.remoteAvailable?.(owner))return;
+  const s=latest.current;if(owner==='mira'||!allowed()||!s.ready||s.lease.current||s.sheltering||active.current||request.current||s.walking||s.joining||!s.remoteAvailable?.(owner))return;
   const next=startHangout(owner,kind,text,Date.now()+10*60_000);return {hangoutId:next.id,expires:next.expires!};
  }
  useEffect(()=>{

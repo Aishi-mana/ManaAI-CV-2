@@ -1,4 +1,5 @@
 import SceneChatPortal from './SceneChatPortal';
+import {abortableRequest} from '../core/abortableRequest';
 import {SCENE_BUBBLE_MS} from './SceneVoice';
 import {useEffect,useRef,useState,type CSSProperties} from 'react';
 
@@ -43,23 +44,26 @@ export default function ManaRoomSpeech({name='Mana',open,onClose,ready,context,a
   setError('');
   let received=false;
   try{
-   await onChat(text,context,reply=>{
+   await abortableRequest(controller.signal,()=>onChat(text,context,reply=>{
     if(!reply||controller.signal.aborted)return;
     received=true;
     setLine(reply);
     setMessage('');
-   },controller.signal);
+   },controller.signal));
    if(!received&&!controller.signal.aborted)setError(`${name} couldn’t finish her reply.`);
   }catch{
    if(!controller.signal.aborted)setError(`${name} couldn’t finish her reply.`);
   }finally{
-   sendingController.current=undefined;
-   if(!controller.signal.aborted)setSending(false);
+   if(sendingController.current===controller){
+    sendingController.current=undefined;
+    if(!controller.signal.aborted)setSending(false);
+   }
   }
  }
 
  function closeChat(){
   sendingController.current?.abort();
+  sendingController.current=undefined;
   setSending(false);
   setLine('');
   setError('');

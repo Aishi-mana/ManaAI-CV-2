@@ -1,0 +1,41 @@
+Resident agency and overlapping player actions audit — 2026-12-01
+
+Scope
+Reviewed player hangout entry points, resident offer acceptance, phone hangout
+handoff, shared request ownership, workforce chat pauses, and room chat cancellation.
+Ran isolated real-hook/component tests with deferred model replies. No live AI
+conversations or visual desktop session were used for this audit.
+
+Repairs
+Nearby hangout acceptance now rechecks resident availability, just as remote
+acceptance does. The shared availability callback also respects the resident's
+chosen quiet/rest time. An accepted model answer cannot override a changed plan.
+Offer acceptance and phone handoff now reject competing request ownership and
+an unavailable model. Opening a room conversation prevents a new hangout from
+starting, including when the invitation's answer arrives after chat opens.
+Cancelling a travelling hangout stops its player walk as well as releasing the
+meeting plan; cancellation records no completed shared moment.
+Closing chat releases a model wait even if the backend ignores cancellation.
+An old request's cleanup cannot clear the newer conversation's sending lock.
+
+Regression cases
+- Nearby acceptance after resident becomes unavailable.
+- A competing request blocks both offer acceptance and phone handoff.
+- Opening chat, beginning another activity, or walking during a pending reply.
+- Cancel, immediately reinvite, then receive the old acceptance.
+- Explicit AI decline produces no meeting.
+- Cancel a travelling meeting and verify walk-stop and plan release.
+- Close/reopen chat, receive late old reply, and retain newer sending ownership.
+
+Existing protections inspected
+Workforce chat pauses yield to busy scheduled plans, shelter and town events.
+Closing/unmounting workforce chat releases its pause. Managed activity actors
+are excluded from the ordinary workforce figure controls.
+Phone text replies do not themselves move residents or establish attendance;
+phone invitations must separately pass the hangout handoff checks.
+
+Limits
+These tests exercise cancellation and overlapping actions deterministically.
+They do not measure live-model preference quality or prove every possible UI
+interaction ordering. Explicit player text remains allowed; quiet-time policy
+restricts physical hangouts rather than silently deleting sent messages.
