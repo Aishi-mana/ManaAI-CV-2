@@ -1,3 +1,4 @@
+import type {SharedInterestResponses} from '../core/sharedInterestResponses';
 import {sharedEventDefinitions} from '../core/sharedTownEvents';
 import HomeVisitList,{type HomeVisitControls} from './HomeVisitList';
 import SharedTownEventPanel,{type SharedEventControls} from './SharedTownEventPanel';
@@ -9,7 +10,7 @@ import {townEventsForMonth,validTownEvent,birthdayTitle,birthdayOwner,type Custo
 import {residentIds,residentProfiles} from '../core/residentProfiles';
 import type {TownCharacter} from '../core/residentRelationships';
 
-export type TownEventGridProps={homeVisits?:HomeVisitControls;sharedEvents?:SharedEventControls;
+export type TownEventGridProps={sharedInterestResponses?:SharedInterestResponses;homeVisits?:HomeVisitControls;sharedEvents?:SharedEventControls;
  onCancelCharacterGathering?:(id:string)=>void;
  gatheringSuggestion?:{request:()=>void;requestInterest?:()=>void;busy:boolean;status:string};
  characterGatherings?:readonly CharacterGathering[];gatheringTimeZone?:string;
@@ -23,7 +24,7 @@ export type TownEventGridProps={homeVisits?:HomeVisitControls;sharedEvents?:Shar
 const monthLabel=new Intl.DateTimeFormat(undefined,{month:'long',timeZone:'UTC'});
 const dateLabel=new Intl.DateTimeFormat(undefined,{month:'long',day:'numeric',timeZone:'UTC'});
 
-export default function TownEventGrid({homeVisits,sharedEvents,onCancelCharacterGathering,gatheringSuggestion,characterGatherings=[],gatheringTimeZone='Asia/Singapore',townEventClock,customTownEvents,onAddTownEvent,onUpdateTownEvent,onDeleteTownEvent}:TownEventGridProps){
+export default function TownEventGrid({sharedInterestResponses,homeVisits,sharedEvents,onCancelCharacterGathering,gatheringSuggestion,characterGatherings=[],gatheringTimeZone='Asia/Singapore',townEventClock,customTownEvents,onAddTownEvent,onUpdateTownEvent,onDeleteTownEvent}:TownEventGridProps){
  // A leap year supplies month lengths for this annual calendar.
  const [month,setMonth]=useState('2000-'+townEventClock.date.slice(5,7));
  const [draft,setDraft]=useState<TownEventDraft>();
@@ -75,7 +76,7 @@ export default function TownEventGrid({homeVisits,sharedEvents,onCancelCharacter
   </div>
   {draft&&<section className="town-event-details" aria-label="Selected date">
    <h5>{dateLabel.format(new Date(draft.date+'T12:00:00Z'))}</h5>
-   {!!characterGatherings.length&&<CharacterGatheringList onCancel={onCancelCharacterGathering} plans={datedGatherings.filter(plan=>journalClock(new Date(plan.startsAt),gatheringTimeZone).date.slice(5)===draft.date.slice(5))} timeZone={gatheringTimeZone}/>}
+   {!!characterGatherings.length&&<CharacterGatheringList responses={sharedInterestResponses} onCancel={onCancelCharacterGathering} plans={datedGatherings.filter(plan=>journalClock(new Date(plan.startsAt),gatheringTimeZone).date.slice(5)===draft.date.slice(5))} timeZone={gatheringTimeZone}/>}
    {selected.length>0&&<ul>{selected.map(event=><li key={event.id}>
     <strong>{event.title}{event.active?' · Happening now':''}</strong> <time>{event.start}–{event.end}</time>
     {customTownEvents.some(saved=>saved.id===event.id)?<div className="town-event-actions">

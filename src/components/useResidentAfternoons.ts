@@ -1,3 +1,4 @@
+import {sharedResponseContext} from '../core/sharedInterestResponses';
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import {saveRoom,type RoomState,type RoomObject} from '../core/companionRoom';
 import {afternoonContext,afternoonDue,afternoonOptions,afternoonPrompt,afternoonWindow,readAfternoonChoice,validateResidentAfternoons,type ResidentAfternoon} from '../core/residentAfternoons';
@@ -34,7 +35,7 @@ export function useResidentAfternoons(room:RefObject<RoomState>,zone:string,leas
   const ids=townCharacterIds.filter(id=>s.free(id)&&afternoonDue(saved,id,latest.current.zone)&&afternoonWindow(room.current,id,latest.current.zone,s.events)&&choices(id).length).sort((a,b)=>(saved.attempts[a]??'').localeCompare(saved.attempts[b]??'')),owner=ids[0];if(!owner)return;
   const options=choices(owner),interests=s.interests(owner),signature=JSON.stringify({options,interests,energy:owner==='mana'?room.current.energy:undefined});
   room.current={...room.current,residentAfternoons:{...saved,attempts:{...saved.attempts,[owner]:new Date().toISOString()}}};saveRoom(room.current);
-  const answer=readAfternoonChoice(await s.decide(owner,afternoonPrompt(owner,options,saved.plans,interests,room.current.energy)+afternoonContext(saved,owner,Date.now(),latest.current.zone)+townEconomyContext(room.current,owner),signal),options),live=latest.current.runtime();
+  const answer=readAfternoonChoice(await s.decide(owner,afternoonPrompt(owner,options,saved.plans,interests,room.current.energy)+afternoonContext(saved,owner,Date.now(),latest.current.zone)+sharedResponseContext(room.current,owner)+townEconomyContext(room.current,owner),signal),options),live=latest.current.runtime();
   if(!answer||signal.aborted||!live.enabled||live.busy||active.current||document.visibilityState!=='visible'||!live.free(owner)||!afternoonWindow(room.current,owner,latest.current.zone,live.events)||signature!==JSON.stringify({options:choices(owner),interests:live.interests(owner),energy:owner==='mana'?room.current.energy:undefined}))return;
   const origin=live.presence()[owner];if(!origin||origin.walking||origin.blocked)return;
   const at=new Date().toISOString(),plan:ResidentAfternoon={id:'afternoon:'+owner+':'+at,owner,...answer,createdAt:at,deadline:new Date(Date.now()+20*60000).toISOString(),status:'doing'};
