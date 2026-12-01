@@ -1,0 +1,52 @@
+Resident choice month audit — 2026-12-01
+Isolated actual decision hooks and activity selectors; scripted AI fixtures, no live model quality inference.
+
+30 days, four opportunities per queue per day, daily save validation and remount.
+Preference attempt coverage (before / after seed 3):
+mana: 40 / 6; saved preferences 2; accepted free intentions 3; modes {"project":0,"friends":2,"quiet":1,"rest":0}; quiet/rest social blocks 1
+luna: 36 / 6; saved preferences 3; accepted free intentions 6; modes {"project":0,"friends":3,"quiet":3,"rest":0}; quiet/rest social blocks 3
+lyra: 24 / 4; saved preferences 2; accepted free intentions 4; modes {"project":1,"friends":0,"quiet":1,"rest":2}; quiet/rest social blocks 3
+orion: 14 / 2; saved preferences 1; accepted free intentions 3; modes {"project":1,"friends":0,"quiet":2,"rest":0}; quiet/rest social blocks 2
+atlas: 6 / 1; saved preferences 1; accepted free intentions 3; modes {"project":0,"friends":0,"quiet":3,"rest":0}; quiet/rest social blocks 3
+iris: 0 / 2; saved preferences 2; accepted free intentions 2; modes {"project":1,"friends":0,"quiet":1,"rest":0}; quiet/rest social blocks 1
+nova: 0 / 2; saved preferences 2; accepted free intentions 2; modes {"project":2,"friends":0,"quiet":0,"rest":0}; quiet/rest social blocks 0
+edda: 0 / 2; saved preferences 1; accepted free intentions 2; modes {"project":0,"friends":1,"quiet":0,"rest":1}; quiet/rest social blocks 1
+bram: 0 / 8; saved preferences 2; accepted free intentions 1; modes {"project":0,"friends":0,"quiet":0,"rest":1}; quiet/rest social blocks 1
+tessa: 0 / 7; saved preferences 2; accepted free intentions 1; modes {"project":1,"friends":0,"quiet":0,"rest":0}; quiet/rest social blocks 0
+mira: 0 / 7; saved preferences 3; accepted free intentions 6; modes {"project":0,"friends":5,"quiet":0,"rest":1}; quiet/rest social blocks 1
+
+Repairs: least-recent eligible preference opportunities and six-hour same-source retry marks survive reload.
+Supported preferences stay steady while their sources are unchanged; free-time intentions remain separate, temporary choices.
+Full character biographies and current supported preference context reach free-time decisions; changed preference context invalidates stale answers.
+Baseline preference requests: 120; unchanged supported preference refreshes: 82.
+Seed 3: 47 preference requests; unchanged supported preference refreshes 0; no project evidence true and no invented social memories true.
+Seed 17: 42 preference requests; unchanged supported preference refreshes 0; no project evidence true and no invented social memories true.
+Seed 91: 44 preference requests; unchanged supported preference refreshes 0; no project evidence true and no invented social memories true.
+
+Counterfactual: identical random rolls, explicitly changed supported preference, then forgotten source.
+mana: remember, baseline 338/2000, learned 664/2000, after forgetting 338/2000
+luna: window, baseline 362/2000, learned 810/2000, after forgetting 362/2000
+lyra: think, baseline 420/2000, learned 828/2000, after forgetting 420/2000
+orion: window, baseline 492/2000, learned 1248/2000, after forgetting 492/2000
+atlas: window, baseline 520/2000, learned 1287/2000, after forgetting 520/2000
+iris: window, baseline 530/2000, learned 1251/2000, after forgetting 530/2000
+nova: window, baseline 514/2000, learned 1275/2000, after forgetting 514/2000
+edda: window, baseline 549/2000, learned 1286/2000, after forgetting 549/2000
+bram: window, baseline 546/2000, learned 1291/2000, after forgetting 546/2000
+tessa: window, baseline 556/2000, learned 1240/2000, after forgetting 556/2000
+mira: play, baseline 362/2000, learned 815/2000, after forgetting 362/2000
+
+Thirty separate real negotiation trials, rotating adult pairs (not simulated completed visits):
+accept: planned, planned, planned, planned
+decline: cancelled, cancelled, cancelled, cancelled
+counteroffer: planned, planned, planned, planned; first round always pending, pending, pending, pending
+malformed: pending, pending, pending, pending
+offline: pending, pending, pending, pending
+abort: pending, pending, pending, pending
+busy: pending, pending, pending
+withdrawn: pending, pending, pending
+
+Limits: scripted weighted profiles intentionally differ; this does not prove live AI personality or natural dialogue variety.
+No completed work, family attendance, loneliness, or friendship debt is inferred from a preference or intention.
+Activity samples are selector outputs, not observed completed routines. Persistent histories here contain no invented project or social completion.
+Repeated choices are allowed. The simulation does not impose variety quotas, forced acceptance, or automatic new personality traits.

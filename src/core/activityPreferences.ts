@@ -14,6 +14,21 @@ export function preferenceOptions(owner:TownCharacter){
 export const defaultActivityLikes:Record<TownCharacter,string[]>={mira:['sketch','read'],mana:['think','play'],luna:['sketch'],lyra:['read'],orion:['think'],atlas:['read'],iris:['read'],nova:['sketch'],edda:['read'],bram:['read'],tessa:['think']};
 export type ActivityPreference={likes:string[];avoid:string[];reason:string;basedOn:string[];updatedAt:string};
 export type ActivityPreferences=Partial<Record<TownCharacter,ActivityPreference>>;
+export type ActivityPreferenceAttempts=Partial<Record<TownCharacter,{at:string;key:string}>>;
+export interface ActivityPreferenceAttemptState {activityPreferenceAttempts?:ActivityPreferenceAttempts}
+/** A retry key tracks source changes without keeping another copy of forgotten memories. */
+export function activityPreferenceSourceKey(memories:readonly string[]){
+ const text=JSON.stringify(preferenceMemories(memories));let hash=14695981039346656037n;
+ for(let i=0;i<text.length;i++)hash=BigInt.asUintN(64,(hash^BigInt(text.charCodeAt(i)))*1099511628211n);
+ return `v1:${hash.toString(16).padStart(16,'0')}`;
+}
+export function validateActivityPreferenceAttempts(raw:unknown,now=Date.now()):ActivityPreferenceAttempts{
+ const result:ActivityPreferenceAttempts={};if(!isRecord(raw))return result;
+ for(const owner of preferenceOwners){
+  const value=raw[owner];if(!isRecord(value)||typeof value.at!=='string'||!Number.isFinite(Date.parse(value.at))||Date.parse(value.at)>now||typeof value.key!=='string'||!/^v1:[0-9a-f]{16}$/.test(value.key))continue;
+  result[owner]={at:value.at,key:value.key};
+ }return result;
+}
 export const preferenceMemories=(memories:readonly string[])=>[...new Set(memories.map(text=>text.trim().slice(0,400)).filter(Boolean))].slice(0,12);
 export const manaPreferenceMemories=(memories:readonly Memory[])=>preferenceMemories([...memories].filter(memory=>memory.category==='mana'||memory.category==='shared').sort((a,b)=>Number(b.pinned)-Number(a.pinned)||b.importance-a.importance).map(memory=>memory.content));
 

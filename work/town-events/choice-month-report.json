@@ -1,0 +1,8025 @@
+{
+  "method": "Isolated actual decision hooks and activity selectors; scripted AI fixtures, no live model quality inference.",
+  "before": {
+    "seed": 3,
+    "days": 30,
+    "opportunitiesPerQueuePerDay": 4,
+    "dailyReload": true,
+    "residents": {
+      "mana": {
+        "preferenceAttempts": 40,
+        "preferencesSaved": 16,
+        "freeAttempts": 8,
+        "intentions": 3,
+        "modes": {
+          "project": 0,
+          "friends": 2,
+          "quiet": 1,
+          "rest": 0
+        },
+        "routineSamples": {},
+        "longestModeStreak": 2,
+        "socialSuppressed": 1
+      },
+      "luna": {
+        "preferenceAttempts": 36,
+        "preferencesSaved": 15,
+        "freeAttempts": 22,
+        "intentions": 6,
+        "modes": {
+          "project": 0,
+          "friends": 3,
+          "quiet": 3,
+          "rest": 0
+        },
+        "routineSamples": {
+          "window": 14,
+          "sketch": 16,
+          "write": 18
+        },
+        "longestModeStreak": 2,
+        "socialSuppressed": 3
+      },
+      "lyra": {
+        "preferenceAttempts": 24,
+        "preferencesSaved": 11,
+        "freeAttempts": 13,
+        "intentions": 4,
+        "modes": {
+          "project": 1,
+          "friends": 0,
+          "quiet": 1,
+          "rest": 2
+        },
+        "routineSamples": {
+          "bottle": 9,
+          "read": 9,
+          "think": 14
+        },
+        "longestModeStreak": 2,
+        "socialSuppressed": 3
+      },
+      "orion": {
+        "preferenceAttempts": 14,
+        "preferencesSaved": 7,
+        "freeAttempts": 8,
+        "intentions": 3,
+        "modes": {
+          "project": 1,
+          "friends": 0,
+          "quiet": 2,
+          "rest": 0
+        },
+        "routineSamples": {
+          "think": 19,
+          "window": 5
+        },
+        "longestModeStreak": 2,
+        "socialSuppressed": 2
+      },
+      "atlas": {
+        "preferenceAttempts": 6,
+        "preferencesSaved": 4,
+        "freeAttempts": 8,
+        "intentions": 3,
+        "modes": {
+          "project": 0,
+          "friends": 0,
+          "quiet": 3,
+          "rest": 0
+        },
+        "routineSamples": {
+          "read": 19,
+          "window": 5
+        },
+        "longestModeStreak": 3,
+        "socialSuppressed": 3
+      },
+      "iris": {
+        "preferenceAttempts": 0,
+        "preferencesSaved": 0,
+        "freeAttempts": 8,
+        "intentions": 2,
+        "modes": {
+          "project": 1,
+          "friends": 0,
+          "quiet": 1,
+          "rest": 0
+        },
+        "routineSamples": {
+          "window": 7,
+          "read": 9
+        },
+        "longestModeStreak": 1,
+        "socialSuppressed": 1
+      },
+      "nova": {
+        "preferenceAttempts": 0,
+        "preferencesSaved": 0,
+        "freeAttempts": 8,
+        "intentions": 2,
+        "modes": {
+          "project": 2,
+          "friends": 0,
+          "quiet": 0,
+          "rest": 0
+        },
+        "routineSamples": {
+          "sketch": 11,
+          "window": 5
+        },
+        "longestModeStreak": 2,
+        "socialSuppressed": 0
+      },
+      "edda": {
+        "preferenceAttempts": 0,
+        "preferencesSaved": 0,
+        "freeAttempts": 8,
+        "intentions": 2,
+        "modes": {
+          "project": 0,
+          "friends": 1,
+          "quiet": 0,
+          "rest": 1
+        },
+        "routineSamples": {
+          "window": 5,
+          "read": 11
+        },
+        "longestModeStreak": 1,
+        "socialSuppressed": 1
+      },
+      "bram": {
+        "preferenceAttempts": 0,
+        "preferencesSaved": 0,
+        "freeAttempts": 7,
+        "intentions": 1,
+        "modes": {
+          "project": 0,
+          "friends": 0,
+          "quiet": 0,
+          "rest": 1
+        },
+        "routineSamples": {
+          "read": 5,
+          "window": 3
+        },
+        "longestModeStreak": 1,
+        "socialSuppressed": 1
+      },
+      "tessa": {
+        "preferenceAttempts": 0,
+        "preferencesSaved": 0,
+        "freeAttempts": 7,
+        "intentions": 1,
+        "modes": {
+          "project": 1,
+          "friends": 0,
+          "quiet": 0,
+          "rest": 0
+        },
+        "routineSamples": {
+          "window": 3,
+          "think": 5
+        },
+        "longestModeStreak": 1,
+        "socialSuppressed": 0
+      },
+      "mira": {
+        "preferenceAttempts": 0,
+        "preferencesSaved": 0,
+        "freeAttempts": 23,
+        "intentions": 6,
+        "modes": {
+          "project": 0,
+          "friends": 5,
+          "quiet": 0,
+          "rest": 1
+        },
+        "routineSamples": {
+          "sketch": 15,
+          "play": 7,
+          "read": 18,
+          "think": 8
+        },
+        "longestModeStreak": 3,
+        "socialSuppressed": 1
+      }
+    },
+    "responses": {
+      "preferences": {
+        "offline": 10,
+        "abort": 11,
+        "source-change": 12,
+        "hidden": 13,
+        "valid": 38,
+        "busy": 14,
+        "decline": 11,
+        "malformed": 11
+      },
+      "freeTime": {
+        "offline": 14,
+        "abort": 14,
+        "source-change": 14,
+        "hidden": 12,
+        "valid": 33,
+        "busy": 10,
+        "decline": 11,
+        "malformed": 12
+      }
+    },
+    "interruptions": {
+      "preferences": 36,
+      "freeTime": 50
+    },
+    "trace": [
+      {
+        "day": 1,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 1,
+        "kind": "freeTime",
+        "owner": "mana",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 1,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": false,
+        "aborted": true,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 1,
+        "kind": "freeTime",
+        "owner": "luna",
+        "committed": false,
+        "aborted": true,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 1,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": false,
+        "aborted": true,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 1,
+        "kind": "freeTime",
+        "owner": "mira",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 1,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 1,
+        "kind": "freeTime",
+        "owner": "lyra",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 2,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 2,
+        "kind": "freeTime",
+        "owner": "orion",
+        "committed": false,
+        "aborted": false,
+        "hidden": true,
+        "becameBusy": false
+      },
+      {
+        "day": 2,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": false,
+        "aborted": false,
+        "hidden": true,
+        "becameBusy": false
+      },
+      {
+        "day": 2,
+        "kind": "freeTime",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 2,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": true,
+        "becameBusy": false
+      },
+      {
+        "day": 2,
+        "kind": "freeTime",
+        "owner": "mira",
+        "committed": false,
+        "aborted": true,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 2,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 2,
+        "kind": "freeTime",
+        "owner": "atlas",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 3,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 3,
+        "kind": "freeTime",
+        "owner": "iris",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": true
+      },
+      {
+        "day": 3,
+        "kind": "preferences",
+        "owner": "lyra",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 3,
+        "kind": "freeTime",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": true,
+        "becameBusy": false
+      },
+      {
+        "day": 3,
+        "kind": "preferences",
+        "owner": "lyra",
+        "committed": false,
+        "aborted": false,
+        "hidden": true,
+        "becameBusy": false
+      },
+      {
+        "day": 3,
+        "kind": "freeTime",
+        "owner": "mira",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 3,
+        "kind": "preferences",
+        "owner": "orion",
+        "committed": false,
+        "aborted": false,
+        "hidden": true,
+        "becameBusy": false
+      },
+      {
+        "day": 3,
+        "kind": "freeTime",
+        "owner": "nova",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 4,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 4,
+        "kind": "freeTime",
+        "owner": "edda",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 4,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 4,
+        "kind": "freeTime",
+        "owner": "luna",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 4,
+        "kind": "preferences",
+        "owner": "lyra",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 4,
+        "kind": "freeTime",
+        "owner": "mira",
+        "committed": false,
+        "aborted": false,
+        "hidden": true,
+        "becameBusy": false
+      },
+      {
+        "day": 4,
+        "kind": "preferences",
+        "owner": "orion",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 4,
+        "kind": "freeTime",
+        "owner": "bram",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 5,
+        "kind": "preferences",
+        "owner": "atlas",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 5,
+        "kind": "freeTime",
+        "owner": "tessa",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 5,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 5,
+        "kind": "freeTime",
+        "owner": "lyra",
+        "committed": false,
+        "aborted": false,
+        "hidden": true,
+        "becameBusy": false
+      },
+      {
+        "day": 5,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 5,
+        "kind": "freeTime",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": true
+      },
+      {
+        "day": 5,
+        "kind": "preferences",
+        "owner": "lyra",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 5,
+        "kind": "freeTime",
+        "owner": "mana",
+        "committed": false,
+        "aborted": true,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 6,
+        "kind": "preferences",
+        "owner": "orion",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 6,
+        "kind": "freeTime",
+        "owner": "orion",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 6,
+        "kind": "preferences",
+        "owner": "atlas",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 6,
+        "kind": "freeTime",
+        "owner": "mira",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 6,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 6,
+        "kind": "freeTime",
+        "owner": "lyra",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 6,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 6,
+        "kind": "freeTime",
+        "owner": "atlas",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": true
+      },
+      {
+        "day": 7,
+        "kind": "preferences",
+        "owner": "lyra",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 7,
+        "kind": "freeTime",
+        "owner": "iris",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 7,
+        "kind": "preferences",
+        "owner": "orion",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 7,
+        "kind": "freeTime",
+        "owner": "luna",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 7,
+        "kind": "preferences",
+        "owner": "atlas",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 7,
+        "kind": "freeTime",
+        "owner": "mira",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": true
+      },
+      {
+        "day": 7,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 7,
+        "kind": "freeTime",
+        "owner": "nova",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 8,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 8,
+        "kind": "freeTime",
+        "owner": "edda",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 8,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 8,
+        "kind": "freeTime",
+        "owner": "luna",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 8,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 8,
+        "kind": "freeTime",
+        "owner": "mira",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 8,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 8,
+        "kind": "freeTime",
+        "owner": "bram",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 9,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": false,
+        "aborted": true,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 9,
+        "kind": "freeTime",
+        "owner": "tessa",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 9,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 9,
+        "kind": "freeTime",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 9,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 9,
+        "kind": "freeTime",
+        "owner": "lyra",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": true
+      },
+      {
+        "day": 9,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": false,
+        "aborted": false,
+        "hidden": true,
+        "becameBusy": false
+      },
+      {
+        "day": 9,
+        "kind": "freeTime",
+        "owner": "mana",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 10,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 10,
+        "kind": "freeTime",
+        "owner": "orion",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": true
+      },
+      {
+        "day": 10,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": false,
+        "aborted": true,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 10,
+        "kind": "freeTime",
+        "owner": "mira",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 10,
+        "kind": "preferences",
+        "owner": "lyra",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 10,
+        "kind": "freeTime",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 10,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 10,
+        "kind": "freeTime",
+        "owner": "atlas",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 11,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": true,
+        "becameBusy": false
+      },
+      {
+        "day": 11,
+        "kind": "freeTime",
+        "owner": "iris",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 11,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 11,
+        "kind": "freeTime",
+        "owner": "mira",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 11,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 11,
+        "kind": "freeTime",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 11,
+        "kind": "preferences",
+        "owner": "lyra",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 11,
+        "kind": "freeTime",
+        "owner": "nova",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 12,
+        "kind": "preferences",
+        "owner": "lyra",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 12,
+        "kind": "freeTime",
+        "owner": "edda",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 12,
+        "kind": "preferences",
+        "owner": "orion",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 12,
+        "kind": "freeTime",
+        "owner": "lyra",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 12,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 12,
+        "kind": "freeTime",
+        "owner": "mira",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 12,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 12,
+        "kind": "freeTime",
+        "owner": "bram",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 13,
+        "kind": "preferences",
+        "owner": "lyra",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 13,
+        "kind": "freeTime",
+        "owner": "tessa",
+        "committed": false,
+        "aborted": true,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 13,
+        "kind": "preferences",
+        "owner": "atlas",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 13,
+        "kind": "freeTime",
+        "owner": "mira",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 13,
+        "kind": "preferences",
+        "owner": "lyra",
+        "committed": false,
+        "aborted": true,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 13,
+        "kind": "freeTime",
+        "owner": "mana",
+        "committed": false,
+        "aborted": false,
+        "hidden": true,
+        "becameBusy": false
+      },
+      {
+        "day": 13,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 13,
+        "kind": "freeTime",
+        "owner": "orion",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 14,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 14,
+        "kind": "freeTime",
+        "owner": "atlas",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 14,
+        "kind": "preferences",
+        "owner": "lyra",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 14,
+        "kind": "freeTime",
+        "owner": "luna",
+        "committed": false,
+        "aborted": true,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 14,
+        "kind": "preferences",
+        "owner": "lyra",
+        "committed": false,
+        "aborted": false,
+        "hidden": true,
+        "becameBusy": false
+      },
+      {
+        "day": 14,
+        "kind": "freeTime",
+        "owner": "lyra",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 14,
+        "kind": "preferences",
+        "owner": "orion",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 14,
+        "kind": "freeTime",
+        "owner": "iris",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 15,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 15,
+        "kind": "freeTime",
+        "owner": "nova",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 15,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 15,
+        "kind": "freeTime",
+        "owner": "mira",
+        "committed": false,
+        "aborted": true,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 15,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 15,
+        "kind": "freeTime",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 15,
+        "kind": "preferences",
+        "owner": "lyra",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 15,
+        "kind": "freeTime",
+        "owner": "edda",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 16,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 16,
+        "kind": "freeTime",
+        "owner": "tessa",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 16,
+        "kind": "preferences",
+        "owner": "orion",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 16,
+        "kind": "freeTime",
+        "owner": "mira",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 16,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": false,
+        "aborted": true,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 16,
+        "kind": "freeTime",
+        "owner": "lyra",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 16,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 16,
+        "kind": "freeTime",
+        "owner": "bram",
+        "committed": false,
+        "aborted": true,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 17,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 17,
+        "kind": "freeTime",
+        "owner": "mana",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 17,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": false,
+        "aborted": false,
+        "hidden": true,
+        "becameBusy": false
+      },
+      {
+        "day": 17,
+        "kind": "freeTime",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": true,
+        "becameBusy": false
+      },
+      {
+        "day": 17,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 17,
+        "kind": "freeTime",
+        "owner": "mira",
+        "committed": false,
+        "aborted": false,
+        "hidden": true,
+        "becameBusy": false
+      },
+      {
+        "day": 17,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 17,
+        "kind": "freeTime",
+        "owner": "orion",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 18,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 18,
+        "kind": "freeTime",
+        "owner": "atlas",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 18,
+        "kind": "preferences",
+        "owner": "lyra",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 18,
+        "kind": "freeTime",
+        "owner": "luna",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 18,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": false,
+        "aborted": true,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 18,
+        "kind": "freeTime",
+        "owner": "mira",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 18,
+        "kind": "preferences",
+        "owner": "orion",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 18,
+        "kind": "freeTime",
+        "owner": "iris",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 19,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 19,
+        "kind": "freeTime",
+        "owner": "nova",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 19,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 19,
+        "kind": "freeTime",
+        "owner": "lyra",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 19,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": true,
+        "becameBusy": false
+      },
+      {
+        "day": 19,
+        "kind": "freeTime",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": true
+      },
+      {
+        "day": 19,
+        "kind": "preferences",
+        "owner": "lyra",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 19,
+        "kind": "freeTime",
+        "owner": "edda",
+        "committed": false,
+        "aborted": true,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 20,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 20,
+        "kind": "freeTime",
+        "owner": "tessa",
+        "committed": false,
+        "aborted": false,
+        "hidden": true,
+        "becameBusy": false
+      },
+      {
+        "day": 20,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 20,
+        "kind": "freeTime",
+        "owner": "mira",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": true
+      },
+      {
+        "day": 20,
+        "kind": "preferences",
+        "owner": "orion",
+        "committed": false,
+        "aborted": true,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 20,
+        "kind": "freeTime",
+        "owner": "mana",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": true
+      },
+      {
+        "day": 20,
+        "kind": "preferences",
+        "owner": "atlas",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 20,
+        "kind": "freeTime",
+        "owner": "bram",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 21,
+        "kind": "preferences",
+        "owner": "lyra",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 21,
+        "kind": "freeTime",
+        "owner": "orion",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 21,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 21,
+        "kind": "freeTime",
+        "owner": "luna",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 21,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 21,
+        "kind": "freeTime",
+        "owner": "lyra",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 21,
+        "kind": "preferences",
+        "owner": "orion",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 21,
+        "kind": "freeTime",
+        "owner": "atlas",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 22,
+        "kind": "preferences",
+        "owner": "orion",
+        "committed": false,
+        "aborted": false,
+        "hidden": true,
+        "becameBusy": false
+      },
+      {
+        "day": 22,
+        "kind": "freeTime",
+        "owner": "iris",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 22,
+        "kind": "preferences",
+        "owner": "lyra",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 22,
+        "kind": "freeTime",
+        "owner": "mira",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 22,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 22,
+        "kind": "freeTime",
+        "owner": "luna",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 22,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 22,
+        "kind": "freeTime",
+        "owner": "nova",
+        "committed": false,
+        "aborted": true,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 23,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 23,
+        "kind": "freeTime",
+        "owner": "edda",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 23,
+        "kind": "preferences",
+        "owner": "lyra",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 23,
+        "kind": "freeTime",
+        "owner": "mira",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 23,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 23,
+        "kind": "freeTime",
+        "owner": "lyra",
+        "committed": false,
+        "aborted": true,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 23,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 23,
+        "kind": "freeTime",
+        "owner": "tessa",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 24,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": false,
+        "aborted": true,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 24,
+        "kind": "freeTime",
+        "owner": "mana",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 24,
+        "kind": "preferences",
+        "owner": "lyra",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 24,
+        "kind": "freeTime",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 24,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 24,
+        "kind": "freeTime",
+        "owner": "mira",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 24,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": false,
+        "aborted": false,
+        "hidden": true,
+        "becameBusy": false
+      },
+      {
+        "day": 24,
+        "kind": "freeTime",
+        "owner": "bram",
+        "committed": false,
+        "aborted": false,
+        "hidden": true,
+        "becameBusy": false
+      },
+      {
+        "day": 25,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 25,
+        "kind": "freeTime",
+        "owner": "orion",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 25,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 25,
+        "kind": "freeTime",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 25,
+        "kind": "preferences",
+        "owner": "lyra",
+        "committed": false,
+        "aborted": true,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 25,
+        "kind": "freeTime",
+        "owner": "mira",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 25,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 25,
+        "kind": "freeTime",
+        "owner": "atlas",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 26,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 26,
+        "kind": "freeTime",
+        "owner": "iris",
+        "committed": false,
+        "aborted": true,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 26,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 26,
+        "kind": "freeTime",
+        "owner": "lyra",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 26,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": false,
+        "aborted": true,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 26,
+        "kind": "freeTime",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 26,
+        "kind": "preferences",
+        "owner": "lyra",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 26,
+        "kind": "freeTime",
+        "owner": "nova",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 27,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 27,
+        "kind": "freeTime",
+        "owner": "edda",
+        "committed": false,
+        "aborted": false,
+        "hidden": true,
+        "becameBusy": false
+      },
+      {
+        "day": 27,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": true,
+        "becameBusy": false
+      },
+      {
+        "day": 27,
+        "kind": "freeTime",
+        "owner": "mira",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 27,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 27,
+        "kind": "freeTime",
+        "owner": "mana",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 27,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 27,
+        "kind": "freeTime",
+        "owner": "tessa",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": true
+      },
+      {
+        "day": 28,
+        "kind": "preferences",
+        "owner": "lyra",
+        "committed": false,
+        "aborted": false,
+        "hidden": true,
+        "becameBusy": false
+      },
+      {
+        "day": 28,
+        "kind": "freeTime",
+        "owner": "bram",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 28,
+        "kind": "preferences",
+        "owner": "orion",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 28,
+        "kind": "freeTime",
+        "owner": "luna",
+        "committed": false,
+        "aborted": true,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 28,
+        "kind": "preferences",
+        "owner": "lyra",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 28,
+        "kind": "freeTime",
+        "owner": "lyra",
+        "committed": false,
+        "aborted": false,
+        "hidden": true,
+        "becameBusy": false
+      },
+      {
+        "day": 28,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 28,
+        "kind": "freeTime",
+        "owner": "orion",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 29,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 29,
+        "kind": "freeTime",
+        "owner": "atlas",
+        "committed": false,
+        "aborted": true,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 29,
+        "kind": "preferences",
+        "owner": "atlas",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 29,
+        "kind": "freeTime",
+        "owner": "mira",
+        "committed": false,
+        "aborted": true,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 29,
+        "kind": "preferences",
+        "owner": "orion",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 29,
+        "kind": "freeTime",
+        "owner": "luna",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 29,
+        "kind": "preferences",
+        "owner": "lyra",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 29,
+        "kind": "freeTime",
+        "owner": "iris",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 30,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 30,
+        "kind": "freeTime",
+        "owner": "nova",
+        "committed": false,
+        "aborted": false,
+        "hidden": true,
+        "becameBusy": false
+      },
+      {
+        "day": 30,
+        "kind": "preferences",
+        "owner": "luna",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 30,
+        "kind": "freeTime",
+        "owner": "mira",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 30,
+        "kind": "preferences",
+        "owner": "mana",
+        "committed": false,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 30,
+        "kind": "freeTime",
+        "owner": "lyra",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 30,
+        "kind": "preferences",
+        "owner": "orion",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      },
+      {
+        "day": 30,
+        "kind": "freeTime",
+        "owner": "edda",
+        "committed": true,
+        "aborted": false,
+        "hidden": false,
+        "becameBusy": false
+      }
+    ],
+    "unchangedSupportedPreferenceRefreshes": 82,
+    "completedProjectEvidence": 0,
+    "inventedSharedMemories": 0
+  },
+  "after": [
+    {
+      "seed": 3,
+      "days": 30,
+      "opportunitiesPerQueuePerDay": 4,
+      "dailyReload": true,
+      "residents": {
+        "mana": {
+          "preferenceAttempts": 6,
+          "preferencesSaved": 2,
+          "freeAttempts": 8,
+          "intentions": 3,
+          "modes": {
+            "project": 0,
+            "friends": 2,
+            "quiet": 1,
+            "rest": 0
+          },
+          "routineSamples": {},
+          "longestModeStreak": 2,
+          "socialSuppressed": 1
+        },
+        "luna": {
+          "preferenceAttempts": 6,
+          "preferencesSaved": 3,
+          "freeAttempts": 22,
+          "intentions": 6,
+          "modes": {
+            "project": 0,
+            "friends": 3,
+            "quiet": 3,
+            "rest": 0
+          },
+          "routineSamples": {
+            "window": 14,
+            "sketch": 21,
+            "write": 13
+          },
+          "longestModeStreak": 2,
+          "socialSuppressed": 3
+        },
+        "lyra": {
+          "preferenceAttempts": 4,
+          "preferencesSaved": 2,
+          "freeAttempts": 13,
+          "intentions": 4,
+          "modes": {
+            "project": 1,
+            "friends": 0,
+            "quiet": 1,
+            "rest": 2
+          },
+          "routineSamples": {
+            "bottle": 14,
+            "think": 11,
+            "read": 7
+          },
+          "longestModeStreak": 2,
+          "socialSuppressed": 3
+        },
+        "orion": {
+          "preferenceAttempts": 2,
+          "preferencesSaved": 1,
+          "freeAttempts": 8,
+          "intentions": 3,
+          "modes": {
+            "project": 1,
+            "friends": 0,
+            "quiet": 2,
+            "rest": 0
+          },
+          "routineSamples": {
+            "think": 19,
+            "window": 5
+          },
+          "longestModeStreak": 2,
+          "socialSuppressed": 2
+        },
+        "atlas": {
+          "preferenceAttempts": 1,
+          "preferencesSaved": 1,
+          "freeAttempts": 8,
+          "intentions": 3,
+          "modes": {
+            "project": 0,
+            "friends": 0,
+            "quiet": 3,
+            "rest": 0
+          },
+          "routineSamples": {
+            "read": 6,
+            "window": 18
+          },
+          "longestModeStreak": 3,
+          "socialSuppressed": 3
+        },
+        "iris": {
+          "preferenceAttempts": 2,
+          "preferencesSaved": 2,
+          "freeAttempts": 8,
+          "intentions": 2,
+          "modes": {
+            "project": 1,
+            "friends": 0,
+            "quiet": 1,
+            "rest": 0
+          },
+          "routineSamples": {
+            "read": 13,
+            "window": 3
+          },
+          "longestModeStreak": 1,
+          "socialSuppressed": 1
+        },
+        "nova": {
+          "preferenceAttempts": 2,
+          "preferencesSaved": 2,
+          "freeAttempts": 8,
+          "intentions": 2,
+          "modes": {
+            "project": 2,
+            "friends": 0,
+            "quiet": 0,
+            "rest": 0
+          },
+          "routineSamples": {
+            "window": 13,
+            "sketch": 3
+          },
+          "longestModeStreak": 2,
+          "socialSuppressed": 0
+        },
+        "edda": {
+          "preferenceAttempts": 2,
+          "preferencesSaved": 1,
+          "freeAttempts": 8,
+          "intentions": 2,
+          "modes": {
+            "project": 0,
+            "friends": 1,
+            "quiet": 0,
+            "rest": 1
+          },
+          "routineSamples": {
+            "window": 2,
+            "read": 14
+          },
+          "longestModeStreak": 1,
+          "socialSuppressed": 1
+        },
+        "bram": {
+          "preferenceAttempts": 8,
+          "preferencesSaved": 2,
+          "freeAttempts": 7,
+          "intentions": 1,
+          "modes": {
+            "project": 0,
+            "friends": 0,
+            "quiet": 0,
+            "rest": 1
+          },
+          "routineSamples": {
+            "read": 5,
+            "window": 3
+          },
+          "longestModeStreak": 1,
+          "socialSuppressed": 1
+        },
+        "tessa": {
+          "preferenceAttempts": 7,
+          "preferencesSaved": 2,
+          "freeAttempts": 7,
+          "intentions": 1,
+          "modes": {
+            "project": 1,
+            "friends": 0,
+            "quiet": 0,
+            "rest": 0
+          },
+          "routineSamples": {
+            "window": 1,
+            "think": 7
+          },
+          "longestModeStreak": 1,
+          "socialSuppressed": 0
+        },
+        "mira": {
+          "preferenceAttempts": 7,
+          "preferencesSaved": 3,
+          "freeAttempts": 23,
+          "intentions": 6,
+          "modes": {
+            "project": 0,
+            "friends": 5,
+            "quiet": 0,
+            "rest": 1
+          },
+          "routineSamples": {
+            "sketch": 10,
+            "play": 9,
+            "read": 20,
+            "think": 9
+          },
+          "longestModeStreak": 3,
+          "socialSuppressed": 1
+        }
+      },
+      "responses": {
+        "preferences": {
+          "offline": 4,
+          "abort": 5,
+          "source-change": 6,
+          "hidden": 7,
+          "valid": 14,
+          "busy": 7,
+          "decline": 2,
+          "malformed": 2
+        },
+        "freeTime": {
+          "offline": 14,
+          "abort": 14,
+          "source-change": 14,
+          "hidden": 12,
+          "valid": 33,
+          "busy": 10,
+          "decline": 11,
+          "malformed": 12
+        }
+      },
+      "interruptions": {
+        "preferences": 18,
+        "freeTime": 50
+      },
+      "trace": [
+        {
+          "day": 1,
+          "kind": "preferences",
+          "owner": "mana",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 1,
+          "kind": "freeTime",
+          "owner": "mana",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 1,
+          "kind": "preferences",
+          "owner": "luna",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 1,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 1,
+          "kind": "preferences",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 1,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 1,
+          "kind": "preferences",
+          "owner": "orion",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 1,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 2,
+          "kind": "preferences",
+          "owner": "atlas",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 2,
+          "kind": "freeTime",
+          "owner": "orion",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 2,
+          "kind": "preferences",
+          "owner": "iris",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 2,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 2,
+          "kind": "preferences",
+          "owner": "nova",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 2,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 2,
+          "kind": "preferences",
+          "owner": "edda",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 2,
+          "kind": "freeTime",
+          "owner": "atlas",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 3,
+          "kind": "preferences",
+          "owner": "bram",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 3,
+          "kind": "freeTime",
+          "owner": "iris",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 3,
+          "kind": "preferences",
+          "owner": "tessa",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 3,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 3,
+          "kind": "preferences",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 3,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 3,
+          "kind": "preferences",
+          "owner": "mana",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 3,
+          "kind": "freeTime",
+          "owner": "nova",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 4,
+          "kind": "preferences",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 4,
+          "kind": "freeTime",
+          "owner": "edda",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 4,
+          "kind": "preferences",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 4,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 4,
+          "kind": "preferences",
+          "owner": "orion",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 4,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 4,
+          "kind": "preferences",
+          "owner": "bram",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 4,
+          "kind": "freeTime",
+          "owner": "bram",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 5,
+          "kind": "preferences",
+          "owner": "tessa",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 5,
+          "kind": "freeTime",
+          "owner": "tessa",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 5,
+          "kind": "preferences",
+          "owner": "mira",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 5,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 5,
+          "kind": "preferences",
+          "owner": "mana",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 5,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 5,
+          "kind": "preferences",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 5,
+          "kind": "freeTime",
+          "owner": "mana",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 6,
+          "kind": "preferences",
+          "owner": "lyra",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 6,
+          "kind": "freeTime",
+          "owner": "orion",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 6,
+          "kind": "preferences",
+          "owner": "bram",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 6,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 6,
+          "kind": "preferences",
+          "owner": "tessa",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 6,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 6,
+          "kind": "preferences",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 6,
+          "kind": "freeTime",
+          "owner": "atlas",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 7,
+          "kind": "preferences",
+          "owner": "mana",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 7,
+          "kind": "freeTime",
+          "owner": "iris",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 7,
+          "kind": "preferences",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 7,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 7,
+          "kind": "preferences",
+          "owner": "bram",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 7,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 7,
+          "kind": "preferences",
+          "owner": "tessa",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 7,
+          "kind": "freeTime",
+          "owner": "nova",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 8,
+          "kind": "preferences",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 8,
+          "kind": "freeTime",
+          "owner": "edda",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 8,
+          "kind": "preferences",
+          "owner": "mana",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 8,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 8,
+          "kind": "preferences",
+          "owner": "bram",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 8,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 8,
+          "kind": "preferences",
+          "owner": "tessa",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 8,
+          "kind": "freeTime",
+          "owner": "bram",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 9,
+          "kind": "preferences",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 9,
+          "kind": "freeTime",
+          "owner": "tessa",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 9,
+          "kind": "preferences",
+          "owner": "bram",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 9,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 9,
+          "kind": "preferences",
+          "owner": "tessa",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 9,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 9,
+          "kind": "preferences",
+          "owner": "bram",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 9,
+          "kind": "freeTime",
+          "owner": "mana",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 10,
+          "kind": "preferences",
+          "owner": "mana",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 10,
+          "kind": "freeTime",
+          "owner": "orion",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 10,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 10,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 10,
+          "kind": "freeTime",
+          "owner": "atlas",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 11,
+          "kind": "freeTime",
+          "owner": "iris",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 11,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 11,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 11,
+          "kind": "freeTime",
+          "owner": "nova",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 12,
+          "kind": "freeTime",
+          "owner": "edda",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 12,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 12,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 12,
+          "kind": "freeTime",
+          "owner": "bram",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 13,
+          "kind": "freeTime",
+          "owner": "tessa",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 13,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 13,
+          "kind": "freeTime",
+          "owner": "mana",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 13,
+          "kind": "freeTime",
+          "owner": "orion",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 14,
+          "kind": "freeTime",
+          "owner": "atlas",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 14,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 14,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 14,
+          "kind": "freeTime",
+          "owner": "iris",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 15,
+          "kind": "freeTime",
+          "owner": "nova",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 15,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 15,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 15,
+          "kind": "preferences",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 15,
+          "kind": "freeTime",
+          "owner": "edda",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 16,
+          "kind": "freeTime",
+          "owner": "tessa",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 16,
+          "kind": "preferences",
+          "owner": "tessa",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 16,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 16,
+          "kind": "preferences",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 16,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 16,
+          "kind": "freeTime",
+          "owner": "bram",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 17,
+          "kind": "freeTime",
+          "owner": "mana",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 17,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 17,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 17,
+          "kind": "freeTime",
+          "owner": "orion",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 18,
+          "kind": "freeTime",
+          "owner": "atlas",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 18,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 18,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 18,
+          "kind": "freeTime",
+          "owner": "iris",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 19,
+          "kind": "freeTime",
+          "owner": "nova",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 19,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 19,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 19,
+          "kind": "freeTime",
+          "owner": "edda",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 20,
+          "kind": "freeTime",
+          "owner": "tessa",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 20,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 20,
+          "kind": "freeTime",
+          "owner": "mana",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 20,
+          "kind": "freeTime",
+          "owner": "bram",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 21,
+          "kind": "preferences",
+          "owner": "bram",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 21,
+          "kind": "freeTime",
+          "owner": "orion",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 21,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 21,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 21,
+          "kind": "freeTime",
+          "owner": "atlas",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 22,
+          "kind": "freeTime",
+          "owner": "iris",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 22,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 22,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 22,
+          "kind": "freeTime",
+          "owner": "nova",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 23,
+          "kind": "freeTime",
+          "owner": "edda",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 23,
+          "kind": "preferences",
+          "owner": "edda",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 23,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 23,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 23,
+          "kind": "freeTime",
+          "owner": "tessa",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 24,
+          "kind": "freeTime",
+          "owner": "mana",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 24,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 24,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 24,
+          "kind": "freeTime",
+          "owner": "bram",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 25,
+          "kind": "freeTime",
+          "owner": "orion",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 25,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 25,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 25,
+          "kind": "freeTime",
+          "owner": "atlas",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 26,
+          "kind": "freeTime",
+          "owner": "iris",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 26,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 26,
+          "kind": "preferences",
+          "owner": "lyra",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 26,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 26,
+          "kind": "freeTime",
+          "owner": "nova",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 27,
+          "kind": "preferences",
+          "owner": "nova",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 27,
+          "kind": "freeTime",
+          "owner": "edda",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 27,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 27,
+          "kind": "freeTime",
+          "owner": "mana",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 27,
+          "kind": "freeTime",
+          "owner": "tessa",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 28,
+          "kind": "freeTime",
+          "owner": "bram",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 28,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 28,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 28,
+          "kind": "freeTime",
+          "owner": "orion",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 29,
+          "kind": "freeTime",
+          "owner": "atlas",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 29,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 29,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 29,
+          "kind": "preferences",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 29,
+          "kind": "freeTime",
+          "owner": "iris",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 30,
+          "kind": "preferences",
+          "owner": "iris",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 30,
+          "kind": "freeTime",
+          "owner": "nova",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 30,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 30,
+          "kind": "preferences",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 30,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 30,
+          "kind": "freeTime",
+          "owner": "edda",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        }
+      ],
+      "unchangedSupportedPreferenceRefreshes": 0,
+      "completedProjectEvidence": 0,
+      "inventedSharedMemories": 0
+    },
+    {
+      "seed": 17,
+      "days": 30,
+      "opportunitiesPerQueuePerDay": 4,
+      "dailyReload": true,
+      "residents": {
+        "mana": {
+          "preferenceAttempts": 1,
+          "preferencesSaved": 1,
+          "freeAttempts": 8,
+          "intentions": 3,
+          "modes": {
+            "project": 2,
+            "friends": 0,
+            "quiet": 0,
+            "rest": 1
+          },
+          "routineSamples": {},
+          "longestModeStreak": 2,
+          "socialSuppressed": 1
+        },
+        "luna": {
+          "preferenceAttempts": 3,
+          "preferencesSaved": 3,
+          "freeAttempts": 22,
+          "intentions": 7,
+          "modes": {
+            "project": 4,
+            "friends": 1,
+            "quiet": 1,
+            "rest": 1
+          },
+          "routineSamples": {
+            "write": 16,
+            "window": 16,
+            "sketch": 24
+          },
+          "longestModeStreak": 3,
+          "socialSuppressed": 2
+        },
+        "lyra": {
+          "preferenceAttempts": 2,
+          "preferencesSaved": 2,
+          "freeAttempts": 13,
+          "intentions": 5,
+          "modes": {
+            "project": 0,
+            "friends": 2,
+            "quiet": 3,
+            "rest": 0
+          },
+          "routineSamples": {
+            "read": 11,
+            "think": 19,
+            "bottle": 10
+          },
+          "longestModeStreak": 3,
+          "socialSuppressed": 3
+        },
+        "orion": {
+          "preferenceAttempts": 2,
+          "preferencesSaved": 1,
+          "freeAttempts": 8,
+          "intentions": 2,
+          "modes": {
+            "project": 2,
+            "friends": 0,
+            "quiet": 0,
+            "rest": 0
+          },
+          "routineSamples": {
+            "think": 5,
+            "window": 11
+          },
+          "longestModeStreak": 2,
+          "socialSuppressed": 0
+        },
+        "atlas": {
+          "preferenceAttempts": 8,
+          "preferencesSaved": 2,
+          "freeAttempts": 8,
+          "intentions": 1,
+          "modes": {
+            "project": 0,
+            "friends": 0,
+            "quiet": 1,
+            "rest": 0
+          },
+          "routineSamples": {
+            "read": 3,
+            "window": 5
+          },
+          "longestModeStreak": 1,
+          "socialSuppressed": 1
+        },
+        "iris": {
+          "preferenceAttempts": 7,
+          "preferencesSaved": 2,
+          "freeAttempts": 8,
+          "intentions": 2,
+          "modes": {
+            "project": 0,
+            "friends": 0,
+            "quiet": 1,
+            "rest": 1
+          },
+          "routineSamples": {
+            "window": 11,
+            "read": 5
+          },
+          "longestModeStreak": 1,
+          "socialSuppressed": 2
+        },
+        "nova": {
+          "preferenceAttempts": 6,
+          "preferencesSaved": 2,
+          "freeAttempts": 8,
+          "intentions": 3,
+          "modes": {
+            "project": 3,
+            "friends": 0,
+            "quiet": 0,
+            "rest": 0
+          },
+          "routineSamples": {
+            "window": 18,
+            "sketch": 6
+          },
+          "longestModeStreak": 3,
+          "socialSuppressed": 0
+        },
+        "edda": {
+          "preferenceAttempts": 5,
+          "preferencesSaved": 2,
+          "freeAttempts": 8,
+          "intentions": 3,
+          "modes": {
+            "project": 0,
+            "friends": 1,
+            "quiet": 1,
+            "rest": 1
+          },
+          "routineSamples": {
+            "read": 17,
+            "window": 7
+          },
+          "longestModeStreak": 1,
+          "socialSuppressed": 2
+        },
+        "bram": {
+          "preferenceAttempts": 3,
+          "preferencesSaved": 1,
+          "freeAttempts": 7,
+          "intentions": 3,
+          "modes": {
+            "project": 1,
+            "friends": 0,
+            "quiet": 2,
+            "rest": 0
+          },
+          "routineSamples": {
+            "read": 10,
+            "window": 14
+          },
+          "longestModeStreak": 1,
+          "socialSuppressed": 2
+        },
+        "tessa": {
+          "preferenceAttempts": 2,
+          "preferencesSaved": 1,
+          "freeAttempts": 7,
+          "intentions": 3,
+          "modes": {
+            "project": 0,
+            "friends": 0,
+            "quiet": 2,
+            "rest": 1
+          },
+          "routineSamples": {
+            "think": 7,
+            "window": 17
+          },
+          "longestModeStreak": 1,
+          "socialSuppressed": 3
+        },
+        "mira": {
+          "preferenceAttempts": 3,
+          "preferencesSaved": 3,
+          "freeAttempts": 23,
+          "intentions": 8,
+          "modes": {
+            "project": 0,
+            "friends": 6,
+            "quiet": 1,
+            "rest": 1
+          },
+          "routineSamples": {
+            "sketch": 18,
+            "think": 18,
+            "read": 14,
+            "play": 14
+          },
+          "longestModeStreak": 6,
+          "socialSuppressed": 2
+        }
+      },
+      "responses": {
+        "preferences": {
+          "valid": 14,
+          "busy": 6,
+          "decline": 2,
+          "malformed": 2,
+          "offline": 3,
+          "abort": 4,
+          "source-change": 5,
+          "hidden": 6
+        },
+        "freeTime": {
+          "valid": 40,
+          "busy": 14,
+          "decline": 12,
+          "malformed": 10,
+          "offline": 10,
+          "abort": 11,
+          "source-change": 11,
+          "hidden": 12
+        }
+      },
+      "interruptions": {
+        "preferences": 15,
+        "freeTime": 48
+      },
+      "trace": [
+        {
+          "day": 1,
+          "kind": "preferences",
+          "owner": "mana",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 1,
+          "kind": "freeTime",
+          "owner": "mana",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 1,
+          "kind": "preferences",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 1,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 1,
+          "kind": "preferences",
+          "owner": "lyra",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 1,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 1,
+          "kind": "preferences",
+          "owner": "orion",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 1,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 2,
+          "kind": "preferences",
+          "owner": "atlas",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 2,
+          "kind": "freeTime",
+          "owner": "orion",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 2,
+          "kind": "preferences",
+          "owner": "iris",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 2,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 2,
+          "kind": "preferences",
+          "owner": "nova",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 2,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 2,
+          "kind": "preferences",
+          "owner": "edda",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 2,
+          "kind": "freeTime",
+          "owner": "atlas",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 3,
+          "kind": "preferences",
+          "owner": "bram",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 3,
+          "kind": "freeTime",
+          "owner": "iris",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 3,
+          "kind": "preferences",
+          "owner": "tessa",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 3,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 3,
+          "kind": "preferences",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 3,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 3,
+          "kind": "preferences",
+          "owner": "atlas",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 3,
+          "kind": "freeTime",
+          "owner": "nova",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 4,
+          "kind": "preferences",
+          "owner": "iris",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 4,
+          "kind": "freeTime",
+          "owner": "edda",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 4,
+          "kind": "preferences",
+          "owner": "nova",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 4,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 4,
+          "kind": "preferences",
+          "owner": "edda",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 4,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 4,
+          "kind": "preferences",
+          "owner": "bram",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 4,
+          "kind": "freeTime",
+          "owner": "bram",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 5,
+          "kind": "preferences",
+          "owner": "tessa",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 5,
+          "kind": "freeTime",
+          "owner": "tessa",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 5,
+          "kind": "preferences",
+          "owner": "atlas",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 5,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 5,
+          "kind": "preferences",
+          "owner": "iris",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 5,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 5,
+          "kind": "preferences",
+          "owner": "nova",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 5,
+          "kind": "freeTime",
+          "owner": "mana",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 6,
+          "kind": "preferences",
+          "owner": "edda",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 6,
+          "kind": "freeTime",
+          "owner": "orion",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 6,
+          "kind": "preferences",
+          "owner": "bram",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 6,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 6,
+          "kind": "preferences",
+          "owner": "atlas",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 6,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 6,
+          "kind": "preferences",
+          "owner": "iris",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 6,
+          "kind": "freeTime",
+          "owner": "atlas",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 7,
+          "kind": "preferences",
+          "owner": "nova",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 7,
+          "kind": "freeTime",
+          "owner": "iris",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 7,
+          "kind": "preferences",
+          "owner": "edda",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 7,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 7,
+          "kind": "preferences",
+          "owner": "atlas",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 7,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 7,
+          "kind": "preferences",
+          "owner": "iris",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 7,
+          "kind": "freeTime",
+          "owner": "nova",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 8,
+          "kind": "preferences",
+          "owner": "nova",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 8,
+          "kind": "freeTime",
+          "owner": "edda",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 8,
+          "kind": "preferences",
+          "owner": "edda",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 8,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 8,
+          "kind": "preferences",
+          "owner": "atlas",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 8,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 8,
+          "kind": "preferences",
+          "owner": "iris",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 8,
+          "kind": "freeTime",
+          "owner": "bram",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 9,
+          "kind": "preferences",
+          "owner": "atlas",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 9,
+          "kind": "freeTime",
+          "owner": "tessa",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 9,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 9,
+          "kind": "preferences",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 9,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 9,
+          "kind": "freeTime",
+          "owner": "mana",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 10,
+          "kind": "freeTime",
+          "owner": "orion",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 10,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 10,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 10,
+          "kind": "freeTime",
+          "owner": "atlas",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 11,
+          "kind": "freeTime",
+          "owner": "iris",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 11,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 11,
+          "kind": "preferences",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 11,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 11,
+          "kind": "freeTime",
+          "owner": "nova",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 12,
+          "kind": "preferences",
+          "owner": "nova",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 12,
+          "kind": "freeTime",
+          "owner": "edda",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 12,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 12,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 12,
+          "kind": "freeTime",
+          "owner": "bram",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 13,
+          "kind": "freeTime",
+          "owner": "tessa",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 13,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 13,
+          "kind": "freeTime",
+          "owner": "mana",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 13,
+          "kind": "freeTime",
+          "owner": "orion",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 14,
+          "kind": "freeTime",
+          "owner": "atlas",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 14,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 14,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 14,
+          "kind": "freeTime",
+          "owner": "iris",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 15,
+          "kind": "preferences",
+          "owner": "iris",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 15,
+          "kind": "freeTime",
+          "owner": "nova",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 15,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 15,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 15,
+          "kind": "freeTime",
+          "owner": "edda",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 16,
+          "kind": "freeTime",
+          "owner": "tessa",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 16,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 16,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 16,
+          "kind": "preferences",
+          "owner": "lyra",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 16,
+          "kind": "freeTime",
+          "owner": "bram",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 17,
+          "kind": "freeTime",
+          "owner": "mana",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 17,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 17,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 17,
+          "kind": "freeTime",
+          "owner": "orion",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 18,
+          "kind": "freeTime",
+          "owner": "atlas",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 18,
+          "kind": "preferences",
+          "owner": "atlas",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 18,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 18,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 18,
+          "kind": "freeTime",
+          "owner": "iris",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 19,
+          "kind": "freeTime",
+          "owner": "nova",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 19,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 19,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 19,
+          "kind": "freeTime",
+          "owner": "edda",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 20,
+          "kind": "freeTime",
+          "owner": "tessa",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 20,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 20,
+          "kind": "freeTime",
+          "owner": "mana",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 20,
+          "kind": "freeTime",
+          "owner": "bram",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 21,
+          "kind": "freeTime",
+          "owner": "orion",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 21,
+          "kind": "preferences",
+          "owner": "orion",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 21,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 21,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 21,
+          "kind": "freeTime",
+          "owner": "atlas",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 22,
+          "kind": "freeTime",
+          "owner": "iris",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 22,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 22,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 22,
+          "kind": "freeTime",
+          "owner": "nova",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 23,
+          "kind": "freeTime",
+          "owner": "edda",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 23,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 23,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 23,
+          "kind": "freeTime",
+          "owner": "tessa",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 24,
+          "kind": "freeTime",
+          "owner": "mana",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 24,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 24,
+          "kind": "preferences",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 24,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 24,
+          "kind": "preferences",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 24,
+          "kind": "freeTime",
+          "owner": "bram",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 25,
+          "kind": "freeTime",
+          "owner": "orion",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 25,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 25,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 25,
+          "kind": "freeTime",
+          "owner": "atlas",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 26,
+          "kind": "freeTime",
+          "owner": "iris",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 26,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 26,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 26,
+          "kind": "freeTime",
+          "owner": "nova",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 27,
+          "kind": "freeTime",
+          "owner": "edda",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 27,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 27,
+          "kind": "freeTime",
+          "owner": "mana",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 27,
+          "kind": "freeTime",
+          "owner": "tessa",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 28,
+          "kind": "freeTime",
+          "owner": "bram",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 28,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 28,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 28,
+          "kind": "freeTime",
+          "owner": "orion",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 29,
+          "kind": "freeTime",
+          "owner": "atlas",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 29,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 29,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 29,
+          "kind": "freeTime",
+          "owner": "iris",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 30,
+          "kind": "freeTime",
+          "owner": "nova",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 30,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 30,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 30,
+          "kind": "freeTime",
+          "owner": "edda",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        }
+      ],
+      "unchangedSupportedPreferenceRefreshes": 0,
+      "completedProjectEvidence": 0,
+      "inventedSharedMemories": 0
+    },
+    {
+      "seed": 91,
+      "days": 30,
+      "opportunitiesPerQueuePerDay": 4,
+      "dailyReload": true,
+      "residents": {
+        "mana": {
+          "preferenceAttempts": 8,
+          "preferencesSaved": 2,
+          "freeAttempts": 8,
+          "intentions": 1,
+          "modes": {
+            "project": 0,
+            "friends": 0,
+            "quiet": 1,
+            "rest": 0
+          },
+          "routineSamples": {},
+          "longestModeStreak": 1,
+          "socialSuppressed": 1
+        },
+        "luna": {
+          "preferenceAttempts": 7,
+          "preferencesSaved": 2,
+          "freeAttempts": 22,
+          "intentions": 6,
+          "modes": {
+            "project": 2,
+            "friends": 1,
+            "quiet": 2,
+            "rest": 1
+          },
+          "routineSamples": {
+            "window": 15,
+            "sketch": 23,
+            "write": 10
+          },
+          "longestModeStreak": 2,
+          "socialSuppressed": 3
+        },
+        "lyra": {
+          "preferenceAttempts": 6,
+          "preferencesSaved": 2,
+          "freeAttempts": 13,
+          "intentions": 3,
+          "modes": {
+            "project": 1,
+            "friends": 0,
+            "quiet": 2,
+            "rest": 0
+          },
+          "routineSamples": {
+            "read": 15,
+            "think": 4,
+            "bottle": 5
+          },
+          "longestModeStreak": 2,
+          "socialSuppressed": 2
+        },
+        "orion": {
+          "preferenceAttempts": 4,
+          "preferencesSaved": 1,
+          "freeAttempts": 8,
+          "intentions": 3,
+          "modes": {
+            "project": 1,
+            "friends": 0,
+            "quiet": 2,
+            "rest": 0
+          },
+          "routineSamples": {
+            "window": 16,
+            "think": 8
+          },
+          "longestModeStreak": 1,
+          "socialSuppressed": 2
+        },
+        "atlas": {
+          "preferenceAttempts": 3,
+          "preferencesSaved": 1,
+          "freeAttempts": 8,
+          "intentions": 3,
+          "modes": {
+            "project": 0,
+            "friends": 0,
+            "quiet": 3,
+            "rest": 0
+          },
+          "routineSamples": {
+            "window": 12,
+            "read": 12
+          },
+          "longestModeStreak": 3,
+          "socialSuppressed": 3
+        },
+        "iris": {
+          "preferenceAttempts": 2,
+          "preferencesSaved": 1,
+          "freeAttempts": 8,
+          "intentions": 3,
+          "modes": {
+            "project": 2,
+            "friends": 1,
+            "quiet": 0,
+            "rest": 0
+          },
+          "routineSamples": {
+            "window": 15,
+            "read": 9
+          },
+          "longestModeStreak": 2,
+          "socialSuppressed": 0
+        },
+        "nova": {
+          "preferenceAttempts": 1,
+          "preferencesSaved": 1,
+          "freeAttempts": 8,
+          "intentions": 3,
+          "modes": {
+            "project": 2,
+            "friends": 1,
+            "quiet": 0,
+            "rest": 0
+          },
+          "routineSamples": {
+            "window": 17,
+            "sketch": 7
+          },
+          "longestModeStreak": 1,
+          "socialSuppressed": 0
+        },
+        "edda": {
+          "preferenceAttempts": 1,
+          "preferencesSaved": 1,
+          "freeAttempts": 8,
+          "intentions": 2,
+          "modes": {
+            "project": 0,
+            "friends": 1,
+            "quiet": 1,
+            "rest": 0
+          },
+          "routineSamples": {
+            "read": 14,
+            "window": 2
+          },
+          "longestModeStreak": 1,
+          "socialSuppressed": 1
+        },
+        "bram": {
+          "preferenceAttempts": 2,
+          "preferencesSaved": 2,
+          "freeAttempts": 7,
+          "intentions": 2,
+          "modes": {
+            "project": 0,
+            "friends": 0,
+            "quiet": 2,
+            "rest": 0
+          },
+          "routineSamples": {
+            "read": 14,
+            "window": 2
+          },
+          "longestModeStreak": 2,
+          "socialSuppressed": 2
+        },
+        "tessa": {
+          "preferenceAttempts": 2,
+          "preferencesSaved": 1,
+          "freeAttempts": 7,
+          "intentions": 1,
+          "modes": {
+            "project": 1,
+            "friends": 0,
+            "quiet": 0,
+            "rest": 0
+          },
+          "routineSamples": {
+            "window": 7,
+            "think": 1
+          },
+          "longestModeStreak": 1,
+          "socialSuppressed": 0
+        },
+        "mira": {
+          "preferenceAttempts": 8,
+          "preferencesSaved": 2,
+          "freeAttempts": 23,
+          "intentions": 6,
+          "modes": {
+            "project": 0,
+            "friends": 4,
+            "quiet": 0,
+            "rest": 2
+          },
+          "routineSamples": {
+            "sketch": 10,
+            "think": 9,
+            "play": 19,
+            "read": 10
+          },
+          "longestModeStreak": 2,
+          "socialSuppressed": 2
+        }
+      },
+      "responses": {
+        "preferences": {
+          "decline": 3,
+          "malformed": 3,
+          "offline": 4,
+          "abort": 5,
+          "source-change": 6,
+          "hidden": 7,
+          "valid": 11,
+          "busy": 5
+        },
+        "freeTime": {
+          "decline": 14,
+          "malformed": 14,
+          "offline": 14,
+          "abort": 12,
+          "source-change": 12,
+          "hidden": 10,
+          "valid": 33,
+          "busy": 11
+        }
+      },
+      "interruptions": {
+        "preferences": 18,
+        "freeTime": 45
+      },
+      "trace": [
+        {
+          "day": 1,
+          "kind": "preferences",
+          "owner": "mana",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 1,
+          "kind": "freeTime",
+          "owner": "mana",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 1,
+          "kind": "preferences",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 1,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 1,
+          "kind": "preferences",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 1,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 1,
+          "kind": "preferences",
+          "owner": "orion",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 1,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 2,
+          "kind": "preferences",
+          "owner": "atlas",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 2,
+          "kind": "freeTime",
+          "owner": "orion",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 2,
+          "kind": "preferences",
+          "owner": "iris",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 2,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 2,
+          "kind": "preferences",
+          "owner": "nova",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 2,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 2,
+          "kind": "preferences",
+          "owner": "edda",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 2,
+          "kind": "freeTime",
+          "owner": "atlas",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 3,
+          "kind": "preferences",
+          "owner": "bram",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 3,
+          "kind": "freeTime",
+          "owner": "iris",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 3,
+          "kind": "preferences",
+          "owner": "tessa",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 3,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 3,
+          "kind": "preferences",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 3,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 3,
+          "kind": "preferences",
+          "owner": "mana",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 3,
+          "kind": "freeTime",
+          "owner": "nova",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 4,
+          "kind": "preferences",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 4,
+          "kind": "freeTime",
+          "owner": "edda",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 4,
+          "kind": "preferences",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 4,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 4,
+          "kind": "preferences",
+          "owner": "orion",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 4,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 4,
+          "kind": "preferences",
+          "owner": "atlas",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 4,
+          "kind": "freeTime",
+          "owner": "bram",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 5,
+          "kind": "preferences",
+          "owner": "iris",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 5,
+          "kind": "freeTime",
+          "owner": "tessa",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 5,
+          "kind": "preferences",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 5,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 5,
+          "kind": "preferences",
+          "owner": "mana",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 5,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 5,
+          "kind": "preferences",
+          "owner": "luna",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 5,
+          "kind": "freeTime",
+          "owner": "mana",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 6,
+          "kind": "preferences",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 6,
+          "kind": "freeTime",
+          "owner": "orion",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 6,
+          "kind": "preferences",
+          "owner": "orion",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 6,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 6,
+          "kind": "preferences",
+          "owner": "atlas",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 6,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 6,
+          "kind": "preferences",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 6,
+          "kind": "freeTime",
+          "owner": "atlas",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 7,
+          "kind": "preferences",
+          "owner": "mana",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 7,
+          "kind": "freeTime",
+          "owner": "iris",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 7,
+          "kind": "preferences",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 7,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 7,
+          "kind": "preferences",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 7,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 7,
+          "kind": "preferences",
+          "owner": "orion",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 7,
+          "kind": "freeTime",
+          "owner": "nova",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 8,
+          "kind": "preferences",
+          "owner": "mira",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 8,
+          "kind": "freeTime",
+          "owner": "edda",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 8,
+          "kind": "preferences",
+          "owner": "mana",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 8,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 8,
+          "kind": "preferences",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 8,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 8,
+          "kind": "preferences",
+          "owner": "lyra",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 8,
+          "kind": "freeTime",
+          "owner": "bram",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 9,
+          "kind": "preferences",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 9,
+          "kind": "freeTime",
+          "owner": "tessa",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 9,
+          "kind": "preferences",
+          "owner": "mana",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 9,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 9,
+          "kind": "preferences",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 9,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 9,
+          "kind": "preferences",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 9,
+          "kind": "freeTime",
+          "owner": "mana",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 10,
+          "kind": "preferences",
+          "owner": "mana",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 10,
+          "kind": "freeTime",
+          "owner": "orion",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 10,
+          "kind": "preferences",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 10,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 10,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 10,
+          "kind": "freeTime",
+          "owner": "atlas",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 11,
+          "kind": "freeTime",
+          "owner": "iris",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 11,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 11,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 11,
+          "kind": "freeTime",
+          "owner": "nova",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 12,
+          "kind": "freeTime",
+          "owner": "edda",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 12,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 12,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 12,
+          "kind": "freeTime",
+          "owner": "bram",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 13,
+          "kind": "freeTime",
+          "owner": "tessa",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 13,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 13,
+          "kind": "freeTime",
+          "owner": "mana",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 13,
+          "kind": "freeTime",
+          "owner": "orion",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 14,
+          "kind": "freeTime",
+          "owner": "atlas",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 14,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 14,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 14,
+          "kind": "freeTime",
+          "owner": "iris",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 15,
+          "kind": "freeTime",
+          "owner": "nova",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 15,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 15,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 15,
+          "kind": "freeTime",
+          "owner": "edda",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 16,
+          "kind": "freeTime",
+          "owner": "tessa",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 16,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 16,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 16,
+          "kind": "freeTime",
+          "owner": "bram",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 17,
+          "kind": "freeTime",
+          "owner": "mana",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 17,
+          "kind": "preferences",
+          "owner": "mana",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 17,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 17,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 17,
+          "kind": "freeTime",
+          "owner": "orion",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 18,
+          "kind": "freeTime",
+          "owner": "atlas",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 18,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 18,
+          "kind": "preferences",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 18,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 18,
+          "kind": "preferences",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 18,
+          "kind": "freeTime",
+          "owner": "iris",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 19,
+          "kind": "freeTime",
+          "owner": "nova",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 19,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 19,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 19,
+          "kind": "freeTime",
+          "owner": "edda",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 20,
+          "kind": "freeTime",
+          "owner": "tessa",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 20,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 20,
+          "kind": "freeTime",
+          "owner": "mana",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 20,
+          "kind": "freeTime",
+          "owner": "bram",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 21,
+          "kind": "freeTime",
+          "owner": "orion",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 21,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 21,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 21,
+          "kind": "freeTime",
+          "owner": "atlas",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 22,
+          "kind": "freeTime",
+          "owner": "iris",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 22,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 22,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 22,
+          "kind": "freeTime",
+          "owner": "nova",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 23,
+          "kind": "freeTime",
+          "owner": "edda",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 23,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 23,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 23,
+          "kind": "freeTime",
+          "owner": "tessa",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 24,
+          "kind": "preferences",
+          "owner": "tessa",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 24,
+          "kind": "freeTime",
+          "owner": "mana",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 24,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 24,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 24,
+          "kind": "freeTime",
+          "owner": "bram",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 25,
+          "kind": "freeTime",
+          "owner": "orion",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 25,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 25,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 25,
+          "kind": "freeTime",
+          "owner": "atlas",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 26,
+          "kind": "freeTime",
+          "owner": "iris",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 26,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 26,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 26,
+          "kind": "freeTime",
+          "owner": "nova",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 27,
+          "kind": "freeTime",
+          "owner": "edda",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 27,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 27,
+          "kind": "freeTime",
+          "owner": "mana",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": true
+        },
+        {
+          "day": 27,
+          "kind": "freeTime",
+          "owner": "tessa",
+          "committed": false,
+          "aborted": false,
+          "hidden": true,
+          "becameBusy": false
+        },
+        {
+          "day": 28,
+          "kind": "freeTime",
+          "owner": "bram",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 28,
+          "kind": "preferences",
+          "owner": "bram",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 28,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 28,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 28,
+          "kind": "freeTime",
+          "owner": "orion",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 29,
+          "kind": "freeTime",
+          "owner": "atlas",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 29,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 29,
+          "kind": "freeTime",
+          "owner": "luna",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 29,
+          "kind": "freeTime",
+          "owner": "iris",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 30,
+          "kind": "freeTime",
+          "owner": "nova",
+          "committed": false,
+          "aborted": true,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 30,
+          "kind": "freeTime",
+          "owner": "mira",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 30,
+          "kind": "freeTime",
+          "owner": "lyra",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 30,
+          "kind": "preferences",
+          "owner": "lyra",
+          "committed": true,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        },
+        {
+          "day": 30,
+          "kind": "freeTime",
+          "owner": "edda",
+          "committed": false,
+          "aborted": false,
+          "hidden": false,
+          "becameBusy": false
+        }
+      ],
+      "unchangedSupportedPreferenceRefreshes": 0,
+      "completedProjectEvidence": 0,
+      "inventedSharedMemories": 0
+    }
+  ],
+  "preferenceEffect": {
+    "mana": {
+      "likedActivity": "remember",
+      "samples": 2000,
+      "baseline": 338,
+      "learned": 664,
+      "afterForgetting": 338
+    },
+    "luna": {
+      "likedActivity": "window",
+      "samples": 2000,
+      "baseline": 362,
+      "learned": 810,
+      "afterForgetting": 362
+    },
+    "lyra": {
+      "likedActivity": "think",
+      "samples": 2000,
+      "baseline": 420,
+      "learned": 828,
+      "afterForgetting": 420
+    },
+    "orion": {
+      "likedActivity": "window",
+      "samples": 2000,
+      "baseline": 492,
+      "learned": 1248,
+      "afterForgetting": 492
+    },
+    "atlas": {
+      "likedActivity": "window",
+      "samples": 2000,
+      "baseline": 520,
+      "learned": 1287,
+      "afterForgetting": 520
+    },
+    "iris": {
+      "likedActivity": "window",
+      "samples": 2000,
+      "baseline": 530,
+      "learned": 1251,
+      "afterForgetting": 530
+    },
+    "nova": {
+      "likedActivity": "window",
+      "samples": 2000,
+      "baseline": 514,
+      "learned": 1275,
+      "afterForgetting": 514
+    },
+    "edda": {
+      "likedActivity": "window",
+      "samples": 2000,
+      "baseline": 549,
+      "learned": 1286,
+      "afterForgetting": 549
+    },
+    "bram": {
+      "likedActivity": "window",
+      "samples": 2000,
+      "baseline": 546,
+      "learned": 1291,
+      "afterForgetting": 546
+    },
+    "tessa": {
+      "likedActivity": "window",
+      "samples": 2000,
+      "baseline": 556,
+      "learned": 1240,
+      "afterForgetting": 556
+    },
+    "mira": {
+      "likedActivity": "play",
+      "samples": 2000,
+      "baseline": 362,
+      "learned": 815,
+      "afterForgetting": 362
+    }
+  },
+  "invitationTrials": [
+    {
+      "day": 1,
+      "host": "mana",
+      "guest": "orion",
+      "scenario": "accept",
+      "afterFirst": "planned",
+      "status": "planned",
+      "style": "relaxed",
+      "calls": 2,
+      "errors": 0,
+      "consents": 2,
+      "completedAt": null
+    },
+    {
+      "day": 2,
+      "host": "luna",
+      "guest": "atlas",
+      "scenario": "decline",
+      "afterFirst": "cancelled",
+      "status": "cancelled",
+      "style": "quiet",
+      "calls": 1,
+      "errors": 0,
+      "consents": 0,
+      "completedAt": null
+    },
+    {
+      "day": 3,
+      "host": "lyra",
+      "guest": "iris",
+      "scenario": "counteroffer",
+      "afterFirst": "pending",
+      "status": "planned",
+      "style": "lively",
+      "calls": 3,
+      "errors": 0,
+      "consents": 2,
+      "completedAt": null
+    },
+    {
+      "day": 4,
+      "host": "orion",
+      "guest": "nova",
+      "scenario": "malformed",
+      "afterFirst": "pending",
+      "status": "pending",
+      "style": "quiet",
+      "calls": 1,
+      "errors": 0,
+      "consents": 0,
+      "completedAt": null
+    },
+    {
+      "day": 5,
+      "host": "atlas",
+      "guest": "edda",
+      "scenario": "offline",
+      "afterFirst": "pending",
+      "status": "pending",
+      "style": "quiet",
+      "calls": 1,
+      "errors": 1,
+      "consents": 0,
+      "completedAt": null
+    },
+    {
+      "day": 6,
+      "host": "iris",
+      "guest": "bram",
+      "scenario": "abort",
+      "afterFirst": "pending",
+      "status": "pending",
+      "style": "quiet",
+      "calls": 1,
+      "errors": 0,
+      "consents": 0,
+      "completedAt": null
+    },
+    {
+      "day": 7,
+      "host": "nova",
+      "guest": "tessa",
+      "scenario": "busy",
+      "afterFirst": "pending",
+      "status": "pending",
+      "style": "quiet",
+      "calls": 1,
+      "errors": 0,
+      "consents": 0,
+      "completedAt": null
+    },
+    {
+      "day": 8,
+      "host": "edda",
+      "guest": "mana",
+      "scenario": "withdrawn",
+      "afterFirst": "pending",
+      "status": "pending",
+      "style": "quiet",
+      "calls": 1,
+      "errors": 0,
+      "consents": 0,
+      "completedAt": null
+    },
+    {
+      "day": 9,
+      "host": "bram",
+      "guest": "luna",
+      "scenario": "accept",
+      "afterFirst": "planned",
+      "status": "planned",
+      "style": "relaxed",
+      "calls": 2,
+      "errors": 0,
+      "consents": 2,
+      "completedAt": null
+    },
+    {
+      "day": 10,
+      "host": "tessa",
+      "guest": "lyra",
+      "scenario": "decline",
+      "afterFirst": "cancelled",
+      "status": "cancelled",
+      "style": "quiet",
+      "calls": 1,
+      "errors": 0,
+      "consents": 0,
+      "completedAt": null
+    },
+    {
+      "day": 11,
+      "host": "mana",
+      "guest": "orion",
+      "scenario": "counteroffer",
+      "afterFirst": "pending",
+      "status": "planned",
+      "style": "lively",
+      "calls": 3,
+      "errors": 0,
+      "consents": 2,
+      "completedAt": null
+    },
+    {
+      "day": 12,
+      "host": "luna",
+      "guest": "atlas",
+      "scenario": "malformed",
+      "afterFirst": "pending",
+      "status": "pending",
+      "style": "quiet",
+      "calls": 1,
+      "errors": 0,
+      "consents": 0,
+      "completedAt": null
+    },
+    {
+      "day": 13,
+      "host": "lyra",
+      "guest": "iris",
+      "scenario": "offline",
+      "afterFirst": "pending",
+      "status": "pending",
+      "style": "quiet",
+      "calls": 1,
+      "errors": 1,
+      "consents": 0,
+      "completedAt": null
+    },
+    {
+      "day": 14,
+      "host": "orion",
+      "guest": "nova",
+      "scenario": "abort",
+      "afterFirst": "pending",
+      "status": "pending",
+      "style": "quiet",
+      "calls": 1,
+      "errors": 0,
+      "consents": 0,
+      "completedAt": null
+    },
+    {
+      "day": 15,
+      "host": "atlas",
+      "guest": "edda",
+      "scenario": "busy",
+      "afterFirst": "pending",
+      "status": "pending",
+      "style": "quiet",
+      "calls": 1,
+      "errors": 0,
+      "consents": 0,
+      "completedAt": null
+    },
+    {
+      "day": 16,
+      "host": "iris",
+      "guest": "bram",
+      "scenario": "withdrawn",
+      "afterFirst": "pending",
+      "status": "pending",
+      "style": "quiet",
+      "calls": 1,
+      "errors": 0,
+      "consents": 0,
+      "completedAt": null
+    },
+    {
+      "day": 17,
+      "host": "nova",
+      "guest": "tessa",
+      "scenario": "accept",
+      "afterFirst": "planned",
+      "status": "planned",
+      "style": "relaxed",
+      "calls": 2,
+      "errors": 0,
+      "consents": 2,
+      "completedAt": null
+    },
+    {
+      "day": 18,
+      "host": "edda",
+      "guest": "mana",
+      "scenario": "decline",
+      "afterFirst": "cancelled",
+      "status": "cancelled",
+      "style": "quiet",
+      "calls": 1,
+      "errors": 0,
+      "consents": 0,
+      "completedAt": null
+    },
+    {
+      "day": 19,
+      "host": "bram",
+      "guest": "luna",
+      "scenario": "counteroffer",
+      "afterFirst": "pending",
+      "status": "planned",
+      "style": "lively",
+      "calls": 3,
+      "errors": 0,
+      "consents": 2,
+      "completedAt": null
+    },
+    {
+      "day": 20,
+      "host": "tessa",
+      "guest": "lyra",
+      "scenario": "malformed",
+      "afterFirst": "pending",
+      "status": "pending",
+      "style": "quiet",
+      "calls": 1,
+      "errors": 0,
+      "consents": 0,
+      "completedAt": null
+    },
+    {
+      "day": 21,
+      "host": "mana",
+      "guest": "orion",
+      "scenario": "offline",
+      "afterFirst": "pending",
+      "status": "pending",
+      "style": "quiet",
+      "calls": 1,
+      "errors": 1,
+      "consents": 0,
+      "completedAt": null
+    },
+    {
+      "day": 22,
+      "host": "luna",
+      "guest": "atlas",
+      "scenario": "abort",
+      "afterFirst": "pending",
+      "status": "pending",
+      "style": "quiet",
+      "calls": 1,
+      "errors": 0,
+      "consents": 0,
+      "completedAt": null
+    },
+    {
+      "day": 23,
+      "host": "lyra",
+      "guest": "iris",
+      "scenario": "busy",
+      "afterFirst": "pending",
+      "status": "pending",
+      "style": "quiet",
+      "calls": 1,
+      "errors": 0,
+      "consents": 0,
+      "completedAt": null
+    },
+    {
+      "day": 24,
+      "host": "orion",
+      "guest": "nova",
+      "scenario": "withdrawn",
+      "afterFirst": "pending",
+      "status": "pending",
+      "style": "quiet",
+      "calls": 1,
+      "errors": 0,
+      "consents": 0,
+      "completedAt": null
+    },
+    {
+      "day": 25,
+      "host": "atlas",
+      "guest": "edda",
+      "scenario": "accept",
+      "afterFirst": "planned",
+      "status": "planned",
+      "style": "relaxed",
+      "calls": 2,
+      "errors": 0,
+      "consents": 2,
+      "completedAt": null
+    },
+    {
+      "day": 26,
+      "host": "iris",
+      "guest": "bram",
+      "scenario": "decline",
+      "afterFirst": "cancelled",
+      "status": "cancelled",
+      "style": "quiet",
+      "calls": 1,
+      "errors": 0,
+      "consents": 0,
+      "completedAt": null
+    },
+    {
+      "day": 27,
+      "host": "nova",
+      "guest": "tessa",
+      "scenario": "counteroffer",
+      "afterFirst": "pending",
+      "status": "planned",
+      "style": "lively",
+      "calls": 3,
+      "errors": 0,
+      "consents": 2,
+      "completedAt": null
+    },
+    {
+      "day": 28,
+      "host": "edda",
+      "guest": "mana",
+      "scenario": "malformed",
+      "afterFirst": "pending",
+      "status": "pending",
+      "style": "quiet",
+      "calls": 1,
+      "errors": 0,
+      "consents": 0,
+      "completedAt": null
+    },
+    {
+      "day": 29,
+      "host": "bram",
+      "guest": "luna",
+      "scenario": "offline",
+      "afterFirst": "pending",
+      "status": "pending",
+      "style": "quiet",
+      "calls": 1,
+      "errors": 1,
+      "consents": 0,
+      "completedAt": null
+    },
+    {
+      "day": 30,
+      "host": "tessa",
+      "guest": "lyra",
+      "scenario": "abort",
+      "afterFirst": "pending",
+      "status": "pending",
+      "style": "quiet",
+      "calls": 1,
+      "errors": 0,
+      "consents": 0,
+      "completedAt": null
+    }
+  ]
+}

@@ -6731,10 +6731,10 @@ test('activity preference background updates discard stale memories, sleep resul
  const suggestion=memory=>({likes:['read'],avoid:[],reason:'I enjoy reading.',basedOn:[memory],updatedAt:new ClockDate().toISOString()});
  let choose=()=>{calls++;return new Promise(done=>resolve=done);},enabled=true;
  function render(){cursor=0;return useActivityPreferences(room,enabled,true,'Asia/Singapore',{current:undefined},owner=>source[owner],(...args)=>choose(...args));}
- render();const first=run(new AbortController().signal);source.mana=['I enjoy quiet reading.'];resolve(suggestion('I enjoy reading.'));await first;assert.equal(saveCount,0);
- choose=async()=>{calls++;return suggestion(source.mana[0]);};room.current.energy=70;render();await run(new AbortController().signal);assert.equal(saveCount,1);assert.equal(room.current.energy,70);assert.ok(room.current.activityPreferences.mana);
+ render();const first=run(new AbortController().signal);source.mana=['I enjoy quiet reading.'];resolve(suggestion('I enjoy reading.'));await first;assert.equal(saveCount,1,'attempt is saved before the model reply');assert.equal(room.current.activityPreferences,undefined);
+ choose=async()=>{calls++;return suggestion(source.mana[0]);};room.current.energy=70;render();await run(new AbortController().signal);assert.equal(saveCount,3);assert.equal(room.current.energy,70);assert.ok(room.current.activityPreferences.mana);
  render();await run(new AbortController().signal);assert.equal(calls,2,'fresh supported preference does not trigger another AI call');
- source.mana=['I like reading new books.'];choose=()=>{calls++;return new Promise(done=>resolve=done);};render();const pending=run(new AbortController().signal);night=true;resolve(suggestion(source.mana[0]));await pending;assert.equal(saveCount,1,'late AI result cannot update while everyone sleeps');
+ source.mana=['I like reading new books.'];choose=()=>{calls++;return new Promise(done=>resolve=done);};render();const pending=run(new AbortController().signal);night=true;resolve(suggestion(source.mana[0]));await pending;assert.equal(saveCount,4,'only the attempt is saved; late AI result cannot update while everyone sleeps');
  night=false;source.mana=['I have no activity preference.'];choose=async()=>{calls++;return undefined;};render();await run(new AbortController().signal);const after=calls;await run(new AbortController().signal);assert.equal(calls,after,'unsupported memories have a six-hour retry cooldown');
  source.mana=[];render();assert.equal(render().summaries.find(item=>item.owner==='mana').reason,undefined,'forgotten sources immediately clear the displayed reason');
  enabled=false;render();assert.equal(run,undefined);
