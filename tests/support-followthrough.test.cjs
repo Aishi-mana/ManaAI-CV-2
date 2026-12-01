@@ -83,10 +83,14 @@ test('listening waits for real arrival and both own-model lines, without turning
 test('a change of mind or failed listening model ends the attempt without pretending support happened',async()=>{
  for(const decide of [async()=>'{"action":"space"}',async()=>{throw new Error('offline');}]){const h=actionHarness(decide);h.room.current.gentleCheckins=[request('listen')];h.step(150);for(let i=0;i<200&&h.session.phase!=='together';i++)h.step(150);await h.run(1000);h.step(15000);assert.equal(h.done.length,0);assert.equal(h.room.current.gentleCheckins[0].supportState,'interrupted');}
 });
+
+test('accepted listening continues on the residents’ map while the observer changes homes',async()=>{
+ const h=actionHarness(async(_id,_p,_s,n)=>JSON.stringify(n===1?{action:'share',text:'I would like a quiet moment to talk.'}:{action:'reply',text:'I am listening.'}));h.options.area='mira-home';h.room.current.gentleCheckins=[request('listen')];h.step(150);for(let i=0;i<200&&h.session.phase!=='together';i++)h.step(150);await h.run(1000);h.options.area='office';h.step(30000);assert.equal(h.done.length,1);assert.equal(h.room.current.gentleCheckins[0].supportState,'completed');assert.equal(h.room.current.gentleCheckins[0].supportLines.length,2);
+});
 test('work, weather, overlays, hidden time, forgotten agreements and restart never grant completion or replay old consent',async()=>{
  for(const interrupt of [h=>h.options.busy=true,h=>h.options.sheltering=true,h=>h.doc.modal=true,h=>h.hide(),h=>h.jump(60000),h=>h.room.current.gentleCheckins=[]]){const h=actionHarness();h.room.current.gentleCheckins=[request()];h.step(150);h.step(3000);interrupt(h);h.step(80000);assert.equal(h.done.length,0);assert.ok(!h.room.current.gentleCheckins.some(r=>r.supportState==='completed'));}
  const restart=actionHarness(undefined,[request()]);assert.equal(restart.room.current.gentleCheckins[0].supportState,'interrupted');restart.step(60000);assert.equal(restart.session,undefined);assert.equal(restart.done.length,0);
- const blocked=actionHarness();blocked.options.area='office';blocked.room.current.gentleCheckins=[request()];blocked.step(150);assert.equal(blocked.session,undefined);assert.equal(blocked.room.current.gentleCheckins[0].supportState,'interrupted');
+ const blocked=actionHarness();blocked.people.lyra.area='office';blocked.room.current.gentleCheckins=[request()];blocked.step(150);assert.equal(blocked.session,undefined);assert.equal(blocked.room.current.gentleCheckins[0].supportState,'interrupted');
 });
 test('a freshly spoken space request prevents further automated quiet approaches for that pair without moving or labeling anyone',async()=>{
  const h=checkinHarness({decide:async(_id,_p,_s,n)=>JSON.stringify(n===1?{action:'ask',text:'How are you doing today?'}:{action:'space',support:'space',text:'I would like some space now.'})});h.step(30000);await h.run();h.step(12000);assert.equal(h.props.room.current.gentleCheckins[0].acceptedSupport,'space');assert.equal(h.props.room.current.gentleCheckins[0].supportState,'completed');

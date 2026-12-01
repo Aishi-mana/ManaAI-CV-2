@@ -53,6 +53,10 @@ test('lessons preserve actual teacher identities, child supervision and specific
  for(const patch of [{teacher:'bram'},{tip:'invented'},{completedAt:iso(base-80000)},{reply:''},{agreedAt:iso(base+1)}])assert.equal(core.validateResidentLessons({lessons:[{...good,...patch}]},base).lessons.length,0);
  assert.equal(core.readTeachingOffer('{"action":"offer","tip":"mastery","text":"Try this?"}','sketch'),undefined);assert.equal(core.readTeachingReply('{"choice":"join"}'),undefined);
 });
+
+test('a real lesson can start off-screen and changing the viewed map does not cancel practice or duplicate completion',async()=>{
+ const h=runtime();h.options.area='mira-home';await h.run();assert.ok(h.session);h.step(1200);h.options.area='office';h.step(110000);assert.equal(h.done.length,1);assert.equal(h.state.lessons[0].result,'completed');assert.equal(h.session,undefined);h.options.area='park';await h.run();assert.equal(h.done.length,1);
+});
 test('two own-model choices lead to real arrival, separate demonstration and 45 seconds of practice',async()=>{
  const h=runtime();await h.run();assert.equal(h.calls.map(c=>c.id).join(','),'luna,mira');assert.equal(h.session.phase,'walking');assert.equal(h.state.lessons[0].result,'accepted');h.step(1500);assert.equal(h.done.length,0);
  for(let i=0;i<300&&h.session?.phase!=='demo';i++)h.step(150);assert.equal(h.session.phase,'demo');assert.ok(h.api.line('luna').includes('large simple shapes'));assert.equal(h.api.line('mira'),undefined);
@@ -65,7 +69,7 @@ test('teacher waiting, learner declining and malformed decisions never become ac
  }
 });
 test('movement, rain, rest, hidden time, modal UI and a long pause cancel without lesson credit',async()=>{
- for(const interrupt of [h=>h.options.sheltering=true,h=>h.options.mode=()=> 'rest',h=>h.hide(),h=>h.doc.modal=true,h=>h.options.area='street',h=>h.jump(100000)]){const h=runtime();await h.run();h.step(1200);interrupt(h);h.step(110000);assert.notEqual(h.state.lessons[0].result,'completed');assert.equal(h.done.length,0);}
+ for(const interrupt of [h=>h.options.sheltering=true,h=>h.options.mode=()=> 'rest',h=>h.hide(),h=>h.doc.modal=true,h=>h.options.busy=true,h=>h.jump(100000)]){const h=runtime();await h.run();h.step(1200);interrupt(h);h.step(110000);assert.notEqual(h.state.lessons[0].result,'completed');assert.equal(h.done.length,0);}
 });
 test('late acceptance is discarded after an actor moves or a different plan becomes busy',async()=>{
  for(const interrupt of [h=>h.people.mira.point={x:80,y:80},h=>h.options.busy=true,h=>h.options.mode=()=> 'rest']){

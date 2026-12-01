@@ -61,6 +61,10 @@ test('separate immediate AI choices lead to silent real companionship, not a dat
  const h=runtime();await h.run();assert.equal(h.calls.map(c=>c.id).join(','),'luna,lyra');assert.ok(h.session);assert.equal(h.done.length,0);h.step(15000);assert.equal(h.done.length,0);h.step(60000);assert.equal(h.done.length,1);assert.equal(h.session,undefined);assert.equal(h.room.current.quietCompany[0].result,'completed');assert.equal(h.room.current.characterGatherings,undefined);assert.equal(h.room.current.personalGoals,undefined);assert.ok(!h.calls.some(c=>c.prompt.includes('"text"')));await h.run();assert.equal(h.calls.length,2);
  const saved=load('src/core/companionRoom.ts').validateRoom(h.room.current);assert.equal(saved.quietCompany[0].result,'completed');
 });
+
+test('quiet company follows the residents’ park or library, not the watched home, even when maps change during replies',async()=>{
+ const h=runtime(async(_id,prompt)=>{h.options.area=h.options.area==='mira-home'?'office':'mira-home';return JSON.stringify({choice:prompt.includes('Choose welcome or space')?'welcome':'join'});});h.options.area='mira-home';await h.run();assert.ok(h.session);h.step(1000);h.options.area='library';h.step(75000);assert.equal(h.done.length,1);assert.equal(h.session,undefined);assert.equal(h.room.current.quietCompany[0].area,'park');
+});
 test('alone and space choices stay private, persist cooldowns and never become shared memories',async()=>{
  const alone=runtime(async()=>'{"choice":"alone"}');await alone.run();assert.equal(alone.calls.length,1);assert.equal(alone.session,undefined);assert.equal(alone.room.current.quietCompany[0].result,'alone');assert.equal(alone.done.length,0);
  const space=runtime(async(_id,_p,_s,n)=>JSON.stringify({choice:n===1?'join':'space'}));await space.run();assert.equal(space.calls.length,2);assert.equal(space.session,undefined);assert.equal(space.room.current.quietCompany[0].result,'space');space.step(60000);assert.equal(space.done.length,0);await space.run();assert.equal(space.calls.length,2);
@@ -70,7 +74,7 @@ test('work, weather, rest, overlays, hiding and long gaps abort without offline 
 });
 test('failed models, changing positions and forgotten source moments do not move anyone',async()=>{
  const failed=runtime(async()=>{throw new Error('offline');});await failed.run();assert.equal(failed.session,undefined);assert.equal(failed.done.length,0);
- for(const change of [h=>h.people.lyra.walking=true,h=>h.room.current.sharedMemories=[],h=>h.options.area='office']){const h=runtime(async(_id,_p,_s,n)=>{if(n===1)return '{"choice":"join"}';change(h);return '{"choice":"welcome"}';});await h.run();assert.equal(h.session,undefined);assert.equal(h.done.length,0);}
+ for(const change of [h=>h.people.lyra.walking=true,h=>h.room.current.sharedMemories=[],h=>h.people.lyra.area='office']){const h=runtime(async(_id,_p,_s,n)=>{if(n===1)return '{"choice":"join"}';change(h);return '{"choice":"welcome"}';});await h.run();assert.equal(h.session,undefined);assert.equal(h.done.length,0);}
 });
 
 test('library company uses real reachable space and no unsupported Luna reading sprite',()=>{

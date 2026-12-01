@@ -89,6 +89,10 @@ function completedRoom(finishing=false){const p=project();p.proposedAt=iso(base-
 test('completed pavilion becomes a real reading destination without changing project credit or coins',async()=>{
  const h=runtime(async()=>'{"action":"read","reason":"I would enjoy a quiet reading pause."}',completedRoom());h.allow(['iris']);await h.run();assert.ok(h.session);h.step(110000);assert.equal(h.session,undefined);assert.equal(h.state.uses.length,1);assert.equal(h.state.uses[0].kind,'read');assert.equal(h.state.project.sessions.length,4);assert.equal(h.room.current.economy.balances['town-projects'],0);assert.equal(h.done.length,1);assert.equal(Array.from(h.done[0][3]).join(','),'iris');assert.ok(h.done[0][2].includes('No book or project was completed'));
 });
+
+test('a pavilion visit keeps its real walk and finish while the player watches another home',async()=>{
+ const h=runtime(async()=>'{"action":"read","reason":"A quiet reading pause."}',completedRoom());h.allow(['iris']);h.options.area='mira-home';await h.run();assert.ok(h.session);h.step(1200);h.options.area='office';h.step(110000);assert.equal(h.done.length,1);assert.equal(h.session,undefined);assert.equal(h.state.uses.length,1);assert.equal(h.state.project.sessions.length,4);
+});
 test('quiet pavilion company requires both own-model choices, two actual walks and time together',async()=>{
  for(const reply of ['welcome','space']){const h=runtime(async(_id,_p,_s,n)=>n===1?'{"action":"quiet","reason":"I would like company here."}':JSON.stringify({choice:reply}),completedRoom());h.allow(['luna','iris']);await h.run();assert.equal(h.calls.map(c=>c.id).join(','),'luna,iris');if(reply==='space'){assert.equal(h.session,undefined);assert.equal(h.state.uses.length,0);continue;}assert.ok(h.session);h.step(1500);assert.equal(h.state.uses.length,0);h.step(110000);assert.equal(h.session,undefined);assert.equal(h.state.uses.length,1);assert.equal(Array.from(h.state.uses[0].actors).join(','),'luna,iris');assert.equal(h.done.length,1);}
 });

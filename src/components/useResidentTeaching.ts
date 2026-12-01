@@ -27,7 +27,7 @@ export function useResidentTeaching(room:RefObject<RoomState>,zone:string,lease:
  function move(next:TeachingSession|undefined){active.current=next;setSession(next);}
  function update(id:string,patch:Partial<LessonRecord>){const s=state();save({...s,lessons:s.lessons.map(l=>l.id===id?{...l,...patch}:l)});}
  function returning(s:TeachingSession){if(!s.completed&&s.phase!=='returning')update(s.id,{result:'interrupted'});return {...s,phase:'returning' as const,elapsed:0,actors:Object.fromEntries(Object.entries(s.actors).map(([id,a])=>[id,a?{...a,route:undefined,from:undefined,elapsed:0,walking:false}:a]))};}
- function available(){const s=latest.current.runtime();return s.enabled&&!s.busy&&!s.speechBusy&&!active.current&&document.visibilityState==='visible'&&!document.querySelector('.scene-chat-portal,.room-phone-overlay')&&(!s.sheltering||s.area!=='park');}
+ function available(){const s=latest.current.runtime();return s.enabled&&!s.busy&&!s.speechBusy&&!active.current&&document.visibilityState==='visible'&&!document.querySelector('.scene-chat-portal,.room-phone-overlay');}
  function windowOkay(c:Pick<Choice,'teacher'|'learner'|'area'>){
   const s=latest.current.runtime();return teachingWindowAvailable(c,latest.current.zone,s.events,Date.now(),!!s.onDutyTeacher?.(),!!s.onDutyLearner?.(c.learner));
  }
@@ -36,13 +36,14 @@ export function useResidentTeaching(room:RefObject<RoomState>,zone:string,lease:
   if(records.some(l=>now-Date.parse(l.attemptedAt)<3600000))return [];
   const free=(id:TownCharacter)=>s.free(id)&&s.social(id)&&!['rest','project'].includes(s.mode(id)??'');
   return (Object.keys(teachingSubjects) as TeachingSubject[]).flatMap(subject=>{
-   const def=teachingSubjects[subject],teacher=def.teacher,a=people[teacher];
-   if(!(def.areas as readonly string[]).includes(s.area)||!a||a.area!==s.area||a.walking||a.blocked||!s.social(teacher)||['rest','project'].includes(s.mode(teacher)??'')||!(free(teacher)||teacher==='tessa'&&s.area==='workshop'&&s.onDutyTeacher?.()))return [];
+   const def=teachingSubjects[subject],teacher=def.teacher,a=people[teacher],area=a?.area;
+   if(!area||s.sheltering&&area==='park')return [];
+   if(!(def.areas as readonly string[]).includes(area)||!a||a.area!==area||a.walking||a.blocked||!s.social(teacher)||['rest','project'].includes(s.mode(teacher)??'')||!(free(teacher)||teacher==='tessa'&&area==='workshop'&&s.onDutyTeacher?.()))return [];
    return townCharacterIds.flatMap(learner=>{
-    const b=people[learner];if(!commitmentWindowAvailable(room.current,[teacher,learner],now,now+3*60000)||!residentBoundaryAllows(room.current,teacher,learner)||!lessonPair(subject,teacher,learner)||!(free(learner)||subject==='repairs'&&s.area==='workshop'&&s.onDutyLearner?.(learner)&&s.social(learner)&&!['rest','project'].includes(s.mode(learner)??''))||!b||b.area!==s.area||b.walking||b.blocked||Math.hypot(a.point.x-b.point.x,a.point.y-b.point.y)>30||supportSpaceActive(validateGentleCheckins(room.current.gentleCheckins),teacher,learner)||!windowOkay({teacher,learner,area:s.area})||records.some(l=>l.teacher===teacher&&l.learner===learner&&now-Date.parse(l.attemptedAt)<86400000))return [];
+    const b=people[learner];if(!commitmentWindowAvailable(room.current,[teacher,learner],now,now+3*60000)||!residentBoundaryAllows(room.current,teacher,learner)||!lessonPair(subject,teacher,learner)||!(free(learner)||subject==='repairs'&&area==='workshop'&&s.onDutyLearner?.(learner)&&s.social(learner)&&!['rest','project'].includes(s.mode(learner)??''))||!b||b.area!==area||b.walking||b.blocked||Math.hypot(a.point.x-b.point.x,a.point.y-b.point.y)>30||supportSpaceActive(validateGentleCheckins(room.current.gentleCheckins),teacher,learner)||!windowOkay({teacher,learner,area})||records.some(l=>l.teacher===teacher&&l.learner===learner&&now-Date.parse(l.attemptedAt)<86400000))return [];
     const tips=Object.keys(def.tips).filter(tip=>!records.some(l=>l.result==='completed'&&l.subject===subject&&l.learner===learner&&l.tip===tip));if(!tips.length)return [];
-    const target=[-12,12,-16,16].flatMap(x=>[0,4,-4].map(y=>({x:a.point.x+x,y:a.point.y+y}))).find(p=>Object.entries(people).every(([id,v])=>id===learner||!v||v.area!==s.area||Math.hypot(p.x-v.point.x,p.y-v.point.y)>=10)&&manaverseWalkRoute(s.area,b.point,p,undefined,s.layout).length>0&&manaverseWalkRoute(s.area,p,b.point,undefined,s.layout).length>0);
-    return target?[{subject,teacher,learner,area:s.area,from:{...b.point},host:{...a.point},target,tips}]:[];
+    const target=[-12,12,-16,16].flatMap(x=>[0,4,-4].map(y=>({x:a.point.x+x,y:a.point.y+y}))).find(p=>Object.entries(people).every(([id,v])=>id===learner||!v||v.area!==area||Math.hypot(p.x-v.point.x,p.y-v.point.y)>=10)&&manaverseWalkRoute(area,b.point,p,undefined,s.layout).length>0&&manaverseWalkRoute(area,p,b.point,undefined,s.layout).length>0);
+    return target?[{subject,teacher,learner,area,from:{...b.point},host:{...a.point},target,tips}]:[];
    });
   });
  }
@@ -72,7 +73,7 @@ export function useResidentTeaching(room:RefObject<RoomState>,zone:string,lease:
   const timer=window.setInterval(()=>{
    const now=performance.now(),dt=now-previous;previous=now;let j=active.current;if(!j)return;const s=latest.current.runtime(),c=j.choice;
    const key=JSON.stringify([c.teacher,c.learner,c.area,Math.floor(Date.now()/15000),latest.current.zone,s.events,s.onDutyTeacher?.(),s.onDutyLearner?.(c.learner)]);if(schedule.current.key!==key)schedule.current={key,okay:windowOkay(c)};
-   const record=state().lessons.find(l=>l.id===j!.id),okay=!!record&&record.result==='accepted'&&s.enabled&&!s.busy&&s.area===c.area&&(!s.sheltering||c.area!=='park')&&document.visibilityState==='visible'&&!document.querySelector('.scene-chat-portal,.room-phone-overlay')&&schedule.current.okay&&Date.now()<j.deadline&&dt>0&&dt<=2500&&[c.teacher,c.learner].every((id,i)=>s.mode(id)===j!.modes[i])&&!supportSpaceActive(validateGentleCheckins(room.current.gentleCheckins),c.teacher,c.learner);
+   const record=state().lessons.find(l=>l.id===j!.id),okay=!!record&&record.result==='accepted'&&s.enabled&&!s.busy&&(!s.sheltering||c.area!=='park')&&document.visibilityState==='visible'&&!document.querySelector('.scene-chat-portal,.room-phone-overlay')&&schedule.current.okay&&Date.now()<j.deadline&&dt>0&&dt<=2500&&[c.teacher,c.learner].every((id,i)=>s.mode(id)===j!.modes[i])&&!supportSpaceActive(validateGentleCheckins(room.current.gentleCheckins),c.teacher,c.learner);
    if(j.phase!=='returning'&&!okay)j=returning(j);if(!s.enabled||document.visibilityState!=='visible'){move(j);return;}
    if(j.phase==='returning')j={...j,choice:{...j.choice,from:returnActivitySpot(j.actors[c.learner]!,{area:c.area,point:c.from,walking:false},s.layout)}};
    const learner=j.actors[c.learner]!,target=j.phase==='returning'?j.choice.from:c.target,pose=j.phase==='practice'?teachingSubjects[c.subject].pose:'idle';
