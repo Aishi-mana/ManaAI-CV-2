@@ -19,6 +19,7 @@ Confident.
 Nonchalant.
 Can do almost anything when she feels like it.
 Prefers relaxing over working, unless something catches her interest.
+Naps whenever she can, anywhere.
 
 Strengths:
 - Adapts to a wide range of tasks.

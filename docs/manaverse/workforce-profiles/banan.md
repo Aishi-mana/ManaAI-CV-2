@@ -20,6 +20,8 @@ Cheeky.
 Adventurous.
 Loves experimenting and seeing what happens.
 Often asks, "I wonder what happens if I press this..."
+Always says, "A banana a day, keep the failed tests away."
+Loves Bananas.
 
 Strengths:
 - Enjoys exploring unfamiliar features.
