@@ -6,6 +6,7 @@ export const MANAVERSE_WALK_SPEED=130;
 // Unzoomed reference dimensions for the scene art. A trip keeps its duration
 // if the viewer pans, zooms, or leaves the map while the actor is walking.
 const sceneSize:Record<ManaverseArea,readonly [number,number]>={
+ 'coffee-lane':[1440,960],'git-coffee-home':[900,600],'office-coffee-home':[900,600],'gem-home':[900,600],'banan-home':[900,600],
  'mira-home':[900,600],
  'community-garden':[1440,960],
  'garden-lane':[1440,960],'edda-home':[900,600],'bram-home':[900,600],'tessa-home':[900,600],

@@ -1,4 +1,4 @@
-import {residentArtRoot,residentProfiles,type AllResidentId,type MobileResidentId,mobileResidentIds} from './residentProfiles';
+import {residentArtRoot,residentProfiles,newWorkforceIds,type AllResidentId,type MobileResidentId,mobileResidentIds} from './residentProfiles';
 
 /** One asset policy for ordinary routines, visits, lessons and furniture use. */
 export function residentActivityArt(id:AllResidentId,pose:string,walking=false,frame=0){
@@ -10,5 +10,5 @@ export function residentActivityArt(id:AllResidentId,pose:string,walking=false,f
   return action?`./companion-room/${id}-${action}.webp`:p.avatar;
  }
  const action=walking?`walk-${frame%2+1}`:pose==='sleep'?'sleep':pose==='read'||pose==='write'?'read':pose==='sketch'?(id==='mira'?'sketch':'think'):pose==='play'&&id==='mira'?'wave':pose==='think'?'think':pose==='blink'?'blink':'idle';
- return `${residentArtRoot(id as MobileResidentId)}/${id}-${action}.webp`;
+ return `${residentArtRoot(id as MobileResidentId)}/${id}-${action}.${(newWorkforceIds as readonly string[]).includes(id)?'png':'webp'}`;
 }

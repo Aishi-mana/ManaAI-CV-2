@@ -40,20 +40,20 @@ export function officeRoute(from:StreetPoint,to:StreetPoint,layout:OfficeLayout=
  return floorRoute(from,to,point=>isOfficeFloor(point,layout));
 }
 
-export const officeDeskOwners=['orion','atlas','iris','nova','mana','lyra'] as const;
-type OfficeDeskOwner=typeof officeDeskOwners[number];
+export const officeDeskOwners=['orion','atlas','iris','nova','mana','lyra','git-coffee','office-coffee'] as const;
+type OfficeDeskOwner=typeof officeDeskOwners[number]|'gem'|'banan';
 const deskCache=new WeakMap<OfficeLayout,Partial<Record<OfficeDeskOwner,StreetPoint>>>();
 /** One reserved approach for each worker/helper, shared by every actor renderer. */
 export function officeWorkstation(owner:OfficeDeskOwner,layout:OfficeLayout=officeFurnitureDefaults){
  let points=deskCache.get(layout);if(!points){
   points={};const used:StreetPoint[]=[];
-  officeDeskOwners.forEach((id,i)=>{const row=i<4?layout.backRow:layout.frontRow,preferred=i<4?6+i*10:i===4?9:27;
+  officeDeskOwners.forEach((id,i)=>{const row=i<4?layout.backRow:layout.frontRow,preferred=i<4?6+i*10:i===4?9:i===5?27:i===6?16:36;
    for(const offset of [preferred,6,16,26,36,9,27]){const p={x:row.x+offset,y:row.y-offset*.70+3.5};
     if(used.some(v=>Math.hypot(v.x-p.x,v.y-p.y)<7)||!isOfficeFloor(p,layout)||!officeRoute({x:55,y:83},p,layout).length)continue;
     points![id]=p;used.push(p);break;
    }
   });deskCache.set(layout,points);
- }return points[owner];
+ }return points[owner==='gem'?'git-coffee':owner==='banan'?'office-coffee':owner];
 }
 export function officeWorkApproach(from:StreetPoint,layout:OfficeLayout=officeFurnitureDefaults):StreetPoint|undefined{
  const p=officeWorkstation('mana',layout);return p&&officeRoute(from,p,layout).length?p:undefined;

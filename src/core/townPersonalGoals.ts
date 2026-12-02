@@ -5,6 +5,10 @@ import type {SharedMemory,TownCharacter} from './residentRelationships';
 import {journalClock} from './clock';
 
 export const townGoalChoices={
+ 'git-coffee':[{id:'wind-up-collection',title:'Explore three workshop ideas',target:3,activity:'tinker'}],
+ 'office-coffee':[{id:'reading-notes',title:'Keep three useful reading notes',target:3,activity:'read'}],
+ gem:[{id:'reading-notes',title:'Collect three ideas worth my attention',target:3,activity:'read'}],
+ banan:[{id:'reading-notes',title:'Keep three curious observations',target:3,activity:'read'}],
  mira:[{id:'sketch-collection',title:'Draw three little discoveries',target:3,activity:'sketch'}],
  edda:[{id:'reading-notes',title:'Collect three town reading notes',target:3,activity:'read'}],
  bram:[{id:'reading-notes',title:'Collect three recipe-reading notes',target:3,activity:'read'}],

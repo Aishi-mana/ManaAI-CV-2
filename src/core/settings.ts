@@ -1,3 +1,4 @@
+import {validateGender,type Gender} from './genderIdentity';
 import { validateImageOrigin } from "./imageOrigin";
 import type { Msg } from "./types";
 import { EMOTIONS, REPLY_FORMAT_RULES } from "./emotion";
@@ -17,6 +18,7 @@ export interface Settings {
   temperature: number;
   autoStart: boolean;
   userName: string;
+  userGender: Gender;
   charName: string;
   avatarDir: string;
   systemPrompt: string;
@@ -69,6 +71,7 @@ export const DEFAULT_SETTINGS: Settings = {
   temperature: 0.8,
   autoStart: false,
   userName: "Friend",
+  userGender: "unspecified",
   charName: "Mana",
   // Empty means the default avatar shipped with the application.
   avatarDir: "",
@@ -84,6 +87,7 @@ export function validateSettings(value: unknown): Settings {
   for (const key of ["exePath", "modelPath", "avatarDir", "systemPrompt"] as const) {
     if (typeof value[key] === "string") result[key] = value[key];
   }
+  result.userGender=validateGender(value.userGender);
   const normalizedPrompt = result.systemPrompt.replace(/\r\n/g, "\n").trim();
   if ([LEGACY_DEFAULT_PROMPT, PREVIOUS_DEFAULT_PROMPT].some((prompt) => normalizedPrompt === prompt.replace(/\r\n/g, "\n").trim())) result.systemPrompt = DEFAULT_PROMPT;
   for (const key of ["userName", "charName"] as const) {

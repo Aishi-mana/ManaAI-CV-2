@@ -6,6 +6,7 @@ import {districtBuildings,officeRooms,townHall} from '../core/manaverseStreet';
 
 
 export const manaversePlaces={
+ 'coffee-lane':'Coffee Lane','git-coffee-home':'Git Coffee’s Home','office-coffee-home':'Office Coffee’s Home','gem-home':'Gem’s Home','banan-home':'Banan’s Home',
  'mira-home':'Mira’s Bedroom',
  'community-garden':'Community Garden',
  'garden-lane':'Garden Lane','edda-home':'Edda’s Home','bram-home':'Bram’s Home','tessa-home':'Tessa’s Home',

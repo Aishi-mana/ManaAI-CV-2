@@ -1,3 +1,4 @@
+import {genderIdentityContext} from './core/genderIdentity';
 import {sharedResponseContext} from './core/sharedInterestResponses';
 import {afternoonContext} from './core/residentAfternoons';
 import {townFamilyContext} from './core/townFamilies';
@@ -501,6 +502,7 @@ export default function App() {
         const preferenceCore=speaker==='mana'?manaPreferenceMemories(memories):room[residentProfiles[speaker].memory.coreKey]??[];
         system+=(privateScene?partner?newsKnowledgeContext(room,speaker,partner):'':channel==='phone'?'':sharedMemoryContext(room.sharedMemories??[],speaker,'aishi'))+townGoalContext(room.personalGoals??[],speaker,new Date(),journalRef.current.timeZone)+townFamilyContext()+characterGatheringContext(room.characterGatherings??[],speaker)+afternoonContext(room.residentAfternoons,speaker,Date.now(),journalRef.current.timeZone)+sharedResponseContext(room,speaker)+sharedEventContext(room.sharedTownEvents??[],speaker)+homeVisitContext(room.homeVisits??[],speaker)+townEconomyContext(room,speaker)+eventHomeDisplayContext(room.eventHomeDisplays,room.sharedTownEvents??[],speaker)+activityPreferenceContext(speaker,room.activityPreferences??{},preferenceCore)+friendshipHabitContext(speaker,room.sharedMemories??[]);
       }
+      system+=genderIdentityContext(settings.userName,settings.userGender);
       if(replyProject&&pending)system+=projectFollowupReplyPrompt(pending.line,replyProject);
       else if(followup)system+=projectFollowupPrompt(followup,recall);
       else if(recall)system+=sharedMomentRecallPrompt(recall);
@@ -781,7 +783,7 @@ export default function App() {
       await flushPersistence();
       if (ctrl.signal.aborted) throw new Error("Conversation stopped");
       const dueNote=dueFollowups(followupsRef.current,now)[0]??null;
-      const context = identityContext(identity, settings.charName, settings.userName)
+      const context = identityContext(identity, settings.charName, settings.userName)+genderIdentityContext(settings.userName,settings.userGender)
         + workContext(work)
         + interestsContext(interests,identity.interests)
         + goalsContext(goals)
@@ -2051,8 +2053,8 @@ export default function App() {
     const replyHistory=lessonFocus||social?history.slice(-1):history;
     const replyStyle=replyStyleReminder(loadPersonality())+lessonFocus;
     const currentContext = imageReport
-      ? identityContext(identity,settings.charName,settings.userName)+internalStateContext(stateForReply)+clockContext(new Date(now),journalRef.current.timeZone,history,companion.state.lastConversationAt)
-      : identityContext(identity, settings.charName, settings.userName)
+      ? identityContext(identity,settings.charName,settings.userName)+genderIdentityContext(settings.userName,settings.userGender)+internalStateContext(stateForReply)+clockContext(new Date(now),journalRef.current.timeZone,history,companion.state.lastConversationAt)
+      : identityContext(identity, settings.charName, settings.userName)+genderIdentityContext(settings.userName,settings.userGender)
       + (lessonFocus||social||!workReplyRelevant(text,recentUserText)?'':workContext(work))
       + (social?'':interestsContext(interests,identity.interests))
       + (social||!workReplyRelevant(text,recentUserText)?'':goalsContext(goals))

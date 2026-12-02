@@ -13,7 +13,7 @@ const manaOptions=[{id:'think',label:'Tinkering and ideas'},{id:'play',label:'Ga
 export function preferenceOptions(owner:TownCharacter){
  return owner==='mana'?manaOptions:residentProfiles[owner].activities.map(activity=>({id:activity.pose,label:({sketch:'Sketching',write:'Writing stories',window:'Window breaks',read:'Reading',bottle:'Sorting bottles',think:'Quiet reflection'} as Record<string,string>)[activity.pose]??activity.pose}));
 }
-export const defaultActivityLikes:Record<TownCharacter,string[]>={mira:['sketch','read'],mana:['think','play'],luna:['sketch'],lyra:['read'],orion:['think'],atlas:['read'],iris:['read'],nova:['sketch'],edda:['read'],bram:['read'],tessa:['think']};
+export const defaultActivityLikes:Record<TownCharacter,string[]>={'git-coffee':['think'],'office-coffee':['read'],gem:['window','think'],banan:['think'],mira:['sketch','read'],mana:['think','play'],luna:['sketch'],lyra:['read'],orion:['think'],atlas:['read'],iris:['read'],nova:['sketch'],edda:['read'],bram:['read'],tessa:['think']};
 export type ActivityPreference={likes:string[];avoid:string[];reason:string;basedOn:string[];updatedAt:string};
 export type ActivityPreferences=Partial<Record<TownCharacter,ActivityPreference>>;
 export type ActivityPreferenceAttempts=Partial<Record<TownCharacter,{at:string;key:string}>>;

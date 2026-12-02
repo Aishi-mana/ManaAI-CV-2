@@ -4,6 +4,11 @@ import {manaverseDoorways} from './manaversePassage';
 
 // Coordinates refer to the continuous 1536 × 1024 illustrated town overview.
 export const townMapLandmarks=[
+ {id:'coffee-lane',label:'Coffee Lane',x:79,y:48},
+ {id:'git-coffee-home',label:'Git Coffee',x:66,y:44},
+ {id:'office-coffee-home',label:'Office Coffee',x:74,y:44},
+ {id:'gem-home',label:'Gem',x:83,y:44},
+ {id:'banan-home',label:'Banan',x:92,y:44},
  {id:'community-garden',label:'Community Garden',x:12.5,y:51},
  {id:'office',label:'Office',x:71.2,y:28},
  {id:'cafe',label:'Café',x:81.1,y:28.3},

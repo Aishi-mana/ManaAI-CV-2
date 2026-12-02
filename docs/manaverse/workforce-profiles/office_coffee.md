@@ -11,6 +11,7 @@ Split-color hair with white on her right side and black on her left.
 Her right eye is amber and her left eye is purple.
 Wears a neat cream cardigan over a dark top, tailored trousers, and simple shoes, with a notebook or small satchel close at hand.
 Her style is composed, practical, and quietly stylish.
+A bit older than Mana, maybe around 9 or 10.
 
 Personality:
 Thoughtful.

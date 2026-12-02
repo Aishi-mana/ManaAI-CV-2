@@ -1,3 +1,4 @@
+import {genderLabels,type Gender} from '../core/genderIdentity';
 import { useState } from "react";
 import { open } from "@tauri-apps/plugin-dialog";
 import { DEFAULT_PROMPT } from "../core/settings";
@@ -127,6 +128,11 @@ export default function SettingsDrawer({ settings, running, onSave, onClose, bac
             <label className="field">
               <span>Your name</span>
               <input value={d.userName} onChange={(e) => set("userName", e.target.value)} />
+            </label>
+            <label className="field">
+              <span>Your gender</span>
+              <select value={d.userGender} onChange={e=>set('userGender',e.target.value as Gender)}>{Object.entries(genderLabels).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select>
+              <small>Aishi uses this identity too. Unspecified uses your name or they/them.</small>
             </label>
             <label className="field">
               <span>Her name</span>

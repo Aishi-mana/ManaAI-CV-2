@@ -10,7 +10,7 @@ import {officeWorkstation} from './officeWalk';
 import type {ManaverseArea} from '../components/ManaverseMap';
 import type {OfficeLayout,StreetPoint} from './manaverseStreet';
 export const isMobileResident=(id:string):id is MobileResidentId=>(mobileResidentIds as readonly string[]).includes(id);
-export function residentEventPoint(id:MobileResidentId){return id==='mira'?{x:43,y:79}:[{x:18,y:65},{x:30,y:60},{x:44,y:66},{x:58,y:60},{x:18,y:86},{x:44,y:88},{x:78,y:86},{x:64,y:86}][mobileResidentIds.indexOf(id)];}
+export function residentEventPoint(id:MobileResidentId){return id==='mira'?{x:43,y:79}:[{x:18,y:65},{x:30,y:60},{x:44,y:66},{x:58,y:60},{x:18,y:86},{x:44,y:88},{x:78,y:86},{x:64,y:86},{x:70,y:65},{x:83,y:66},{x:32,y:88},{x:64,y:86}][mobileResidentIds.indexOf(id)];}
 export type StaffPlan={area:ManaverseArea;point:StreetPoint;pose:string;status:string;busy:boolean;facing?:number};
 export type TownWalkActor={id:TownCharacter;area:ManaverseArea;point:StreetPoint;facing:number;walking:boolean;pose:string;status:string;route?:StreetPoint[];routeKey?:string;transfer?:ManaverseArea;elapsed:number;from?:StreetPoint;hold:number;session:number;planKey?:string;blocked?:boolean;companion?:TownCharacter};
 export type StaffActor=TownWalkActor&{id:MobileResidentId};
@@ -28,12 +28,15 @@ export function workforcePlan(id:MobileResidentId,now:Date,timeZone:string,shelt
  if(id==='edda'&&workday&&hour>=9&&hour<17&&hour!==12)return {area:'town-hall',point:{x:39,y:65},pose:'think',status:'Edda is organizing the town ledger at Town Hall.',busy:true};
  if(id==='bram'&&weekday!=='Mon'&&hour>=7&&hour<16)return {area:'cafe',point:cafeKitchenCounter,pose:'think',status:'Bram is tending the coffee station at the café.',busy:true};
  if(id==='tessa'&&weekday!=='Sun'&&hour>=9&&hour<18&&hour!==13)return {area:'workshop',point:{x:62,y:69},pose:'think',status:'Tessa is working on a small mechanism at the workshop.',busy:true};
- if((workforceIds as readonly string[]).includes(id)&&workday&&hour>=8&&hour<17&&hour!==12){
+ if(id==='gem'&&hour===10)return {area:home,point:p.sleep.activity.position,pose:'sleep',status:'Gem is taking a late-morning nap at home.',busy:true};
+ if((id==='git-coffee'||id==='office-coffee')&&hour>=13&&hour<15&&!shelter)return {area:'cafe',point:id==='git-coffee'?{x:35,y:83}:{x:65,y:83},pose:'read',status:p.name+' is enjoying a quiet café notebook break.',busy:false};
+ const shift=id==='git-coffee'||id==='office-coffee'?hour<12:id==='gem'?hour>=13&&hour<16:id==='banan'?hour>=13:true;
+ if((workforceIds as readonly string[]).includes(id)&&shift&&workday&&hour>=8&&hour<17&&hour!==12){
   if(id==='orion'&&hour>=14)return {area:'workshop',point:{x:47,y:69},pose:'think',status:'Orion is working on a small gadget at the Workshop.',busy:true};
-  return {area:'office',point:officeWorkstation(id as typeof workforceIds[number],layout)??{x:55,y:83},pose:id==='atlas'?'read':'think',status:`${p.name} is ${id==='orion'?'implementing a small feature':id==='atlas'?'reviewing a design':id==='iris'?'writing documentation':'reviewing a visual design'} at the office.`,busy:true};
+  return {area:'office',point:officeWorkstation(id as typeof workforceIds[number],layout)??{x:55,y:83},pose:id==='atlas'?'read':'think',status:`${p.name} is ${id==='orion'?'implementing a small feature':id==='atlas'?'reviewing a design':id==='iris'?'writing documentation':id==='nova'?'reviewing a visual design':id==='git-coffee'?'thinking through an implementation':id==='office-coffee'?'organizing project notes':id==='gem'?'considering a generalist task':'reviewing a test plan'} at the office.`,busy:true};
  }
- if(!shelter&&hour===12)return {area:'cafe',point:index<4?{x:41+index*7,y:75}:{x:40+(index-4)*10,y:83},pose:'idle',status:`${p.name} is taking a café break.`,busy:false};
- if(!shelter&&hour>=17&&hour<19)return {area:'park',point:{x:34+index*5,y:74},pose:id==='nova'?'sketch':id==='orion'?'think':'read',status:`${p.name} is taking a quiet park break.`,busy:false};
+ if(!shelter&&hour===12)return {area:'cafe',point:index<4?{x:41+index*7,y:75}:index<8?{x:40+(index-4)*10,y:83}:[{x:25,y:80},{x:35,y:87},{x:65,y:87},{x:75,y:80}][index-8],pose:'idle',status:`${p.name} is taking a café break.`,busy:false};
+ if(!shelter&&hour>=17&&hour<19)return {area:'park',point:{x:34+(index%8)*5,y:index<8?74:82},pose:id==='nova'?'sketch':id==='orion'?'think':'read',status:`${p.name} is taking a quiet park break.`,busy:false};
  const activity=p.activities[session%p.activities.length];
  return {area:home,point:activity.position,pose:activity.pose,status:activity.status,busy:false};
 }
