@@ -8,9 +8,9 @@ import {townCharacterIds,type TownCharacter} from './townCharacters';
 export function interestPerspectiveResults(room:Pick<RoomState,'residentAfternoons'|'smallNews'>,now=Date.now()):SmallNewsSource[]{
  const state=validateResidentAfternoons(room.residentAfternoons,room.smallNews),latest=new Map<string,SmallNewsSource>();
  for(const owner of townCharacterIds){const reactions=interestReflections(state,owner,now);
-  for(const p of state.plans){const perspective=p.perspective;if(p.owner!==owner||p.status!=='completed'||!p.endedAt||Date.parse(p.endedAt)>now||!perspective||perspective.approach==='aside'||!p.choice.interest||!['read','write'].includes(p.choice.pose))continue;
+  for(const p of state.plans){const perspective=p.perspective;if(p.owner!==owner||p.status!=='completed'||!p.endedAt||Date.parse(p.endedAt)>now||!perspective||perspective.approach==='aside'||!p.choice.interest||!['read','write','sketch'].includes(p.choice.pose))continue;
    const reaction=reactions.find(r=>r.planId===p.id);if(!reaction||now-Date.parse(reaction.at)<30*60000||now-Date.parse(reaction.at)>7*86400000)continue;
-   const source:SmallNewsSource={id:`interest-result:${p.id}`,owner,kind:'interest-result',topic:p.choice.interest,thought:reaction.reason,at:reaction.at,resultOf:perspective.newsId,recipient:perspective.friend,fact:`I completed a short ${p.choice.pose==='write'?'notebook':'reading'} session. My intention was: ${perspective.focus}. Practice does not prove the suggestion worked.`};
+   const source:SmallNewsSource={id:`interest-result:${p.id}`,owner,kind:'interest-result',topic:p.choice.interest,thought:reaction.reason,at:reaction.at,resultOf:perspective.newsId,recipient:perspective.friend,fact:`I completed a short ${p.choice.pose==='write'?'notebook':p.choice.pose==='sketch'?'sketching practice':'reading'} session. My intention was: ${perspective.focus}. Practice does not prove the suggestion worked.`};
    const previous=latest.get(perspective.newsId);if(!previous||Date.parse(source.at)>Date.parse(previous.at))latest.set(perspective.newsId,source);
   }
  }

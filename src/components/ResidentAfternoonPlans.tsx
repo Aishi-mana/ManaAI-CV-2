@@ -1,10 +1,12 @@
 import {townCharacterName} from '../core/townCharacters';
 import type {ResidentAfternoons} from '../core/residentAfternoons';
-import {interestSummary,interestNote} from '../core/residentInterests';
+import {interestSummary,interestNote,interestTopics} from '../core/residentInterests';
+import {activeInterestDirections,interestDirectionPaths} from '../core/interestDirections';
 export default function ResidentAfternoonPlans({state,timeZone}:{state?:ResidentAfternoons;timeZone:string}){
  const plans=state?.plans.slice(-12).reverse()??[];
  const format=new Intl.DateTimeFormat(undefined,{timeZone,dateStyle:'medium',timeStyle:'short'});
- return <section aria-label="Residents' own afternoon plans"><h4>A little time for themselves</h4><p>Residents choose freely when their afternoon is available.</p>{plans.length?plans.map(p=>{
+ const directions=activeInterestDirections(state,undefined);
+ return <section aria-label="Residents' own afternoon plans"><h4>A little time for themselves</h4><p>Residents choose freely when their afternoon is available.</p>{directions.length>0&&<section aria-label="Personal interest directions"><h4>Personal directions for now</h4>{directions.map(d=><article key={d.id}><strong>{townCharacterName(d.owner)} · {interestTopics[d.topic]} · {interestDirectionPaths[d.path]}</strong><p>{d.reason}</p><small>A personal intention, open to change.</small></article>)}</section>}{plans.length?plans.map(p=>{
   const previous=p.choice.step&&state?.plans.find(source=>source.id===p.choice.step!.sourceId&&source.owner===p.owner&&source.status==='completed');
   const note=state&&p.status==='completed'&&interestNote(state,p.owner,p.id);
   const perspective=p.perspective;

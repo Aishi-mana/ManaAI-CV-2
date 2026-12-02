@@ -3,12 +3,14 @@ import type {ResidentAfternoons} from './residentAfternoons';
 import {residentProfiles} from './residentProfiles';
 import {journalClock} from './clock';
 import type {TownCharacter} from './townCharacters';
+import {activeInterestDirections} from './interestDirections';
 
 /** Derived from retained experiences, never another saved schedule or completion record. */
 export function interestRoutines(state:ResidentAfternoons|undefined,owner:TownCharacter,zone:string,now=Date.now()){
  if(!state)return [];
  const completed=(id:string)=>Date.parse(state.plans.find(p=>p.id===id)!.endedAt!);
- const own=interestReflections(state,owner,now).filter(r=>now-completed(r.planId)<=28*86400000).sort((a,b)=>completed(a.planId)-completed(b.planId));
+ const directions=activeInterestDirections(state,owner,now),paused=new Set(directions.filter(d=>d.path==='pause').map(d=>d.topic));
+ const own=interestReflections(state,owner,now).filter(r=>!paused.has(r.topic)&&now-completed(r.planId)<=28*86400000).sort((a,b)=>completed(a.planId)-completed(b.planId));
  return (Object.keys(interestTopics) as InterestTopic[]).flatMap(topic=>{
   const rows=own.filter(r=>r.topic===topic),last=rows[rows.length-1];
   if(!last||last.decision!=='again')return [];
@@ -16,7 +18,7 @@ export function interestRoutines(state:ResidentAfternoons|undefined,owner:TownCh
   const days=new Set(positive.map(r=>journalClock(new Date(state.plans.find(p=>p.id===r.planId)!.endedAt!),zone).date));
   if(days.size<2)return [];
   const age=now-completed(last.planId),strength=age<7*86400000?1.6:age<14*86400000?1.35:1.1;
-  const activity=owner==='mana'?'read':owner==='luna'?'write':residentProfiles[owner].activities.find(a=>a.pose==='read')?.pose??residentProfiles[owner].activities.find(a=>a.pose==='think')?.pose??residentProfiles[owner].activities[0].pose;
+  const activity=directions.some(d=>d.topic===topic&&d.path==='sketchbook')?'sketch':owner==='mana'?'read':owner==='luna'?'write':residentProfiles[owner].activities.find(a=>a.pose==='read')?.pose??residentProfiles[owner].activities.find(a=>a.pose==='think')?.pose??residentProfiles[owner].activities[0].pose;
   return [{topic,activity,strength,reason:last.reason,sourceIds:positive.slice(-2).map(r=>r.planId)}];
  });
 }
