@@ -1821,7 +1821,7 @@ export default function App() {
           sourceLabel=imported.name||track.title;
           title=sourceLabel.slice(0,94)+' · Mana cover';
           sourceUrl=track.url;
-          reason='Free public download; fetched anonymously without an account, subscription or payment.';
+          reason='Public download; fetched anonymously without an account, subscription or payment.';
         }else{
           if(!source){
           if(!ready.length){
