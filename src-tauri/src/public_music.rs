@@ -211,10 +211,11 @@ pub async fn public_music_import(url: String, title: Option<String>, evidence: O
 mod tests {
     use super::*;
     #[test]
-    fn only_explicit_free_downloads_pass_and_paid_pages_fail() {
+    fn public_downloads_pass_but_paid_pages_fail() {
         assert!(public_download_context("Free download MP3"));
         assert!(public_download_context("Download for free"));
-        assert!(!public_download_context("Download"));
+        assert!(public_download_context("Download MP3"));
+        assert!(!public_download_context("Listening page only"));
         assert!(!public_download_context("Free download · Premium download"));
         assert!(!public_download_context("Free audio, subscribe for full download"));
     }
@@ -227,10 +228,10 @@ mod tests {
         assert!(public_https("https://user@example.org/music").is_err());
     }
     #[test]
-    fn extracts_only_free_download_anchors() {
+    fn extracts_public_download_anchors_but_skips_premium_links() {
         let base = tauri::Url::parse("https://music.example.org/album").unwrap();
         let html = r#"<a href="/song.mp3">Free download MP3</a>
-          <a href="/paid.mp3">Download</a>
+          <a href="/paid.mp3">Premium download</a>
           <a href="https://pay.example.org/file.mp3">Free download · Premium download</a>"#;
         let found = downloadable_links(html, &base);
         assert_eq!(found.len(), 1);
@@ -240,7 +241,7 @@ mod tests {
     fn direct_audio_links_require_free_listing_evidence() {
         let url = tauri::Url::parse("https://music.example.org/files/song.mp3").unwrap();
         assert!(direct_audio_url(&url));
-        assert!(public_download_context("Free download MP3 · 4 MB"));
+        assert!(public_download_context("Download MP3 · 4 MB"));
         assert!(!public_download_context("Premium members · download now"));
         let page = tauri::Url::parse("https://music.example.org/song").unwrap();
         assert!(!direct_audio_url(&page));
