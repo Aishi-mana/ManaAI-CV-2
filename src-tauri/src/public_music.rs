@@ -100,7 +100,7 @@ fn public_download_context(value: &str) -> bool {
     let download = s.contains("download");
     let paid = ["premium", "paid", "buy now", "purchase", "subscribe",
         "subscription", "members only", "member-only", "checkout", "paywall", "payment required",
-        "price:", "$", "€", "£", "₱"].iter().any(|term| s.contains(term));
+        "price:", "usd", "php", "eur", "gbp", "$", "€", "£", "₱"].iter().any(|term| s.contains(term));
     download && !paid
 }
 
