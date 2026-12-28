@@ -274,7 +274,7 @@ export default function SongbookWorkspace({
      <article className="songbook-weekly-card">
       <span className="songbook-eyebrow">FRIDAY · WEB</span>
       <h3>From her discoveries</h3>
-      <p className="songbook-muted">Queued recordings come first. When the queue is empty, Mana can search across the web for music she likes. She imports only audio files offered through an explicit free public download link; listening-only pages, paid or premium sources, and login-required downloads are skipped.</p>
+      <p className="songbook-muted">Queued recordings come first. When the queue is empty, Mana can search across the web for music she likes. She imports only audio files offered through an public download link that works without payment or login; listening-only pages, paid or premium sources, and login-required downloads are skipped.</p>
       <span className="songbook-tag is-sung">{
        state.coverIdeas.filter(idea=>!!idea.approvedAudio&&!state.weeklyCovers.records.some(record=>record.sourceUrl===idea.url)).length
       } queued recordings</span>
@@ -293,7 +293,7 @@ export default function SongbookWorkspace({
        <input type="checkbox" checked={!!state.weeklyCovers.web.openingPicks} disabled={busy}
         onChange={event=>onOpeningPicks(event.target.checked)}/>
       </label>
-      <p className="songbook-muted">Mana has a zero-budget rule: downloads are anonymous and must be explicitly offered as free. No premium plans, purchases, payment pages, logins, cookies or access workarounds. A public download does not mean the source grants commercial-use rights; her covers stay personal and are not published.</p>
+      <p className="songbook-muted">Mana has a zero-budget rule: downloads must be publicly offered and work anonymously without payment or login. No premium plans, purchases, payment pages, logins, cookies or access workarounds. A public download does not mean the source grants commercial-use rights; her covers stay personal and are not published.</p>
       {state.weeklyCovers.web.hunt&&<p className="songbook-muted">An older opening-search task is saved. New searches use the free-public-download rule.</p>}
       {!!state.weeklyCovers.web.explored?.length&&<details><summary>Previous anime preferences</summary>
        {state.weeklyCovers.web.explored.map((a,i)=><div key={i}>
