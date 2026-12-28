@@ -1796,7 +1796,7 @@ export default function App() {
             scheduled.musicPreference==='japanese-anime'?'Japanese anime songs':'songs from any genre, artist and language';
           setSongbookStatus('Mana is exploring '+preferenceTheme+' and looking for free public downloads…');
           const sources=await invoke<CoverSearchSource[]>('search_web',{
-            query:preferenceTheme+' free public audio download MP3 OGG FLAC',
+            query:'music and songs across genres artists and languages free public audio download MP3 OGG FLAC '+preferenceTheme,
           });
           if(ctrl.signal.aborted)throw Error('Public music search stopped.');
           const candidates=sources.map((item,index)=>({
