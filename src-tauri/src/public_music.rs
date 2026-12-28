@@ -107,6 +107,11 @@ fn public_download_context(value: &str) -> bool {
 
 
 
+fn direct_audio_path(url: &tauri::Url) -> bool {
+    let path = url.path().to_ascii_lowercase();
+    [".mp3", ".ogg", ".flac", ".wav", ".m4a"].iter().any(|ext| path.ends_with(ext))
+}
+
 fn audio_signature(bytes: &[u8]) -> Option<&'static str> {
     if bytes.starts_with(b"ID3") || (bytes.len() > 1 && bytes[0] == 0xff && bytes[1] & 0xe0 == 0xe0) {
         Some("mp3")
@@ -144,7 +149,7 @@ fn downloadable_links(page: &str, base: &tauri::Url) -> Vec<(String, String)> {
             if let Ok(link) = base.join(&href) {
                 let path = link.path().to_ascii_lowercase();
                 let action = label.to_ascii_lowercase().contains("download") || path.contains("download")
-                    || [".mp3", ".ogg", ".flac", ".wav", ".m4a"].iter().any(|ext| path.ends_with(ext));
+                    || direct_audio_path(&link);
                 let evidence = format!("download {} {}", context, path);
                 if action && public_download_context(&evidence) && public_https(link.as_str()).is_ok()
                     && !found.iter().any(|(url, _)| url == link.as_str()) {
@@ -197,7 +202,10 @@ pub async fn public_music_import(url: String, title: Option<String>, evidence: O
         let evidence = evidence.unwrap_or_default();
         let page = fetch(page_url.as_str(), AUDIO_LIMIT)?;
         if audio_signature(&page).is_some() {
-            if !public_download_context(&format!("download {}", evidence)) {
+            let direct_file = direct_audio_path(&page_url);
+            let listed = public_download_context(&evidence);
+            let no_paid_requirement = public_download_context(&format!("download {}", evidence));
+            if !no_paid_requirement || (!direct_file && !listed) {
                 return Err("A direct audio URL needs a public download listing. Paid or unclear sources are skipped.".into());
             }
             let name = title.as_deref().filter(|s| !s.trim().is_empty()).unwrap_or("Public music download");
@@ -264,6 +272,10 @@ mod tests {
     }
     #[test]
     fn direct_audio_links_require_public_download_evidence() {
+        let url = tauri::Url::parse("https://music.example.org/files/song.mp3").unwrap();
+        assert!(direct_audio_path(&url));
+        let page = tauri::Url::parse("https://music.example.org/song").unwrap();
+        assert!(!direct_audio_path(&page));
         assert!(public_download_context("Download MP3 · 4 MB"));
         assert!(!public_download_context("Premium members · download now"));
         assert!(!public_download_context("Listening page only"));
