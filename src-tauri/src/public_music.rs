@@ -58,6 +58,8 @@ fn text_only(html: &str) -> String {
         }
     }
     out.replace("&nbsp;", " ").replace("&#39;", "'")
+        .replace("&#36;", "$").replace("&#x24;", "$").replace("&dollar;", "$")
+        .replace("&euro;", "€").replace("&pound;", "£")
         .replace("&amp;", "&").replace("&quot;", "\"")
 }
 
@@ -237,6 +239,8 @@ mod tests {
         assert!(!public_download_context("Listening page only"));
         assert!(!public_download_context("Free download · Premium download"));
         assert!(!public_download_context("Free audio, subscribe for full download"));
+        assert!(!public_download_context("Download MP3 · PHP 150"));
+        assert!(!public_download_context("Download MP3 · &#36;5"));
     }
     #[test]
     fn public_url_requires_https_and_rejects_local_targets() {
