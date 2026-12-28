@@ -274,7 +274,7 @@ export default function SongbookWorkspace({
      <article className="songbook-weekly-card">
       <span className="songbook-eyebrow">FRIDAY · WEB</span>
       <h3>From her discoveries</h3>
-      <p className="songbook-muted">Queued recordings come first. When the queue is empty, Mana can search across the web for music she likes. She imports only audio files offered through an public download link that works without payment or login; listening-only pages, paid or premium sources, and login-required downloads are skipped.</p>
+      <p className="songbook-muted">Queued recordings come first. When the queue is empty, Mana can search across the web for music she likes. She imports only audio files offered through a public download link that works without payment or login; listening-only pages, paid or premium sources, and login-required downloads are skipped.</p>
       <span className="songbook-tag is-sung">{
        state.coverIdeas.filter(idea=>!!idea.approvedAudio&&!state.weeklyCovers.records.some(record=>record.sourceUrl===idea.url)).length
       } queued recordings</span>
@@ -324,7 +324,7 @@ export default function SongbookWorkspace({
      <div>
       <span className="songbook-eyebrow">COVER INSPIRATIONS</span>
       <h2>Let Mana find something to sing</h2>
-      <p className="songbook-muted">Mana can explore music pages across genres and languages. If a page offers a free public audio download, the web-cover routine can import it for her; if it only streams or requires payment or login, she keeps the page as inspiration and skips the audio.</p>
+      <p className="songbook-muted">Mana can explore music pages across genres and languages. If a page offers a public audio download that works anonymously, the web-cover routine can import it for her; if it only streams or requires payment or login, she keeps the page as inspiration and skips the audio.</p>
      </div>
      <span className="songbook-small-status">Ideas · {state.coverIdeas.length}</span>
     </div>
