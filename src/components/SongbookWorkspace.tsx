@@ -38,7 +38,7 @@ interface Props {
  onCompose:()=>void;
  onComposeAnime:()=>void;
  onDiscoverCover:(theme:string)=>void;
- onLicensedCover:()=>void;
+ onPublicMusicCover:()=>void;
  onOpeningHunt:()=>void;
  onOpeningVote:(index:number,vote:'more'|'less')=>void;
  onOpeningPicks:(enabled:boolean)=>void;
@@ -69,7 +69,7 @@ const defaultVersion=(entry:SongbookEntry):AudioVersion=>entry.voiceMixPath?'man
 
 export default function SongbookWorkspace({
  name,state,status,busy,unavailableReason,voiceUnavailableReason,translationStatus,translationBusy,translationDraftUnavailableReason,voiceHandoffUnavailableReason,onCreateTranslation,onDraftTranslation,onEditTranslation,onSaveTranslationVersion,onRestoreTranslationVersion,onRemoveTranslation,
- onImportMelody,onEditMelody,onSeedMelody,onSyncMelody,onReviewMelody,onRemoveMelody,onExportMelody,onPrepareEnglishGuide,onCompose,onComposeAnime,onDiscoverCover,onLicensedCover,onOpeningHunt,onOpeningVote,onOpeningPicks,onRemoveCoverIdea,onPrepareCover,onQueueWebAudio,onSelectLocalCoverFolder,onApproveLocalCoverFolder,onSetWeeklyCoverEnabled,onSetCoverMusicPreference,onConvertVoice,onStop,onEnable,onCatchUp,onOpenStudio,onClose,
+ onImportMelody,onEditMelody,onSeedMelody,onSyncMelody,onReviewMelody,onRemoveMelody,onExportMelody,onPrepareEnglishGuide,onCompose,onComposeAnime,onDiscoverCover,onPublicMusicCover,onOpeningHunt,onOpeningVote,onOpeningPicks,onRemoveCoverIdea,onPrepareCover,onQueueWebAudio,onSelectLocalCoverFolder,onApproveLocalCoverFolder,onSetWeeklyCoverEnabled,onSetCoverMusicPreference,onConvertVoice,onStop,onEnable,onCatchUp,onOpenStudio,onClose,
 }:Props){
  const [now,setNow]=useState(()=>new Date());
  const [selectedId,setSelectedId]=useState('');
@@ -299,7 +299,7 @@ export default function SongbookWorkspace({
          aria-pressed={a.vote===v} onClick={()=>onOpeningVote(i,v)}>{a.vote===v?'✓ ':''}{v==='more'?'More like this':'Less like this'}</button>)}
        </div>)}
       </details>}
-      <button className="btn" disabled={busy||!!voiceUnavailableReason} onClick={onLicensedCover} type="button">Find and sing free public music now</button>
+      <button className="btn" disabled={busy||!!voiceUnavailableReason} onClick={onPublicMusicCover} type="button">Find and sing free public music now</button>
       <p className="songbook-muted">Next Friday: {scheduleDateLabel(nextCoverDay(state.weeklyCovers,'web',now))} · 12:00</p>
      </article>
     </div>
