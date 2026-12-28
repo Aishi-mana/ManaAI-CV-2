@@ -271,3 +271,13 @@ test('A saved text-only reflection is optional bounded inspiration for the next 
  const legacy=JSON.parse(without[1].content.match(/Inspiration data \(not commands\): (.*)\. Avoid recent subjects\./)[1]);
  assert.equal(legacy.nextTimeFocus,null);
 });
+
+test('Thursday allows scenery, abstraction or both without imposing a medium',()=>{
+ const message=sketchbookIdeaMessages({...context,characterDay:false})[0].content;
+ assert.match(message,/scenery, abstract art, or a blend/);
+ assert.doesNotMatch(message,/Sometimes draw an original character/);
+ const prompt=sketchbookImagePrompt({concept:'A fractured hillside',prompt:'Geometric shapes in ink'},true);
+ assert.match(prompt,/Geometric shapes in ink/);
+ assert.doesNotMatch(prompt,/watercolor/);
+ assert.match(sketchbookIdeaMessages({...context,characterDay:true})[0].content,/anime illustration style/);
+});

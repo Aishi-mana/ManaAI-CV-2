@@ -120,9 +120,28 @@ test('different recorded days retain their specific events instead of collapsing
  assert.ok(art.diaryArtworkRequest({content:long,mood:'🙂'.repeat(40)}).prompt.length<1500);
 });
 
-test('Solo diary artwork prefers Illustrious, group scenes retain separate references',()=>{
+test('Solo diary artwork requires Qwen, group scenes retain separate references',()=>{
  const solo=art.diaryArtworkRequest({content:'I walked around the pond.',mood:'calm'});
- assert.equal(solo.preferredModel,'Illustrious-XL-v2.0.safetensors');
+ assert.equal(solo.backend,'qwen');assert.equal(solo.preferredModel,undefined);
  assert.equal(solo.referenceAvatar,true);
  assert.equal(art.diaryArtworkRequest(entry).backend,'qwen');
+});
+
+test('Diary scenes skip the clothing mask and stay within Illustrious limits after avatar preparation',()=>{
+ const gen=load('src/core/imageGeneration.ts');
+ const model='Illustrious-XL-v2.0.safetensors';
+ const req=art.diaryArtworkRequest({content:'I wore a jacket and walked along the pond. '+'Bright leaves floated past. '.repeat(30),mood:'happy'});
+ assert.equal(gen.isClothingChange(req.prompt),true);
+ assert.equal(gen.initialClothingEdit(req),false);
+ assert.equal(gen.initialClothingEdit({prompt:'Change the jacket'}),true);
+ const prompt=gen.avatarPicturePrompt(req.prompt,false,model,req.scenePrompt);
+ assert.equal(prompt,req.prompt);
+ assert.doesNotThrow(()=>gen.imageGenerationRequest({model,prompt,negative:'',width:1024,height:1024,steps:20,cfg:7,seed:42,cpu:false,reference:'data:image/jpeg;base64,/9j/AAAA'}));
+});
+
+test('Qwen keeps the avatar and uses the diary activity and room',()=>{
+ const r=art.diaryArtworkRequest({content:'I spent some time in the Bookshelf room, reading and listening to the soft hum of the house.',mood:'neutral'});
+ assert.match(r.prompt,/open book.*wooden bookshelves/);
+ assert.ok(r.prompt.length<1500);
+ assert.equal(r.backend,'qwen');assert.equal(r.qwenReferenceSource,'avatar');
 });

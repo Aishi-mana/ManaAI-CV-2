@@ -1,3 +1,18 @@
+export interface CharacterProfile {
+ name:string; world:string; personality:string; lore:string; goal:string; signature:string;
+}
+export function readCharacterProfile(value:unknown):CharacterProfile|undefined {
+ if(!isRecord(value))return;
+ const profile={} as CharacterProfile;
+ const limits={name:80,world:160,personality:300,lore:700,goal:240,signature:160};
+ for(const key of Object.keys(limits) as (keyof CharacterProfile)[]){
+  const field=value[key];
+  if(typeof field!=='string'||!field.trim()||field.length>limits[key])return;
+  profile[key]=field.trim();
+ }
+ return profile;
+}
+
 /** JSON objects only; arrays and null are not records. */
 export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);

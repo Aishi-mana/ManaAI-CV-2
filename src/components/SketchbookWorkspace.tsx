@@ -39,7 +39,11 @@ export default function SketchbookWorkspace({
  const entries=[...state.entries].sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
  const patterns=sketchbookCreativePatterns(entries);
  const imagesById=new Map(images.map(image=>[image.id,image]));
- const matches=entries.filter(entry=>(entry.title+' '+entry.concept).toLowerCase().includes(query.trim().toLowerCase()));
+ const matches=entries.filter(entry=>(entry.title+' '+entry.concept+' '+Object.values(entry.character??{}).join(' ')).toLowerCase().includes(query.trim().toLowerCase()));
+ const groups=[
+  {label:'Characters',items:matches.filter(entry=>entry.character),empty:'New characters and their stories will appear here.'},
+  {label:'Scenery & abstract art',items:matches.filter(entry=>!entry.character),empty:'Scenes, abstract art and earlier drawings will appear here.'},
+ ];
  const active=entries.find(entry=>entry.id===selected);
  const revisited=active?.revisitedDrawingId?entries.find(entry=>entry.id===active.revisitedDrawingId):undefined;
  const imageFor=(entry:SketchbookEntry)=>imagesById.get(entry.imageId);
@@ -56,7 +60,7 @@ export default function SketchbookWorkspace({
    <section className="diary-setting-card" aria-label="Sketchbook schedule">
     <h2>Her drawing rhythm</h2>
     <label className="check"><input type="checkbox" checked={state.settings.enabled} onChange={e=>onEnable(e.target.checked)}/>Let {name} draw automatically</label>
-    <p>Three drawings per week · Tuesday, Thursday and Saturday at 12:00 noon ({state.settings.timeZone}).</p>
+    <p>Original characters on Tuesday and Saturday · Scenery, abstract art or both on Thursday at 12:00 noon ({state.settings.timeZone}).</p>
     <label className="check"><input type="checkbox" checked={state.settings.catchUp} onChange={e=>onCatchUp(e.target.checked)}/>Allow one missed drawing to catch up while Mana is open</label>
     <p className="hint-soft">Off by default. Ideas come from {name}'s existing local chat model; pictures use her existing installed image generator. No web downloads. Busy jobs, user activity and offline time are skipped. A missed slot never causes a backlog of pictures.</p>
     <p className="hint-soft">{disabledReason}</p>
@@ -95,7 +99,7 @@ export default function SketchbookWorkspace({
    <section aria-label="Imagined drawings">
     <div style={{display:'flex',alignItems:'end',gap:16,flexWrap:'wrap'}}>
      <div style={{flex:1}}><h2>Drawings · {entries.length}</h2><p className="hint-soft">Imagined artwork, never a diary record or evidence of a real event.</p></div>
-     <label className="field" style={{minWidth:210}}>Find a drawing<input type="search" value={query} placeholder="Search titles or ideas…" onChange={e=>setQuery(e.target.value)}/></label>
+     <label className="field" style={{minWidth:210}}>Find a drawing<input type="search" value={query} placeholder="Search names, lore or ideas…" onChange={e=>{setQuery(e.target.value);setSelected(undefined);}}/></label>
     </div>
     {!entries.length&&<div className="diary-empty"><span aria-hidden="true">✧</span><h3>Her first blank page</h3><p>When automatic drawing is enabled, {name} can start creating her own little doodles on scheduled days.</p></div>}
     {entries.length>0&&!matches.length&&<p>No drawings match that search.</p>}
@@ -103,6 +107,13 @@ export default function SketchbookWorkspace({
      <button className="btn" onClick={()=>setSelected(undefined)}>Back to drawings</button>
      <h2 style={{overflowWrap:'anywhere'}}>{active.title}</h2>
      <p>{active.concept}</p>
+     {active.character&&<section style={{overflowWrap:'anywhere'}}>
+      <h3>{active.character.name}</h3>
+      <p><em>{active.character.world}</em></p>
+      <p>{active.character.lore}</p>
+      <dl>{[['Personality',active.character.personality],['Goal',active.character.goal],['Signature detail',active.character.signature]].map(([label,value])=>
+       <div key={label} style={{marginBottom:10}}><dt><strong>{label}</strong></dt><dd style={{margin:0}}>{value}</dd></div>)}</dl>
+     </section>}
      {active.creativeReason&&<blockquote style={{margin:'10px 0',padding:'10px 14px',borderLeft:'3px solid currentColor'}}>
       <strong>Why Mana chose this idea</strong><p style={{margin:'5px 0 0'}}>{active.creativeReason}</p>
       <small className="hint-soft">A note from her local creative model, not a diary event</small>
@@ -146,19 +157,24 @@ export default function SketchbookWorkspace({
       }
      }}>Remove from Sketchbook</button>
     </article>}
+    {groups.map(group=>!group.items.length&&query.trim()?null:
+    <section key={group.label} aria-label={group.label} style={{marginTop:24}}>
+     <h3>{group.label} · {group.items.length}</h3>
+     {!group.items.length&&<p className="hint-soft">{group.empty}</p>}
     <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(170px,1fr))',gap:16}}>
-     {matches.map(entry=>{
+     {group.items.map(entry=>{
       const image=imageFor(entry);
       return <button type="button" key={entry.id} className="memory-card"
        aria-label={'View imagined drawing '+entry.title} aria-pressed={active?.id===entry.id}
        onClick={()=>setSelected(entry.id)} style={{padding:10,textAlign:'left',cursor:'pointer'}}>
        {image?<img loading="lazy" src={image.dataUrl} alt="" style={{display:'block',width:'100%',height:170,objectFit:'cover',borderRadius:12}}/>:
         <div style={{height:170,display:'grid',placeItems:'center',border:'1px dashed currentColor',borderRadius:12}}>Gallery picture missing</div>}
-       <p style={{overflowWrap:'anywhere',marginBottom:4}}><strong>{entry.title}</strong></p>
+       <p style={{overflowWrap:'anywhere',marginBottom:4}}><strong>{entry.character?.name||entry.title}</strong></p>
        <small>{new Date(entry.createdAt).toLocaleDateString()} · {entry.sourceType==='manual-drawing'?'Manual test':'Scheduled'}</small>
       </button>;
      })}
     </div>
+    </section>)}
    </section>
   </div>
  </section>;

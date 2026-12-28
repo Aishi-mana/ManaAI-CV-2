@@ -90,7 +90,7 @@ import VisionDrawer from './components/VisionDrawer';
 import SavedImagesDrawer from './components/SavedImagesDrawer';
 import SketchbookWorkspace from './components/SketchbookWorkspace';
 import { loadSavedImages, saveSavedImages } from './core/savedImages';
-import {loadSketchbook,saveSketchbook,setSketchbookEnabled,dueSketchbookSlot,beginSketchbookAttempt,addSketchbookEntry,removeSketchbookEntry,canSaveScheduledSketchbook,recordSketchbookOutcome,SKETCHBOOK_LIMIT,sketchbookCreativePatterns,sketchbookRevisitCandidate,addSketchbookReflection} from './core/sketchbook';
+import {characterDrawingSlot,loadSketchbook,saveSketchbook,setSketchbookEnabled,dueSketchbookSlot,beginSketchbookAttempt,addSketchbookEntry,removeSketchbookEntry,canSaveScheduledSketchbook,recordSketchbookOutcome,SKETCHBOOK_LIMIT,sketchbookCreativePatterns,sketchbookRevisitCandidate,addSketchbookReflection} from './core/sketchbook';
 import {prepareSketchbookDrawing,type PreparedSketchbookDrawing} from './core/sketchbookRuntime';
 import {prepareSketchbookReflection} from './core/sketchbookReflection';
 import {lastSuccessfulSketchbookModel} from './core/imageReliability';
@@ -1114,6 +1114,7 @@ export default function App() {
       if(ctrl.signal.aborted||(mode==='scheduled'&&!sketchbookRef.current.settings.enabled))
         throw Error('Drawing cancelled or schedule disabled.');
       const prepared=await prepareSketchbookDrawing({port:llama.port,context:{
+        characterDay:mode==='scheduled'?characterDrawingSlot(slotId):undefined,
         name:settings.charName,personality:identity.personality,mood:companion.state.mood,
         energy:companion.state.energy,curiosity:companion.state.curiosity,
         interests:identity.interests,recentDrawings:sketchbookRef.current.entries.slice(-8),
@@ -1130,9 +1131,10 @@ export default function App() {
       // Prefer a checkpoint that genuinely completed prior Sketchbook artwork.
       // On a fresh install, the drawer picks a smaller locally installed model
       // where possible; an unavailable saved checkpoint is never downloaded.
-      const characterScene=/\b(?:character|portrait|adventurer|girl|boy|woman|man|wizard|artist|traveler|traveller|musician|baker|gardener|explorer)\b/i.test(prepared.pictureRequest.prompt);
+      const characterScene=!!prepared.idea.character||/\b(?:character|portrait|adventurer|girl|boy|woman|man|wizard|artist|traveler|traveller|musician|baker|gardener|explorer)\b/i.test(prepared.pictureRequest.prompt);
       const preferredModel=characterScene?'Illustrious-XL-v2.0.safetensors':lastSuccessfulSketchbookModel(sketchbookRef.current.entries);
       const pictureRequest={...prepared.pictureRequest,preferEfficientModel:true,
+        ...(characterScene?{backend:'illustrious' as const}:{}),
         ...(preferredModel?{preferredModel}:{})};
       setSketchbookJob({slotId,mode,prepared:{...prepared,pictureRequest},enabledAt:reserved.settings.enabledAt});
       setShowImageGeneration(true);
@@ -1161,6 +1163,7 @@ export default function App() {
       if(!canSave())throw Error('Image saved in Gallery, but the drawing was cancelled before Sketchbook indexing.');
       const next=addSketchbookEntry(sketchbookRef.current,{
         id:uid(),imageId,slotId:job.slotId,createdAt:new Date().toISOString(),
+        ...(job.prepared.idea.character?{character:job.prepared.idea.character}:{}),
         title:job.prepared.idea.title,concept:job.prepared.idea.concept,
         prompt:job.prepared.pictureRequest.prompt,
         sourceType:job.mode==='manual'?'manual-drawing':'scheduled-drawing',imagined:true,
@@ -2955,7 +2958,7 @@ export default function App() {
         onClose={()=>{if(goalGenerating||workGenerating)abortRef.current?.abort();setShowGoals(false);}} />}
 
       {sketchbookJob&&<div className="diary-art-job"><strong>Mana’s Sketchbook</strong><p role="status">{sketchbookStatus}</p><ImageGenerationDrawer key={sketchbookJob.slotId} inline showSave={false} initialRequest={sketchbookJob.prepared.pictureRequest} available={!busy&&!reflecting&&!storage.error} beforeGenerate={async(cpu,signal)=>cpu?async()=>{}:llama.pauseForImage(signal)} onGenerated={image=>{void saveScheduledSketchbookImage(sketchbookJob,image);}} onFailure={error=>{if(sketchbookJob.mode==='manual')manualSketchbookId.current=null;recordDrawingStatus('failed','Sketchbook drawing failed: '+error);setSketchbookJob(null);setShowImageGeneration(false);}} onStopped={()=>{if(sketchbookJob.mode==='manual')manualSketchbookId.current=null;recordDrawingStatus('cancelled','Sketchbook drawing stopped.');setSketchbookJob(null);setShowImageGeneration(false);}} onClose={()=>{if(sketchbookJob.mode==='manual')manualSketchbookId.current=null;recordDrawingStatus('cancelled','Sketchbook drawing dismissed.');setSketchbookJob(null);setShowImageGeneration(false);}} onSave={()=>{}}/></div>}
-      {diaryArtId&&diaryArtRequest&&<div className="diary-art-job"><strong>Illustrating diary</strong><ImageGenerationDrawer key={diaryArtId} inline initialRequest={diaryArtRequest} prepareReference={avatar.assets?signal=>prepareAvatarReference(avatar.assets!,cfg,signal,1024):undefined} available={!busy&&!reflecting&&!storage.error} beforeGenerate={async(_cpu,signal)=>llama.pauseForImage(signal)} prepareReferences={avatar.assets?async signal=>prepareDiaryReferenceSet(await prepareAvatarReference(avatar.assets!,cfg,signal,1024),diaryArtRequest.referenceCast,signal):undefined} onStopped={()=>finishDiaryArt('Illustration stopped. Diary text is saved; use Add illustration to retry.')} onFailure={message=>finishDiaryArt('Diary text is safe. Picture failed: '+message)} onGenerated={image=>{void retainDiaryArtwork(diaryArtId,image);}} onClose={()=>finishDiaryArt('Illustration cancelled. Diary text is saved; use Add illustration to retry.')} onSave={()=>{}}/></div>}
+      {diaryArtId&&diaryArtRequest&&<div className="diary-art-job"><strong>Illustrating diary</strong><ImageGenerationDrawer key={diaryArtId} inline initialRequest={diaryArtRequest} prepareReference={avatar.assets?signal=>prepareAvatarReference(avatar.assets!,cfg,signal,1024):undefined} available={!busy&&!reflecting&&!storage.error} beforeGenerate={async(cpu,signal)=>cpu?async()=>{}:llama.pauseForImage(signal)} prepareReferences={avatar.assets?async signal=>prepareDiaryReferenceSet(await prepareAvatarReference(avatar.assets!,cfg,signal,1024),diaryArtRequest.referenceCast,signal):undefined} onStopped={()=>finishDiaryArt('Illustration stopped. Diary text is saved; use Add illustration to retry.')} onFailure={message=>finishDiaryArt('Diary text is safe. Picture failed: '+message)} onGenerated={image=>{void retainDiaryArtwork(diaryArtId,image);}} onClose={()=>finishDiaryArt('Illustration cancelled. Diary text is saved; use Add illustration to retry.')} onSave={()=>{}}/></div>}
       {showDiary && <DiaryDrawer name={settings.charName} entries={diary} artworkStatus={diaryArtStatus} artworkBusy={!!diaryArtId||!!diaryArtQueue.length} onIllustrate={id=>setDiaryArtQueue(q=>q.includes(id)?q:[...q,id])} onRemoveIllustration={id=>setDiary(prev=>prev.map(e=>{if(e.id!==id)return e;const {illustration,...rest}=e;return rest;}))} draft={reflectionDraft} generating={reflecting}
         onRestore={(id)=>{const entry=diary.find((e)=>e.id===id);if(entry?.journalDate&&diary.some((e)=>!e.deletedAt&&e.journalDate===entry.journalDate)){setJournalStatus("An entry for that day already exists. Move it to Recently deleted before restoring the earlier one.");return;}setDiary((prev)=>prev.map((e)=>{if(e.id!==id)return e;const {deletedAt,...restored}=e;return restored;}));}}
         onPurge={(id)=>setDiary((prev)=>prev.filter((e)=>e.id!==id))}

@@ -10,7 +10,7 @@ export function imageGenerationRequest(value:ImageGenerationRequest):ImageGenera
 
 }
 
-export interface ChatPictureRequest {prompt:string;negative?:string;backend?:'neta'|'sd'|'animagine'|'illustrious'|'photon'|'qwen';/** Name of a previously successful, installed checkpoint; ignored when absent. */ preferredModel?:string;/** For autonomous art only: use a smaller local checkpoint unless a proven model is available. */ preferEfficientModel?:boolean;referenceAvatar?:boolean;clothingOnly?:boolean;qwenReferenceSource?:'sheet'|'avatar';referenceCast?:readonly string[];referenceMode?:'separate-cast'}
+export interface ChatPictureRequest {scenePrompt?:boolean;prompt:string;negative?:string;backend?:'neta'|'sd'|'animagine'|'illustrious'|'photon'|'qwen';/** Name of a previously successful, installed checkpoint; ignored when absent. */ preferredModel?:string;/** For autonomous art only: use a smaller local checkpoint unless a proven model is available. */ preferEfficientModel?:boolean;referenceAvatar?:boolean;clothingOnly?:boolean;qwenReferenceSource?:'sheet'|'avatar';referenceCast?:readonly string[];referenceMode?:'separate-cast'}
 
 /** Only explicit leading creation requests; questions and quoted discussion stay chat. */
 
@@ -76,7 +76,8 @@ export function pictureDetails(filename:string):string{
 
 /** Relative words describe the supplied avatar, not an identity known to the checkpoint. */
 
-export function avatarPicturePrompt(prompt:string,clothing=false,model=""):string {
+export function avatarPicturePrompt(prompt:string,clothing=false,model="",scenePrompt=false):string {
+ if(scenePrompt&&!clothing)return prompt;
 
  if(clothing&&/^animagine/i.test(model))return animagineClothingPrompt(prompt);
 
@@ -88,6 +89,10 @@ export function avatarPicturePrompt(prompt:string,clothing=false,model=""):strin
 
 
 
+// Scene prompts already describe how to use the avatar reference.
+export function initialClothingEdit(request?:ChatPictureRequest){
+ return !request?.scenePrompt&&isClothingChange(request?.prompt??'');
+}
 export function isClothingChange(prompt:string):boolean{return /\b(?:dress|outfit|clothing|clothes|wearing|costume|uniform|jacket|skirt|swimsuit|sweater|hoodie|shirt|pants|trousers)\b/i.test(prompt);}
 
 

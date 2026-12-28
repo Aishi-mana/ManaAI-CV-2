@@ -1,5 +1,5 @@
 import {journalClock,validTimeZone} from './clock';
-import {isRecord,validDate} from './validation';
+import {readCharacterProfile,type CharacterProfile,isRecord,validDate} from './validation';
 import {readStored,writeStored} from './persistence';
 
 /**
@@ -28,6 +28,7 @@ export interface SketchbookEntry {
  imageId:string;
  slotId:string; // YYYY-MM-DD in the configured time zone
  createdAt:string;
+ character?:CharacterProfile;
  title:string;
  concept:string;
  prompt:string;
@@ -126,6 +127,10 @@ function validTimestamp(value:unknown):value is string {
  return new Date(value).toISOString()===value;
 }
 
+export function characterDrawingSlot(slotId:string){
+ return validDate(slotId)&&[2,6].includes(new Date(slotId+'T12:00:00Z').getUTCDay());
+}
+
 function validSlotId(value:unknown):value is string {
  return validDate(value)&&SKETCHBOOK_DAYS.some(day=>new Date(value+'T12:00:00Z').getUTCDay()===day);
 }
@@ -167,12 +172,13 @@ export function validateSketchbook(value:unknown):SketchbookState {
       typeof concept!=='string'||!concept.trim()||concept.length>500||
       typeof prompt!=='string'||!prompt.trim()||prompt.length>1500||
       raw.imagined!==true||!inspiration)continue;
+   const character=raw.character?readCharacterProfile(raw.character):undefined;
    ids.add(id);slots.add(slotId);
    const relatedMemoryIds=Array.isArray(raw.relatedMemoryIds)?
     [...new Set(raw.relatedMemoryIds.filter((memoryId:unknown):memoryId is string=>
      typeof memoryId==='string'&&imageIdPattern.test(memoryId)))].slice(0,3):[];
    entries.push({
-    id,imageId,slotId,createdAt,title:title.trim(),concept:concept.trim(),prompt:prompt.trim(),
+    ...(character?{character}:{}),id,imageId,slotId,createdAt,title:title.trim(),concept:concept.trim(),prompt:prompt.trim(),
     sourceType:raw.sourceType as 'scheduled-drawing'|'manual-drawing',imagined:true,inspiration,
     ...(relatedMemoryIds.length?{relatedMemoryIds}:{}),
     ...(safeCreativeReason(raw.creativeReason)?{creativeReason:safeCreativeReason(raw.creativeReason)}:{}),

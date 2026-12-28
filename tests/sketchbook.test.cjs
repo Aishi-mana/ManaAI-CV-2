@@ -481,3 +481,17 @@ test('Unsafe or oversized review metadata is rejected without affecting the comp
  assert.equal(injected.entries[0].reflection,undefined);
  assert.equal(injected.entries[0].prompt,state.entries[0].prompt);
 });
+
+test('Character days and profile round trip from idea to artwork',()=>{
+ const ideas=load('src/core/sketchbookIdeas.ts');
+ assert.deepEqual(['2026-11-03','2026-11-05','2026-11-07','manual-1'].map(sketchbook.characterDrawingSlot),[true,false,true,false]);
+ const character={name:'Neri',world:'Cloud ports',lore:'She rescued the last windmill.',personality:'Quiet but daring',goal:'Bring back the wind',signature:'a copper wing'};
+ const entry=drawing('2026-11-03','2026-11-03T04:01:00.000Z');
+ const input={title:'Neri',concept:'A sky pilot',prompt:'A pilot in flight, bold inks',character,inspiration:'imagination',relatedMemoryIds:[]};
+ const idea=ideas.readSketchbookIdea(JSON.stringify(input),[]);
+ assert.match(ideas.sketchbookImagePrompt(idea),/copper wing/);
+ assert.doesNotMatch(ideas.sketchbookImagePrompt(idea),/watercolor/);
+ saveSketchbook(addSketchbookEntry(starting(),{...entry,...idea}));
+ assert.deepEqual(plain(loadSketchbook().entries[0].character),character);
+ assert.equal(ideas.readSketchbookIdea(JSON.stringify({...input,character:{...character,lore:''}}),[]).character,undefined);
+});
