@@ -24,6 +24,7 @@ mod custom_voice;
 mod singing;
 mod memory_embeddings;
 mod licensed_music;
+mod public_music;
 mod web_search;
 
 #[tauri::command]
@@ -638,6 +639,7 @@ pub fn run_with_context(context: tauri::Context<tauri::Wry>) {
             memory_embeddings::memory_embeddings,
             licensed_music::opening_search_requested, licensed_music::licensed_cover_search,
             licensed_music::licensed_cover_import,
+            public_music::public_music_import,
             web_search::search_web,
             web_search::open_web_source,
             pause_llama_for_image,
