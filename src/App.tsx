@@ -1711,14 +1711,13 @@ export default function App() {
   }
 
 
-  /** Two independent, opt-in slots. A local cover picks only from an approved
-   * folder. A web cover uses only a previously reviewed/imported audio file;
-   * otherwise Friday saves one new suggestion for owner review instead. */
+  /** Two independent weekly slots. Local covers use the selected folder. Web covers
+   * search broadly and import only anonymous public downloads with no payment or login. */
   function setOpeningHunt(start:boolean){
     const book=songbookRef.current,w=book.weeklyCovers;
     const hunt=start?{round:0,next:new Date().toISOString()}:undefined;
     setSongbookState({...book,weeklyCovers:{...w,web:{...w.web,...(start?{openingPicks:true}:{}),hunt}}});
-    if(!start)setSongbookStatus('Opening search stopped.');
+    if(!start)setSongbookStatus('Public music search stopped.');
   }
   useEffect(()=>{
     if(!inTauri||storage.error)return;
@@ -1953,14 +1952,14 @@ export default function App() {
     }catch(error){
       if(hunting){
         const book=songbookRef.current,w=book.weeklyCovers;
-        const msg=ctrl.signal.aborted?'Opening search stopped.':'Opening attempt failed. '+String(error)+(w.web.hunt?' Mana will try again when idle.':'');
+        const msg=ctrl.signal.aborted?'Opening search stopped.':'Public music search failed. '+String(error)+(w.web.hunt?' Mana will try again when idle.':'');
         const next=ctrl.signal.aborted?{...w,web:{...w.web,hunt:undefined}}:w;
         setSongbookState({...book,weeklyCovers:recordCoverOutcome(next,msg)});
         setSongbookStatus(msg);
         return;
       }
       if(manual){
-        setSongbookStatus(ctrl.signal.aborted?'Licensed cover stopped.':'Licensed cover unavailable: '+String(error));
+        setSongbookStatus(ctrl.signal.aborted?'Public music cover stopped.':'Public music cover unavailable: '+String(error));
         return;
       }
       const current=songbookRef.current.weeklyCovers;
