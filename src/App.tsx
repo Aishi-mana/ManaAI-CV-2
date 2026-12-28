@@ -2754,7 +2754,7 @@ export default function App() {
         onCompose={()=>{if(!songbookUnavailable){lastActivityAt.current=Date.now();void composeOriginalSong('manual-'+uid(),'manual');}}}
         onComposeAnime={()=>{if(!songbookUnavailable){lastActivityAt.current=Date.now();void composeOriginalSong('manual-'+uid(),'manual','anime-opening-original');}}}
         onStop={()=>songbookController.current?.abort()}
-        onLicensedCover={()=>{lastActivityAt.current=Date.now();void runCover('web','',true);}}
+        onPublicMusicCover={()=>{lastActivityAt.current=Date.now();void runCover('web','',true);}}
         onOpeningHunt={()=>setOpeningHunt(false)}
         onOpeningVote={(index,vote)=>{
           const book=songbookRef.current,w=book.weeklyCovers;
