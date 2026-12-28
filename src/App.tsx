@@ -76,8 +76,6 @@ import {songMoments,momentPrompt} from './core/songMemories';
 import {addCoverIdea,removeCoverIdea,approveWebCoverAudio,coverSearchQuery,pickCoverSource,type CoverSearchSource} from './core/coverDiscovery';
 import {planDelivery} from './core/lyricDelivery';
 import {loadWhisper} from './core/whisper';
-import {exploreOpenings} from './core/openingExplorer';
-import {japaneseAnimeHint} from './core/animeCoverPreference';
 import {eligibleCoverTracks,chooseLocalCover,chooseReadyWebCover,type LocalCoverTrack} from './core/coverSelection';
 import {advanceOpeningSearch,configureWeeklyCover,setCoverMusicPreference,setLocalCoverFolder,approveLocalCoverFolder,dueWeeklyCover,reserveWeeklyCover,retryWebDiscovery,recordWeeklyCover,recordCoverOutcome,type WeeklyCoverKind} from './core/weeklyCovers';
 import {prepareCoverHandoff,type CoverHandoff,type CoverRightsBasis} from './core/coverHandoff';
@@ -1764,7 +1762,6 @@ export default function App() {
       let source='',sourceLabel='',title='',reason='',sourceUrl:string|undefined;
       let selectedTrack:string|undefined;
       let attribution:StudioProject['coverAttribution'];
-      const japaneseFull=false; // Music preference guides Mana's choice; it never blocks other public music.
       if(kind==='local'){
         const folder=scheduled.local.folder;
         setSongbookStatus('Mana is browsing titles in her approved local song folder…');
@@ -1785,7 +1782,7 @@ export default function App() {
         source=generatedAudioPath(imported.path);
       }else{
         const ready=songbookRef.current.coverIdeas.filter(idea=>
-          !!idea.approvedAudio&&(!japaneseFull||japaneseAnimeHint(idea.title))&&!songbookRef.current.weeklyCovers.records.some(r=>
+          !!idea.approvedAudio&&!songbookRef.current.weeklyCovers.records.some(r=>
             r.kind==='web'&&r.sourceUrl===idea.url));
         if(manual||(!ready.length&&scheduled.web.licensedImports)){
           searching=true;
@@ -1826,27 +1823,6 @@ export default function App() {
           sourceUrl=track.url;
           reason='Free public download; fetched anonymously without an account, subscription or payment.';
         }else{
-          if(japaneseFull){
-            setSongbookStatus('Checking the authorized Japanese anime playlist online…');
-            const available=await invoke<{id:string;title:string;reason:string}[]>('japanese_library',{pick:null});
-            ctrl.signal.throwIfAborted();
-            const fresh=available.filter(item=>!initiativeRef.current.studio?.projects.some(p=>p.source?.includes('library-'+item.id+'/')));
-            if(fresh.length){
-              const id=await chooseReadyWebCover({ideas:fresh,name:settings.charName,port:llama.port,signal:ctrl.signal,preference:'any'});
-              const track=fresh.find(t=>t.id===id);
-              ctrl.signal.throwIfAborted();
-              const now=songbookRef.current.weeklyCovers;
-              if(!track||now.musicPreference!=='japanese-anime'||(!manual&&!now.web.enabled))throw Error('Playlist selection cancelled.');
-              if(loadCustomVoice().singingVoiceProfile!=='mousey-trained-v2')throw Error('Select Mousey v2 for Japanese singing.');
-              sourceLabel=track.title;
-              title=sourceLabel.slice(0,94)+' · Mana cover';
-              reason=track.reason;
-              setSongbookStatus('Downloading '+sourceLabel+' from your music library…');
-              const downloaded=await invoke<{path:string}>('japanese_library',{pick:id});
-              source=generatedAudioPath(downloaded.path);
-              if(!source)throw Error('Invalid library audio.');
-            }
-          }
           if(!source){
           if(!ready.length){
             searching=true;
@@ -1857,14 +1833,14 @@ export default function App() {
             if(ctrl.signal.aborted)throw Error('Web cover discovery stopped.');
             const picked=await pickCoverSource({
               exclude:songbookRef.current.coverIdeas.map(i=>i.url),
-              sources,theme:japaneseFull?'Japanese anime themes':scheduled.musicPreference==='english-anime'?'English anime openings':'traditional music',
+              sources,theme:scheduled.musicPreference==='japanese-anime'?'Japanese anime themes':scheduled.musicPreference==='english-anime'?'English anime openings':'music across genres, artists and languages',
               name:settings.charName,port:llama.port,signal:ctrl.signal,
               preference:scheduled.musicPreference,
             });
             if(ctrl.signal.aborted)throw Error('Web cover discovery stopped.');
             searching=false;
             const next=addCoverIdea(songbookRef.current,{
-              id:'cover-'+uid(),createdAt:new Date().toISOString(),query:japaneseFull?'Japanese anime themes':scheduled.musicPreference==='english-anime'?'English anime openings':'traditional music',
+              id:'cover-'+uid(),createdAt:new Date().toISOString(),query:scheduled.musicPreference==='japanese-anime'?'Japanese anime themes':scheduled.musicPreference==='english-anime'?'English anime openings':'music across genres, artists and languages',
               title:picked.source.title,url:picked.source.url,
               excerpt:picked.source.snippets.join(' ').slice(0,850),reason:picked.reason,
             });
@@ -1897,8 +1873,7 @@ export default function App() {
       if(ctrl.signal.aborted||(!manual&&!songbookRef.current.weeklyCovers[kind].enabled))
         throw Error('Weekly cover was cancelled before processing.');
       const config=loadCustomVoice();
-      if(japaneseFull&&config.singingVoiceProfile!=='mousey-trained-v2')throw Error('Select Mousey v2 for Japanese singing.');
-      const delivery=!japaneseFull&&config.singingVoiceProfile==='mousey-trained-v2'?await planDelivery({
+      const delivery=config.singingVoiceProfile==='mousey-trained-v2'?await planDelivery({
         projects:initiativeRef.current.studio.projects,path:source,start:0,seconds:3600,port:llama.port,signal:ctrl.signal,invoke,whisper:loadWhisper,status:setSongbookStatus,
         lines:initiativeRef.current.studio.projects.find(p=>p.vocal===source||p.mix===source)?.lyrics
       }):undefined;
@@ -1911,7 +1886,7 @@ export default function App() {
       const reference=singingVoiceReference(config);
       await invoke('singing_start',{artisticFeedback:artisticFeedback(initiativeRef.current.studio?.projects??[]),
         python:config.singingPython,repo:config.singingRepo,
-        source,reference,voiceProfile,delivery,japaneseFull,savedTakes:singingChoices(initiativeRef.current.studio.projects,source),
+        source,reference,voiceProfile,delivery,japaneseFull:false,savedTakes:singingChoices(initiativeRef.current.studio.projects,source),
         genre:'original',start:0,seconds:1,wholeSong:true,
         separate:true,extractor:'mega-lead',backingGain:1,previewOnly:true,
       });
