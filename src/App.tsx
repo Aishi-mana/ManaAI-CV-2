@@ -1784,7 +1784,7 @@ export default function App() {
         const ready=songbookRef.current.coverIdeas.filter(idea=>
           !!idea.approvedAudio&&!songbookRef.current.weeklyCovers.records.some(r=>
             r.kind==='web'&&r.sourceUrl===idea.url));
-        if(manual||(!ready.length&&scheduled.web.licensedImports)){
+        if(manual||!ready.length){
           searching=true;
           if(scheduled.web.hunt){
             hunting=true;
@@ -2766,11 +2766,6 @@ export default function App() {
           const current=songbookRef.current;
           const weekly=enabled?configureWeeklyCover({...current.weeklyCovers,timeZone:journalRef.current.timeZone},'web',true):current.weeklyCovers;
           setSongbookState({...current,weeklyCovers:{...weekly,web:{...weekly.web,openingPicks:enabled,...(!enabled?{hunt:undefined}:{})}}});
-        }}
-        onLicensedImports={enabled=>{
-          const current=songbookRef.current;
-          const weekly=current.weeklyCovers;
-          setSongbookState({...current,weeklyCovers:{...weekly,web:{...weekly.web,licensedImports:enabled}}});
         }}
         onDiscoverCover={theme=>{lastActivityAt.current=Date.now();void discoverCoverIdea(theme);}}
         onRemoveCoverIdea={id=>{lastActivityAt.current=Date.now();setSongbookState(removeCoverIdea(songbookRef.current,id));}}
