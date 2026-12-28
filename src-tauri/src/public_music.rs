@@ -141,7 +141,8 @@ fn downloadable_links(page: &str, base: &tauri::Url) -> Vec<(String, String)> {
                 let path = link.path().to_ascii_lowercase();
                 let action = label.to_ascii_lowercase().contains("download") || path.contains("download")
                     || [".mp3", ".ogg", ".flac", ".wav", ".m4a"].iter().any(|ext| path.ends_with(ext));
-                if action && public_download_context(context) && public_https(link.as_str()).is_ok()
+                let evidence = format!("download {} {}", context, path);
+                if action && public_download_context(&evidence) && public_https(link.as_str()).is_ok()
                     && !found.iter().any(|(url, _)| url == link.as_str()) {
                     found.push((link.to_string(), if label.is_empty() { "Public audio download".into() } else { label.chars().take(160).collect() }));
                 }
@@ -194,7 +195,7 @@ pub async fn public_music_import(url: String, title: Option<String>, evidence: O
         if audio_signature(&page).is_some() {
             let path = page_url.path().to_ascii_lowercase();
             let direct_file = [".mp3", ".ogg", ".flac", ".wav", ".m4a"].iter().any(|ext| path.ends_with(ext));
-            if !direct_file && !public_download_context(&evidence) {
+            if !public_download_context(&format!("download {}", evidence)) {
                 return Err("A direct audio URL needs a public download listing. Paid or unclear sources are skipped.".into());
             }
             let name = title.as_deref().filter(|s| !s.trim().is_empty()).unwrap_or("Public music download");
