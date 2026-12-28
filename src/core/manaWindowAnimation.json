@@ -1,0 +1,10 @@
+{
+  "frames": 16,
+  "frameMs": 220,
+  "headAngle": 4,
+  "headSway": 0.2,
+  "nearArmAngle": 8,
+  "nearArmSway": 0.2,
+  "farArmAngle": 3,
+  "blinkFrame": 11
+}

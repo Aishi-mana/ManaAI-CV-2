@@ -11,7 +11,8 @@ if hasattr(sys.stdout, "reconfigure"):
 def conversion_profile(p):
     if p.get('trained_voice',False):
         from trained_voice import trained_voice_profile
-        return trained_voice_profile(p.get('data_root',Path(__file__).resolve().parents[1]),p.get('voice_profile') or 'mana-trained-v1')
+        profile=trained_voice_profile(p.get('data_root',Path(__file__).resolve().parents[1]),p.get('voice_profile') or 'mana-trained-v1')
+        return {**profile, 'pitchShiftSemitones':p.get('semi_tone_shift',0)}
     import hashlib
     reference=Path(p['reference']).resolve()
     seed=p.get('seed',42)
@@ -33,6 +34,19 @@ def conversion_profile(p):
             'pitchShiftSemitones':p.get('semi_tone_shift',0),'autoPitchAdjust':False}
 
 def run(p):
+    if p.get('japaneseFull') is True:
+        from singing_ja_full import run as sing_full
+        return sing_full(p)
+    if p.get('learnRecording') is True:
+        from singing_learn import run as learn_recording
+        return learn_recording(p)
+    if 'coverBacking' in p:
+        from singing_backing import render_cover
+        from singing_score import render_score
+        return render_cover(p,render_score)
+    if 'phraseScore' in p:
+        from singing_score import render_score
+        return render_score(p)
     genre=p.get('genre','original')
     if genre not in ('original','rock','jazz','pop','country','piano-trio','guitar-electric'):
         raise ValueError('Choose a supported backing style.')
@@ -131,8 +145,65 @@ def run(p):
         print('Converting guide vocal with the selected trained voice…',flush=True)
         from trained_voice import TrainedVoice
         converter=TrainedVoice(root,p.get('voice_profile') or 'mana-trained-v1')
-        converted, converted_sr=converter.convert(vocal.T,sr)
-        target=out/'vc_mana-trained-v1.wav'
+        converter.full_review=whole_song
+        converter.delivery=p.get('delivery')
+        converter.saved_takes=p.get('savedTakes') or []
+        auto_register=profile['profileId']=='mousey-trained-v2' and 'semi_tone_shift' not in p
+        if auto_register and whole_song and backing is not None:
+            converter.accompaniment=(backing,sr)
+        reference_tone=None
+        if profile['profileId']=='mousey-trained-v2':
+            try:
+                from singing_lead_guide import calibrate
+                from singing_quality import Diction
+                reference_tone=calibrate(root,Diction(root))
+                converter.cover_reference=reference_tone
+            except Exception as exc:
+                print('CHiAKi calibration unavailable:',type(exc).__name__,flush=True)
+        converted, converted_sr=converter.convert(vocal.T,sr,pitch_shift=pitch_shift,auto_register=auto_register)
+        if converter.profile.get('decoderVowels'):
+            profile['decoderVowels']=converter.profile['decoderVowels']
+        if auto_register:
+            profile=converter.profile
+        if auto_register and whole_song:
+            from singing_quality import clean_backing
+            scan=profile.setdefault('quality',dict(unavailable=True))
+            if backing is not None and genre=='original':
+                print('Checking backing for residual guide vocals...',flush=True)
+                backing,events=clean_backing(vocal,backing,sr)
+                scan.update(backingChecked=True,leaks=events)
+                if any(e['repaired'] for e in events):
+                    sf.write(out/'instrumental.wav',backing.T,sr,subtype='PCM_16')
+                    # Keep the same separation balance in the final mix.
+            scan['eligible']=bool(scan.get('windows') and not scan.get('pending') and
+                not any(not event['repaired'] for event in scan.get('leaks',[])))
+        target=out/f"vc_{profile['profileId']}.wav"
+        if profile.get('profileId')=='mousey-trained-v2':
+            try:
+                from singing_preferences import cover_pass
+                converted,edits=cover_pass(root,p.get('artisticFeedback'),converted,converted_sr)
+                if edits:
+                    profile['listenerTransfer']=edits
+            except Exception as exc:
+                print('Listener pass skipped:',type(exc).__name__,flush=True)
+            try:
+                from singing_lead_guide import cover_consonants
+                converted,events=cover_consonants(root,vocal.T,sr,converted,converted_sr,reference_tone)
+                if events:
+                    profile['consonantTransfer']=events
+            except Exception as exc:
+                print('Keeping existing consonants:',type(exc).__name__,flush=True)
+            try:
+                from singing_lead_guide import pronunciation_pass
+                converted,repairs=pronunciation_pass(root,vocal.T,sr,converted,converted_sr,p.get('delivery'),reference_tone)
+                vowels=[e for e in repairs if e.get('kind')=='vowel']
+                repairs=[e for e in repairs if e.get('kind')!='vowel']
+                if vowels:
+                    profile['vowelMotion']=vowels
+                if repairs:
+                    profile['consonantRepairs']=repairs
+            except Exception as exc:
+                print('Pronunciation review skipped:',type(exc).__name__,flush=True)
         sf.write(target,converted,converted_sr,subtype='PCM_16')
         generated=[target]
     else:
@@ -222,10 +293,46 @@ def run(p):
         gain = float(p.get('backing_gain', 1.0))
         if not np.isfinite(gain) or not 0 <= gain <= 1:
             raise ValueError('Backing volume must be between 0 and 1.')
+        support=None
+        # Studio and Songbook both audition a full render before saving it.
+        # previewOnly controls learning, not the sound of that render.
+        if (p.get('trained_voice') and auto_register and whole_song and gain>0
+                and getattr(converter,'backing_review',None) is not None):
+            from singing_review import qualified
+            report=profile['review']
+            if qualified(report.get('final')):
+                print('Choosing solo passages, doubles and harmonies...',flush=True)
+                try:
+                    from vocal_harmony import arrange_backing
+                    with torch.inference_mode():
+                        stem,events=arrange_backing(converter.backing_review,converted[:length,0],sr,
+                                                    backing,report,profile['quality'])
+                    if stem is not None and np.isfinite(stem).all():
+                        sf.write(out/'Mana-backing-vocals.wav',stem,sr,subtype='PCM_16')
+                        support=stem
+                        report['backingVocals']=events
+                    del stem
+                except (ValueError,RuntimeError,ImportError,OSError) as exc:
+                    print('Backing vocal check unavailable. Keeping the solo lead.',type(exc).__name__,flush=True)
+                    report['backingSkipped']=True
+        mixed=None
+        # Preserve the existing stem-remix contract for genre arrangements.
+        if p.get('trained_voice') and auto_register and whole_song and genre=='original' and gain>0:
+            from band_mix import master_cover
+            print('Balancing vocals and measuring the finished mix...',flush=True)
+            try:
+                mixed,master=master_cover(converted[:length,0],backing[:,:length].T,sr,gain,
+                                          profile.get('review',{}).get('passages',[]),support)
+                if master:
+                    profile['master']=master
+            except (ImportError,ValueError,FloatingPointError) as exc:
+                print('Master unavailable, keeping the original balance.',type(exc).__name__,flush=True)
+        if mixed is None and support is not None:
+            converted[:length,:2]+=support
         if genre in ('rock','jazz','pop','country','piano-trio'):
             from piano_arrangement import balance
             mixed=balance(converted[:length,:2],backing[:,:length].T,gain)
-        else:
+        elif mixed is None:
             mixed = converted[:length, :2] + backing[:, :length].T * gain
         peak = np.max(np.abs(mixed))
         if peak > 0.98:
@@ -236,6 +343,51 @@ def run(p):
         if genre in ('rock','jazz','pop','country'):
             from band_mix import prepare
             result['bandMixParts']=prepare(converted[:length,:2],backing[:,:length].T,sr,out/'genre-remix',out,gain)
+    if 'quality' in profile:
+        from singing_quality import describe
+        result['qualityNotes']=describe(profile['quality'])
+        master=profile.get('master')
+        if master:
+            result['qualityNotes']=(f"Mix · {master['lufs']:.1f} LUFS · estimated peak {master['peakDbtp']:.1f} dBTP"
+                f" · lead {master['leadGainDb']:+.1f} dB · room {master['roomPercent']}%\n"+result['qualityNotes'])
+        lines=[]
+        for event in profile.get('review',{}).get('backingVocals',[]):
+            names=' + '.join(v['kind'] for v in event['voices'])
+            lines.append(f"{event['start']:.1f}–{event['end']:.1f}s · {names}")
+        if lines:
+            result['qualityNotes']+='\nBacking vocals in the mix · other passages solo\n'+'\n'.join(lines)
+        for cue in profile.get('review',{}).get('arrangement',[]):
+            repeat=f" · return of {cue['returnOf']:.1f}s" if 'returnOf' in cue else ''
+            result['qualityNotes']+=f"\n{cue['start']:.1f}–{cue['end']:.1f}s backing · {cue['cue']}{repeat} · vocal {cue['lowDb']:+.1f} to {cue['highDb']:+.1f} dB"
+    if p.get('trained_voice',False) and auto_register and whole_song and not p.get('previewOnly',False) and profile['quality']['eligible']:
+        converter.remember_performance()
+    if profile.get('review'):
+        from singing_review import summary,qualified,practice_review
+        reviewed=profile['review']
+        if whole_song:
+            practice=practice_review(reviewed,profile.get('quality',{}))
+            if practice:
+                result['practiceReview']=practice
+                reviewed['practiceReview']=practice
+        if whole_song and profile.get('quality',{}).get('eligible') and qualified(reviewed.get('final')):
+            result['singingTake']=dict(bucket=reviewed['bucket'],preset=reviewed['selected'],score=reviewed['final']['score'])
+        result['singingReview']=summary(profile['review'])
+        if reviewed.get('passages'):
+            result['passages']=reviewed['passages']
+    if profile.get('vowelMotion'):
+        note=f"Vowel adjustments · {len(profile['vowelMotion'])}"
+        result['singingReview']=' · '.join(filter(None,[result.get('singingReview'),note]))
+    if profile.get('consonantRepairs'):
+        note=f"Consonants corrected · {len(profile['consonantRepairs'])}"
+        result['singingReview']=' · '.join(filter(None,[result.get('singingReview'),note]))
+    if profile.get('consonantTransfer'):
+        count=len(profile['consonantTransfer'])
+        note=f'CHiAKi-guided consonant adjustments · {count}'
+        result['singingReview']=' · '.join(filter(None,[result.get('singingReview'),note]))
+    if profile.get('listenerTransfer'):
+        count=len(profile['listenerTransfer'])
+        note=f'Listening feedback applied to {count} sustained note'+('' if count==1 else 's')
+        result['singingReview']=' · '.join(filter(None,[result.get('singingReview'),note]))
     return result
 
 

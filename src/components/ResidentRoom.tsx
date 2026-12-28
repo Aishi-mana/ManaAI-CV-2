@@ -1,3 +1,4 @@
+import {townArt} from '../core/townArt';
 import type {ResidentAfternoons} from '../core/residentAfternoons';
 import type {ResidentLessons} from '../core/residentTeaching';
 import HomeImprovementCollection from './HomeImprovementCollection';
@@ -6,6 +7,7 @@ import type {FreeTimeMode} from '../core/freeTimeChoices';
 import ActivityKeepsake from './ActivityKeepsake';
 import type {ActivityKeepsake as Keepsake} from '../core/activityKeepsakes';
 import MapTransferArrow from './MapTransferArrow';
+import ManaverseDoor from './ManaverseDoor';
 import SceneViewport from './SceneViewport';
 import CharacterGesture from './CharacterGesture';
 import {useEffect,useRef,useState,type CSSProperties} from 'react';
@@ -13,6 +15,7 @@ import {ROOM_ART,roomSleepNight} from '../core/companionRoom';
 import {isResidentFloor,lyraRoomLanding} from '../core/officeWalk';
 import type {StreetPoint} from '../core/manaverseStreet';
 import ResidentSprite from './ResidentSprite';
+import {residentBedPose} from '../core/residentBedPose';
 import ManaSprite from './ManaSprite';
 import {useEntranceWalk} from './useEntranceWalk';
 import {sceneTravelMs} from '../core/manaverseMovement';
@@ -175,7 +178,8 @@ export default function ResidentRoom({interests,lessons,managedVisitors=[],onMir
  useEffect(()=>{onPresence?.({area:residentFloor,point:feet,walking,blocked:chatOpen});},[residentFloor,feet,walking,chatOpen,onPresence]);
  const inBed=activity===nightActivity;
  const floor=upstairs&&bedroom?bedroom:home;
- const point=inBed?sleep.point:isResidentFloor(floor,feet)?feet:upstairs?lyraRoomLanding:entrance;
+ const bed=inBed?residentBedPose(resident,floor):undefined;
+ const point=bed?.point??(inBed?sleep.point:isResidentFloor(floor,feet)?feet:upstairs?lyraRoomLanding:entrance);
  const activityStatus=managed?(managedStatus??`${name} has a home visit in progress.`):activity?.status??(walking?`${name} is walking around ${place}.`:`${name} is in ${place}.`);
  useEffect(()=>{onActivityStatus(activityStatus);},[activityStatus,onActivityStatus]);
  const artwork=isLyra?(upstairs?'lyra-upstairs':'lyra-library'):'luna-home-interior';
@@ -185,10 +189,10 @@ export default function ResidentRoom({interests,lessons,managedVisitors=[],onMir
   storyLine?`You are looking at the library’s framed note with Mana. The note reads: ${storyLine}. Give a short reaction.`:
    eveningLine??`You are in ${place}. Current activity: ${activity?.status} Say a short thought about what you are doing.`:undefined,resident);
  return <div className="companion-room-body manaverse-outside" hidden={!shown}>
-  {canChat&&<button type="button" className="btn" aria-pressed={chatOpen} onClick={()=>setChatOpen(open=>!open)}>Talk to {name}</button>}
   <SceneViewport>
   <div className={`district-interior resident-interior ${artwork}`}>
-   <img className="district-interior-shell" src={ROOM_ART+(isLyra?artwork:'luna-home-family-v2')+'.webp'} alt="" draggable={false}/>
+   <img className="district-interior-shell" src={townArt(ROOM_ART+(isLyra?artwork:'luna-home-family-v2')+'.webp')} alt="" draggable={false}/>
+   {canChat&&<button type="button" className="btn workforce-talk resident-room-talk" aria-label={`Talk to ${name}`} aria-pressed={chatOpen} style={{left:`${point.x}%`,top:`${point.y+1}%`,zIndex:Math.round(point.y)+1}} onClick={()=>setChatOpen(open=>!open)}>•••</button>}
    {keepsake&&shown&&!upstairs&&<ActivityKeepsake key={keepsake.id} keepsake={keepsake} timeZone={timeZone} reflect={!night&&!away&&!outdoors&&!leavingHome}
     style={{left:isLyra?'16%':'49%',top:isLyra?'58%':'49%',width:isLyra?'2.5%':'4%',zIndex:60}}/>}
    {shown&&!upstairs&&<HomeImprovementCollection owner={resident} goals={homeImprovements} timeZone={timeZone} reflect={!night&&!managed&&!away&&!outdoors&&!leavingHome}/>}
@@ -206,9 +210,9 @@ export default function ResidentRoom({interests,lessons,managedVisitors=[],onMir
     left:`${point.x}%`,
     top:`${point.y}%`,
     zIndex:Math.round(point.y),
+    transform:bed?.transform,
    }}>
-    {activity?.pose?<img className="visitor-idle" src={`./companion-room/${resident}-${activity.pose}.webp`} alt={name} style={{scale:`${inBed?1:facing} 1`}}/>:
-     <ResidentSprite resident={resident} walking={walking} facing={facing} visible={shown}/>}
+    <ResidentSprite resident={resident} pose={activity?.pose??'idle'} walking={walking} facing={bed?.facing??(inBed?1:facing)} visible={shown}/>
    </CharacterGesture>}
    {canChat&&chatOpen&&chat&&<RoomSpeech name={name} open onClose={()=>setChatOpen(false)} ready={chat.ready}
     context={`You are in ${place}. ${activityStatus}`} onChat={chat.onSend}
@@ -230,7 +234,7 @@ export default function ResidentRoom({interests,lessons,managedVisitors=[],onMir
    </details>}
    {isLyra&&lunaVisiting&&<HomeVisitor managed={managedVisitors.includes("luna")} visitor="luna" home="library" shown={shown&&!upstairs} hostPresent={!away&&!outdoors&&!night&&!leavingHome} leaving={lunaLeaving} onExit={onLunaExit}/>}
    {manaPresent&&<HomeVisitor managed={managedVisitors.includes("mana")} visitor="mana" home={isLyra?'library':'luna-home'} shown={shown&&!upstairs} hostPresent={!away&&!outdoors&&!night} leaving={manaLeaving} onExit={onManaExit}/>}
-   {!isLyra&&onMiraRoom&&<button className="family-interior-door luna-mira-door" aria-label="Open the moon door to Mira’s bedroom" onClick={onMiraRoom}/>}
+   {!isLyra&&onMiraRoom&&<ManaverseDoor from="luna-home" to="mira-home" className="family-interior-door" label="Open the moon door to Mira’s bedroom" onClick={onMiraRoom}/>}
    {isLyra&&<MapTransferArrow from={upstairs?'lyra-room':'library'} to={upstairs?'library':'lyra-room'}
     label={upstairs?"Return to the library":"Go to Lyra’s room"} onClick={onStairs}/>}
    {!upstairs&&<MapTransferArrow from={isLyra?'library':'luna-home'} to="street"

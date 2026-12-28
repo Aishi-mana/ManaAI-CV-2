@@ -1,0 +1,107 @@
+{
+  "luna": {
+    "source": "./companion-room/luna-template-v1/luna-sleep.webp",
+    "canvas": 443,
+    "sleepLength": 420
+  },
+  "lyra": {
+    "source": "./companion-room/lyra-template-v3/lyra-sleep.webp",
+    "canvas": 443,
+    "sleepLength": 434
+  },
+  "orion": {
+    "source": "./companion-room/orion-template-v2/orion-sleep.webp",
+    "canvas": 443,
+    "sleepLength": 442
+  },
+  "atlas": {
+    "source": "./companion-room/atlas-template-v5/atlas-sleep.webp",
+    "canvas": 443,
+    "sleepLength": 427
+  },
+  "iris": {
+    "source": "./companion-room/iris-template-v18/iris-sleep.webp",
+    "canvas": 443,
+    "sleepLength": 428
+  },
+  "nova": {
+    "source": "./companion-room/nova-template-v2/nova-sleep.webp",
+    "canvas": 443,
+    "sleepLength": 443
+  },
+  "edda": {
+    "source": "./companion-room/edda-template-v2/edda-sleep.webp",
+    "canvas": 443,
+    "sleepLength": 393
+  },
+  "bram": {
+    "source": "./companion-room/bram-template-v2/bram-sleep.webp",
+    "canvas": 443,
+    "sleepLength": 404
+  },
+  "tessa": {
+    "source": "./companion-room/tessa-template-v2/tessa-sleep.webp",
+    "canvas": 443,
+    "sleepLength": 401
+  },
+  "gem": {
+    "source": "./companion-room/gem-template-v10/gem-sleep.webp",
+    "canvas": 443,
+    "sleepLength": 352
+  },
+  "banan": {
+    "source": "./companion-room/banan-template-v2/banan-sleep.webp",
+    "canvas": 443,
+    "sleepLength": 411
+  },
+  "neri": {
+    "source": "./companion-room/coast-market-v1/neri-sleep.webp",
+    "canvas": 443,
+    "sleepLength": 423
+  },
+  "pax": {
+    "source": "./companion-room/coast-market-v1/pax-sleep.webp",
+    "canvas": 443,
+    "sleepLength": 429
+  },
+  "soren": {
+    "source": "./companion-room/coast-residents-v1/soren-sleep.webp",
+    "canvas": 443,
+    "sleepLength": 420
+  },
+  "corin": {
+    "source": "./companion-room/coast-residents-v1/corin-sleep.webp",
+    "canvas": 443,
+    "sleepLength": 420
+  },
+  "fenn": {
+    "source": "./companion-room/coast-residents-v1/fenn-sleep.webp",
+    "canvas": 443,
+    "sleepLength": 420
+  },
+  "mallow": {
+    "source": "./companion-room/coast-residents-v1/mallow-sleep.webp",
+    "canvas": 443,
+    "sleepLength": 414
+  },
+  "rhea": {
+    "source": "./companion-room/coast-residents-v1/rhea-sleep.webp",
+    "canvas": 443,
+    "sleepLength": 420
+  },
+  "solene": {
+    "source": "./companion-room/coast-residents-v1/solene-sleep.webp",
+    "canvas": 443,
+    "sleepLength": 420
+  },
+  "ellis": {
+    "source": "./companion-room/ellis-template-v1/sleep.png",
+    "canvas": 443,
+    "sleepLength": 423
+  },
+  "tavi": {
+    "source": "./companion-room/coast-residents-v1/tavi-sleep.webp",
+    "canvas": 443,
+    "sleepLength": 420
+  }
+}

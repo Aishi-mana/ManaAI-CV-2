@@ -1,0 +1,1854 @@
+{
+  "version": 1,
+  "method": "Built-in ImageGen reference edits, followed only by cropping, registration, padding, resizing and lossless WebP encoding.",
+  "style": "Clean cel-shaded anime game art: crisp dark outlines, flat local colors and hard-edged shadows.",
+  "primaryJobs": [
+    {
+      "id": "cartoon/roombg.webp",
+      "kind": "scene",
+      "source": "cartoon/roombg.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\roombg.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-553281ab-5301-4ab3-8645-3f5bcc9e6bda.png"
+    },
+    {
+      "id": "cartoon/luna-home-family-v2.webp",
+      "kind": "scene",
+      "source": "cartoon/luna-home-family-v2.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\luna-home-family-v2.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-8cb62b3e-a48c-4912-8e07-0ce630155ddd.png"
+    },
+    {
+      "id": "cartoon/lyra-library.webp",
+      "kind": "scene",
+      "source": "cartoon/lyra-library.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\lyra-library.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-a783cfd0-69e1-4ed8-a8ce-a6bd041cd3a2.png"
+    },
+    {
+      "id": "cartoon/lyra-upstairs.webp",
+      "kind": "scene",
+      "source": "cartoon/lyra-upstairs.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\lyra-upstairs.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-f76379e0-0912-4bee-8b68-1831d7250a30.png"
+    },
+    {
+      "id": "cartoon/cafe-interior-wide.webp",
+      "kind": "scene",
+      "source": "cartoon/cafe-interior-wide.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\cafe-interior-wide.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-7837dc29-9974-473c-8e0c-4cfd4b2b7c50.png"
+    },
+    {
+      "id": "cartoon/workshop-interior-smaller-furniture.webp",
+      "kind": "scene",
+      "source": "cartoon/workshop-interior-smaller-furniture.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\workshop-interior-smaller-furniture.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-932a7be3-fdb9-4aeb-8bcd-8d7fc7fe6575.png"
+    },
+    {
+      "id": "cartoon/workforce-office-main.webp",
+      "kind": "scene",
+      "source": "cartoon/workforce-office-main.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\workforce-office-main.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-11c01d4f-2291-4e8c-8ae0-4f7a884407c4.png"
+    },
+    {
+      "id": "cartoon/workforce-meeting-room-remade.webp",
+      "kind": "scene",
+      "source": "cartoon/workforce-meeting-room-remade.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\workforce-meeting-room-remade.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-ba82b0ea-44d4-4eb6-bd7f-c2caa4750732.png"
+    },
+    {
+      "id": "cartoon/aishi-office.webp",
+      "kind": "scene",
+      "source": "cartoon/aishi-office.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\aishi-office.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-90de2591-469d-4d61-acc4-c7becb81eade.png"
+    },
+    {
+      "id": "cartoon/workforce-rest-area.webp",
+      "kind": "scene",
+      "source": "cartoon/workforce-rest-area.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\workforce-rest-area.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-84c4157b-1838-4e2f-8821-95413cee447f.png"
+    },
+    {
+      "id": "cartoon/workforce-hallway.webp",
+      "kind": "scene",
+      "source": "cartoon/workforce-hallway.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\workforce-hallway.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-5ccbfcb7-3585-4894-9861-989c4578b0c1.png"
+    },
+    {
+      "id": "cartoon/workforce-pantry.webp",
+      "kind": "scene",
+      "source": "cartoon/workforce-pantry.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\workforce-pantry.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-fd191469-1d8e-4580-afd5-6b1bfb522002.png"
+    },
+    {
+      "id": "cartoon/town-hall-interior.webp",
+      "kind": "scene",
+      "source": "cartoon/town-hall-interior.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\town-hall-interior.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-28341c72-9623-4c16-978b-38185a9bcba6.png"
+    },
+    {
+      "id": "manaverse-street.webp",
+      "kind": "scene",
+      "source": "manaverse-street.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\manaverse-street.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Keep the entire outdoor framing, road edges, gate and thresholds exactly unchanged, no crop. Opaque complete backdrop.",
+      "transparent": false,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-9025965b-2590-44c7-8979-9f63600b60a9.png"
+    },
+    {
+      "id": "manaverse-square.webp",
+      "kind": "scene",
+      "source": "manaverse-square.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\manaverse-square.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Keep the entire outdoor framing, road edges, gate and thresholds exactly unchanged, no crop. Opaque complete backdrop.",
+      "transparent": false,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-a7189c43-10b4-45d7-ac35-1a2655737fef.png"
+    },
+    {
+      "id": "manaverse-second-street.webp",
+      "kind": "scene",
+      "source": "manaverse-second-street.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\manaverse-second-street.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Keep the entire outdoor framing, road edges, gate and thresholds exactly unchanged, no crop. Opaque complete backdrop.",
+      "transparent": false,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-34e540e3-6430-416b-bcfc-1f9a802efad5.png"
+    },
+    {
+      "id": "workforce/orion-home.webp",
+      "kind": "scene",
+      "source": "workforce/orion-home.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\orion-home.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-445dee02-4a9c-47b2-be92-b8940b8177d5.png"
+    },
+    {
+      "id": "manaverse-town-map-coffee-v3.webp",
+      "kind": "scene",
+      "source": "manaverse-town-map-coffee-v3.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\manaverse-town-map-coffee-v3.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Keep the entire outdoor framing, road edges, gate and thresholds exactly unchanged, no crop. Opaque complete backdrop.",
+      "transparent": false,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-e045a088-eb73-455e-9fe5-7ff303febe34.png"
+    },
+    {
+      "id": "manaverse-park-small-pond.webp",
+      "kind": "scene",
+      "source": "manaverse-park-small-pond.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\manaverse-park-small-pond.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Keep the entire outdoor framing, road edges, gate and thresholds exactly unchanged, no crop. Opaque complete backdrop.",
+      "transparent": false,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-ff52f11f-28ad-4fb5-ba07-3eab6d4efc5d.png"
+    },
+    {
+      "id": "manaverse-community-garden.webp",
+      "kind": "scene",
+      "source": "manaverse-community-garden.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\manaverse-community-garden.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Keep the entire outdoor framing, road edges, gate and thresholds exactly unchanged, no crop. Opaque complete backdrop.",
+      "transparent": false,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-c45a584b-6d46-46c2-8b68-d216a18fe9d4.png"
+    },
+    {
+      "id": "workforce/nova-home.webp",
+      "kind": "scene",
+      "source": "workforce/nova-home.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\nova-home.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-de7aa8a1-2475-4400-ac00-a2814f363e13.png"
+    },
+    {
+      "id": "workforce/gem-home.webp",
+      "kind": "scene",
+      "source": "workforce/gem-home.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-home.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-ad0c14f9-50ab-461c-8825-a259742b2b4f.png"
+    },
+    {
+      "id": "workforce/atlas-home.webp",
+      "kind": "scene",
+      "source": "workforce/atlas-home.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\atlas-home.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-1ef46cd9-be3b-4ed9-9e91-08c23f232366.png"
+    },
+    {
+      "id": "workforce/iris-home.webp",
+      "kind": "scene",
+      "source": "workforce/iris-home.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\iris-home.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-4516b28b-ec03-47c0-a861-cb6ac4b71cb1.png"
+    },
+    {
+      "id": "workforce/banan-home.webp",
+      "kind": "scene",
+      "source": "workforce/banan-home.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\banan-home.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-5d41a7bb-7ae2-4853-9827-7285c2bdaf75.png"
+    },
+    {
+      "id": "town-residents/edda-home.webp",
+      "kind": "scene",
+      "source": "town-residents/edda-home.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\town-residents\\edda-home.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-e1d94b62-c2fc-4efa-8c67-fc48e27e815e.png"
+    },
+    {
+      "id": "town-residents/bram-home.webp",
+      "kind": "scene",
+      "source": "town-residents/bram-home.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\town-residents\\bram-home.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-872a6764-b3ec-4444-a87a-3b4a8c5dd8f9.png"
+    },
+    {
+      "id": "town-residents/tessa-home.webp",
+      "kind": "scene",
+      "source": "town-residents/tessa-home.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\town-residents\\tessa-home.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-f6dee4f9-105a-4b2b-a24b-553dcb089656.png"
+    },
+    {
+      "id": "workforce/office-coffee-room-v3.webp",
+      "kind": "scene",
+      "source": "workforce/office-coffee-room-v3.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\office-coffee-room-v3.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-b584a504-831a-4647-8a44-b39d92302d73.png"
+    },
+    {
+      "id": "children/mira-home-v4.webp",
+      "kind": "scene",
+      "source": "children/mira-home-v4.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\children\\mira-home-v4.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-b6d98428-11f4-4963-bc01-36b06ebe22fa.png"
+    },
+    {
+      "id": "workforce/coffee-living-v3.webp",
+      "kind": "scene",
+      "source": "workforce/coffee-living-v3.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\coffee-living-v3.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-8f8b7435-827b-4f5d-b92e-8bd6ab736df3.png"
+    },
+    {
+      "id": "workforce/git-coffee-room-v3.webp",
+      "kind": "scene",
+      "source": "workforce/git-coffee-room-v3.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\git-coffee-room-v3.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Entire outside the illustrated cutaway room silhouette must be true transparent alpha0, no colored vignette or ground outside it. Keep every wall and floor edge unchanged.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-be4eae4c-9219-4ab1-b412-1fe75c792f8d.png"
+    },
+    {
+      "id": "cartoon/desk.webp",
+      "kind": "object",
+      "source": "cartoon/desk.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\desk.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of this isolated object. Preserve EXACT object identity, colors, quantities, silhouette, viewing angle, front/back orientation and complete proportions. Same bounding box and canvas framing, no crop, no new parts. Keep existing readable lettering unchanged where present. True transparent background outside object, no room, floor, cast shadow, people, labels or extra items. Especially retain all four desks if reference is a desk bank; do not merge or alter their order.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-82253d28-2905-43b1-ba72-dd4a4f858bcc.png"
+    },
+    {
+      "id": "town-residents/garden-lane.webp",
+      "kind": "scene",
+      "source": "town-residents/garden-lane.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\town-residents\\garden-lane.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Keep the entire outdoor framing, road edges, gate and thresholds exactly unchanged, no crop. Opaque complete backdrop.",
+      "transparent": false,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-fe313a4b-325b-4a42-90a2-a289d15a14b2.png"
+    },
+    {
+      "id": "workforce/residential-lane.webp",
+      "kind": "scene",
+      "source": "workforce/residential-lane.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\residential-lane.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Keep the entire outdoor framing, road edges, gate and thresholds exactly unchanged, no crop. Opaque complete backdrop.",
+      "transparent": false,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-cb62d8b4-f1cf-4e01-b4be-12ced988b219.png"
+    },
+    {
+      "id": "workforce/coffee-lane-v2.webp",
+      "kind": "scene",
+      "source": "workforce/coffee-lane-v2.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\coffee-lane-v2.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of the reference. TRACE its EXACT composition, camera, aspect ratio, silhouette, horizon, walls, doors, window openings, stairs, building positions, furniture footprints, garden beds, roads and road connections. Every doorway, floor corner and object must stay at the same normalized coordinates. Preserve ALL structural lines and original colors. Do not add, remove, resize or move anything. Simplify only surface shading and texture into flat color shapes. No characters, arrows, labels, symbols, invented paths or new furniture. Keep the entire outdoor framing, road edges, gate and thresholds exactly unchanged, no crop. Opaque complete backdrop.",
+      "transparent": false,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-373c38d2-14dd-45cd-93d5-a8b7d47b4a04.png"
+    },
+    {
+      "id": "cartoon/coffee_table.webp",
+      "kind": "object",
+      "source": "cartoon/coffee_table.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\coffee_table.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of this isolated object. Preserve EXACT object identity, colors, quantities, silhouette, viewing angle, front/back orientation and complete proportions. Same bounding box and canvas framing, no crop, no new parts. Keep existing readable lettering unchanged where present. True transparent background outside object, no room, floor, cast shadow, people, labels or extra items. Especially retain all four desks if reference is a desk bank; do not merge or alter their order.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-14e14b95-c1f9-46cb-87f4-02fdd87881e7.png"
+    },
+    {
+      "id": "cartoon/beanie_bag.webp",
+      "kind": "object",
+      "source": "cartoon/beanie_bag.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\beanie_bag.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of this isolated object. Preserve EXACT object identity, colors, quantities, silhouette, viewing angle, front/back orientation and complete proportions. Same bounding box and canvas framing, no crop, no new parts. Keep existing readable lettering unchanged where present. True transparent background outside object, no room, floor, cast shadow, people, labels or extra items. Especially retain all four desks if reference is a desk bank; do not merge or alter their order.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-ffb6500c-f074-44f4-812c-74352bf2a82c.png"
+    },
+    {
+      "id": "cartoon/bookshelf.webp",
+      "kind": "object",
+      "source": "cartoon/bookshelf.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\bookshelf.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of this isolated object. Preserve EXACT object identity, colors, quantities, silhouette, viewing angle, front/back orientation and complete proportions. Same bounding box and canvas framing, no crop, no new parts. Keep existing readable lettering unchanged where present. True transparent background outside object, no room, floor, cast shadow, people, labels or extra items. Especially retain all four desks if reference is a desk bank; do not merge or alter their order.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-603ea6a3-2ee0-4942-a371-bc3b56202645.png"
+    },
+    {
+      "id": "cartoon/bed.webp",
+      "kind": "object",
+      "source": "cartoon/bed.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\bed.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of this isolated object. Preserve EXACT object identity, colors, quantities, silhouette, viewing angle, front/back orientation and complete proportions. Same bounding box and canvas framing, no crop, no new parts. Keep existing readable lettering unchanged where present. True transparent background outside object, no room, floor, cast shadow, people, labels or extra items. Especially retain all four desks if reference is a desk bank; do not merge or alter their order.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-306ceb13-1e54-4b06-b994-fa78de20494d.png"
+    },
+    {
+      "id": "cartoon/top_shelf.webp",
+      "kind": "object",
+      "source": "cartoon/top_shelf.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\top_shelf.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of this isolated object. Preserve EXACT object identity, colors, quantities, silhouette, viewing angle, front/back orientation and complete proportions. Same bounding box and canvas framing, no crop, no new parts. Keep existing readable lettering unchanged where present. True transparent background outside object, no room, floor, cast shadow, people, labels or extra items. Especially retain all four desks if reference is a desk bank; do not merge or alter their order.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-b67555f8-6644-469e-9873-7d6a4bf7b52c.png"
+    },
+    {
+      "id": "cartoon/window.webp",
+      "kind": "object",
+      "source": "cartoon/window.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\window.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of this isolated object. Preserve EXACT object identity, colors, quantities, silhouette, viewing angle, front/back orientation and complete proportions. Same bounding box and canvas framing, no crop, no new parts. Keep existing readable lettering unchanged where present. True transparent background outside object, no room, floor, cast shadow, people, labels or extra items. Especially retain all four desks if reference is a desk bank; do not merge or alter their order.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-5734dd37-6cea-4dbf-b855-328d494cdbe6.png"
+    },
+    {
+      "id": "cartoon/photo_frame.webp",
+      "kind": "object",
+      "source": "cartoon/photo_frame.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\photo_frame.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of this isolated object. Preserve EXACT object identity, colors, quantities, silhouette, viewing angle, front/back orientation and complete proportions. Same bounding box and canvas framing, no crop, no new parts. Keep existing readable lettering unchanged where present. True transparent background outside object, no room, floor, cast shadow, people, labels or extra items. Especially retain all four desks if reference is a desk bank; do not merge or alter their order.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-19f43845-59e4-44a5-8861-7cbd7f4d4ded.png"
+    },
+    {
+      "id": "cartoon/plant.webp",
+      "kind": "object",
+      "source": "cartoon/plant.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\plant.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of this isolated object. Preserve EXACT object identity, colors, quantities, silhouette, viewing angle, front/back orientation and complete proportions. Same bounding box and canvas framing, no crop, no new parts. Keep existing readable lettering unchanged where present. True transparent background outside object, no room, floor, cast shadow, people, labels or extra items. Especially retain all four desks if reference is a desk bank; do not merge or alter their order.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-4599b3a8-58a7-42c3-a989-cee084404f81.png"
+    },
+    {
+      "id": "cartoon/workforce-sofa.webp",
+      "kind": "object",
+      "source": "cartoon/workforce-sofa.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\workforce-sofa.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of this isolated object. Preserve EXACT object identity, colors, quantities, silhouette, viewing angle, front/back orientation and complete proportions. Same bounding box and canvas framing, no crop, no new parts. Keep existing readable lettering unchanged where present. True transparent background outside object, no room, floor, cast shadow, people, labels or extra items. Especially retain all four desks if reference is a desk bank; do not merge or alter their order.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-a02d81ba-55ed-4f31-894e-78175d0d588f.png"
+    },
+    {
+      "id": "cartoon/rug.webp",
+      "kind": "object",
+      "source": "cartoon/rug.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\rug.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of this isolated object. Preserve EXACT object identity, colors, quantities, silhouette, viewing angle, front/back orientation and complete proportions. Same bounding box and canvas framing, no crop, no new parts. Keep existing readable lettering unchanged where present. True transparent background outside object, no room, floor, cast shadow, people, labels or extra items. Especially retain all four desks if reference is a desk bank; do not merge or alter their order.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-1ace3db0-897e-43c6-b66f-69ec471d63cb.png"
+    },
+    {
+      "id": "cartoon/mana_sign.webp",
+      "kind": "object",
+      "source": "cartoon/mana_sign.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\mana_sign.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of this isolated object. Preserve EXACT object identity, colors, quantities, silhouette, viewing angle, front/back orientation and complete proportions. Same bounding box and canvas framing, no crop, no new parts. Keep existing readable lettering unchanged where present. True transparent background outside object, no room, floor, cast shadow, people, labels or extra items. Especially retain all four desks if reference is a desk bank; do not merge or alter their order.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-fbbdb853-8bd7-4f3e-a030-fff310bf6dd9.png"
+    },
+    {
+      "id": "cartoon/workforce-desk-bank.webp",
+      "kind": "object",
+      "source": "cartoon/workforce-desk-bank.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\workforce-desk-bank.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of this isolated object. Preserve EXACT object identity, colors, quantities, silhouette, viewing angle, front/back orientation and complete proportions. Same bounding box and canvas framing, no crop, no new parts. Keep existing readable lettering unchanged where present. True transparent background outside object, no room, floor, cast shadow, people, labels or extra items. Especially retain all four desks if reference is a desk bank; do not merge or alter their order.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-4850f8df-d62c-4e36-a0b0-056eb781cdff.png"
+    },
+    {
+      "id": "orion",
+      "kind": "resident",
+      "source": "workforce/orion-idle.webp",
+      "name": "Orion",
+      "identity": "adult man with tousled navy hair, blue eyes, navy hoodie, ivory shirt, charcoal trousers and brown boots",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\orion-idle.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. Identity: adult man with tousled navy hair, blue eyes, navy hoodie, ivory shirt, charcoal trousers and brown boots. Preserve exact age, face, hair, colors, clothing and accessories; no redesign. Match the compact world-sprite proportions of the cel-shaded Coffee twins/Gem (about3 heads tall), with child versus adult identity clear. EXACT 4 columns ×3 rows equal square cells, each full figure uncropped with generous gutters. Row1 IDLE, BLINK, READ book, THINK. Row2 WALK left contact, modest passing step, opposite RIGHT contact, opposite modest passing step. Gentle walking, low feet, no high knees/marching. Row3 SLEEP curled lying on side, DRAG arms lifted with surprised face, CHARACTER ACTIVITY, LOOK through window. Character activity: gentle wave. Same head size, camera three-quarter facing RIGHT, same body scale and ground baseline in every cell. No changing hair sides, no glasses disappearing. TRUE alpha0 transparent backdrop, no effects, icons, text, cell borders, ground or shadows.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-7063586f-f5f9-466b-a01f-a1d08f804ff7.png"
+    },
+    {
+      "id": "reading-pavilion.webp",
+      "kind": "object",
+      "source": "reading-pavilion.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\reading-pavilion.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of this isolated object. Preserve EXACT object identity, colors, quantities, silhouette, viewing angle, front/back orientation and complete proportions. Same bounding box and canvas framing, no crop, no new parts. Keep existing readable lettering unchanged where present. True transparent background outside object, no room, floor, cast shadow, people, labels or extra items. Especially retain all four desks if reference is a desk bank; do not merge or alter their order.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-f215c005-a5da-416f-8ab4-c30494e6bfee.png"
+    },
+    {
+      "id": "cartoon/pet_bot.webp",
+      "kind": "object",
+      "source": "cartoon/pet_bot.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cartoon\\pet_bot.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of this isolated object. Preserve EXACT object identity, colors, quantities, silhouette, viewing angle, front/back orientation and complete proportions. Same bounding box and canvas framing, no crop, no new parts. Keep existing readable lettering unchanged where present. True transparent background outside object, no room, floor, cast shadow, people, labels or extra items. Especially retain all four desks if reference is a desk bank; do not merge or alter their order.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-5ac2a553-0874-4704-aa95-e558aa41f71c.png"
+    },
+    {
+      "id": "town-christmas-tree.webp",
+      "kind": "object",
+      "source": "town-christmas-tree.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\town-christmas-tree.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. STYLE TRANSFER ONLY of this isolated object. Preserve EXACT object identity, colors, quantities, silhouette, viewing angle, front/back orientation and complete proportions. Same bounding box and canvas framing, no crop, no new parts. Keep existing readable lettering unchanged where present. True transparent background outside object, no room, floor, cast shadow, people, labels or extra items. Especially retain all four desks if reference is a desk bank; do not merge or alter their order.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-c76d0057-2a37-4d60-8c81-02d42b745b16.png"
+    },
+    {
+      "id": "atlas-portrait",
+      "kind": "portrait",
+      "source": "portraits/atlas-fullbody-v1.webp",
+      "name": "Atlas",
+      "identity": "adult man with black hair, amber eyes, rectangular glasses, charcoal suit and brown waistcoat",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\portraits\\atlas-fullbody-v1.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. Single full-body ANIME character identity reference, not a super-deformed sprite. adult man with black hair, amber eyes, rectangular glasses, charcoal suit and brown waistcoat. Preserve exact age and outfit: children must have natural child anatomy and shorter stature; adults natural adult anatomy. Neutral standing pose, full feet visible. Same identity, hairstyle, palette and clothing as input; no redesign. True transparent background, no props added, text, ground, shadow, borders or icons.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-def9fff1-4465-4277-b7b1-8b7b50359d25.png"
+    },
+    {
+      "id": "iris",
+      "kind": "resident",
+      "source": "workforce/iris-idle.webp",
+      "name": "Iris",
+      "identity": "adult woman with long pink hair, side braid, round glasses, ivory blouse, burgundy vest, navy skirt and brown boots",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\iris-idle.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. Identity: adult woman with long pink hair, side braid, round glasses, ivory blouse, burgundy vest, navy skirt and brown boots. Preserve exact age, face, hair, colors, clothing and accessories; no redesign. Match the compact world-sprite proportions of the cel-shaded Coffee twins/Gem (about3 heads tall), with child versus adult identity clear. EXACT 4 columns ×3 rows equal square cells, each full figure uncropped with generous gutters. Row1 IDLE, BLINK, READ book, THINK. Row2 WALK left contact, modest passing step, opposite RIGHT contact, opposite modest passing step. Gentle walking, low feet, no high knees/marching. Row3 SLEEP curled lying on side, DRAG arms lifted with surprised face, CHARACTER ACTIVITY, LOOK through window. Character activity: gentle wave. Same head size, camera three-quarter facing RIGHT, same body scale and ground baseline in every cell. No changing hair sides, no glasses disappearing. TRUE alpha0 transparent backdrop, no effects, icons, text, cell borders, ground or shadows.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-b42403ac-719e-4c7e-b5ac-c1b982c42a8e.png"
+    },
+    {
+      "id": "orion-portrait",
+      "kind": "portrait",
+      "source": "portraits/orion-fullbody-v1.webp",
+      "name": "Orion",
+      "identity": "adult man with tousled navy hair, blue eyes, navy hoodie, ivory shirt, charcoal trousers and brown boots",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\portraits\\orion-fullbody-v1.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. Single full-body ANIME character identity reference, not a super-deformed sprite. adult man with tousled navy hair, blue eyes, navy hoodie, ivory shirt, charcoal trousers and brown boots. Preserve exact age and outfit: children must have natural child anatomy and shorter stature; adults natural adult anatomy. Neutral standing pose, full feet visible. Same identity, hairstyle, palette and clothing as input; no redesign. True transparent background, no props added, text, ground, shadow, borders or icons.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-7908030e-0d92-4542-beff-9bf97ca6ff42.png"
+    },
+    {
+      "id": "atlas",
+      "kind": "resident",
+      "source": "workforce/atlas-idle.webp",
+      "name": "Atlas",
+      "identity": "adult man with black hair, amber eyes, rectangular glasses, charcoal suit and brown waistcoat",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\atlas-idle.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. Identity: adult man with black hair, amber eyes, rectangular glasses, charcoal suit and brown waistcoat. Preserve exact age, face, hair, colors, clothing and accessories; no redesign. Match the compact world-sprite proportions of the cel-shaded Coffee twins/Gem (about3 heads tall), with child versus adult identity clear. EXACT 4 columns ×3 rows equal square cells, each full figure uncropped with generous gutters. Row1 IDLE, BLINK, READ book, THINK. Row2 WALK left contact, modest passing step, opposite RIGHT contact, opposite modest passing step. Gentle walking, low feet, no high knees/marching. Row3 SLEEP curled lying on side, DRAG arms lifted with surprised face, CHARACTER ACTIVITY, LOOK through window. Character activity: gentle wave. Same head size, camera three-quarter facing RIGHT, same body scale and ground baseline in every cell. No changing hair sides, no glasses disappearing. TRUE alpha0 transparent backdrop, no effects, icons, text, cell borders, ground or shadows.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-4f8e72c8-50da-4267-9c65-5ed06dadaf1f.png"
+    },
+    {
+      "id": "iris-portrait",
+      "kind": "portrait",
+      "source": "portraits/iris-fullbody-v1.webp",
+      "name": "Iris",
+      "identity": "adult woman with long pink hair, side braid, round glasses, ivory blouse, burgundy vest, navy skirt and brown boots",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\portraits\\iris-fullbody-v1.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. Single full-body ANIME character identity reference, not a super-deformed sprite. adult woman with long pink hair, side braid, round glasses, ivory blouse, burgundy vest, navy skirt and brown boots. Preserve exact age and outfit: children must have natural child anatomy and shorter stature; adults natural adult anatomy. Neutral standing pose, full feet visible. Same identity, hairstyle, palette and clothing as input; no redesign. True transparent background, no props added, text, ground, shadow, borders or icons.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-d4e4199a-dd84-4bd4-b71f-88918b73f7a2.png"
+    },
+    {
+      "id": "nova-portrait",
+      "kind": "portrait",
+      "source": "portraits/nova-fullbody-v1.webp",
+      "name": "Nova",
+      "identity": "adult woman with purple twin-drill ponytails, black bows and modest black and plum gothic dress",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\portraits\\nova-fullbody-v1.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. Single full-body ANIME character identity reference, not a super-deformed sprite. adult woman with purple twin-drill ponytails, black bows and modest black and plum gothic dress. Preserve exact age and outfit: children must have natural child anatomy and shorter stature; adults natural adult anatomy. Neutral standing pose, full feet visible. Same identity, hairstyle, palette and clothing as input; no redesign. True transparent background, no props added, text, ground, shadow, borders or icons.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-861749d2-0f89-4362-af66-ebf6044e259e.png"
+    },
+    {
+      "id": "edda",
+      "kind": "resident",
+      "source": "town-residents/edda-idle.webp",
+      "name": "Edda",
+      "identity": "adult woman with moss-green braided bun, hazel eyes, ivory blouse, green waistcoat, ochre skirt and brown boots",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\town-residents\\edda-idle.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. Identity: adult woman with moss-green braided bun, hazel eyes, ivory blouse, green waistcoat, ochre skirt and brown boots. Preserve exact age, face, hair, colors, clothing and accessories; no redesign. Match the compact world-sprite proportions of the cel-shaded Coffee twins/Gem (about3 heads tall), with child versus adult identity clear. EXACT 4 columns ×3 rows equal square cells, each full figure uncropped with generous gutters. Row1 IDLE, BLINK, READ book, THINK. Row2 WALK left contact, modest passing step, opposite RIGHT contact, opposite modest passing step. Gentle walking, low feet, no high knees/marching. Row3 SLEEP curled lying on side, DRAG arms lifted with surprised face, CHARACTER ACTIVITY, LOOK through window. Character activity: gentle wave. Same head size, camera three-quarter facing RIGHT, same body scale and ground baseline in every cell. No changing hair sides, no glasses disappearing. TRUE alpha0 transparent backdrop, no effects, icons, text, cell borders, ground or shadows.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-83c3ab69-c949-4f09-8e52-1a527fc00920.png"
+    },
+    {
+      "id": "nova",
+      "kind": "resident",
+      "source": "workforce/nova-idle.webp",
+      "name": "Nova",
+      "identity": "adult woman with purple twin-drill ponytails, black bows and modest black and plum gothic dress",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\nova-idle.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. Identity: adult woman with purple twin-drill ponytails, black bows and modest black and plum gothic dress. Preserve exact age, face, hair, colors, clothing and accessories; no redesign. Match the compact world-sprite proportions of the cel-shaded Coffee twins/Gem (about3 heads tall), with child versus adult identity clear. EXACT 4 columns ×3 rows equal square cells, each full figure uncropped with generous gutters. Row1 IDLE, BLINK, READ book, THINK. Row2 WALK left contact, modest passing step, opposite RIGHT contact, opposite modest passing step. Gentle walking, low feet, no high knees/marching. Row3 SLEEP curled lying on side, DRAG arms lifted with surprised face, CHARACTER ACTIVITY, LOOK through window. Character activity: sketching on a pad. Same head size, camera three-quarter facing RIGHT, same body scale and ground baseline in every cell. No changing hair sides, no glasses disappearing. TRUE alpha0 transparent backdrop, no effects, icons, text, cell borders, ground or shadows.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-9d8ad450-52cb-4349-a9b3-57a347bd5101.png"
+    },
+    {
+      "id": "tessa",
+      "kind": "resident",
+      "source": "town-residents/tessa-idle.webp",
+      "name": "Tessa",
+      "identity": "adult woman with short copper bob, green eyes and freckles, mustard shirt, indigo overalls, brown tool belt and work boots",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\town-residents\\tessa-idle.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. Identity: adult woman with short copper bob, green eyes and freckles, mustard shirt, indigo overalls, brown tool belt and work boots. Preserve exact age, face, hair, colors, clothing and accessories; no redesign. Match the compact world-sprite proportions of the cel-shaded Coffee twins/Gem (about3 heads tall), with child versus adult identity clear. EXACT 4 columns ×3 rows equal square cells, each full figure uncropped with generous gutters. Row1 IDLE, BLINK, READ book, THINK. Row2 WALK left contact, modest passing step, opposite RIGHT contact, opposite modest passing step. Gentle walking, low feet, no high knees/marching. Row3 SLEEP curled lying on side, DRAG arms lifted with surprised face, CHARACTER ACTIVITY, LOOK through window. Character activity: gentle wave. Same head size, camera three-quarter facing RIGHT, same body scale and ground baseline in every cell. No changing hair sides, no glasses disappearing. TRUE alpha0 transparent backdrop, no effects, icons, text, cell borders, ground or shadows.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-7b1dffd3-195b-4bc9-a5f9-438d01406a3d.png"
+    },
+    {
+      "id": "bram",
+      "kind": "resident",
+      "source": "town-residents/bram-idle.webp",
+      "name": "Bram",
+      "identity": "adult man with warm brown skin, curly chestnut hair, amber eyes, ivory shirt, rust waistcoat, teal apron and brown boots",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\town-residents\\bram-idle.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. Identity: adult man with warm brown skin, curly chestnut hair, amber eyes, ivory shirt, rust waistcoat, teal apron and brown boots. Preserve exact age, face, hair, colors, clothing and accessories; no redesign. Match the compact world-sprite proportions of the cel-shaded Coffee twins/Gem (about3 heads tall), with child versus adult identity clear. EXACT 4 columns ×3 rows equal square cells, each full figure uncropped with generous gutters. Row1 IDLE, BLINK, READ book, THINK. Row2 WALK left contact, modest passing step, opposite RIGHT contact, opposite modest passing step. Gentle walking, low feet, no high knees/marching. Row3 SLEEP curled lying on side, DRAG arms lifted with surprised face, CHARACTER ACTIVITY, LOOK through window. Character activity: gentle wave. Same head size, camera three-quarter facing RIGHT, same body scale and ground baseline in every cell. No changing hair sides, no glasses disappearing. TRUE alpha0 transparent backdrop, no effects, icons, text, cell borders, ground or shadows.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-03178740-c977-498b-85cc-4ce59f967d9c.png"
+    },
+    {
+      "id": "edda-portrait",
+      "kind": "portrait",
+      "source": "portraits/edda-fullbody-v1.webp",
+      "name": "Edda",
+      "identity": "adult woman with moss-green braided bun, hazel eyes, ivory blouse, green waistcoat, ochre skirt and brown boots",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\portraits\\edda-fullbody-v1.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. Single full-body ANIME character identity reference, not a super-deformed sprite. adult woman with moss-green braided bun, hazel eyes, ivory blouse, green waistcoat, ochre skirt and brown boots. Preserve exact age and outfit: children must have natural child anatomy and shorter stature; adults natural adult anatomy. Neutral standing pose, full feet visible. Same identity, hairstyle, palette and clothing as input; no redesign. True transparent background, no props added, text, ground, shadow, borders or icons.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-fb4d9612-59a6-44b7-ae4f-1b8f298767b9.png"
+    },
+    {
+      "id": "bram-portrait",
+      "kind": "portrait",
+      "source": "portraits/bram-fullbody-v1.webp",
+      "name": "Bram",
+      "identity": "adult man with warm brown skin, curly chestnut hair, amber eyes, ivory shirt, rust waistcoat, teal apron and brown boots",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\portraits\\bram-fullbody-v1.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. Single full-body ANIME character identity reference, not a super-deformed sprite. adult man with warm brown skin, curly chestnut hair, amber eyes, ivory shirt, rust waistcoat, teal apron and brown boots. Preserve exact age and outfit: children must have natural child anatomy and shorter stature; adults natural adult anatomy. Neutral standing pose, full feet visible. Same identity, hairstyle, palette and clothing as input; no redesign. True transparent background, no props added, text, ground, shadow, borders or icons.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-9866e260-40b0-48f9-8bdf-bcbc884881f7.png"
+    },
+    {
+      "id": "mira",
+      "kind": "resident",
+      "source": "children/mira-idle.webp",
+      "name": "Mira",
+      "identity": "seven-to-eight-year-old little girl, Luna’s little sister and Mana’s peer, natural child proportions, short midnight-blue bob, amber eyes, crescent moon hair clip, yellow cardigan, knee-length blue dress, white socks and brown Mary Jane shoes",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\children\\mira-idle.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. Identity: seven-to-eight-year-old little girl, Luna’s little sister and Mana’s peer, natural child proportions, short midnight-blue bob, amber eyes, crescent moon hair clip, yellow cardigan, knee-length blue dress, white socks and brown Mary Jane shoes. Preserve exact age, face, hair, colors, clothing and accessories; no redesign. Match the compact world-sprite proportions of the cel-shaded Coffee twins/Gem (about3 heads tall), with child versus adult identity clear. EXACT 4 columns ×3 rows equal square cells, each full figure uncropped with generous gutters. Row1 IDLE, BLINK, READ book, THINK. Row2 WALK left contact, modest passing step, opposite RIGHT contact, opposite modest passing step. Gentle walking, low feet, no high knees/marching. Row3 SLEEP curled lying on side, DRAG arms lifted with surprised face, CHARACTER ACTIVITY, LOOK through window. Character activity: sketching on a pad. Same head size, camera three-quarter facing RIGHT, same body scale and ground baseline in every cell. No changing hair sides, no glasses disappearing. TRUE alpha0 transparent backdrop, no effects, icons, text, cell borders, ground or shadows.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-f8397292-ed88-4cdb-aefe-0c1d0244d5a8.png"
+    },
+    {
+      "id": "tessa-portrait",
+      "kind": "portrait",
+      "source": "portraits/tessa-fullbody-v1.webp",
+      "name": "Tessa",
+      "identity": "adult woman with short copper bob, green eyes and freckles, mustard shirt, indigo overalls, brown tool belt and work boots",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\portraits\\tessa-fullbody-v1.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. Single full-body ANIME character identity reference, not a super-deformed sprite. adult woman with short copper bob, green eyes and freckles, mustard shirt, indigo overalls, brown tool belt and work boots. Preserve exact age and outfit: children must have natural child anatomy and shorter stature; adults natural adult anatomy. Neutral standing pose, full feet visible. Same identity, hairstyle, palette and clothing as input; no redesign. True transparent background, no props added, text, ground, shadow, borders or icons.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-b3cf011a-5d22-41f2-aa65-7a919141a06c.png"
+    },
+    {
+      "id": "luna",
+      "kind": "resident",
+      "source": "luna-visitor.webp",
+      "name": "Luna",
+      "identity": "adult woman with dark blue bob, amber eyes, lavender beret, cream cardigan, teal dress and dark ankle boots",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\luna-visitor.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. Identity: adult woman with dark blue bob, amber eyes, lavender beret, cream cardigan, teal dress and dark ankle boots. Preserve exact age, face, hair, colors, clothing and accessories; no redesign. Match the compact world-sprite proportions of the cel-shaded Coffee twins/Gem (about3 heads tall), with child versus adult identity clear. EXACT 4 columns ×3 rows equal square cells, each full figure uncropped with generous gutters. Row1 IDLE, BLINK, READ book, THINK. Row2 WALK left contact, modest passing step, opposite RIGHT contact, opposite modest passing step. Gentle walking, low feet, no high knees/marching. Row3 SLEEP curled lying on side, DRAG arms lifted with surprised face, CHARACTER ACTIVITY, LOOK through window. Character activity: sketching on a pad. Same head size, camera three-quarter facing RIGHT, same body scale and ground baseline in every cell. No changing hair sides, no glasses disappearing. TRUE alpha0 transparent backdrop, no effects, icons, text, cell borders, ground or shadows.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-ed3c111c-1357-4cf9-865e-63ed56d22c80.png"
+    },
+    {
+      "id": "mira-portrait",
+      "kind": "portrait",
+      "source": "portraits/mira-fullbody-v1.webp",
+      "name": "Mira",
+      "identity": "seven-to-eight-year-old little girl, Luna’s little sister and Mana’s peer, natural child proportions, short midnight-blue bob, amber eyes, crescent moon hair clip, yellow cardigan, knee-length blue dress, white socks and brown Mary Jane shoes",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\portraits\\mira-fullbody-v1.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. Single full-body ANIME character identity reference, not a super-deformed sprite. seven-to-eight-year-old little girl, Luna’s little sister and Mana’s peer, natural child proportions, short midnight-blue bob, amber eyes, crescent moon hair clip, yellow cardigan, knee-length blue dress, white socks and brown Mary Jane shoes. Preserve exact age and outfit: children must have natural child anatomy and shorter stature; adults natural adult anatomy. Neutral standing pose, full feet visible. Same identity, hairstyle, palette and clothing as input; no redesign. True transparent background, no props added, text, ground, shadow, borders or icons.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-bd24323d-d727-4298-84f1-1018c7c1b05e.png"
+    },
+    {
+      "id": "luna-portrait",
+      "kind": "portrait",
+      "source": "portraits/luna-fullbody-v1.webp",
+      "name": "Luna",
+      "identity": "adult woman with dark blue bob, amber eyes, lavender beret, cream cardigan, teal dress and dark ankle boots",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\portraits\\luna-fullbody-v1.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. Single full-body ANIME character identity reference, not a super-deformed sprite. adult woman with dark blue bob, amber eyes, lavender beret, cream cardigan, teal dress and dark ankle boots. Preserve exact age and outfit: children must have natural child anatomy and shorter stature; adults natural adult anatomy. Neutral standing pose, full feet visible. Same identity, hairstyle, palette and clothing as input; no redesign. True transparent background, no props added, text, ground, shadow, borders or icons.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-e4eaa7f6-5974-4cfe-a6ca-689c3f92c37f.png"
+    },
+    {
+      "id": "lyra-portrait",
+      "kind": "portrait",
+      "source": "portraits/lyra-fullbody-v1.webp",
+      "name": "Lyra",
+      "identity": "adult woman with long pale ash-blonde hair and side braid, purple eyes, peach embroidered cardigan, white blouse, dark bow, plaid skirt and brown boots",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\portraits\\lyra-fullbody-v1.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. Single full-body ANIME character identity reference, not a super-deformed sprite. adult woman with long pale ash-blonde hair and side braid, purple eyes, peach embroidered cardigan, white blouse, dark bow, plaid skirt and brown boots. Preserve exact age and outfit: children must have natural child anatomy and shorter stature; adults natural adult anatomy. Neutral standing pose, full feet visible. Same identity, hairstyle, palette and clothing as input; no redesign. True transparent background, no props added, text, ground, shadow, borders or icons.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-be31fd46-ec9c-4498-88c9-e316ff3542fb.png"
+    },
+    {
+      "id": "aishi",
+      "kind": "player",
+      "source": "aishi-sprites.webp",
+      "identity": "adult man with tousled silver-gray hair, gray eyes, black tech jacket, cream shirt, dog-tag necklace, navy cargo trousers with blue details and black combat boots",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\aishi-sprites.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. Aishi identity: adult man with tousled silver-gray hair, gray eyes, black tech jacket, cream shirt, dog-tag necklace, navy cargo trousers with blue details and black combat boots. Preserve outfit and silver hair. Repaint same FOUR-CELL sprite sheet, exactly 2 cols×2 rows, identical square cells. Top-left idle, top-right blink. Bottom-left gentle left-foot contact stride, bottom-right opposite right-foot contact stride. Compact3-head chibi proportions, same scale/camera in all cells, full feet inside each cell, generous padding, soles same baseline. True alpha0 transparent background, no ground/shadow/text/effects.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-7e7aca60-bdf3-480a-9503-4258cfce6658.png"
+    },
+    {
+      "id": "lyra",
+      "kind": "resident",
+      "source": "lyra-visitor-clean.webp",
+      "name": "Lyra",
+      "identity": "adult woman with long pale ash-blonde hair and side braid, purple eyes, peach embroidered cardigan, white blouse, dark bow, plaid skirt and brown boots",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\lyra-visitor-clean.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. Identity: adult woman with long pale ash-blonde hair and side braid, purple eyes, peach embroidered cardigan, white blouse, dark bow, plaid skirt and brown boots. Preserve exact age, face, hair, colors, clothing and accessories; no redesign. Match the compact world-sprite proportions of the cel-shaded Coffee twins/Gem (about3 heads tall), with child versus adult identity clear. EXACT 4 columns ×3 rows equal square cells, each full figure uncropped with generous gutters. Row1 IDLE, BLINK, READ book, THINK. Row2 WALK left contact, modest passing step, opposite RIGHT contact, opposite modest passing step. Gentle walking, low feet, no high knees/marching. Row3 SLEEP curled lying on side, DRAG arms lifted with surprised face, CHARACTER ACTIVITY, LOOK through window. Character activity: sorting a small glass bottle. Same head size, camera three-quarter facing RIGHT, same body scale and ground baseline in every cell. No changing hair sides, no glasses disappearing. TRUE alpha0 transparent backdrop, no effects, icons, text, cell borders, ground or shadows.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-b53abfc4-d3a8-4500-a88b-7112f2bb5d70.png"
+    },
+    {
+      "id": "aishi-portrait",
+      "kind": "portrait",
+      "source": "portraits/aishi-fullbody-v1.webp",
+      "identity": "adult man with tousled silver-gray hair, gray eyes, black tech jacket, cream shirt, dog-tag necklace, navy cargo trousers with blue details and black combat boots",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\portraits\\aishi-fullbody-v1.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. Single full-body ANIME character identity reference, not a super-deformed sprite. adult man with tousled silver-gray hair, gray eyes, black tech jacket, cream shirt, dog-tag necklace, navy cargo trousers with blue details and black combat boots. Preserve exact age and outfit: children must have natural child anatomy and shorter stature; adults natural adult anatomy. Neutral standing pose, full feet visible. Same identity, hairstyle, palette and clothing as input; no redesign. True transparent background, no props added, text, ground, shadow, borders or icons.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-94e18c9a-4f2f-4371-a8e6-82c46ab24f8c.png"
+    },
+    {
+      "id": "mana-activities",
+      "kind": "mana",
+      "source": "mana_idle_1.webp",
+      "poses": [
+        "read_1",
+        "read_2",
+        "read_3",
+        "think_1",
+        "think_2",
+        "think_3",
+        "play_1",
+        "play_2",
+        "play_3",
+        "window_1",
+        "window_2",
+        "window_3"
+      ],
+      "identity": "Mana, seven-to-eight-year-old girl, long silver-white hair, blue eyes, black cat-ear headphones with cyan details, white-and-black tech hoodie, black shorts, white socks and white sneakers. Keep age, outfit and signature identity.",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\mana_idle_1.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. Identity: Mana, seven-to-eight-year-old girl, long silver-white hair, blue eyes, black cat-ear headphones with cyan details, white-and-black tech hoodie, black shorts, white socks and white sneakers. Keep age, outfit and signature identity.. Preserve her existing child proportions, chibi about3 heads tall, same hair/blue eyes/headset/cyan accents in every frame. EXACT4 columns×3 rows, equal SQUARE cells, one full uncropped Mana per cell, generous transparent gutters. Reading order poses [\"read_1\",\"read_2\",\"read_3\",\"think_1\",\"think_2\",\"think_3\",\"play_1\",\"play_2\",\"play_3\",\"window_1\",\"window_2\",\"window_3\"]. Numbered repetitions of the same action are subtle consecutive animation frames, NOT different outfits or sizes. idle frames small natural expression/blink changes. Walk has gentle alternating leg steps with low feet. read = holding a small open book; think = quiet thoughtful pose; play = small handheld game; window = looking aside; water = watering can pointed sideways; sleep = lying on her side eyes closed; drag = gently lifted arms with surprised face, no comic symbols. Keep exact head size, same scale and camera, same body anchor across each repeated action. True transparent background, no floor, text, icons, shadows or panel lines.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-2d849b3a-2a96-439c-9e4a-f176a6e82734.png"
+    },
+    {
+      "id": "mana-care",
+      "kind": "mana",
+      "source": "mana_idle_1.webp",
+      "poses": [
+        "water_1",
+        "water_2",
+        "water_3",
+        "sleep_1",
+        "sleep_2",
+        "sleep_3",
+        "drag_1",
+        "drag_2",
+        "drag_3",
+        "drag_4",
+        "drag_5",
+        "drag_6"
+      ],
+      "identity": "Mana, seven-to-eight-year-old girl, long silver-white hair, blue eyes, black cat-ear headphones with cyan details, white-and-black tech hoodie, black shorts, white socks and white sneakers. Keep age, outfit and signature identity.",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\mana_idle_1.webp",
+      "prompt": "Use the same cohesive CEL-SHADED ANIME GAME style: decisive clean dark ink outlines, flat local color, ONE sharply bounded shadow tone per material, restrained highlights. Remove ALL painterly grain, airbrush, gradients, realistic textures, soft shading and 3D gloss. Identity: Mana, seven-to-eight-year-old girl, long silver-white hair, blue eyes, black cat-ear headphones with cyan details, white-and-black tech hoodie, black shorts, white socks and white sneakers. Keep age, outfit and signature identity.. Preserve her existing child proportions, chibi about3 heads tall, same hair/blue eyes/headset/cyan accents in every frame. EXACT4 columns×3 rows, equal SQUARE cells, one full uncropped Mana per cell, generous transparent gutters. Reading order poses [\"water_1\",\"water_2\",\"water_3\",\"sleep_1\",\"sleep_2\",\"sleep_3\",\"drag_1\",\"drag_2\",\"drag_3\",\"drag_4\",\"drag_5\",\"drag_6\"]. Numbered repetitions of the same action are subtle consecutive animation frames, NOT different outfits or sizes. idle frames small natural expression/blink changes. Walk has gentle alternating leg steps with low feet. read = holding a small open book; think = quiet thoughtful pose; play = small handheld game; window = looking aside; water = watering can pointed sideways; sleep = lying on her side eyes closed; drag = gently lifted arms with surprised face, no comic symbols. Keep exact head size, same scale and camera, same body anchor across each repeated action. True transparent background, no floor, text, icons, shadows or panel lines.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-784237e6-c935-4653-89cf-33cc4ab59834.png"
+    },
+    {
+      "id": "mana-movement",
+      "kind": "mana",
+      "source": "mana_idle_1.webp",
+      "poses": [
+        "idle_1",
+        "idle_2",
+        "idle_3",
+        "idle_4",
+        "idle_5",
+        "idle_6",
+        "idle_7",
+        "idle_8",
+        "walk_1",
+        "walk_2",
+        "walk_3",
+        "idle_1"
+      ],
+      "identity": "Mana, seven-to-eight-year-old girl, long silver-white hair, blue eyes, black cat-ear headphones with cyan details, white-and-black tech hoodie, black shorts, white socks and white sneakers. Keep age, outfit and signature identity.",
+      "reference": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-ff84afac-732c-4523-9186-2d28ce0b8fbd.png",
+      "prompt": "Edit ONLY the BOTTOM ROW, THIRD CELL of the FIRST reference sheet. The other ELEVEN cells must remain unchanged. In bottom row third cell, make Mana's BLACK SOCK leg extend FORWARD toward screen RIGHT, and her WHITE SOCK leg trail BEHIND toward screen LEFT. The second reference shows exactly this opposite-foot contact and is POSE ONLY; retain the first sheet's style, head size, child body scale, outfit and face. This must be the opposite contact to bottom row cell1, where the white sock is forward. Do not repeat the white-leading contact. Gentle low-foot walking, no high knee. Keep 4 columns by 3 rows, exact same cell spacing and baseline. No new props, activities, text, icons or ground. True transparent background.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-2bb98f2b-08ed-4451-ad76-13ff3b41e652.png",
+      "references": [
+        "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-ff84afac-732c-4523-9186-2d28ce0b8fbd.png",
+        "C:/AI/ManaAI-CV-2/public/companion-room/mana_walk_3.webp"
+      ],
+      "preparation": {
+        "prompt": "Create ONLY Mana's IDLE and WALK animation sheet. Use FIRST reference for her exact identity and child body proportions, SECOND for the clean cel-shaded anime game style. Seven-to-eight-year-old girl, silver-white long hair, blue eyes, black cat-ear cyan headphones, white/black tech hoodie, black shorts, white socks/sneakers. EXACT 4 columns by 3 rows, equal cells, full uncropped figure in each cell. ROW 1: four almost identical relaxed STANDING IDLE poses, hands down, slight eye/blink changes only. ROW 2: four more almost identical STANDING IDLE poses with tiny breathing/blink changes. ROW 3: cell1 WALK left-foot contact, cell2 WALK passing feet close, cell3 WALK opposite right-foot contact, cell4 same standing idle as first cell. Gentle low feet, not marching. SAME head size, body scale and floor baseline in every standing/walking frame. CRITICAL: NO watering can, book, console, phone, drawing, window, sleeping, lying down, dragged pose, lifted arms, text, symbols or icons anywhere. All TWELVE cells must show her upright on her feet, only the three specified walk cells have leg motion. True transparent background, no ground or shadow. Do not add other actions.",
+        "references": [
+          "C:/AI/ManaAI-CV-2/public/companion-room/mana_idle_1.webp",
+          "C:/AI/ManaAI-CV-2/public/companion-room/workforce/gem-idle-cel-v3.webp"
+        ],
+        "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-ff84afac-732c-4523-9186-2d28ce0b8fbd.png"
+      }
+    }
+  ],
+  "poseRefreshes": [
+    {
+      "id": "pose-luna-sketch.webp",
+      "kind": "object",
+      "source": "luna-sketch.webp",
+      "reference": "C:/AI/ManaAI-CV-2/public/companion-room/luna-sketch.webp",
+      "prompt": "STYLE TRANSFER ONLY of the FIRST reference: match the SECOND reference's cohesive clean cel-shaded anime game rendering, crisp dark outlines, flat local colors and hard-edged shadows. Keep EXACTLY the first character's identity, age, body proportions, pose, clothes, gaze, held object, hands and camera. Do not borrow the second character's identity or outfit. Preserve the depicted activity: a pencil must touch the sketchbook in drawing poses, waving stays waving, holding a leaf stays a leaf, eyes-closed quiet rest stays standing rest. Full figure, isolated on true transparent background, no ground, shadow, aura, vignette, text, icons, emotes or added props. Do not sit a standing character or stand a seated character.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-ea1f5f79-1abd-4db4-bb6a-7f6453ae3bb6.png"
+    },
+    {
+      "id": "pose-children/mira-sketch.webp",
+      "kind": "object",
+      "source": "children/mira-sketch.webp",
+      "reference": "C:/AI/ManaAI-CV-2/public/companion-room/children/mira-sketch.webp",
+      "prompt": "STYLE TRANSFER ONLY of the FIRST reference: match the SECOND reference's cohesive clean cel-shaded anime game rendering, crisp dark outlines, flat local colors and hard-edged shadows. Keep EXACTLY the first character's identity, age, body proportions, pose, clothes, gaze, held object, hands and camera. Do not borrow the second character's identity or outfit. Preserve the depicted activity: a pencil must touch the sketchbook in drawing poses, waving stays waving, holding a leaf stays a leaf, eyes-closed quiet rest stays standing rest. Full figure, isolated on true transparent background, no ground, shadow, aura, vignette, text, icons, emotes or added props. Do not sit a standing character or stand a seated character.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-39700283-4726-415a-ba31-ead9a34a843b.png"
+    },
+    {
+      "id": "pose-children/mira-wave.webp",
+      "kind": "object",
+      "source": "children/mira-wave.webp",
+      "reference": "C:/AI/ManaAI-CV-2/public/companion-room/children/mira-wave.webp",
+      "prompt": "STYLE TRANSFER ONLY of the FIRST reference: match the SECOND reference's cohesive clean cel-shaded anime game rendering, crisp dark outlines, flat local colors and hard-edged shadows. Keep EXACTLY the first character's identity, age, body proportions, pose, clothes, gaze, held object, hands and camera. Do not borrow the second character's identity or outfit. Preserve the depicted activity: a pencil must touch the sketchbook in drawing poses, waving stays waving, holding a leaf stays a leaf, eyes-closed quiet rest stays standing rest. Full figure, isolated on true transparent background, no ground, shadow, aura, vignette, text, icons, emotes or added props. Do not sit a standing character or stand a seated character.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-ec652056-1f82-496b-86da-cc07f50bb3d6.png"
+    },
+    {
+      "id": "pose-children/mira-leaf.webp",
+      "kind": "object",
+      "source": "children/mira-leaf.webp",
+      "reference": "C:/AI/ManaAI-CV-2/public/companion-room/children/mira-leaf.webp",
+      "prompt": "STYLE TRANSFER ONLY of the FIRST reference: match the SECOND reference's cohesive clean cel-shaded anime game rendering, crisp dark outlines, flat local colors and hard-edged shadows. Keep EXACTLY the first character's identity, age, body proportions, pose, clothes, gaze, held object, hands and camera. Do not borrow the second character's identity or outfit. Preserve the depicted activity: a pencil must touch the sketchbook in drawing poses, waving stays waving, holding a leaf stays a leaf, eyes-closed quiet rest stays standing rest. Full figure, isolated on true transparent background, no ground, shadow, aura, vignette, text, icons, emotes or added props. Do not sit a standing character or stand a seated character.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-689e635d-7454-44ce-8e80-7de727fe337f.png"
+    },
+    {
+      "id": "pose-children/mira-rest.webp",
+      "kind": "object",
+      "source": "children/mira-rest.webp",
+      "reference": "C:/AI/ManaAI-CV-2/public/companion-room/children/mira-rest.webp",
+      "prompt": "STYLE TRANSFER ONLY of the FIRST reference: match the SECOND reference's cohesive clean cel-shaded anime game rendering, crisp dark outlines, flat local colors and hard-edged shadows. Keep EXACTLY the first character's identity, age, body proportions, pose, clothes, gaze, held object, hands and camera. Do not borrow the second character's identity or outfit. Preserve the depicted activity: a pencil must touch the sketchbook in drawing poses, waving stays waving, holding a leaf stays a leaf, eyes-closed quiet rest stays standing rest. Full figure, isolated on true transparent background, no ground, shadow, aura, vignette, text, icons, emotes or added props. Do not sit a standing character or stand a seated character.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-e7eab652-0b50-4df6-aad1-05eb18826461.png"
+    },
+    {
+      "id": "pose-luna-write.webp",
+      "kind": "object",
+      "source": "luna-write.webp",
+      "reference": "C:/AI/ManaAI-CV-2/public/companion-room/luna-sketch.webp",
+      "prompt": "STYLE TRANSFER ONLY of the FIRST reference: match the SECOND reference's cohesive clean cel-shaded anime game rendering, crisp dark outlines, flat local colors and hard-edged shadows. Keep EXACTLY the first character's identity, age, body proportions, pose, clothes, gaze, held object, hands and camera. Do not borrow the second character's identity or outfit. Preserve the depicted activity: a pencil must touch the sketchbook in drawing poses, waving stays waving, holding a leaf stays a leaf, eyes-closed quiet rest stays standing rest. Full figure, isolated on true transparent background, no ground, shadow, aura, vignette, text, icons, emotes or added props. Do not sit a standing character or stand a seated character.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-ea1f5f79-1abd-4db4-bb6a-7f6453ae3bb6.png"
+    },
+    {
+      "id": "pose-lyra-bottle.webp",
+      "kind": "object",
+      "source": "lyra-bottle.webp",
+      "reference": "C:/AI/ManaAI-CV-2/public/companion-room/lyra-bottle.webp",
+      "prompt": "Redraw the FIRST reference's exact standing Lyra bottle-holding activity in the SECOND reference's clean cel-shaded anime game style. Keep the same adult woman with long pale ash-blonde hair, violet eyes, peach cardigan, plaid skirt, boots, holding ONE blue bottle at chest height with both hands. Keep her identity, pose, age, clothes and body proportions. Crisp dark ink outlines, flat local colors, one sharply bounded shadow tone. Full figure on transparent background. NO sitting, basket, extra bottles, furniture, window, ground, glow, shadow, text, symbols or emotes.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-3fd82e8e-7100-4f62-80db-a7d18ba8dd46.png"
+    },
+    {
+      "id": "pose-luna-window.webp",
+      "kind": "object",
+      "source": "luna-window.webp",
+      "reference": "C:/AI/ManaAI-CV-2/public/companion-room/luna-window.webp",
+      "prompt": "STYLE TRANSFER ONLY. Restyle this exact Luna standing quietly looking upward in clean cel-shaded anime game rendering, crisp dark outlines, flat local colors, hard-edged shadows. Keep her exact identity, age, body proportions, pose, clasped hands, clothes, lavender beret and gaze. Full uncropped figure on true transparent background. There is NO actual window prop in the character sprite: do NOT add one. No furniture, wall, floor, book, extra objects, shadows, glow, symbols, emotes or text.",
+      "transparent": true,
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-19591f19-52d3-44e4-aad2-bc2b429d9239.png"
+    }
+  ],
+  "officeWalk": {
+    "method": "Built-in ImageGen edit; fixed-scale crop, registration and lossless WebP encoding",
+    "reference": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-b8ea4af2-8660-4436-b0f5-bc4962f85d8c.png",
+    "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-955c492a-f7b8-4782-97ba-9811f19fcb16.png",
+    "prompt": "Repair ONLY the gait in this Office Coffee sprite sheet. Keep exact same girl, cel shaded anime style, face, hair, costume and body proportions. Produce a transparent 3 by 3 grid, nine equal square cells, each full character with generous margins. Cell0 neutral idle anchor. Cells1-8 ONE complete gentle WALK cycle facing right, NOT marching. CRITICAL anatomical leg identity: her LEFT trouser leg has a cream vertical seam, her RIGHT leg is plain dark. Cells1-4 LEFT striped leg moves from FORWARD contact through planted under torso to BACK, while RIGHT plain leg swings FORWARD. Cells5-8 RIGHT PLAIN leg is visibly FORWARD at contact and LEFT STRIPED leg is BEHIND, then plain leg planted and striped leg swings forward. Make second contact unmistakably opposite leg; do NOT repeat same leading foot. Both feet near floor, tiny heel lift, knees never lifted high. Consistent head size and torso, no camera shifts. Free relaxed counter-swinging arms, notebook tucked in satchel. No icons, text, shadows or ground.",
+    "assets": "public/companion-room/cel/workforce/office-coffee-walk-{1..8}-v5.webp"
+  },
+  "retained": [
+    "Four newest residents already use approved cel-v3 art.",
+    "Native SVG plants, seasonal decorations and keepsake icons already use flat outlined art.",
+    "Saved personal images and historical user-generated art remain unchanged."
+  ],
+  "assets": [
+    {
+      "path": "./companion-room/cel/aishi-sprites.webp",
+      "sha256": "a770c3b2612e00a188d2bdfd22ee4ac1a4e821eeeb1af72dd581dc0c18b7d14f"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/aishi-office.webp",
+      "sha256": "df80f220c33f25be8950ddbebb65ffa3a8a775dbffd43ee6a146f6fad0189864"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/beanie_bag.webp",
+      "sha256": "371b2324e1cd75b35c75d412e501b84d058c438008fb59508330e767c389d257"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/bed.webp",
+      "sha256": "284d9ae1e3e9ec004e83a2bd6a96464eaa8c10de329403e9a6557180bfbd7f10"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/bookshelf.webp",
+      "sha256": "e3f005a0a09684912d3e9a27b4b4c52998416bc3eeba59ecc35a2141412af6a6"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/cafe-interior-wide.webp",
+      "sha256": "30ccd169b70585b3241f893d722269b749b227b4decccc28ba95f644df5af3bd"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/coffee_table.webp",
+      "sha256": "f3016c0499c124f593b991e85a2ed614478abb3f015ce52bd4322a8b56e8ad7a"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/desk.webp",
+      "sha256": "4816155470b27a66e61d48814da0bfd70f436613a232eb6b4768a3cc34543901"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/luna-home-family-v2.webp",
+      "sha256": "67b15d4e49356ada4c9a5b9449e8915a2cf8123fe2294e7ef7ee145231dd43f3"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/lyra-library.webp",
+      "sha256": "483164a4f11b2497178d189e5d5640cb4ae51f842ee824f8be88334bb03cc120"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/lyra-upstairs.webp",
+      "sha256": "3ca11dc4147fe137f4c148a07e4261c1b8dcae8352293e90de46ff0361f0aefb"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/mana_sign.webp",
+      "sha256": "a8dc68ca29b06569ced4fb16287295e7def903350803a0215d6d5b2781a37f4c"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/pet_bot.webp",
+      "sha256": "23ac78c1a05e8523d41f7fb35dc53795e12d67c07389c9368146336106184423"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/photo_frame.webp",
+      "sha256": "0ac1d39c069b2fea68e23e30b748ebd618927b430cc16af81fce12b09855a775"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/plant.webp",
+      "sha256": "893504f3bb1d57c8680c082fc6ad3dd78487320f6cc9e866d4be26a82b48d8eb"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/roombg.webp",
+      "sha256": "6a443867a4eb27155c270bb3ee54454cf5268dd83ed4633cd1ee495ef92cee1a"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/rug.webp",
+      "sha256": "7f0d1e8a2cba353ad3dda0fe74bfdbd80ebea36298d69745b78d2659e1a61aa7"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/top_shelf.webp",
+      "sha256": "f77bcd2c3b24f0fcc3ea8355466ba4b5d74200d6c00f1f482a973e8ad51c816b"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/town-hall-interior.webp",
+      "sha256": "1da6504c2d08213ed7c584d3b88a226fc48e2ffb8c2597f2b8320608423dc1dd"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/window.webp",
+      "sha256": "c4fa13b160739a029d87e5b89c994dcbca749d29e50da32f6a098b7eefaefe92"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/workforce-desk-bank.webp",
+      "sha256": "552ac336fbefd1dccba2d4feadf355eb6fb21a07719f5954352cd0468285512e"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/workforce-hallway.webp",
+      "sha256": "30a5c8c06ab936da266de7826f860ec44dbe4f76374ec8f700a234038dd0276d"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/workforce-meeting-room-remade.webp",
+      "sha256": "ed4caecd3c6dadb51fe0d8ec4aad27bb3c8e4002748ff2f96b7039d6b2981c40"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/workforce-office-main.webp",
+      "sha256": "43bb02a8793c905e287d6a2817f82c7dd5d62019512de2f28a6e476440829ba4"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/workforce-pantry.webp",
+      "sha256": "1f5dcd014e8e3b4628bf2670476605d31118967b65a7645cd4309753ca92bbaa"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/workforce-rest-area.webp",
+      "sha256": "e787e93dc1f2226264342c1c4521f38f77149298347bc407e329fdb43bdda866"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/workforce-sofa.webp",
+      "sha256": "52942c24c973a8fe40ac8b5c2f096d0758cc6295ac1e0bf92feff8b9c01520e2"
+    },
+    {
+      "path": "./companion-room/cel/cartoon/workshop-interior-smaller-furniture.webp",
+      "sha256": "c29ca0f222c10aecc3701de02f7d17c048f4c162203f4359a55a3ac47761b50f"
+    },
+    {
+      "path": "./companion-room/cel/children/mira-blink.webp",
+      "sha256": "dd0720b48c06ba77f2a17cc13da193ee543fe0561c3c5b5a02a2caf3495249ac"
+    },
+    {
+      "path": "./companion-room/cel/children/mira-drag.webp",
+      "sha256": "a8a14f75e016f6bd1dffad25ed903b33e00e028eefbbe70a909562a494297488"
+    },
+    {
+      "path": "./companion-room/cel/children/mira-home-v4.webp",
+      "sha256": "7559b5e5ffbea55ca4133eb853aec38d2b3e5bf8c70c087a6dd12bea32d746e7"
+    },
+    {
+      "path": "./companion-room/cel/children/mira-idle.webp",
+      "sha256": "6267232972f3a22b0397a5edaf59b48d3b8d37df93a3f67ca5c8a07d4c2a1d86"
+    },
+    {
+      "path": "./companion-room/cel/children/mira-leaf.webp",
+      "sha256": "e6f0fd86c3d94832e9db160c8ab68f61983b60356bb12968734114bfd2a81901"
+    },
+    {
+      "path": "./companion-room/cel/children/mira-read.webp",
+      "sha256": "5a58db8507a921c854cec7f998147cdc83492d9e5b6ff80e8baff6abe3c43650"
+    },
+    {
+      "path": "./companion-room/cel/children/mira-rest.webp",
+      "sha256": "8e0a04aaa0da946ff8f40a1c0258b259c8e729e433946b407b7fe57a18696372"
+    },
+    {
+      "path": "./companion-room/cel/children/mira-sketch.webp",
+      "sha256": "4883289a81702cb8c1487b0c10dea85ef3f34e6aaa8d06e4a684005db0ffc53f"
+    },
+    {
+      "path": "./companion-room/cel/children/mira-sleep.webp",
+      "sha256": "37d9fc7c79f4c747dfa1d04293522b929113b7d903e34fa5a233474b9ba2b1be"
+    },
+    {
+      "path": "./companion-room/cel/children/mira-think.webp",
+      "sha256": "9551bf7ca9265113d3c90620984defdc333f5215baf220fdaba340c9f13adc03"
+    },
+    {
+      "path": "./companion-room/cel/children/mira-walk-1.webp",
+      "sha256": "ff1e8063715407a9d1774167709608eef067fe0f4385bd3fb4ea06da78a83527"
+    },
+    {
+      "path": "./companion-room/cel/children/mira-walk-2.webp",
+      "sha256": "705e1360764e1885dbe7553fa4541509674b8bcd23cfd973d89d563b47d6e21e"
+    },
+    {
+      "path": "./companion-room/cel/children/mira-wave.webp",
+      "sha256": "bdc01c1f5c9adbe8c4f0c3a21d89ff0c86c6cefb33835f0a4612e933704f458d"
+    },
+    {
+      "path": "./companion-room/cel/luna-blink.webp",
+      "sha256": "bd899c701134526b3fbd76b827d1641ab671bcd45c1bcca942863bb40b330f65"
+    },
+    {
+      "path": "./companion-room/cel/luna-drag.webp",
+      "sha256": "4053d923940efe04254071b9110f6297cd5547c19c37be2f10d499cc8deee093"
+    },
+    {
+      "path": "./companion-room/cel/luna-passing.webp",
+      "sha256": "2cd92fb3055353bbde5b792d6edde767f15bfa79fee1150f325358fcc364373d"
+    },
+    {
+      "path": "./companion-room/cel/luna-sketch.webp",
+      "sha256": "5a99f2917695f82c81bec0ac2f086a8c2b5a6375328248f5b231c33eb8e863a7"
+    },
+    {
+      "path": "./companion-room/cel/luna-sleep.webp",
+      "sha256": "9e03a29d97a8d33b5e0c4d6f16b96b5aa35eb5a6c0fcaa92ec78cb6e6818a269"
+    },
+    {
+      "path": "./companion-room/cel/luna-stride.webp",
+      "sha256": "8dd6c34cc0ffc40a2ce01ccd913b8390ccac8a9c3ac64eac17837dda5929130b"
+    },
+    {
+      "path": "./companion-room/cel/luna-visitor.webp",
+      "sha256": "128700babc02ae6cc147ec38a08daa21bce401b40f1e90ff1ee0bdf4058ceb38"
+    },
+    {
+      "path": "./companion-room/cel/luna-window.webp",
+      "sha256": "cd5b68ca633b962657ab42618b8377f05dc075c75a535dc9d0b860db74fdd1fa"
+    },
+    {
+      "path": "./companion-room/cel/luna-write.webp",
+      "sha256": "2ed150779b29e7672b8654ed7edecf4e932673703f45451700cba0bc1fff9ab1"
+    },
+    {
+      "path": "./companion-room/cel/lyra-blink.webp",
+      "sha256": "181d6ed3c8e48d1338a634e1fd34af4159e10c5a1ad3cc3634303775807566a5"
+    },
+    {
+      "path": "./companion-room/cel/lyra-bottle.webp",
+      "sha256": "85d242fc1a6615ea0cd271a285bdaa27d15a5705bd0d6755ce69dd06125016dc"
+    },
+    {
+      "path": "./companion-room/cel/lyra-drag.webp",
+      "sha256": "65b7a6627fe0f993f4fafde15c04a3ca19101205815bb3c37cfb5cb1824e847d"
+    },
+    {
+      "path": "./companion-room/cel/lyra-read.webp",
+      "sha256": "6c489de29bb3a9644062aa77e170d76f52a40c74beca5bd84ab1e8db2b631a1c"
+    },
+    {
+      "path": "./companion-room/cel/lyra-sleep.webp",
+      "sha256": "fd0c520754105dacfe98a816936b65c06b28ac23a0759b674e42b2d721b3e13a"
+    },
+    {
+      "path": "./companion-room/cel/lyra-step.webp",
+      "sha256": "b82bb3dab6aec5e848768da19327ede7d17d59c7ef900e160a98b527a47a2863"
+    },
+    {
+      "path": "./companion-room/cel/lyra-think.webp",
+      "sha256": "1566db9198aff9492366d305885f3894887612be3b4196fba6f87f72b9868ce6"
+    },
+    {
+      "path": "./companion-room/cel/lyra-visitor-clean.webp",
+      "sha256": "346e87975e489749306de1446b152c359c96497d3f5f4a821d5cec4a42b7a036"
+    },
+    {
+      "path": "./companion-room/cel/lyra-visitor.webp",
+      "sha256": "346e87975e489749306de1446b152c359c96497d3f5f4a821d5cec4a42b7a036"
+    },
+    {
+      "path": "./companion-room/cel/mana_drag_1.webp",
+      "sha256": "b89d9d6d70488766f9b64f9e1181a0b4d34495c5a53dba4290a22d3a668eaf63"
+    },
+    {
+      "path": "./companion-room/cel/mana_drag_2.webp",
+      "sha256": "34b928928ccb5c4afe6fdbfedd8b2e88128817da51437b67debd0084422f6e3a"
+    },
+    {
+      "path": "./companion-room/cel/mana_drag_3.webp",
+      "sha256": "d490ae471a46e522d75b33b7b327f7e6695373031403dcdf3b9137b4545e3cd5"
+    },
+    {
+      "path": "./companion-room/cel/mana_drag_4.webp",
+      "sha256": "048c2acd4e82b263d8d1777965c6b208b9ac0df543644c7cc189e1e0be101138"
+    },
+    {
+      "path": "./companion-room/cel/mana_drag_5.webp",
+      "sha256": "93e152afd8d520e33d61fa677def02a06bf7de00d29625b8087efd9b2e007ea3"
+    },
+    {
+      "path": "./companion-room/cel/mana_drag_6.webp",
+      "sha256": "41e37315b2f84bf3c58d799d0c68a16d15107c240ae05d307e61671241270279"
+    },
+    {
+      "path": "./companion-room/cel/mana_idle_1.webp",
+      "sha256": "b34cf3dbfafa5122106867e6ec489727b6e7db5e49347533254fefed7e938928"
+    },
+    {
+      "path": "./companion-room/cel/mana_idle_2.webp",
+      "sha256": "08e9b368d0a55616e95b04b12a84ff07f6f7ff847961a6609e85ede22e1e37b1"
+    },
+    {
+      "path": "./companion-room/cel/mana_idle_3.webp",
+      "sha256": "0efd0c70104f89434c366183dea78869384cb002d78defd8098c0cc636140cc6"
+    },
+    {
+      "path": "./companion-room/cel/mana_idle_4.webp",
+      "sha256": "7c56f05ca3aa69ab78a109252c352bb1825c141f04db622fdd05532e1cdeddf9"
+    },
+    {
+      "path": "./companion-room/cel/mana_idle_5.webp",
+      "sha256": "58e5bd841146a9ffdc65892d38a93644d39443de78f1f4e20f7a09823c89d4b7"
+    },
+    {
+      "path": "./companion-room/cel/mana_idle_6.webp",
+      "sha256": "17c9205ea4c3f41cb70d8679c78a736054218b55fd892357e5b2b92b757d9536"
+    },
+    {
+      "path": "./companion-room/cel/mana_idle_7.webp",
+      "sha256": "3e397ef3900af87c6e37859cda56aa3aef8a992ef901ff5e7e9cdedd0c87ad53"
+    },
+    {
+      "path": "./companion-room/cel/mana_idle_8.webp",
+      "sha256": "0d2501b3a34a8a20d27d991488042b3150145efb3aa28dfddc813561e923f10a"
+    },
+    {
+      "path": "./companion-room/cel/mana_play_1.webp",
+      "sha256": "482f64a58cc89bdb32c733df829fdac81bed95654bee52f7bd0dfb32a8bb92ca"
+    },
+    {
+      "path": "./companion-room/cel/mana_play_2.webp",
+      "sha256": "3663ab32496214b99e95811d8eb6da6cb94f8f51a70e6680f366ddb774f0fb62"
+    },
+    {
+      "path": "./companion-room/cel/mana_play_3.webp",
+      "sha256": "f8d98aa3f4db0e672dd7c6c8bcd263d96ea14e7382a14f4d9f14f9f1eb08ac5c"
+    },
+    {
+      "path": "./companion-room/cel/mana_read_1.webp",
+      "sha256": "4c723dab53da1affc56884c982734cf4586139e3c1d89171f10e4ef078cd9b69"
+    },
+    {
+      "path": "./companion-room/cel/mana_read_2.webp",
+      "sha256": "e69796cc3701155069da7c892e4bd9d8cb069bd0c701396d5f557cfbc173772a"
+    },
+    {
+      "path": "./companion-room/cel/mana_read_3.webp",
+      "sha256": "f5959e222d2d35776663877fe85b6c2ba708ca011bf4044032ba2b4e929817e0"
+    },
+    {
+      "path": "./companion-room/cel/mana_sleep_1.webp",
+      "sha256": "1005afffbf1aa0ad603dbae82831d2c31ebfaf87f5676c25730f6eeb22a372c4"
+    },
+    {
+      "path": "./companion-room/cel/mana_sleep_2.webp",
+      "sha256": "ce4c4bfd00ef0a5386db2c2f5f16235c478684057c67c7359cf00d4c06221fbd"
+    },
+    {
+      "path": "./companion-room/cel/mana_sleep_3.webp",
+      "sha256": "df090c9f31a30ac1ff9e1c23133671f278412edeb71d29fa3d3671ebff16daec"
+    },
+    {
+      "path": "./companion-room/cel/mana_think_1.webp",
+      "sha256": "5b2a8c9443507e8689a2a1d935efbb8c32e33c2edead66a69a3f17aa2a3634b9"
+    },
+    {
+      "path": "./companion-room/cel/mana_think_2.webp",
+      "sha256": "005e3747b3cfb59cf894435d625fa41563c408550e1d676a940e70ac36567174"
+    },
+    {
+      "path": "./companion-room/cel/mana_think_3.webp",
+      "sha256": "ceeee82419f8b574ef4c32ab32cb8715585c475a2fd8773066a470df2899a749"
+    },
+    {
+      "path": "./companion-room/cel/mana_walk_1.webp",
+      "sha256": "dbe2281ba68513ed521662f9d756fe4b7f5af77df5e7a44654b9dcd71f7f4960"
+    },
+    {
+      "path": "./companion-room/cel/mana_walk_2.webp",
+      "sha256": "893c3c17a34fa930f4d37aff7af4535cd2375eb16e829d9e5609ff0a4547f6b4"
+    },
+    {
+      "path": "./companion-room/cel/mana_walk_3.webp",
+      "sha256": "8f864c284cbe312e13681dfacc67cefbc15c4df7208a2a49cb18f91e07b8c4f5"
+    },
+    {
+      "path": "./companion-room/cel/mana_water_1.webp",
+      "sha256": "a5f498c02b3ec4479b083b59e36ed33bd72ad2b74d2427cd9f4f0b24ce7cb887"
+    },
+    {
+      "path": "./companion-room/cel/mana_water_2.webp",
+      "sha256": "a8fec8284224927821b3ce0dce8022ec3ffbc1f7236c131eeab3b430c4e136bd"
+    },
+    {
+      "path": "./companion-room/cel/mana_water_3.webp",
+      "sha256": "4b84cf42a4c878265c86c36e95bc9695860af4f1e0d7f26e6091b6fd7fa71630"
+    },
+    {
+      "path": "./companion-room/cel/mana_window_1.webp",
+      "sha256": "47caadc254f5101ce193035a9a1b6d463d1606911e81e10060cac9ae585aba47"
+    },
+    {
+      "path": "./companion-room/cel/mana_window_2.webp",
+      "sha256": "bfbcc929048a57a399709fc2fdbbb89d27818a243bda579ba9fce93c27b3d287"
+    },
+    {
+      "path": "./companion-room/cel/mana_window_3.webp",
+      "sha256": "e8bbc33841a59320b67d6a7e5f59f10571ed6faf474f74d0e5e33250c2720e21"
+    },
+    {
+      "path": "./companion-room/cel/manaverse-community-garden.webp",
+      "sha256": "e9e486997fc32935c9bf3dfd933d37b90bb5eee7f4068c80c779179459297f05"
+    },
+    {
+      "path": "./companion-room/cel/manaverse-park-small-pond.webp",
+      "sha256": "8145c1136db55fcc2cffe5b896751d680ee11ec4c798729df5db1ad2c7047386"
+    },
+    {
+      "path": "./companion-room/cel/manaverse-second-street.webp",
+      "sha256": "49f73cc2fcf89976be5760c210be97a9d5125992002e82d7e8293753d42f2c1e"
+    },
+    {
+      "path": "./companion-room/cel/manaverse-square.webp",
+      "sha256": "1c7e3a40f19d614164e272f4ae0eca2a9194f4c44eda937c6bd0ae4a2d879255"
+    },
+    {
+      "path": "./companion-room/cel/manaverse-street.webp",
+      "sha256": "b3c95564bd5a88dac3ed82592636b5fb2d34bd3d1f19bfa077b0cbad6df6c5c8"
+    },
+    {
+      "path": "./companion-room/cel/manaverse-town-map-coffee-v3.webp",
+      "sha256": "6e57acc40d4ba5f697112e232031da1ba9ce9a5fa967243ffe0bf050a8008d80"
+    },
+    {
+      "path": "./companion-room/cel/portraits/aishi-fullbody-v1.webp",
+      "sha256": "f5da784731e43b33c92a66e21bce1767201383ddc34b9d84aa29ad5e1f050650"
+    },
+    {
+      "path": "./companion-room/cel/portraits/atlas-fullbody-v1.webp",
+      "sha256": "e8d488614b0735c8fa6ad5a855bd96b32a0acdcfad9b19095c31cebba724511d"
+    },
+    {
+      "path": "./companion-room/cel/portraits/bram-fullbody-v1.webp",
+      "sha256": "29fa15ae0a046f543c086ea9b106c45ba53e5d395c46abacbed1c117565ce490"
+    },
+    {
+      "path": "./companion-room/cel/portraits/edda-fullbody-v1.webp",
+      "sha256": "3697ae0e972641a2351a89d04273c00157d113beff4874af59bd5a9de1b5b1bf"
+    },
+    {
+      "path": "./companion-room/cel/portraits/iris-fullbody-v1.webp",
+      "sha256": "c7b406ca85864c5bdf133977336ef3df569b02f8429f444b4be374039468b879"
+    },
+    {
+      "path": "./companion-room/cel/portraits/luna-fullbody-v1.webp",
+      "sha256": "ee5cab7e91520225aee708befcb78873eb8aa9e5f24b7702e8e7f39312b6c6f8"
+    },
+    {
+      "path": "./companion-room/cel/portraits/lyra-fullbody-v1.webp",
+      "sha256": "4c041084d56ad9ad7c377235b4d637fa787a0b8e0f6cef532a96711153e49496"
+    },
+    {
+      "path": "./companion-room/cel/portraits/mira-fullbody-v1.webp",
+      "sha256": "8fd8fb61afb6a79c87237c219423012a82ae2497843b879a395dbd689f754bee"
+    },
+    {
+      "path": "./companion-room/cel/portraits/nova-fullbody-v1.webp",
+      "sha256": "298946e4c5e7a11f8eb277efc53c628644f1b1e1cc2bbf14540ff8d0f41162dd"
+    },
+    {
+      "path": "./companion-room/cel/portraits/orion-fullbody-v1.webp",
+      "sha256": "ba2020b3133638ade6f2f36e525a43a6156d90983c63c9e74a642dffa9e8a4d7"
+    },
+    {
+      "path": "./companion-room/cel/portraits/tessa-fullbody-v1.webp",
+      "sha256": "2f1a535b9a9c3f1793860a5006ab7c1ecbd9bcf538e5d086c87f73e5da84523a"
+    },
+    {
+      "path": "./companion-room/cel/reading-pavilion.webp",
+      "sha256": "3827c0ceeca07db026268efaa4f77596475eee9230d7c87a7fb8b9cd57d94f53"
+    },
+    {
+      "path": "./companion-room/cel/town-christmas-tree.webp",
+      "sha256": "f8a1b311e3454240ebec126340aaa0d93a92994c22c2b37135a7e9e0820f8232"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/bram-blink.webp",
+      "sha256": "903c020f1c98b1e0b706d7fae0cf3459932becd72cc34fc4a393a94d0a524b8c"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/bram-drag.webp",
+      "sha256": "8a2d1a7c988fcb057aa9c4cb4ea58effe996231e49c91053107155f7873cd169"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/bram-home.webp",
+      "sha256": "e1283d2fb9ac5d26ae6eb5623cf3cbdafeb6c79eacadf4356dc372086d85eb07"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/bram-idle.webp",
+      "sha256": "ddd0682bea4c3fa7a29cc7a30c7630c21b9206079c74d99cc7d74436b5ec7e98"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/bram-read.webp",
+      "sha256": "c63df845adc0b04603ffd44a7c5b882c5ba55397a6d15513d95a773abd13aded"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/bram-sleep.webp",
+      "sha256": "47d7eb171082dcffcfe6a0929b82e4c6cb24fd105592d23928841aedf350cd36"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/bram-think.webp",
+      "sha256": "2fdfd8b3fe7573b2bdbc1a69ccb75615c91c18ff88d7bf6da39ec7892b2e78f3"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/bram-walk-1.webp",
+      "sha256": "cbb7d4684e7cb3c3a7f53d4b0cd987f1940535b1bca1f465c577c1f5a0831536"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/bram-walk-2.webp",
+      "sha256": "c09266a9c4361278a782f14cf9e81584b820205204d887cab4022412b4f49def"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/edda-blink.webp",
+      "sha256": "54b7cdcfff1f5c4bc5e6863f5ce88ed27cde499c82f25e0414d8a6e5cf005b05"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/edda-drag.webp",
+      "sha256": "adc055f88720c75b2ffc9034e76393289e7a59646ec04323f6454d1f754dde66"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/edda-home.webp",
+      "sha256": "268918c874222818ce7811ca3e9fd45b8b05c879357f58652bb22a8a738f8f2d"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/edda-idle.webp",
+      "sha256": "2f78c6663dd3dee67e5a6fea7b9310df8ad5a92b22510b6ac47b2537e4867e27"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/edda-read.webp",
+      "sha256": "14c4d55414f7faca26f9cc9df3aec3b5b0a27778dddcb3e672193c06bf6b6057"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/edda-sleep.webp",
+      "sha256": "00300d476449253a6d809da2ce0b34e1e2873fb5e092ba89d89c01f06bf46bcb"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/edda-think.webp",
+      "sha256": "a65a5dd2c9eb33200e1b1885d34d81bb5c6681c1631dc868d95aa8c020633e00"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/edda-walk-1.webp",
+      "sha256": "75bfd38b76240d5d8c76872e37c89d9d701d73bdaa4f5f17d7e4462d753c9dad"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/edda-walk-2.webp",
+      "sha256": "3f4e8433c1e5dc8f7b20702a08f4bb39bacb03b08f0b9676c4fb81b5c48054cd"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/garden-lane.webp",
+      "sha256": "4ac55cdc721220d0f329730331327cec5718435a3fe656a38a8f96c49d88770d"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/tessa-blink.webp",
+      "sha256": "8959cf60a95f476e65ec873d63fee76c53d4086b2cc9014c6bf2fae6d1f2a31f"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/tessa-drag.webp",
+      "sha256": "257b5651e15c4b4bd5c0de7036e1e13487ff25d10e48ab2564bd179be0fbb861"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/tessa-home.webp",
+      "sha256": "2a2234af458715ef7a538925e6ce2077d4a62e40f276caac71af9cf191a70fbe"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/tessa-idle.webp",
+      "sha256": "a0b96f421044b972d26c519aec87d559aa3a54f9fa4765e2dfb1b3531adf8d88"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/tessa-read.webp",
+      "sha256": "9c19a10cd2fa9a897a6d377a0293e42f0928d4a586bf8a0a58e13227a2da4d1e"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/tessa-sleep.webp",
+      "sha256": "9c8ab7e4d4a3c37047d49204533e58037bfe7630aef6c4639a55a0ed90c81a6c"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/tessa-think.webp",
+      "sha256": "76875a85bc603a9eaad99574fc30013c3c14f92f7ad5ae3e7b761dcb9bc83e84"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/tessa-walk-1.webp",
+      "sha256": "8aa22b69f522561ae9c9240b341249bf1d60ad5f9845e490afcdad83ccd6a2e2"
+    },
+    {
+      "path": "./companion-room/cel/town-residents/tessa-walk-2.webp",
+      "sha256": "907c850198bbfb20559557db07cfa88cb1fef69ab7419131fd45a3950198aa06"
+    },
+    {
+      "path": "./companion-room/cel/workforce/atlas-blink.webp",
+      "sha256": "acdef8dd44140ce9c46b4286088c396963d2f7f889a3ae818542dae588991883"
+    },
+    {
+      "path": "./companion-room/cel/workforce/atlas-drag.webp",
+      "sha256": "95528306753735c688a456293aec6dc033516e2859dac070c5d3b258e5fae638"
+    },
+    {
+      "path": "./companion-room/cel/workforce/atlas-home.webp",
+      "sha256": "e74fc984a127670ba208092059892921d60840716cbb57da6d7a07fb981e2de9"
+    },
+    {
+      "path": "./companion-room/cel/workforce/atlas-idle.webp",
+      "sha256": "48bb8b1cffd105b973c11c66d6eaa4b40c88ee2ced60cd3270fd85e7ee5ff409"
+    },
+    {
+      "path": "./companion-room/cel/workforce/atlas-read.webp",
+      "sha256": "79f50b64b534fa7a79664df1cfaafd97b795c0822f3b7932898c7b541285156c"
+    },
+    {
+      "path": "./companion-room/cel/workforce/atlas-sleep.webp",
+      "sha256": "8be6e317291fa6ce017afd05610187a4a5b6e5498a83cea7aa40268007157c90"
+    },
+    {
+      "path": "./companion-room/cel/workforce/atlas-think.webp",
+      "sha256": "e7b8a6e97f2c2c417f3d5c11c711aa7145b2763ee5e70a0b66f69c28aecd68b7"
+    },
+    {
+      "path": "./companion-room/cel/workforce/atlas-walk-1.webp",
+      "sha256": "1221e53bea9c22b7605dd4e7123b60119b081126b2cd4e7c7e450417ea9ca7b4"
+    },
+    {
+      "path": "./companion-room/cel/workforce/atlas-walk-2.webp",
+      "sha256": "b2f6eb18b40938dbe817a25c29715c61510f2071bfe879d1d741a05805d262b8"
+    },
+    {
+      "path": "./companion-room/cel/workforce/banan-home.webp",
+      "sha256": "c961ad7641748764987e9f8d7053f690b1a7a7a3d32b3bd9e8f17233f2bd4c5d"
+    },
+    {
+      "path": "./companion-room/cel/workforce/coffee-lane-v2.webp",
+      "sha256": "1750c51dc2cbf520df81fe4b78e1b3799fdbd3e6e5accb1c9489c17a8a0dcf11"
+    },
+    {
+      "path": "./companion-room/cel/workforce/coffee-living-v3.webp",
+      "sha256": "08c96047b01a687372da3f5b5c6471d94b3b50e808008bc0a113dc575e50012c"
+    },
+    {
+      "path": "./companion-room/cel/workforce/gem-home.webp",
+      "sha256": "f62d5be76a9d66c539a6c45e8dd2da9d80fbbddf86102dfbc63763ec0e19b5a6"
+    },
+    {
+      "path": "./companion-room/cel/workforce/git-coffee-room-v3.webp",
+      "sha256": "2a53a54dacf3c771a53d5c3a8f7f2b7f3930136e54c826f1d965b80518cb4190"
+    },
+    {
+      "path": "./companion-room/cel/workforce/iris-blink.webp",
+      "sha256": "91fc6996ec742488502efddd809fa94b4e89d634a5893929119f0dc8a0de7b5e"
+    },
+    {
+      "path": "./companion-room/cel/workforce/iris-drag.webp",
+      "sha256": "906ab0e4afc1c1fb99020199009c70d2f54268e58295e2156044b3224af1ebcb"
+    },
+    {
+      "path": "./companion-room/cel/workforce/iris-home.webp",
+      "sha256": "865ff7ae314792205c3091900dd976f6e77d5f9a0d4fca9c3fd97fd9c01eea86"
+    },
+    {
+      "path": "./companion-room/cel/workforce/iris-idle.webp",
+      "sha256": "14f30e33805507e1f13e142b788ddbf63ec803cba8edc77a6d39a14d5143c2f5"
+    },
+    {
+      "path": "./companion-room/cel/workforce/iris-read.webp",
+      "sha256": "ac3580100c24a4f0817f65c3747896871c3542c0e55a6390e112cdb7b6328cf5"
+    },
+    {
+      "path": "./companion-room/cel/workforce/iris-sleep.webp",
+      "sha256": "f93fd5d12254310621ec5a7c52a9cabe82bbd93c20f28e91f39a053ca2f21a21"
+    },
+    {
+      "path": "./companion-room/cel/workforce/iris-think.webp",
+      "sha256": "0ab2d1a96aca7b013075c0835f9b5904a88abe54ef871d07f35d16c928b295fb"
+    },
+    {
+      "path": "./companion-room/cel/workforce/iris-walk-1.webp",
+      "sha256": "b832aa266b5e1178a3e1fe4ef834d1dacdcb71260928ac553f9d691965d183c1"
+    },
+    {
+      "path": "./companion-room/cel/workforce/iris-walk-2.webp",
+      "sha256": "bc5f4bb66eb4452f2acc14377898ecf3b4da607d1e98f7706e7314aeae327a16"
+    },
+    {
+      "path": "./companion-room/cel/workforce/nova-blink.webp",
+      "sha256": "c0de2a144bd0beee5a3ddc84c1c961a4dcd710a81ee0f46c16c38973b9d40a78"
+    },
+    {
+      "path": "./companion-room/cel/workforce/nova-drag.webp",
+      "sha256": "a2fa1fce91f513c50680cedd5375eb7131232f134c22f2dbeb2f1f55af04c215"
+    },
+    {
+      "path": "./companion-room/cel/workforce/nova-home.webp",
+      "sha256": "9c31018e297c542bef9aafe45352f0e4ab0f29204d436b8cad5bace492d7f0ec"
+    },
+    {
+      "path": "./companion-room/cel/workforce/nova-idle.webp",
+      "sha256": "d8eb44b41ff3a4b8608c9dd6ad9eae673adbd4b2cc57f1415ce5cfdf435292ad"
+    },
+    {
+      "path": "./companion-room/cel/workforce/nova-read.webp",
+      "sha256": "83ceaef53b0c47e020f5e0a619ec21ddb22b402de1e125e9ebcd10ce529b68c0"
+    },
+    {
+      "path": "./companion-room/cel/workforce/nova-sleep.webp",
+      "sha256": "6f4c181ae0ceca1eb2233d6e5bab1062268f1a89764400c17d388e1b0b437b08"
+    },
+    {
+      "path": "./companion-room/cel/workforce/nova-think.webp",
+      "sha256": "9f529bece4aefe956ec313096824b5f1842e2b3695a4798598ae4716a158b9e3"
+    },
+    {
+      "path": "./companion-room/cel/workforce/nova-walk-1.webp",
+      "sha256": "bc27435eb8eddc53ac898ec1980f6e7b0b4d641b3577b3bc1495bc2ccad6786a"
+    },
+    {
+      "path": "./companion-room/cel/workforce/nova-walk-2.webp",
+      "sha256": "1c9c8c3e7eb20c1ce3adbf8976094fe6fcaf4b99565b8c3a8c6018ef43e53632"
+    },
+    {
+      "path": "./companion-room/cel/workforce/office-coffee-room-v3.webp",
+      "sha256": "6cedbc08ce6664e52589544d7acce3ad26cf9f8b6358c6b8f0c79a2b37edc2b4"
+    },
+    {
+      "path": "./companion-room/cel/workforce/office-coffee-walk-1-v5.webp",
+      "sha256": "b2c41df4ffebfe92d12cf84756490e977df40fcdff5d7fa6820329f8274aeab3"
+    },
+    {
+      "path": "./companion-room/cel/workforce/office-coffee-walk-2-v5.webp",
+      "sha256": "dd5ef80bc9e0e82a8b14a8db90ac20610d78a4954f66223361f88b9adf5cf3d3"
+    },
+    {
+      "path": "./companion-room/cel/workforce/office-coffee-walk-3-v5.webp",
+      "sha256": "a5a42f3148935983d6ea59cf9168be3e45bc21141d0e990d88161432b6f28b12"
+    },
+    {
+      "path": "./companion-room/cel/workforce/office-coffee-walk-4-v5.webp",
+      "sha256": "79c826dc6443817d932b1f9761e32ad31494a08dd8fa85da870712b6147613af"
+    },
+    {
+      "path": "./companion-room/cel/workforce/office-coffee-walk-5-v5.webp",
+      "sha256": "7073a3c61640a6f99a4654a111dbe9644e7f2397446b05abc333930c8496179d"
+    },
+    {
+      "path": "./companion-room/cel/workforce/office-coffee-walk-6-v5.webp",
+      "sha256": "c0107fe366c2cf24594b6b0500230544677c40d46b1d4dd19d74342af32ffe55"
+    },
+    {
+      "path": "./companion-room/cel/workforce/office-coffee-walk-7-v5.webp",
+      "sha256": "ad314f3179d7bc4f73406e4b5fc187cbe4b65c563d2e236c5c29b4f152bb8161"
+    },
+    {
+      "path": "./companion-room/cel/workforce/office-coffee-walk-8-v5.webp",
+      "sha256": "fa1bf346e757bade2bab46dd9dcb41c52b92df378147082126458f838cdaf36f"
+    },
+    {
+      "path": "./companion-room/cel/workforce/orion-blink.webp",
+      "sha256": "660a9dcc84a66e5fe25e0160893efc6af9fbafff93edc1aab127b7a62e2fe6ce"
+    },
+    {
+      "path": "./companion-room/cel/workforce/orion-drag.webp",
+      "sha256": "6f2bef6ced7930cca2d84150c2191749dac2ea7d1bd67404e2710738c3b06981"
+    },
+    {
+      "path": "./companion-room/cel/workforce/orion-home.webp",
+      "sha256": "9f9e4def2845d2896a24b21c27f0c862a03e41999319aeb496e9154cc9591c6b"
+    },
+    {
+      "path": "./companion-room/cel/workforce/orion-idle.webp",
+      "sha256": "970142aabf174f287774ad94b8bfe22e44f7528e212e4b40cf655a4008390eff"
+    },
+    {
+      "path": "./companion-room/cel/workforce/orion-read.webp",
+      "sha256": "81d32f036f3007a66b68d906c9adbb9651bffe13b7d7167a1d8dfff72530113b"
+    },
+    {
+      "path": "./companion-room/cel/workforce/orion-sleep.webp",
+      "sha256": "9d1f791f3d85c0f27b3555001c87e8ad66abc71faa6e305e25060d27ebd6b469"
+    },
+    {
+      "path": "./companion-room/cel/workforce/orion-think.webp",
+      "sha256": "c950b2fc6e76c90b1c85b5fbaa6c64d4364c28f629c3b72690294a42e53dabd9"
+    },
+    {
+      "path": "./companion-room/cel/workforce/orion-walk-1.webp",
+      "sha256": "e11d593a09a86a4de811e1ed94e75ffcbc30c04d711888fe03a67cba1fcfeb9a"
+    },
+    {
+      "path": "./companion-room/cel/workforce/orion-walk-2.webp",
+      "sha256": "6d67ac2658bb81742671749a0b233dcc77726febbe5aec6c75576bc4101018a6"
+    },
+    {
+      "path": "./companion-room/cel/workforce/residential-lane.webp",
+      "sha256": "e6cbe9eae0232cdcbae2caf087493d41032a2ab3fd2fb605942fa06cee4af426"
+    },
+    {
+      "path": "./companion-room/portraits/banan-fullbody-cel-v3.webp",
+      "sha256": "955348e6bb0d40fc4bff442ac6caba3acfbb6b0e543199abd2894c73a56d2cb3"
+    },
+    {
+      "path": "./companion-room/portraits/gem-fullbody-cel-v3.webp",
+      "sha256": "cd21137d01827429a979b31c946098e9b26d1a178049d1e017857a2629b644a3"
+    },
+    {
+      "path": "./companion-room/portraits/git-coffee-fullbody-cel-v3.webp",
+      "sha256": "7b6d02c7f08a8a06bae7ebb62c05f0400733fc285a9effc4f1f261ef785539ea"
+    },
+    {
+      "path": "./companion-room/portraits/office-coffee-fullbody-cel-v3.webp",
+      "sha256": "1ec99f79176aae63a1686837fb8912defc4a383d89eec3aed49360b49e038c10"
+    },
+    {
+      "path": "./companion-room/workforce/banan-blink-cel-v3.webp",
+      "sha256": "084a025b94e92c6878525739292a566f2f694b09b5782d0dbc8619a3bd7ecbd6"
+    },
+    {
+      "path": "./companion-room/workforce/banan-drag-cel-v3.webp",
+      "sha256": "aeaf734ea36fa1eab1160a34b428d56573e27cf74f34b19fffb901b3ae139dc5"
+    },
+    {
+      "path": "./companion-room/workforce/banan-idle-cel-v3.webp",
+      "sha256": "da986b71513304f95e29243cf4cdd7be0661f38b40a577ba18db842e8582eb15"
+    },
+    {
+      "path": "./companion-room/workforce/banan-read-cel-v3.webp",
+      "sha256": "404f2aad9e9d1fdc3f0a81040c667daf0c754cb5c7191b7f2e349f3a0a90f458"
+    },
+    {
+      "path": "./companion-room/workforce/banan-sleep-cel-v3.webp",
+      "sha256": "a3395af4c5f5bfeefb282c226bb5277c7a3581588b101f3671f536c62d56fa9a"
+    },
+    {
+      "path": "./companion-room/workforce/banan-think-cel-v3.webp",
+      "sha256": "43ac5a5acac37aa2e7564af66b921f9a1cece4a77780196db1bfc2e69ee5f5a4"
+    },
+    {
+      "path": "./companion-room/workforce/banan-walk-1-cel-v3.webp",
+      "sha256": "eeb27382f244eeec71c33ecb2aff9796ed3aebdbe6ef670bd97e60010493c0f5"
+    },
+    {
+      "path": "./companion-room/workforce/banan-walk-2-cel-v3.webp",
+      "sha256": "e2c3a68afca541494bcb9ba13e5e7e7c8004e8bd5b1329cfdc4ff07e6a640efa"
+    },
+    {
+      "path": "./companion-room/workforce/banan-walk-3-cel-v3.webp",
+      "sha256": "20bc6573c862a62eb6948aa99ce76e08de9d0f937d4deb945473d9d779c763e7"
+    },
+    {
+      "path": "./companion-room/workforce/banan-walk-4-cel-v3.webp",
+      "sha256": "e73d0a04614c318f034a895109932405acbdce723347d3f8b52e83161a69943c"
+    },
+    {
+      "path": "./companion-room/workforce/banan-wave-cel-v3.webp",
+      "sha256": "0316e3dc3057aefd977439ee2edb28c97d09bb27c4ad37c848e530c7364c6b5c"
+    },
+    {
+      "path": "./companion-room/workforce/banan-window-cel-v3.webp",
+      "sha256": "0bbba5e0799d8007ace818c56d3e1b9c833048b7282b9293cea4d59844b45693"
+    },
+    {
+      "path": "./companion-room/workforce/gem-blink-cel-v3.webp",
+      "sha256": "51fbf71be19dc33b539462681845064bcb7767bae72ffd63fce9d3f6a4b68967"
+    },
+    {
+      "path": "./companion-room/workforce/gem-drag-cel-v3.webp",
+      "sha256": "4193c609f3fedd55cdfc5e5ddfd6a2e426eb1dd6e87befd3103e9ab27e47897d"
+    },
+    {
+      "path": "./companion-room/workforce/gem-idle-cel-v3.webp",
+      "sha256": "ab70a6b50bcfd27950cfea78887fc229918ff9f004abb3bc189e50148cd0c855"
+    },
+    {
+      "path": "./companion-room/workforce/gem-read-cel-v3.webp",
+      "sha256": "eb004e55e8123269c82bc2eb09e1f85277cacca92c80fa9e73f50f8399a88695"
+    },
+    {
+      "path": "./companion-room/workforce/gem-sleep-cel-v3.webp",
+      "sha256": "33c151f91ce6083534904d03e15c2b1243a529b84d4ef6a8d2feaae7e3256544"
+    },
+    {
+      "path": "./companion-room/workforce/gem-think-cel-v3.webp",
+      "sha256": "1ccf27bc2f1ab6d7ece60e42a36bcc47b420f5794530ce51620406df67202722"
+    },
+    {
+      "path": "./companion-room/workforce/gem-walk-1-cel-v3.webp",
+      "sha256": "5db8b9151e00b554ea3122578c7d55633119818075431142fdef8a93726be094"
+    },
+    {
+      "path": "./companion-room/workforce/gem-walk-2-cel-v3.webp",
+      "sha256": "776bf70bb9f74be34f51963558dcc1eafbe308dc971bee2e5d6307702a7568e5"
+    },
+    {
+      "path": "./companion-room/workforce/gem-walk-3-cel-v3.webp",
+      "sha256": "a7826f37da76d775c923a6decc9fee19f4872f1a09fe684b55432f919e4bdf76"
+    },
+    {
+      "path": "./companion-room/workforce/gem-walk-4-cel-v3.webp",
+      "sha256": "94330532192897739d401ad425e414068231884a0ab54c118af6c6e46ffaa8eb"
+    },
+    {
+      "path": "./companion-room/workforce/gem-wave-cel-v3.webp",
+      "sha256": "4319d83451f9e12238eed75c9703dbcfc47540afe5dddd4e53df97a0327369ce"
+    },
+    {
+      "path": "./companion-room/workforce/gem-window-cel-v3.webp",
+      "sha256": "7eb2fb056df7556f29b25c4a7bed9c321d868dfaa60b556181f024349b357f9c"
+    },
+    {
+      "path": "./companion-room/workforce/git-coffee-blink-cel-v3.webp",
+      "sha256": "5f2e7f8b2808e8c84e3af1071df9841f07c1e95a287ac06f3fba403527dfdeab"
+    },
+    {
+      "path": "./companion-room/workforce/git-coffee-drag-cel-v3.webp",
+      "sha256": "0ac125eeb6901dbda001c97376cad3d1d8d8a4e4a7e7d784691746804f593d6d"
+    },
+    {
+      "path": "./companion-room/workforce/git-coffee-idle-cel-v3.webp",
+      "sha256": "f8768e408e42ae1273e00a40e075dfda6fe581596581962de30604f9637d867b"
+    },
+    {
+      "path": "./companion-room/workforce/git-coffee-read-cel-v3.webp",
+      "sha256": "9fd1927dda369256436136421072394c6c5118f1e55406c402e23f1a30e5a973"
+    },
+    {
+      "path": "./companion-room/workforce/git-coffee-sleep-cel-v3.webp",
+      "sha256": "68adcda05586719f58ce58513b7bc61aa8ac42180503f62f9c18ab9079f4e9fa"
+    },
+    {
+      "path": "./companion-room/workforce/git-coffee-think-cel-v3.webp",
+      "sha256": "c097761bbd8e764b03c5b6bb118093f1e1b7bc8f2dc015389ddfa6e4d305dbe3"
+    },
+    {
+      "path": "./companion-room/workforce/git-coffee-walk-1-cel-v3.webp",
+      "sha256": "ec77493383b2e9512f64dc86627c517f9d73791d3a13e2c705206e421c77e04f"
+    },
+    {
+      "path": "./companion-room/workforce/git-coffee-walk-2-cel-v3.webp",
+      "sha256": "85aa71b6a66549e15389004fe137ed9b00940c47ca9e7bcd1539bbcc805349d2"
+    },
+    {
+      "path": "./companion-room/workforce/git-coffee-walk-3-cel-v3.webp",
+      "sha256": "0ffb6b3a321a9b9f6d02074dbd54fd531f1f19e11040e72d761e02cda095fbaf"
+    },
+    {
+      "path": "./companion-room/workforce/git-coffee-walk-4-cel-v3.webp",
+      "sha256": "91273c425a9a3b7c149206f6eb7fbb38638d11d4a6d2548fc442d54f0a044cd0"
+    },
+    {
+      "path": "./companion-room/workforce/git-coffee-wave-cel-v3.webp",
+      "sha256": "02ad3142945583decad6eab39f911fd1429e8a4ac0b2c09e4acba3ba56eac660"
+    },
+    {
+      "path": "./companion-room/workforce/git-coffee-window-cel-v3.webp",
+      "sha256": "aa67d1829330c04f6ee80e28bf20298f847cda31d7f0a8ae248ebbf53795fdb3"
+    },
+    {
+      "path": "./companion-room/workforce/office-coffee-blink-cel-v3.webp",
+      "sha256": "17a89e429c730a45754f7c23b6283d87c85b69329e61e41cefd3bd30528fdf73"
+    },
+    {
+      "path": "./companion-room/workforce/office-coffee-drag-cel-v3.webp",
+      "sha256": "8afd7c40c70a4ab2a919ec98dfc32c9780372c8d29e3734d5a15d415bfab8c65"
+    },
+    {
+      "path": "./companion-room/workforce/office-coffee-idle-cel-v3.webp",
+      "sha256": "3bc6cdefd03e3b0397ecdacaae387b4db1b90d6213c9881a55c718aa886399c7"
+    },
+    {
+      "path": "./companion-room/workforce/office-coffee-read-cel-v3.webp",
+      "sha256": "b3fadab755bd8b8489c3ca4bffed391cb4c7f619a42830b4496fa774a2fae591"
+    },
+    {
+      "path": "./companion-room/workforce/office-coffee-sleep-cel-v3.webp",
+      "sha256": "5c0f13aa945e2188434cd16d5d503fcdf5306d24071accbac01d76d727f1972a"
+    },
+    {
+      "path": "./companion-room/workforce/office-coffee-think-cel-v3.webp",
+      "sha256": "c27c6d3f03581fd3e5f2f0eae06a2471f467f80050d65a427b1627c59e53332f"
+    },
+    {
+      "path": "./companion-room/workforce/office-coffee-walk-1-cel-v3.webp",
+      "sha256": "dc4b12f4d780a25ec036f4ff695c251002eea3fb084b4bb48744ed0069f08626"
+    },
+    {
+      "path": "./companion-room/workforce/office-coffee-walk-2-cel-v3.webp",
+      "sha256": "aea6209c60919b9844365d14d7229d28e9fc25d160260005597ea7a9ee45a769"
+    },
+    {
+      "path": "./companion-room/workforce/office-coffee-walk-3-cel-v3.webp",
+      "sha256": "a8c0bb9aa83c31b720294425f6bed594324f5b443969e2da61021e6e25d1f93c"
+    },
+    {
+      "path": "./companion-room/workforce/office-coffee-walk-4-cel-v3.webp",
+      "sha256": "86fb74cda864ba1d422d84246f63009ac41122c7a8c24a78f6317bcb7a406979"
+    },
+    {
+      "path": "./companion-room/workforce/office-coffee-wave-cel-v3.webp",
+      "sha256": "2fe08bff82b781dbdec2b450c23acec418a40ed7d0a8cd4c59bc4f5950aa54d5"
+    },
+    {
+      "path": "./companion-room/workforce/office-coffee-window-cel-v3.webp",
+      "sha256": "a157a8c79eed6bda601b7af7434e99839cf6ed7f84fb72b9e2b1cd8dc6ecbc9d"
+    }
+  ]
+}

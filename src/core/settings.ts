@@ -1,4 +1,5 @@
 import {validateGender,type Gender} from './genderIdentity';
+import {ageFromBirthday} from './characterAges';
 import { validateImageOrigin } from "./imageOrigin";
 import type { Msg } from "./types";
 import { EMOTIONS, REPLY_FORMAT_RULES } from "./emotion";
@@ -19,8 +20,11 @@ export interface Settings {
   autoStart: boolean;
   userName: string;
   userGender: Gender;
+  userBirthday: string;
   charName: string;
   avatarDir: string;
+  manaTownAvatar: 'modular'|'original';
+  mainLayout?: 1|2|3;
   systemPrompt: string;
 }
 
@@ -72,9 +76,12 @@ export const DEFAULT_SETTINGS: Settings = {
   autoStart: false,
   userName: "Friend",
   userGender: "unspecified",
+  userBirthday: "",
   charName: "Mana",
   // Empty means the default avatar shipped with the application.
   avatarDir: "",
+  manaTownAvatar: 'modular',
+  mainLayout: 1,
   systemPrompt: DEFAULT_PROMPT,
 };
 
@@ -88,6 +95,9 @@ export function validateSettings(value: unknown): Settings {
     if (typeof value[key] === "string") result[key] = value[key];
   }
   result.userGender=validateGender(value.userGender);
+  if(value.manaTownAvatar==='original'||value.manaTownAvatar==='modular')result.manaTownAvatar=value.manaTownAvatar;
+  if(value.mainLayout===1||value.mainLayout===2||value.mainLayout===3)result.mainLayout=value.mainLayout;
+  result.userBirthday=ageFromBirthday(value.userBirthday)!==undefined?value.userBirthday as string:'';
   const normalizedPrompt = result.systemPrompt.replace(/\r\n/g, "\n").trim();
   if ([LEGACY_DEFAULT_PROMPT, PREVIOUS_DEFAULT_PROMPT].some((prompt) => normalizedPrompt === prompt.replace(/\r\n/g, "\n").trim())) result.systemPrompt = DEFAULT_PROMPT;
   for (const key of ["userName", "charName"] as const) {

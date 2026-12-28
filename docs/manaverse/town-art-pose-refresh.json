@@ -1,0 +1,74 @@
+[
+  {
+    "id": "pose-luna-sketch.webp",
+    "kind": "object",
+    "source": "luna-sketch.webp",
+    "reference": "C:/AI/ManaAI-CV-2/public/companion-room/luna-sketch.webp",
+    "prompt": "STYLE TRANSFER ONLY of the FIRST reference: match the SECOND reference's cohesive clean cel-shaded anime game rendering, crisp dark outlines, flat local colors and hard-edged shadows. Keep EXACTLY the first character's identity, age, body proportions, pose, clothes, gaze, held object, hands and camera. Do not borrow the second character's identity or outfit. Preserve the depicted activity: a pencil must touch the sketchbook in drawing poses, waving stays waving, holding a leaf stays a leaf, eyes-closed quiet rest stays standing rest. Full figure, isolated on true transparent background, no ground, shadow, aura, vignette, text, icons, emotes or added props. Do not sit a standing character or stand a seated character.",
+    "transparent": true,
+    "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-ea1f5f79-1abd-4db4-bb6a-7f6453ae3bb6.png"
+  },
+  {
+    "id": "pose-children/mira-sketch.webp",
+    "kind": "object",
+    "source": "children/mira-sketch.webp",
+    "reference": "C:/AI/ManaAI-CV-2/public/companion-room/children/mira-sketch.webp",
+    "prompt": "STYLE TRANSFER ONLY of the FIRST reference: match the SECOND reference's cohesive clean cel-shaded anime game rendering, crisp dark outlines, flat local colors and hard-edged shadows. Keep EXACTLY the first character's identity, age, body proportions, pose, clothes, gaze, held object, hands and camera. Do not borrow the second character's identity or outfit. Preserve the depicted activity: a pencil must touch the sketchbook in drawing poses, waving stays waving, holding a leaf stays a leaf, eyes-closed quiet rest stays standing rest. Full figure, isolated on true transparent background, no ground, shadow, aura, vignette, text, icons, emotes or added props. Do not sit a standing character or stand a seated character.",
+    "transparent": true,
+    "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-39700283-4726-415a-ba31-ead9a34a843b.png"
+  },
+  {
+    "id": "pose-children/mira-wave.webp",
+    "kind": "object",
+    "source": "children/mira-wave.webp",
+    "reference": "C:/AI/ManaAI-CV-2/public/companion-room/children/mira-wave.webp",
+    "prompt": "STYLE TRANSFER ONLY of the FIRST reference: match the SECOND reference's cohesive clean cel-shaded anime game rendering, crisp dark outlines, flat local colors and hard-edged shadows. Keep EXACTLY the first character's identity, age, body proportions, pose, clothes, gaze, held object, hands and camera. Do not borrow the second character's identity or outfit. Preserve the depicted activity: a pencil must touch the sketchbook in drawing poses, waving stays waving, holding a leaf stays a leaf, eyes-closed quiet rest stays standing rest. Full figure, isolated on true transparent background, no ground, shadow, aura, vignette, text, icons, emotes or added props. Do not sit a standing character or stand a seated character.",
+    "transparent": true,
+    "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-ec652056-1f82-496b-86da-cc07f50bb3d6.png"
+  },
+  {
+    "id": "pose-children/mira-leaf.webp",
+    "kind": "object",
+    "source": "children/mira-leaf.webp",
+    "reference": "C:/AI/ManaAI-CV-2/public/companion-room/children/mira-leaf.webp",
+    "prompt": "STYLE TRANSFER ONLY of the FIRST reference: match the SECOND reference's cohesive clean cel-shaded anime game rendering, crisp dark outlines, flat local colors and hard-edged shadows. Keep EXACTLY the first character's identity, age, body proportions, pose, clothes, gaze, held object, hands and camera. Do not borrow the second character's identity or outfit. Preserve the depicted activity: a pencil must touch the sketchbook in drawing poses, waving stays waving, holding a leaf stays a leaf, eyes-closed quiet rest stays standing rest. Full figure, isolated on true transparent background, no ground, shadow, aura, vignette, text, icons, emotes or added props. Do not sit a standing character or stand a seated character.",
+    "transparent": true,
+    "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-689e635d-7454-44ce-8e80-7de727fe337f.png"
+  },
+  {
+    "id": "pose-children/mira-rest.webp",
+    "kind": "object",
+    "source": "children/mira-rest.webp",
+    "reference": "C:/AI/ManaAI-CV-2/public/companion-room/children/mira-rest.webp",
+    "prompt": "STYLE TRANSFER ONLY of the FIRST reference: match the SECOND reference's cohesive clean cel-shaded anime game rendering, crisp dark outlines, flat local colors and hard-edged shadows. Keep EXACTLY the first character's identity, age, body proportions, pose, clothes, gaze, held object, hands and camera. Do not borrow the second character's identity or outfit. Preserve the depicted activity: a pencil must touch the sketchbook in drawing poses, waving stays waving, holding a leaf stays a leaf, eyes-closed quiet rest stays standing rest. Full figure, isolated on true transparent background, no ground, shadow, aura, vignette, text, icons, emotes or added props. Do not sit a standing character or stand a seated character.",
+    "transparent": true,
+    "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-e7eab652-0b50-4df6-aad1-05eb18826461.png"
+  },
+  {
+    "id": "pose-luna-write.webp",
+    "kind": "object",
+    "source": "luna-write.webp",
+    "reference": "C:/AI/ManaAI-CV-2/public/companion-room/luna-sketch.webp",
+    "prompt": "STYLE TRANSFER ONLY of the FIRST reference: match the SECOND reference's cohesive clean cel-shaded anime game rendering, crisp dark outlines, flat local colors and hard-edged shadows. Keep EXACTLY the first character's identity, age, body proportions, pose, clothes, gaze, held object, hands and camera. Do not borrow the second character's identity or outfit. Preserve the depicted activity: a pencil must touch the sketchbook in drawing poses, waving stays waving, holding a leaf stays a leaf, eyes-closed quiet rest stays standing rest. Full figure, isolated on true transparent background, no ground, shadow, aura, vignette, text, icons, emotes or added props. Do not sit a standing character or stand a seated character.",
+    "transparent": true,
+    "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-ea1f5f79-1abd-4db4-bb6a-7f6453ae3bb6.png"
+  },
+  {
+    "id": "pose-lyra-bottle.webp",
+    "kind": "object",
+    "source": "lyra-bottle.webp",
+    "reference": "C:/AI/ManaAI-CV-2/public/companion-room/lyra-bottle.webp",
+    "prompt": "Redraw the FIRST reference's exact standing Lyra bottle-holding activity in the SECOND reference's clean cel-shaded anime game style. Keep the same adult woman with long pale ash-blonde hair, violet eyes, peach cardigan, plaid skirt, boots, holding ONE blue bottle at chest height with both hands. Keep her identity, pose, age, clothes and body proportions. Crisp dark ink outlines, flat local colors, one sharply bounded shadow tone. Full figure on transparent background. NO sitting, basket, extra bottles, furniture, window, ground, glow, shadow, text, symbols or emotes.",
+    "transparent": true,
+    "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-3fd82e8e-7100-4f62-80db-a7d18ba8dd46.png"
+  },
+  {
+    "id": "pose-luna-window.webp",
+    "kind": "object",
+    "source": "luna-window.webp",
+    "reference": "C:/AI/ManaAI-CV-2/public/companion-room/luna-window.webp",
+    "prompt": "STYLE TRANSFER ONLY. Restyle this exact Luna standing quietly looking upward in clean cel-shaded anime game rendering, crisp dark outlines, flat local colors, hard-edged shadows. Keep her exact identity, age, body proportions, pose, clasped hands, clothes, lavender beret and gaze. Full uncropped figure on true transparent background. There is NO actual window prop in the character sprite: do NOT add one. No furniture, wall, floor, book, extra objects, shadows, glow, symbols, emotes or text.",
+    "transparent": true,
+    "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-19591f19-52d3-44e4-aad2-bc2b429d9239.png"
+  }
+]

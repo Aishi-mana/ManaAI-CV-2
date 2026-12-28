@@ -1,0 +1,215 @@
+{
+  "installed": true,
+  "actions": {
+    "blink": {
+      "source": "work/town-events/aishi-actions-master-v15-preview-v1/blink.png",
+      "sourceSha256": "99638e98bdeb2abb6e29150c1c2fe58cfdc3c9cbbd7039da4cc9c0d50f4e5c56",
+      "sha256": "dfe4519f33d740434234111d4240196c7974c811cbdab954ae579868a69d8008",
+      "bounds": [
+        141,
+        23,
+        300,
+        436
+      ],
+      "translation": [
+        -35,
+        -50
+      ],
+      "scale": 1
+    },
+    "think": {
+      "source": "work/town-events/aishi-actions-master-v15-preview-v1/think.png",
+      "sourceSha256": "d2e37259ba2c705dcfb0ce2a23dcf00541f14ba717bed1e7797d384e7f961612",
+      "sha256": "3a088f15d7c000145c45dc733ae12505c4aea4b3cf6ea3d4bf83724bee67458f",
+      "bounds": [
+        141,
+        22,
+        299,
+        436
+      ],
+      "translation": [
+        -35,
+        -50
+      ],
+      "scale": 1
+    },
+    "wave": {
+      "source": "work/town-events/aishi-actions-master-v15-preview-v1/wave.png",
+      "sourceSha256": "5e4832f503f528fc82a5189bdbe6798fa739158e48858aff45447d21db30c8f9",
+      "sha256": "2ae0b22c3e6e7ab873a6ccebb255b613578ffcb0a64ee055dda6f5fc6bb04847",
+      "bounds": [
+        126,
+        22,
+        315,
+        435
+      ],
+      "translation": [
+        -35,
+        -50
+      ],
+      "scale": 1
+    },
+    "read": {
+      "source": "work/town-events/aishi-actions-master-v15-preview-v1/read.png",
+      "sourceSha256": "b85916d4202a253126c5e472e264ffdf6cd602586879bacc5287ce9c8be0b543",
+      "sha256": "51ca15789625d5e65918454aa574b430395dd7f945ae3caa00103c319c2bcca9",
+      "bounds": [
+        129,
+        15,
+        314,
+        435
+      ],
+      "translation": [
+        -35,
+        -50
+      ],
+      "scale": 1
+    },
+    "sketch": {
+      "source": "work/town-events/aishi-actions-master-v15-preview-v1/sketch.png",
+      "sourceSha256": "75b19e0eed4e452997fce4d0d19934b85fc4a62e9505657eae39cc1c8202ac74",
+      "sha256": "14026811f6e2dbf985bf40e1fb9e27d5cc0267f1cb0352911123d2365f88372d",
+      "bounds": [
+        136,
+        12,
+        305,
+        435
+      ],
+      "translation": [
+        -35,
+        -50
+      ],
+      "scale": 1
+    },
+    "work": {
+      "source": "work/town-events/aishi-actions-master-v15-preview-v1/work.png",
+      "sourceSha256": "4979b7ec6858511d43acbe780a5992831386008340a67aa4e3d8702b46f25d01",
+      "sha256": "28bd4b10171526d4e4c0bf917be0a27e1c6114bcc3da57b83498a6afdfded20c",
+      "bounds": [
+        126,
+        11,
+        316,
+        434
+      ],
+      "translation": [
+        -35,
+        -50
+      ],
+      "scale": 1
+    },
+    "window": {
+      "source": "work/town-events/aishi-actions-master-v15-preview-v1/window.png",
+      "sourceSha256": "d449d196089fb36b227dd5bc46c19e02dae0b21e158f4e936eb659f5523652fd",
+      "sha256": "0ffa5e8dafbd27042b5cdb098f4be04bbd957de69893917494cc95aba4d0d189",
+      "bounds": [
+        140,
+        12,
+        301,
+        435
+      ],
+      "translation": [
+        -35,
+        -50
+      ],
+      "scale": 1
+    },
+    "sleep": {
+      "source": "work/town-events/aishi-actions-master-v15-preview-v1/sleep.png",
+      "sourceSha256": "e6d3d8f8eb3e5fb672683ab6d5d9d164c938ffff7ba5e0d623cdcc0bc39f744f",
+      "sha256": "fcc363b36227e0fe3efce8a8d99a78f8f54c1248f21730c8ae6e49d94ecd7926",
+      "bounds": [
+        11,
+        100,
+        432,
+        343
+      ],
+      "translation": [
+        -34,
+        -139
+      ],
+      "scale": 1
+    },
+    "drag": {
+      "source": "work/town-events/aishi-actions-master-v15-preview-v1/carry.png",
+      "sourceSha256": "e7dae0749bb74f8ebe670471658951314a5912417c9a409aa9546075262e8189",
+      "sha256": "875744c204c16ddfea7a320a79dad3ceaf9c785ea1daa21f085656e491ffc399",
+      "bounds": [
+        133,
+        22,
+        307,
+        435
+      ],
+      "translation": [
+        -35,
+        -50
+      ],
+      "scale": 1
+    },
+    "rest": {
+      "source": "work/town-events/aishi-actions-master-v15-preview-v1/rest.png",
+      "sourceSha256": "5c93eb115937a52fa9ccaec254a67c8fd882c2fab7682c06ba0e5c873f9d5ad0",
+      "sha256": "9594d3bc9d505fc679c5fd533320e32546009ee17fa37d9506638a7c2a535bc3",
+      "bounds": [
+        80,
+        78,
+        362,
+        431
+      ],
+      "translation": [
+        -35,
+        -50
+      ],
+      "scale": 1
+    },
+    "play": {
+      "source": "work/town-events/aishi-actions-master-v15-preview-v1/play.png",
+      "sourceSha256": "c0bfe331807b7207c726a1aea8f2cef386ba5849d50bc9d9ad10f6bc3c5606f3",
+      "sha256": "a5bfd9145b825e869294dd257e14503841c924bdc84974178a35f560a4537497",
+      "bounds": [
+        92,
+        75,
+        350,
+        432
+      ],
+      "translation": [
+        -35,
+        -50
+      ],
+      "scale": 1
+    }
+  },
+  "idleSha256": "27766a59e151bdaad739ea60c22d1907a37bbeaf3ada87c78b85a00aad263faa",
+  "walkHashes": {
+    "aishi-walk-contact-a.webp": "30b6b9cc731b17d3077d15115d0e365906cf61054646665957169451f582978e",
+    "aishi-walk-contact-b.webp": "283893421bdf9ddaa9efbe42f8072f1118912afed62813d557d64070a103cf78",
+    "aishi-walk-down-a.webp": "d6aaaa228aa0ac1af006fee819d6ccf71a37945a2a772636c7246d34a69b55bd",
+    "aishi-walk-down-b.webp": "925a16f1b49c8ffdde67e2829f97e2694eeddf49aa4cde4370e4be764a2868bd",
+    "aishi-walk-pass-a.webp": "a12395933cf2314929e320f6e765255b4d9987c6214dff8e4cc63d583bbdc116",
+    "aishi-walk-pass-b.webp": "dda78ccfdf6f2fce9527e8aedccb55b0c97ed2b5f579646a8b249e9944fdb259",
+    "aishi-walk-up-a.webp": "c356dc0ebac9479f32615d70ac5f425bc6c21ec0d85e0ded0435ef7016107bdd",
+    "aishi-walk-up-b.webp": "3d94e9f9cd1aa4ed8c1e6b92fcf9980ca038db2abf10a50fb5acee21df3ee8c3"
+  },
+  "walkFrameMs": 120,
+  "swimFrames": {
+    "swim-1.png": "3571e166b08633de96d5b11b582e643f6da6de07974bcbbbc4cfed265f239fad",
+    "swim-2.png": "30f962df34c9f2bbef8937f2dc6a2766749ae769adfec7ff2ecf3f10edd2aa25",
+    "swim-3.png": "ef69afdddce7b3665657086892c40ab2773a35ce06447b1909786cd01854442d",
+    "swim-4.png": "23c99a881a872b14a8f8f84aee66b9620e5c2bb9fc88f2f7f2fb0be9880e7a77",
+    "swim-5.png": "bb1d2ba7ecf93307430b2a7fe2f07e8efdbdd1fcb82bb4ec7849311d995dd6ee",
+    "swim-6.png": "901ba18f7aaf03732b8db6612075117cd5e33c5632cb9c2d64151c31cc037fa7",
+    "swim-7.png": "cf9d0192ad7a3048878a773aad7991426afbdd233371469b048af0f0d4739bc4",
+    "swim-8.png": "08d4fadb8a2ca81ada12ea4d914c55a5fe48d12c0078dc681353d0b094293d16"
+  },
+  "swimSource": "work/town-events/aishi-swimming-frame23-v3",
+  "swimwearSource": "work/town-events/aishi-actions-master-v15-preview-v1/swimwear.png",
+  "swimwearTranslation": [
+    -35,
+    -50
+  ],
+  "swimFrameCanvas": 512,
+  "landCanvas": 443,
+  "swimAnchor": [
+    350,
+    230
+  ]
+}

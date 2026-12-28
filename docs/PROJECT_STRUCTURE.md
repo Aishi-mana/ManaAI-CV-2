@@ -1,4 +1,11 @@
+> Current source and remaining acceptance: [2026-12-19 documentation baseline](DOCUMENTATION_BASELINE.md). Dated entries below retain their original verification scope.
+
 # Project structure
+
+## Supervised shopping and focus release — 2026-12-19
+
+`src/core/wardrobeShoppingTrip.ts` owns actual Mana/Lyra collection, doorway travel, counter browsing, accompanied return and the final settled handoff frame. `src/components/useWardrobeShoppingTrip.ts` owns its lifetime and interruption checks; `CompanionRoom.tsx` registers and renders those same managed actors and obtains separate local-AI consent through the existing hangout request path. `aishiHangouts.ts` validates the nearby-only shop plan and guardian reply. `sceneRequestMessage.ts` keeps invitation requests structured as JSON. `dialogFocus.ts` allows native scrolling when wrapping keyboard focus so offscreen disclosures become visible. No sprite assets changed. Native positive child purchase and installed upgrade/retest remain pending; see [the shopping flow](manaverse/supervised-wardrobe-shopping.md) and [current handoff](NEXT_CHAT_HANDOFF.md).
+
 
 <!-- current-status-2026-11-06 -->
 ## Current status — 2026-11-06

@@ -131,3 +131,37 @@ test('Studio uses a dry English vocal and never automatically translates or publ
  assert.match(rust,/english-adaptation-\{nonce\}/);
  assert.match(rust,/\-n/);
 });
+
+test('Practice history survives reload separately from favorites and excludes retries',()=>{
+ const make=(id,source,offNote)=>({id:'studio-'+id,title:'Take',kind:'cover',source,
+  createdAt:'2026-11-2'+id+'T03:00:00.000Z',status:'ready',settings:{wholeSong:true,reference:'voices/mousey-v2-trial-v1_50e_8300s.pth'},
+  vocal:'C:/AI/ManaAI-CV-2/exports/singing/123/vc_mousey-trained-v2.wav',
+  practiceReview:{bucket:'0/6',offNote,similarity:.6,missing:.1,windows:5}});
+ const saved=music.validateStudio({projects:[make(1,'one',.1),make(2,'two',.2),make(3,'ONE',.3),make(4,'bad',2)]});
+ const choices=music.singingChoices(saved.projects);
+ assert.equal(choices.length,1);
+ assert.deepEqual(Array.from(choices[0].practice,r=>r.offNote),[.3,.2]);
+ assert.equal(music.singingChoices(saved.projects,'one')[0].practice.length,1);
+ assert.equal(choices[0].preset,undefined);
+ assert.ok(!JSON.stringify(choices).includes('vc_mousey'));
+});
+test('Studio keeps a preferred checked whole cover per register through reload',()=>{
+ const make=(id,score,favorite=false)=>({id:'studio-'+id,title:'Take',kind:'cover',createdAt:'2026-11-25T03:00:00.000Z',
+  status:'ready',settings:{wholeSong:true},vocal:'C:/AI/ManaAI-CV-2/exports/singing/123/vc_mousey-trained-v2.wav',
+  singingTake:{bucket:'0/6',preset:favorite?'gentle':'steady',score,favorite}});
+ const saved=music.validateStudio({projects:[make('1',.7),make('2',.61,true),make('3',.3,true)]});
+ assert.equal(saved.projects[2].singingTake,undefined);
+ assert.equal(music.singingChoices(saved.projects)[0].preset,'gentle');
+ assert.equal(music.singingChoices(saved.projects.slice(0,1))[0].preset,'steady');
+ assert.equal(music.singingChoices([{...make('4',.7),settings:{wholeSong:false}}]).length,0);
+});
+
+test('Passage ratings survive reload, invalid ratings are ignored',()=>{
+ const part={start:0,end:6,mood:'calm',gesture:'hold',vote:'more'};
+ const p={id:'studio-5',title:'Song',kind:'cover',status:'ready',createdAt:'2026-11-25T03:00:00.000Z',
+ settings:{wholeSong:true},vocal:'C:/AI/ManaAI-CV-2/exports/singing/123/vc_mousey-trained-v2.wav',
+ passages:[part,{...part,start:7,end:10,vote:'bogus'}]};
+ const result=music.validateStudio({projects:[p]}).projects[0].passages;
+ assert.equal(result[0].vote,'more');
+ assert.equal(result[1].vote,undefined);
+});

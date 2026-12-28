@@ -1,5 +1,5 @@
 import {explorationPose,interestReflections,interestTopics,type InterestTopic} from './residentInterests';
-import {residentProfiles} from './residentProfiles';
+import {residentProfiles,residentHomeActivityPoint} from './residentProfiles';
 import type {TownCharacter} from './townCharacters';
 import type {AfternoonOption,ResidentAfternoon,ResidentAfternoons} from './residentAfternoons';
 
@@ -13,7 +13,7 @@ const titles:Record<InterestTopic,readonly string[]>={
  sketching:['Studying one shape in a drawing book','Comparing two drawing ideas through reading','Revisiting a drawing idea for a personal takeaway'],
 };
 function stepOption(owner:TownCharacter,topic:InterestTopic,sourceId:string,key:InterestStep['key']):AfternoonOption{
- const pose=explorationPose(owner),point=owner==='mana'?{x:78,y:69}:residentProfiles[owner].activities.find(a=>a.pose===pose)?.position??{x:46,y:59};
+ const pose=explorationPose(owner),point=owner==='mana'?{x:78,y:69}:residentHomeActivityPoint(owner,pose);
  const title=owner==='luna'?({detail:'Revisiting one mechanism detail in my notebook',compare:'Comparing two mechanism ideas in my notebook',takeaway:'Returning to my notebook for a personal takeaway'}[key]):titles[topic][interestStepKeys.indexOf(key)];
  return {id:`interest-step:${topic}:${key}`,activity:pose,pose,area:owner==='mana'?'living':residentProfiles[owner].home,point:{...point},title,cost:0,interest:topic,continueFrom:sourceId,step:{sourceId,key}};
 }

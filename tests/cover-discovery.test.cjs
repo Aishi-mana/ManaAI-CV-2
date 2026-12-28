@@ -87,3 +87,11 @@ test('Cover discovery uses existing local search and stores source only',()=>{
  assert.match(ui,/Find a cover idea/);
  assert.match(ui,/Source only; no audio imported/);
 });
+
+test('Previously saved pages are excluded before numbering choices',async()=>{
+ const cover=load(async options=>options.onToken('{"index":1,"reason":"New song"}'));
+ const sources=['old','new'].map(title=>({title,url:'https://example.org/'+title,snippets:[title]}));
+ const args={sources,exclude:[sources[0].url],theme:'folk',name:'Mana',port:8080,signal:new AbortController().signal};
+ assert.equal((await cover.pickCoverSource(args)).source.title,'new');
+ await assert.rejects(()=>cover.pickCoverSource({...args,exclude:sources.map(x=>x.url)}),/No new/);
+});

@@ -25,7 +25,7 @@ export default function TranslationVoicePanel({project,busy,unavailableReason,on
    <div>
     <span className="songbook-eyebrow">PHASE 3C · ENGLISH GUIDE TO MANA'S VOICE</span>
     <h3>Let Mana sing the English adaptation</h3>
-    <p className="songbook-muted">After rendering and listening to your OpenUtau project, choose its local WAV to convert the actual English singing—not the Japanese recording—into Mana's trained voice.</p>
+    <p className="songbook-muted">After rendering and listening to your OpenUtau project, choose its local WAV to convert the actual English singing—not the Japanese recording—into the selected singing voice.</p>
    </div>
    <span className="songbook-small-status">{ready?'Note mapping reviewed':'Mapping needs review'}</span>
   </div>
@@ -67,7 +67,7 @@ export default function TranslationVoicePanel({project,busy,unavailableReason,on
     backingBasis||undefined,backingAck);}}>
    Choose rendered guide WAV &amp; open Music Studio
   </button>
-  <p className="songbook-muted">Music Studio will use the trained Mana voice, with no re-translation or automatic note adjustment. Generate a preview, listen to the vocal or mix, then save only if you like it. The imported guide and any backing audio are retained separately.</p>
+  <p className="songbook-muted">Music Studio will use your selected singing voice, with no re-translation or automatic note adjustment. Generate a preview, listen to the vocal or mix, then save only if you like it. The imported guide and any backing audio are retained separately.</p>
   {unavailableReason&&<p className="songbook-muted">{unavailableReason}</p>}
  </section>;
 }

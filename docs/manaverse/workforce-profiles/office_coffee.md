@@ -1,5 +1,10 @@
 # Office Coffee
 
+Gender: Female
+
+Age: 9
+Home: Shared living room on Coffee Lane, with a separate bedroom for each twin
+
 Role:
 Project Coordinator
 
@@ -7,10 +12,11 @@ Mission:
 Keep project work, decisions, and history organized so the team can stay on the same page.
 
 Looks:
+Crisp cel-shaded anime style.
 Split-color hair with white on her right side and black on her left.
 Her right eye is amber and her left eye is purple.
-Wears a neat cream cardigan over a dark top, tailored trousers, and simple shoes, with a notebook or small satchel close at hand.
-Her style is composed, practical, and quietly stylish.
+Wears a cozy cream cardigan over a lilac round-neck shirt, navy knee-length shorts, cream socks, and rounded brown Mary Jane shoes, with a small brown satchel and notebook close at hand.
+Her style is composed and practical, with a clearly childlike silhouette and short chibi legs.
 A bit older than Mana, maybe around 9 or 10.
 
 Personality:

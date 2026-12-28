@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "generation": "built-in image generation and image editing",
+  "sourceDirectory": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e",
+  "sources": {
+    "beach": "exec-5bbf5a8b-2993-4355-aa6b-172a36824a39.png",
+    "market": "exec-72963a2a-90a4-4d33-9758-d2fdd6760c2c.png",
+    "swimming-cove": "exec-d8e0c2b9-24d8-4618-b2d0-5cfe8f3f626f.png",
+    "neri-actions": "exec-090119d0-50a5-461e-b388-43b7e33848a9.png",
+    "pax-actions": "exec-3c4cd1e9-d253-4186-8c09-19c4fe93c3e4.png",
+    "neri-walk": "exec-61ae9968-ee00-4392-8fe8-19568230dda9.png",
+    "pax-walk": "exec-72be8c72-5adb-4923-8441-11b516578db0.png",
+    "neri-portrait": "exec-b5682fed-fa22-470f-b382-9bee6379fc25.png",
+    "pax-portrait": "exec-f4f5f12b-46c4-4c13-8d4c-dc5eb215afed.png",
+    "neri-home-original": "exec-ce8efa9b-ef13-49ac-97a5-642b5b4666fc.png",
+    "pax-home-original": "exec-6d4349e6-39e6-4655-9020-9c4d5dcf157b.png",
+    "neri-home": "exec-fe2e356f-6aef-4c19-852e-c04780565b6c.png",
+    "pax-home": "exec-acc3758e-8259-4f38-b8d5-b8f09858ed21.png"
+  },
+  "styleReferences": [
+    "public/companion-room/luna-template-v1/luna-full-template.webp",
+    "public/companion-room/lyra-template-v3/lyra-full-template.webp",
+    "public/companion-room/cel/town-residents/garden-lane.webp",
+    "public/companion-room/cel/town-residents/bram-home.webp",
+    "public/companion-room/portraits/luna-fullbody-v2.png"
+  ],
+  "registration": {
+    "canvas": 443,
+    "standingHeight": 420,
+    "feetY": 435,
+    "worldVisibleHeight": 160,
+    "walkFrames": 8,
+    "walkFrameMs": 110,
+    "policy": "Whole-figure scaling and floor registration; no limb splices or edits to Mana fittings."
+  },
+  "art": [
+    {
+      "path": "public/companion-room/coast-market-v1/beach.webp",
+      "sha256": "97274341111b8c69270ebc4a8d421c19655dd9f05c8dfc6e08892d609a771a16"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/market.webp",
+      "sha256": "b562c28338f379dd4b7b0efe03466cb372480afcd22f8eae85d1bca8f2ca6f64"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/neri-blink.webp",
+      "sha256": "de1c155038fa48d189e4d67749c875b0f21f3b2dcf795e0c8fb411f95e5db905"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/neri-drag.webp",
+      "sha256": "702158aa51e5a9b9a23883627fdbcc0fa07844d7564c6af8d5c75ace125f0068"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/neri-home.webp",
+      "sha256": "6876aed7cb3be3edf2e998c87fbde541a5549421e9df44e29472cb62532d77a9"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/neri-idle.webp",
+      "sha256": "aacebeef9b069498c8f761fb04db22c113bf22cad7b4689771169386615637b1"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/neri-play.webp",
+      "sha256": "17afefbfa5364f2ad0c00f9a9e1e32122cbce213421b7fd5342d538e02e81a99"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/neri-portrait.webp",
+      "sha256": "b7920e90c59d7aadc087ae7d64b035db6ed33cf3dd6d7a995328697ae92a1502"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/neri-read.webp",
+      "sha256": "c663d3c72a66af3eb410a97fe6cf77998ac36199f3c13aef178d737ff71cd405"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/neri-rest.webp",
+      "sha256": "c4d14b2471891cc691a0672e5ca30f540941caf7c75ed73143e7eec878110c92"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/neri-sketch.webp",
+      "sha256": "aaf22fc834f45df0e1fb8cc8a938b4a937a5a84f0ebbfc37fcfac0aa37e89fbd"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/neri-sleep.webp",
+      "sha256": "3c9fff72ab526063662ee04df539f6f7ff5e46699702a1d87e569e87a583b744"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/neri-think.webp",
+      "sha256": "cb2d4d5a0fbd704b4f9e75399c670d30ec9106c3247ea99fd6146f0ec886c160"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/neri-walk-1.webp",
+      "sha256": "3e5db1d009eb9420c338f8472ed43b345ac33f130e4f9377129f35249fe9eba4"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/neri-walk-2.webp",
+      "sha256": "68481e85d2b02d7d34eda34b8859d7b705fd68a29164719921046fd1b926eaba"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/neri-walk-3.webp",
+      "sha256": "9d48f096d98cd7e1ebddb0a4d56c8542855a4f5d02658157e96e4b0bc3b2fafd"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/neri-walk-4.webp",
+      "sha256": "bf9cf2be34638da88314df4925efec716f70838374a89a1751f2b930942cb1fb"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/neri-walk-5.webp",
+      "sha256": "13ad5a1136a333e5629844c0b315d24732e414d5791e4ab603f08c85c4b160c6"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/neri-walk-6.webp",
+      "sha256": "e4f3e741097d6898e67dec561a8b49facaeefb2b385a61f97ebaf7e3e3a93284"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/neri-walk-7.webp",
+      "sha256": "ead3aeea92f95dff9da4a49b073681529faf3c99a5f8a856c12a2db9a0234483"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/neri-walk-8.webp",
+      "sha256": "d243b1d5cc0d08a80270fe5b1e27dbbb0c43eb99c8e3746cdfcd43849170b3de"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/neri-wave.webp",
+      "sha256": "a163ad0954334e0cc98f5d263cb621e413ae00f7550c007d414c42859aed0522"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/neri-window.webp",
+      "sha256": "7f4e97300a2e52454323b81b121d67e8f736167d4a65ef84fc24a7321930f390"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/neri-work.webp",
+      "sha256": "6bae1598a96183d57a9d399d881016ed93f2343ab89919b7ead7bd8e1e00a24f"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/pax-blink.webp",
+      "sha256": "4b3d60fe0a9247fddf732d3401b989693c20e4badeb2ed29139d66b658dc0523"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/pax-drag.webp",
+      "sha256": "6e3873df6a3242ee4a67dc09c62631477b47fc85b691ecc38910fa710923f9d9"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/pax-home.webp",
+      "sha256": "0ea5375cebfb631576053cce8ea92707abf96557f48500a311a46d8062b6044b"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/pax-idle.webp",
+      "sha256": "c116e4bcf8643bad0b51376281b4a30ba746d773bacd7bc1030474ea026ebde6"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/pax-play.webp",
+      "sha256": "c058685bce996197662373c2f019a74c3c6de7afeed674756a12b0da4f97d940"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/pax-portrait.webp",
+      "sha256": "6f41664736c5a8f401d66ab1556abf65289e2bec9604248071129913181804e3"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/pax-read.webp",
+      "sha256": "743f37131967ca85a17d4392e75bbcee253145d2698d493ef73e36a0b3f8c412"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/pax-rest.webp",
+      "sha256": "7573884010510883576dfd41278b482c2bd9f0a1e7c1601dc57dbfdf54e8d647"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/pax-sketch.webp",
+      "sha256": "5d255de6726bc25daae29b032090b263625b264c347977aee06ff8bbf3be4eee"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/pax-sleep.webp",
+      "sha256": "1f51301e5b53e2a8eb82ca93cb6347e329a42da6c4c2165bb79b4f4c94e9a9db"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/pax-think.webp",
+      "sha256": "e28a3a9dc0b253355b0410e4ab2d2b7a6a3ae18807406e7937fcaad9222bf5f4"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/pax-walk-1.webp",
+      "sha256": "32cedd97b4685f3b8e063f6444662a5ce3a5d3dc25635a3c0bfab2d48a1ca91e"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/pax-walk-2.webp",
+      "sha256": "22622fdd3c768a86a2f0ce60f70e5213ff6a7e88df507cf671c26802b14bf7d0"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/pax-walk-3.webp",
+      "sha256": "8b9f68dc8ba4fdbf433bbde18fae226e250446e7d2c8770a7f8cb5a2777dcf8d"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/pax-walk-4.webp",
+      "sha256": "8ac700d679d6d06f4d24b3f8c5603cc2970981b40a960ad9f327578e42423594"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/pax-walk-5.webp",
+      "sha256": "bdf8e3a18d35aaa818ce6ef4d426e439178198045741f952f0c929b3d4676d6e"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/pax-walk-6.webp",
+      "sha256": "4905936b7f745462f542f7cacbfc6f81db4526217d5e0bbf7db628cbd9e0abb8"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/pax-walk-7.webp",
+      "sha256": "2342508b74d47be19b632def192a62a3403b83fbbb5a5d67b6e34e5d1f4a64f8"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/pax-walk-8.webp",
+      "sha256": "b519a938b71e88ee046a83e4a4262dfe10b36d95ad6ddfaad35d7fa5fb139628"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/pax-wave.webp",
+      "sha256": "bf0b7864269262c4930e89b0d507cef109be0db7c1d58a05141d18d75248f526"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/pax-window.webp",
+      "sha256": "38d6cd0c7ec6aad764b07c32dc9aae53bf16b2cf0913943c9b571a714ba0a300"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/pax-work.webp",
+      "sha256": "372d305c7f10080687765b399fe775a88420ca25a4050cb44d66f6c134a9c5b2"
+    },
+    {
+      "path": "public/companion-room/coast-market-v1/swimming-cove.webp",
+      "sha256": "c2fb627234d30a1e84ce27fdcda65cf2d8689e376afe7ce46ca23fb5815f3da3"
+    }
+  ],
+  "validation": {
+    "focusedTests": 141,
+    "additionalPhoneAndWorkforceTests": 29,
+    "build": "passed",
+    "browser": "work/town-events/coast-market-expansion-v1/browser-check.json",
+    "allMaps": "40 reachable areas; no blocked activity/connection targets",
+    "fullSuite": "Earlier broad run: 1431 passed, 38 failed. New-integration issues were fixed and rechecked in the focused suite. The entire older suite was not rerun clean; historical PNG/diary/UI expectations remain outside this change."
+  }
+}

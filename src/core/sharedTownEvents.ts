@@ -79,13 +79,18 @@ export function completeEventTask(event:SharedTownEvent,id:string,actor:TownChar
  return {...event,...(id===food?.taskId?{supper}:{}),tasks:event.tasks.map(t=>t.id===id?{...t,completedAt:now.toISOString()}:t)};
 }
 export function festivalPoint(id:TownCharacter|'aishi',venue:'square'|'cafe'|'park'){
- if(venue==='park'){const stops=[parkRoamStops[1],27,45,1,2,3,4,20,21,22,28,24];return parkStops[stops[id==='aishi'?townCharacterIds.length:townCharacterIds.indexOf(id)]];}
+ const index=id==='aishi'?townCharacterIds.length:townCharacterIds.indexOf(id);
+ // Extra residents need their own reachable floor positions as the cast grows.
+ const extra=venue==='park'?[[20,62],[38,62],[44,62],[56,62],[62,62],[74,62],[80,62],[26,68],[38,68],[50,68]]:venue==='cafe'?[[20,62],[26,62],[38,62],[44,62],[56,62],[62,62],[68,62],[74,62],[20,68],[50,68]]:[[20,62],[26,62],[32,62],[38,62],[44,62],[50,62],[56,62],[68,62],[80,62],[20,68],[26,68]];
+ const firstExtra=venue==='park'?18:venue==='cafe'?17:15;
+ if(index>=firstExtra&&!(venue==='cafe'&&id==='aishi')){const point=extra[index-firstExtra];if(point)return {x:point[0],y:point[1]};}
+ if(venue==='park'){const stops=[parkRoamStops[1],27,45,1,2,3,4,20,21,22,28,5,6,7,8,24,25,26];return parkStops[stops[id==='aishi'?townCharacterIds.length:townCharacterIds.indexOf(id)]];}
  if(id==='mana')return venue==='cafe'?{x:50,y:73}:{x:51,y:69};
  if(id==='luna')return venue==='cafe'?{x:31,y:65}:{x:37,y:71};
  if(id==='lyra')return venue==='cafe'?{x:78,y:65}:{x:65,y:77};
  if(id==='mira'&&venue==='square')return {x:43,y:79};
  const i=id==='aishi'?townCharacterIds.length:townCharacterIds.indexOf(id);
- return venue==='cafe'?(id==='aishi'?{x:50,y:93}:[{x:40,y:70},{x:60,y:70},{x:41,y:80},{x:59,y:80},{x:45,y:87},{x:55,y:87},{x:50,y:60},{x:37,y:68}][i-3]):{x:25+(i%5)*12,y:62+Math.floor(i/5)*12};
+ return venue==='cafe'?(id==='aishi'?{x:50,y:93}:[{x:40,y:70},{x:60,y:70},{x:41,y:80},{x:59,y:80},{x:45,y:87},{x:55,y:87},{x:50,y:60},{x:37,y:68},{x:26,y:70},{x:35,y:76},{x:65,y:76},{x:73,y:70},{x:70,y:75},{x:30,y:80}][i-3]):{x:25+(i%5)*12,y:62+Math.floor(i/5)*12};
 }
 export function eventAssignments(event:SharedTownEvent|undefined,job:{event:string;task:string}|undefined):Partial<Record<TownCharacter,StaffPlan>>{
  if(!event)return {};if((event.status==='gathering'||event.status==='completed')&&event.venue)return Object.fromEntries(townCharacterIds.map(id=>[id,{area:event.venue,point:festivalPoint(id,event.venue!),pose:'idle',busy:false,status:`Joining the ${sharedEventDefinitions[event.definition].title}.`}]));

@@ -52,10 +52,11 @@ export default function SceneViewport({children,focus,disabled=false,className='
    event.currentTarget.scrollLeft+=direction[0];event.currentTarget.scrollTop+=direction[1];
   }} className={`scene-viewport ${className}`} onPointerDown={event=>{
   suppressClick.current=false;
+  if((event.target as Element).closest('.scene-interaction-overlay,[data-scene-interaction-overlay]'))return;
   if(event.button!==0)return;
   const control=(event.target as Element).closest('button,summary,a,input,select,textarea,[contenteditable="true"]');
   // Doors and map pins accept both clicks and drags; character/furniture gestures keep their own controls.
-  if(control&&!control.matches('.manaverse-street-door,.map-transfer-arrow,.manaverse-map-pin,.manaverse-map-portrait,.garden-bed-button'))return;
+  if(control&&!control.matches('.scene-interaction-hotspot,.map-door-highlight,.manaverse-street-door,.map-transfer-arrow,.manaverse-map-pin,.manaverse-map-portrait,.garden-bed-button'))return;
   const {scrollLeft,scrollTop,scrollWidth,scrollHeight,clientWidth,clientHeight}=event.currentTarget;
   if(scrollWidth<=clientWidth&&scrollHeight<=clientHeight)return;
   drag.current={id:event.pointerId,x:event.clientX,y:event.clientY,left:scrollLeft,top:scrollTop,moved:false};

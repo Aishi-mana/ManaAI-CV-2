@@ -1,0 +1,319 @@
+{
+  "version": 1,
+  "resident": "mana",
+  "status": "First child batch review",
+  "age": "7\u20138",
+  "canvas": 443,
+  "floor": 435,
+  "columns": 4,
+  "rows": 6,
+  "slots": [
+    "idle",
+    "blink",
+    "think",
+    "wave",
+    "read",
+    "sketch",
+    "work",
+    "window",
+    "sleep",
+    "drag",
+    "rest",
+    "play",
+    "walk-contact-a",
+    "walk-down-a",
+    "walk-pass-a",
+    "walk-up-a",
+    "walk-contact-b",
+    "walk-down-b",
+    "walk-pass-b",
+    "walk-up-b",
+    "water-a",
+    "water-b",
+    "nap-a",
+    "nap-b"
+  ],
+  "assets": {
+    "idle": "./companion-room/mana-template-v1/mana-idle.webp",
+    "blink": "./companion-room/mana-template-v1/mana-blink.webp",
+    "think": "./companion-room/mana-template-v1/mana-think.webp",
+    "wave": "./companion-room/mana-template-v1/mana-wave.webp",
+    "read": "./companion-room/mana-template-v1/mana-read.webp",
+    "sketch": "./companion-room/mana-template-v1/mana-sketch.webp",
+    "work": "./companion-room/mana-template-v1/mana-work.webp",
+    "window": "./companion-room/mana-template-v1/mana-window.webp",
+    "sleep": "./companion-room/mana-template-v1/mana-sleep.webp",
+    "drag": "./companion-room/mana-template-v1/mana-drag.webp",
+    "rest": "./companion-room/mana-template-v1/mana-rest.webp",
+    "play": "./companion-room/mana-template-v1/mana-play.webp",
+    "walk-contact-a": "./companion-room/mana-template-v1/mana-walk-contact-a.webp",
+    "walk-down-a": "./companion-room/mana-template-v1/mana-walk-down-a.webp",
+    "walk-pass-a": "./companion-room/mana-template-v1/mana-walk-pass-a.webp",
+    "walk-up-a": "./companion-room/mana-template-v1/mana-walk-up-a.webp",
+    "walk-contact-b": "./companion-room/mana-template-v1/mana-walk-contact-b.webp",
+    "walk-down-b": "./companion-room/mana-template-v1/mana-walk-down-b.webp",
+    "walk-pass-b": "./companion-room/mana-template-v1/mana-walk-pass-b.webp",
+    "walk-up-b": "./companion-room/mana-template-v1/mana-walk-up-b.webp",
+    "water-a": "./companion-room/mana-template-v1/mana-water-a.webp",
+    "water-b": "./companion-room/mana-template-v1/mana-water-b.webp",
+    "nap-a": "./companion-room/mana-template-v1/mana-nap-a.webp",
+    "nap-b": "./companion-room/mana-template-v1/mana-nap-b.webp"
+  },
+  "metrics": {
+    "idle": {
+      "bounds": [
+        89,
+        15,
+        338,
+        435
+      ],
+      "scale": 0.7204116638078902,
+      "sha256": "81bcd24bd05027b50959f3dfd023a29ee038c66b5568f9b83ef98a5476af2c1a"
+    },
+    "blink": {
+      "bounds": [
+        88,
+        15,
+        337,
+        435
+      ],
+      "scale": 0.7204116638078902,
+      "sha256": "7bdf9c0a8f0f2c674a162073f3449843d0db581c5cefd94569ee86c3528fb3da"
+    },
+    "think": {
+      "bounds": [
+        88,
+        15,
+        337,
+        435
+      ],
+      "scale": 0.7204116638078902,
+      "sha256": "8edf89ebcddc0106b3748f793812b31c89c247eea7d557a2ca180d181c984a02"
+    },
+    "wave": {
+      "bounds": [
+        77,
+        15,
+        331,
+        435
+      ],
+      "scale": 0.7204116638078902,
+      "sha256": "8f2448d79bc9336428debc9993ad2ac8464ecff83a72415a29ef3d4f35ced7f8"
+    },
+    "read": {
+      "bounds": [
+        97,
+        16,
+        339,
+        435
+      ],
+      "scale": 0.7070707070707071,
+      "sha256": "7949cde2520280277307cd185a7a2329103b3cf5663aa882d7484f9255e4ed8e"
+    },
+    "sketch": {
+      "bounds": [
+        99,
+        16,
+        334,
+        435
+      ],
+      "scale": 0.7070707070707071,
+      "sha256": "b054cde71430a29fa6f48ff96071aebef13efe1de5204414e9df567923dc5c52"
+    },
+    "work": {
+      "bounds": [
+        96,
+        17,
+        335,
+        435
+      ],
+      "scale": 0.7070707070707071,
+      "sha256": "e56d52306d676fc1f54dbce0f9afb813737ccc4a51de33f646fa86c298c0f26c"
+    },
+    "window": {
+      "bounds": [
+        96,
+        15,
+        322,
+        435
+      ],
+      "scale": 0.7070707070707071,
+      "sha256": "fbc61820cfcd00624b8fc0099e2e9fdea4b8844e8b8c318115481be7ef7ac0a7"
+    },
+    "sleep": {
+      "bounds": [
+        22,
+        122,
+        422,
+        320
+      ],
+      "scale": 0.7082630691399663,
+      "sha256": "ce42a562e098583651b0cc02d73ced18fee85b5e6041c6c176d62e7aa5e2012a"
+    },
+    "drag": {
+      "bounds": [
+        103,
+        23,
+        350,
+        435
+      ],
+      "scale": 0.7082630691399663,
+      "sha256": "beb3ef0f5d0b0c5d41f95119066e11ac18aa1dbc23d719f7ed9513c55055b9c0"
+    },
+    "rest": {
+      "bounds": [
+        88,
+        84,
+        362,
+        435
+      ],
+      "scale": 0.7082630691399663,
+      "sha256": "e54de7135bf22485fe7a1b4738d3adfda5c02d9973e551048f7a17c2970aab75"
+    },
+    "play": {
+      "bounds": [
+        100,
+        15,
+        342,
+        435
+      ],
+      "scale": 0.7082630691399663,
+      "sha256": "d50a052b5d5b52f7de1f5527b2a2265a7ee3d3cb323ad4fd75a7c972e85326d3"
+    },
+    "walk-contact-a": {
+      "bounds": [
+        100,
+        15,
+        333,
+        435
+      ],
+      "scale": 1.031941031941032,
+      "sha256": "c5cafecb92c3f1e623141fe6c8d51e18b451931108557697a974fea9ffc68092"
+    },
+    "walk-down-a": {
+      "bounds": [
+        96,
+        21,
+        330,
+        435
+      ],
+      "scale": 1.031941031941032,
+      "sha256": "008aba89f7cf9b6e0a3db96ad4b7c6f7c3b06b29fd80513ac27a21d7961b3a37"
+    },
+    "walk-pass-a": {
+      "bounds": [
+        98,
+        20,
+        331,
+        435
+      ],
+      "scale": 1.031941031941032,
+      "sha256": "8a9d96ea93da8fc4157102afc1815f48cbcb82e119788dcce94b1d2b18f5b694"
+    },
+    "walk-up-a": {
+      "bounds": [
+        99,
+        18,
+        331,
+        435
+      ],
+      "scale": 1.031941031941032,
+      "sha256": "82c2af0965b2e244d3695158770a2e79ed9caedaf86d13017cdfc60dce970657"
+    },
+    "walk-contact-b": {
+      "bounds": [
+        96,
+        21,
+        330,
+        435
+      ],
+      "scale": 1.031941031941032,
+      "sha256": "290bf57db7d79f3a26cb27db3fbf0d6ca1be14f052a690a79c43e0f4438346d9"
+    },
+    "walk-down-b": {
+      "bounds": [
+        96,
+        21,
+        329,
+        435
+      ],
+      "scale": 1.031941031941032,
+      "sha256": "b70ca38d91c16945e2b4062395f27afc874532034cf16b01672daf89132c7f21"
+    },
+    "walk-pass-b": {
+      "bounds": [
+        99,
+        17,
+        331,
+        435
+      ],
+      "scale": 1.031941031941032,
+      "sha256": "b1bd2c64d1deaed3241306d4d5ea5b90b442a41011ab09568190803c403e495a"
+    },
+    "walk-up-b": {
+      "bounds": [
+        99,
+        18,
+        331,
+        435
+      ],
+      "scale": 1.031941031941032,
+      "sha256": "4674fa5ebd1b0136c58131f1aafd098f362e859ae13df2f98230b360346a4918"
+    },
+    "water-a": {
+      "bounds": [
+        98,
+        15,
+        373,
+        435
+      ],
+      "scale": 0.7216494845360825,
+      "sha256": "13079e67dde4d046618ee6042d7b35b067faf8b0959cc279a5bdf596b9d519c8"
+    },
+    "water-b": {
+      "bounds": [
+        99,
+        15,
+        358,
+        435
+      ],
+      "scale": 0.7216494845360825,
+      "sha256": "a66da4c258a190d20622e4cce7c27969ea245aa7bd23e01a9db3399e918f2a8a"
+    },
+    "nap-a": {
+      "bounds": [
+        98,
+        40,
+        340,
+        435
+      ],
+      "scale": 0.7216494845360825,
+      "sha256": "f830f14f0c9fb97df88da018c77fa7e5fe8c0c868b3b488f68af497357f34ed3"
+    },
+    "nap-b": {
+      "bounds": [
+        98,
+        40,
+        340,
+        435
+      ],
+      "scale": 0.7216494845360825,
+      "sha256": "7938b2e46774f7c600502a91e3935f31706cf6aa175452b34f7b977426c45120"
+    }
+  },
+  "walk": {
+    "frameMs": 90,
+    "frames": [
+      "./companion-room/mana-template-v1/mana-walk-contact-a.webp",
+      "./companion-room/mana-template-v1/mana-walk-down-a.webp",
+      "./companion-room/mana-template-v1/mana-walk-pass-a.webp",
+      "./companion-room/mana-template-v1/mana-walk-up-a.webp",
+      "./companion-room/mana-template-v1/mana-walk-contact-b.webp",
+      "./companion-room/mana-template-v1/mana-walk-down-b.webp",
+      "./companion-room/mana-template-v1/mana-walk-pass-b.webp",
+      "./companion-room/mana-template-v1/mana-walk-up-b.webp"
+    ]
+  },
+  "atlas": "./companion-room/mana-template-v1/mana-full-template.webp",
+  "method": "Built-in ImageGen whole-figure cutouts, crop/registration/uniform resize/padding/lossless encoding only."
+}

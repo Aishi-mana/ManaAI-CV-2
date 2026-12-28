@@ -25,14 +25,14 @@ function loader(mocks = {}, globals = {}) {
   return load;
 }
 const zone='Asia/Singapore',base=Date.parse('2026-11-29T02:00:00Z'),minute=60000;
-function fixture(group=false){return {id:'change-test',host:'mana',guest:'orion',kind:'sketch',title:'',message:'Would you like to sketch together?',reply:'Yes.',createdAt:new Date(base-60*minute).toISOString(),startsAt:new Date(base+30*minute).toISOString(),endsAt:new Date(base+60*minute).toISOString(),status:'planned',...(group?{kind:'cafe',group:true,guests:['orion','iris'],invitations:['orion','iris'].map(guest=>({guest,accepted:true,reply:'Yes.'}))}:{})};}
+function fixture(group=false){return {id:'change-test',host:'nova',guest:'orion',kind:'sketch',title:'',message:'Would you like to sketch together?',reply:'Yes.',createdAt:new Date(base-60*minute).toISOString(),startsAt:new Date(base+30*minute).toISOString(),endsAt:new Date(base+60*minute).toISOString(),status:'planned',...(group?{kind:'cafe',group:true,guests:['orion','iris'],invitations:['orion','iris'].map(guest=>({guest,accepted:true,reply:'Yes.'}))}:{})};}
 function runtime(decide,initial=fixture(),hook=false){
  let now=base,task,tick,starts=0,cancels=0,canGround=true;const effects=[],calls=[],room={current:{characterGatherings:initial?[initial]:[]}};
  class ClockDate extends Date {constructor(...args){super(...(args.length?args:[now]));}static now(){return now;}}
  const react={useRef:v=>({current:v}),useState:v=>[typeof v==='function'?v():v,()=>{}],useEffect:fn=>effects.push(fn)};
  const math=Object.create(Math);math.random=()=>.1;
  const options={room,groupCafe:false,enabled:true,ready:true,busy:false,sheltering:false,timeZone:zone,events:[],lease:{current:undefined},socialAllowed:()=>true,free:()=>true,decide:async(owner,prompt,signal)=>{calls.push({owner,prompt});return decide(owner,prompt,signal);},start:()=>{starts++;return true;},running:()=>true,cancel:()=>cancels++};
- const load=loader({react,'./useSceneTask':{useSceneTask:(_e,_r,_ms,_lease,fn)=>task=fn},'../core/companionRoom':{saveRoom(){}},'../core/friendshipHabits':{chooseFriendshipPair:()=>({first:'mana',second:'orion'}),availableFriendshipPairs:()=>[{first:'mana',second:'orion'},{first:'mana',second:'iris'}]}},{Date:ClockDate,Math:math,document:{visibilityState:'visible'},window:{setInterval:fn=>{tick=fn;return 1;},clearInterval(){}}});
+ const load=loader({react,'./useSceneTask':{useSceneTask:(_e,_r,_ms,_lease,fn)=>task=fn},'../core/companionRoom':{saveRoom(){}},'../core/friendshipHabits':{chooseFriendshipPair:()=>({first:'nova',second:'orion'}),availableFriendshipPairs:()=>[{first:'nova',second:'orion'},{first:'nova',second:'iris'}]}},{Date:ClockDate,Math:math,document:{visibilityState:'visible'},window:{setInterval:fn=>{tick=fn;return 1;},clearInterval(){}}});
  const changes=load('src/core/gatheringChanges.ts'),g=load('src/core/characterGatherings.ts');
  const api=hook?load('src/components/useCharacterGatherings.ts').useCharacterGatherings(options):undefined;if(hook)effects.forEach(fn=>fn());
  return {load,g,changes,options,room,calls,api,get starts(){return starts;},get cancels(){return cancels;},get now(){return now;},setNow:at=>now=at,unground:()=>canGround=false,tick:()=>tick(),run:()=>task(new AbortController().signal),negotiate:signal=>load('src/components/negotiateGatheringChange.ts').negotiateGatheringChange(room.current.characterGatherings[0],signal??new AbortController().signal,{get:()=>({...options,room:room.current}),save:plan=>{const valid=g.validateCharacterGatherings([plan]);assert.equal(valid.length,1,'every saved change remains valid');room.current.characterGatherings=valid;},grounded:()=>canGround})};
@@ -44,13 +44,13 @@ test('a counteroffer remains optional and a subsequent decline persists a pair p
  const slots=h.changes.gatheringAlternatives(fixture(),zone,[],new Date(base));pending(h,'invitation',slots[0]);await h.negotiate();
  assert.equal(h.room.current.characterGatherings[0].status,'cancelled');assert.ok(h.room.current.residentBoundaries.length);const calls=h.calls.length;
  const saved=h.load('src/core/companionRoom.ts').validateRoom(h.room.current);h.room.current=saved;await h.negotiate();assert.equal(h.calls.length,calls);assert.equal(h.starts,0);
- const boundaries=h.load('src/core/residentBoundaries.ts');assert.equal(boundaries.residentBoundaryAllows(saved,'mana','orion',base+3600000),false);assert.equal(boundaries.residentBoundaryAllows(saved,'mana','orion',base+86400000),true);
+ const boundaries=h.load('src/core/residentBoundaries.ts');assert.equal(boundaries.residentBoundaryAllows(saved,'nova','orion',base+3600000),false);assert.equal(boundaries.residentBoundaryAllows(saved,'nova','orion',base+86400000),true);
 });
 
 test('a boundary recorded while a later group guest replies invalidates earlier acceptance',async()=>{
  let h;h=runtime((owner,prompt)=>{
   if(prompt.includes('organize a small café gathering'))return JSON.stringify({id:'cafe:'+new Date(base+30*minute).toISOString(),guests:['orion','iris'],text:'A short café break?'});
-  if(owner==='iris')h.room.current=h.load('src/core/residentBoundaries.ts').withResidentBoundary(h.room.current,'mana','orion','player-interruption',base);
+  if(owner==='iris')h.room.current=h.load('src/core/residentBoundaries.ts').withResidentBoundary(h.room.current,'nova','orion','player-interruption',base);
   return yes();
  },null,true);h.options.groupCafe=true;await h.run();assert.equal(h.room.current.characterGatherings?.length??0,0);assert.equal(h.starts,0);assert.equal(h.room.current.residentBoundaries.length,1);
 });
@@ -66,7 +66,7 @@ test('second-offset windows check the final partial minute and real commitment b
  assert.equal(window(NaN,end,()=>assert.fail()),false);
  assert.equal(window(end,start,()=>assert.fail()),false);
  const visits=load('src/core/homeVisits.ts');
- assert.equal(visits.homeVisitWindowAvailable('mana','orion',new Date(start),zone,[event],new Date(end)),false);
+ assert.equal(visits.homeVisitWindowAvailable('nova','orion',new Date(start),zone,[event],new Date(end)),false);
  assert.equal(g.characterWindowAvailable(['luna'],'2026-12-31T15:59:45Z','2026-12-31T16:00:15Z',zone,[]),false,'midnight is not free social time');
 });
 
@@ -103,26 +103,26 @@ function pending(h,reason='schedule',candidate){const p=h.changes.requestGatheri
 
 test('alternatives include another day, respect every job/calendar, and reject invented counteroffers',()=>{
  const h=runtime(yes),p=fixture(),slots=h.changes.gatheringAlternatives(p,zone,[],new Date(base));assert.ok(slots.length);assert.ok(slots.some(s=>s.startsAt.slice(0,10)!==new Date(base).toISOString().slice(0,10)));
- for(const slot of slots)assert.ok(h.g.gatheringWindowAvailable('mana','orion',slot.startsAt,slot.endsAt,zone,[]));
+ for(const slot of slots)assert.ok(h.g.gatheringWindowAvailable('nova','orion',slot.startsAt,slot.endsAt,zone,[]));
  const rain=h.changes.gatheringAlternatives(p,zone,[],new Date(base),true);assert.ok(rain.length);assert.ok(rain.filter(s=>s.startsAt.slice(0,10)==='2026-11-29').every(s=>s.kind==='cafe'));assert.ok(rain.some(s=>s.startsAt.slice(0,10)==='2026-11-30'&&s.kind==='sketch'));
  assert.equal(h.changes.readGatheringAnswer('{"decision":"alternative","id":"invented","text":"Tomorrow?"}',slots),undefined);
  assert.equal(h.changes.readGatheringAnswer('{"decision":"accept","text":""}',slots),undefined);
  assert.equal(h.changes.readGatheringAnswer(JSON.stringify({decision:'alternative',id:slots[0].id,text:'Could we try this instead?'}),slots).slot.id,slots[0].id);
  const staff=fixture(true);staff.guests=['orion','bram'];staff.guest='orion';staff.invitations=staff.guests.map(guest=>({guest,accepted:true,reply:'Yes.'}));
- for(const slot of h.changes.gatheringAlternatives(staff,zone,[],new Date(base)))assert.ok(h.g.gatheringWindowAvailable('mana','bram',slot.startsAt,slot.endsAt,zone,[]));
+ for(const slot of h.changes.gatheringAlternatives(staff,zone,[],new Date(base)))assert.ok(h.g.gatheringWindowAvailable('nova','bram',slot.startsAt,slot.endsAt,zone,[]));
 });
 
 test('pending changes survive room saves, reserve nobody, and cannot count as completed attendance',()=>{
  const h=runtime(yes),slots=h.changes.gatheringAlternatives(fixture(),zone,[],new Date(base)),p=pending(h,'weather',slots.find(s=>s.kind==='cafe'));
  assert.equal(h.g.validateCharacterGatherings([p]).length,1);const saved=loader()('src/core/companionRoom.ts').validateRoom({characterGatherings:JSON.parse(JSON.stringify([p]))});assert.equal(saved.characterGatherings[0].status,'pending');
- assert.equal(h.g.characterGatheringReserved([p],Date.parse(p.startsAt)),false);assert.equal(h.g.finishCharacterGathering([p],'park-meetup','sketched',['mana','orion'],new Date(base+35*minute))[0].status,'pending');
- assert.match(h.g.characterGatheringContext([p],'mana',base),/nobody has permission to travel/);
+ assert.equal(h.g.characterGatheringReserved([p],Date.parse(p.startsAt)),false);assert.equal(h.g.finishCharacterGathering([p],'park-meetup','sketched',['nova','orion'],new Date(base+35*minute))[0].status,'pending');
+ assert.match(h.g.characterGatheringContext([p],'nova',base),/nobody has permission to travel/);
  assert.equal(h.g.validateCharacterGatherings([{...p,change:undefined}]).length,0);assert.equal(h.g.validateCharacterGatherings([{...p,status:'planned'}]).length,0,'pending replies are not fresh unanimous agreement');
 });
 
 test('every participant including the host independently agrees before a changed time becomes planned',async()=>{
  const h=runtime(yes,fixture(true)),slots=h.changes.gatheringAlternatives(fixture(true),zone,[],new Date(base)),candidate=slots.find(s=>s.startsAt!==fixture().startsAt);pending(h,'schedule',candidate);
- await h.negotiate();const p=h.room.current.characterGatherings[0];assert.equal(p.status,'planned');assert.equal(p.startsAt,candidate.startsAt);assert.deepEqual(h.calls.map(c=>c.owner),['mana','orion','iris']);assert.equal(p.change.messages.filter(m=>m.decision==='accept').length,3);assert.equal(p.startedAt,undefined);assert.equal(p.completedAt,undefined);assert.equal(p.attendees,undefined);
+ await h.negotiate();const p=h.room.current.characterGatherings[0];assert.equal(p.status,'planned');assert.equal(p.startsAt,candidate.startsAt);assert.deepEqual(h.calls.map(c=>c.owner),['nova','orion','iris']);assert.equal(p.change.messages.filter(m=>m.decision==='accept').length,3);assert.equal(p.startedAt,undefined);assert.equal(p.completedAt,undefined);assert.equal(p.attendees,undefined);
  assert.equal(loader()('src/core/companionRoom.ts').validateRoom({characterGatherings:JSON.parse(JSON.stringify([p]))}).characterGatherings[0].status,'planned');
 });
 
@@ -134,12 +134,12 @@ test('a single decline closes a counteroffer without attendance, retrying, or pr
 test('a second counteroffer clears earlier consent and waits through its cooldown for fresh replies',async()=>{
  let pass=0;const h=runtime((owner,prompt)=>{if(owner==='orion'&&pass++===0){const d=data(prompt),slot=d.alternatives.find(s=>s.id!==d.slot.id);return JSON.stringify({decision:'alternative',id:slot.id,text:'Could we do this one instead?'});}return yes();});
  const slots=h.changes.gatheringAlternatives(fixture(),zone,[],new Date(base));pending(h,'schedule',slots[0]);await h.negotiate();assert.equal(h.room.current.characterGatherings[0].status,'pending');assert.equal(h.room.current.characterGatherings[0].change.messages[0].decision,'accept');assert.equal(h.room.current.characterGatherings[0].change.messages[1].decision,'alternative');
- const count=h.calls.length;await h.negotiate();assert.equal(h.calls.length,count);h.setNow(base+10*minute);await h.negotiate();assert.equal(h.room.current.characterGatherings[0].status,'planned');assert.deepEqual(h.calls.slice(-2).map(c=>c.owner),['mana','orion']);
+ const count=h.calls.length;await h.negotiate();assert.equal(h.calls.length,count);h.setNow(base+10*minute);await h.negotiate();assert.equal(h.room.current.characterGatherings[0].status,'planned');assert.deepEqual(h.calls.slice(-2).map(c=>c.owner),['nova','orion']);
 });
 
 test('weather discussions use the host model for a proposal, and missing replies stay pending',async()=>{
  const h=runtime((owner,prompt)=>prompt.includes('You are organizing a change')?JSON.stringify({decision:'alternative',id:data(prompt).alternatives[0].id,text:'How about a sheltered café break?'}):yes());pending(h,'weather');h.options.sheltering=true;await h.negotiate();
- assert.equal(h.room.current.characterGatherings[0].status,'planned');assert.equal(h.room.current.characterGatherings[0].kind,'cafe');assert.deepEqual(h.calls.map(c=>c.owner),['mana','mana','orion']);
+ assert.equal(h.room.current.characterGatherings[0].status,'planned');assert.equal(h.room.current.characterGatherings[0].kind,'cafe');assert.deepEqual(h.calls.map(c=>c.owner),['nova','nova','orion']);
  const invalid=runtime(()=>'{"decision":"alternative","id":"made up","text":"How about midnight?"}');pending(invalid);await invalid.negotiate();assert.equal(invalid.room.current.characterGatherings[0].status,'pending');assert.equal(invalid.room.current.characterGatherings[0].change.attempts,1);assert.equal(invalid.room.current.characterGatherings[0].startedAt,undefined);
 });
 
@@ -169,7 +169,7 @@ test('a group counteroffer includes every remaining guest in fresh consent rathe
   if(initial&&owner==='orion')return JSON.stringify({decision:'alternative',id:data(prompt).alternatives.find(s=>s.startsAt!==new Date(base+30*minute).toISOString()).id,text:'Could we make it a bit later?'});
   return yes();
  },null,true);h.options.groupCafe=true;await h.run();let p=h.room.current.characterGatherings[0];assert.equal(p.status,'pending');assert.deepEqual(Array.from(p.guests),['orion','iris']);assert.equal(p.invitations[0].accepted,false);assert.equal(h.starts,0);
- initial=false;const count=h.calls.length;await h.run();p=h.room.current.characterGatherings[0];assert.equal(p.status,'planned');assert.deepEqual(h.calls.slice(count).map(c=>c.owner),['mana','orion','iris']);assert.ok(p.invitations.every(i=>i.accepted));assert.equal(p.change.originalMessage,'Shall we meet at the café?');assert.equal(h.starts,0);
+ initial=false;const count=h.calls.length;await h.run();p=h.room.current.characterGatherings[0];assert.equal(p.status,'planned');assert.deepEqual(h.calls.slice(count).map(c=>c.owner),['nova','orion','iris']);assert.ok(p.invitations.every(i=>i.accepted));assert.equal(p.change.originalMessage,'Shall we meet at the café?');assert.equal(h.starts,0);
 });
 
 test('attempt limits and deadlines bound failed discussions without cancelling the final in-flight agreement',async()=>{

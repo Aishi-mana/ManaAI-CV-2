@@ -1,0 +1,13 @@
+{
+  "frames": 16,
+  "frameMs": 240,
+  "headAngle": 12,
+  "headSway": 0.3,
+  "nearArmAngle": 50,
+  "nearArmSway": 0.2,
+  "farArmSway": 0.15,
+  "legAngle": 15,
+  "nearArmOrder": 14,
+  "nearSleeveOrder": 14.1,
+  "transform": "rotate(-6 225 335)"
+}

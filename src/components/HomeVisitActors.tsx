@@ -1,3 +1,4 @@
+import {isSwimmingAt} from '../core/beachSwimming';
 import {useHomeImprovementNoticing} from './useHomeImprovementNoticing';
 import type {RoomState} from '../core/companionRoom';
 import type {HomeImprovementGoal} from '../core/homeImprovements';
@@ -26,8 +27,8 @@ export default function HomeVisitActors({root,area,visit,journey,visible,joined,
  return createPortal(<>
   {[visit.host,visit.guest].map(id=>{const a=journey.actors[id];if(!a||a.area!==area||!visitManagesActor(journey,id))return null;const depth=area==='bedroom'||area==='living'?sharedRoomActorDepth({x:a.point.x*7.99,y:a.point.y*6.98}):area==='cafe'?cafeActorDepth(a.point):area==='office'?officeActorDepth(a.point):Math.round(a.point.y);
    const room=['bedroom','living','library','luna-home','lyra-room'].includes(area),base=isMobileResident(id)?'companion-room-mana living-visitor workforce-actor':room?'companion-room-mana living-visitor':'manaverse-street-actor';
-   return <CharacterGesture key={id} character={id} className={`${base} home-visit-actor`} style={{left:`${a.point.x}%`,top:`${a.point.y}%`,zIndex:depth}}>
-    <TownActivitySprite id={id} walking={a.walking} facing={a.facing} pose={a.pose}/>
+   return <CharacterGesture area={a.area} facing={a.facing} swimming={isSwimmingAt(a.area,a.point)} key={id} character={id} className={`${base} home-visit-actor`} style={{left:`${a.point.x}%`,top:`${a.point.y}%`,zIndex:depth}}>
+    <TownActivitySprite area={a.area} swimming={isSwimmingAt(a.area,a.point)} id={id} walking={a.walking&&!isSwimmingAt(a.area,a.point)} facing={a.facing} pose={a.pose}/>
    </CharacterGesture>;
   })}
   {active&&line&&point&&<div className={`companion-room-thought scene-conversation-line${notice.line?' scene-home-improvement-line':''}`} role="status" data-speaker={speaker} style={{'--thought-x':`${point.x}%`,'--thought-y':`${point.y-18}%`} as CSSProperties}><p>{line}</p></div>}

@@ -1,0 +1,4294 @@
+{
+  "version": 1,
+  "method": "Built-in ImageGen for individual action drawings; existing approved chibi base art retained. Only crop, common-scale resize, registration, padding and lossless WebP encoding during packaging.",
+  "template": {
+    "version": "chibi-v1",
+    "canvas": 443,
+    "standingHeight": 420,
+    "floor": 435,
+    "columns": 4,
+    "rows": 4,
+    "slots": [
+      "idle",
+      "blink",
+      "read",
+      "think",
+      "walk-contact-a",
+      "walk-pass-a",
+      "walk-contact-b",
+      "walk-pass-b",
+      "sleep",
+      "drag",
+      "sketch",
+      "work",
+      "wave",
+      "window",
+      "rest",
+      "play"
+    ],
+    "actionSheet": {
+      "columns": 2,
+      "rows": 2,
+      "slots": [
+        "read",
+        "think",
+        "sketch",
+        "work"
+      ]
+    },
+    "proportions": {
+      "young-child": {
+        "heads": 2.75,
+        "visibleHeight": 144
+      },
+      "older-child": {
+        "heads": 3,
+        "visibleHeight": 152
+      },
+      "teen": {
+        "heads": 3.125,
+        "visibleHeight": 156
+      },
+      "adult": {
+        "heads": 3.25,
+        "visibleHeight": 160
+      }
+    }
+  },
+  "actors": [
+    {
+      "id": "mana",
+      "name": "Mana",
+      "age": "7–8",
+      "stage": "young-child",
+      "style": "chibi",
+      "heads": 2.75,
+      "width": 151.88571428571427,
+      "canvas": 443,
+      "standingHeight": 420,
+      "visibleHeight": 144,
+      "idleArt": "./companion-room/chibi-template-v1/mana/mana-idle_1.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 420,
+        "standingBounds": [
+          101,
+          15,
+          325,
+          435
+        ]
+      }
+    },
+    {
+      "id": "luna",
+      "name": "Luna",
+      "age": "adult",
+      "stage": "adult",
+      "style": "chibi",
+      "heads": 3.25,
+      "width": 168.76190476190476,
+      "canvas": 443,
+      "standingHeight": 420,
+      "visibleHeight": 160,
+      "idleArt": "./companion-room/chibi-template-v1/luna/luna-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 420,
+        "standingBounds": [
+          132,
+          15,
+          311,
+          435
+        ]
+      }
+    },
+    {
+      "id": "lyra",
+      "name": "Lyra",
+      "age": "adult",
+      "stage": "adult",
+      "style": "chibi",
+      "heads": 3.25,
+      "width": 168.76190476190476,
+      "canvas": 443,
+      "standingHeight": 420,
+      "visibleHeight": 160,
+      "idleArt": "./companion-room/chibi-template-v1/lyra/lyra-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 420,
+        "standingBounds": [
+          82,
+          15,
+          333,
+          435
+        ]
+      }
+    },
+    {
+      "id": "orion",
+      "name": "Orion",
+      "age": "adult",
+      "stage": "adult",
+      "style": "chibi",
+      "heads": 3.25,
+      "width": 172.8780487804878,
+      "canvas": 443,
+      "standingHeight": 410,
+      "visibleHeight": 160,
+      "idleArt": "./companion-room/chibi-template-v1/orion/orion-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 410,
+        "standingBounds": [
+          118,
+          25,
+          325,
+          435
+        ]
+      }
+    },
+    {
+      "id": "atlas",
+      "name": "Atlas",
+      "age": "adult",
+      "stage": "adult",
+      "style": "chibi",
+      "heads": 3.25,
+      "width": 169.97601918465227,
+      "canvas": 443,
+      "standingHeight": 417,
+      "visibleHeight": 160,
+      "idleArt": "./companion-room/chibi-template-v1/atlas/atlas-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 417,
+        "standingBounds": [
+          112,
+          18,
+          331,
+          435
+        ]
+      }
+    },
+    {
+      "id": "iris",
+      "name": "Iris",
+      "age": "adult",
+      "stage": "adult",
+      "style": "chibi",
+      "heads": 3.25,
+      "width": 168.76190476190476,
+      "canvas": 443,
+      "standingHeight": 420,
+      "visibleHeight": 160,
+      "idleArt": "./companion-room/chibi-template-v1/iris/iris-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 420,
+        "standingBounds": [
+          98,
+          15,
+          334,
+          435
+        ]
+      }
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "age": "adult",
+      "stage": "adult",
+      "style": "chibi",
+      "heads": 3.25,
+      "width": 168.76190476190476,
+      "canvas": 443,
+      "standingHeight": 420,
+      "visibleHeight": 160,
+      "idleArt": "./companion-room/chibi-template-v1/nova/nova-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 420,
+        "standingBounds": [
+          78,
+          15,
+          369,
+          435
+        ]
+      }
+    },
+    {
+      "id": "edda",
+      "name": "Edda",
+      "age": "adult",
+      "stage": "adult",
+      "style": "chibi",
+      "heads": 3.25,
+      "width": 171.20772946859904,
+      "canvas": 443,
+      "standingHeight": 414,
+      "visibleHeight": 160,
+      "idleArt": "./companion-room/chibi-template-v1/edda/edda-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 414,
+        "standingBounds": [
+          128,
+          21,
+          315,
+          435
+        ]
+      }
+    },
+    {
+      "id": "bram",
+      "name": "Bram",
+      "age": "adult",
+      "stage": "adult",
+      "style": "chibi",
+      "heads": 3.25,
+      "width": 169.16467780429593,
+      "canvas": 443,
+      "standingHeight": 419,
+      "visibleHeight": 160,
+      "idleArt": "./companion-room/chibi-template-v1/bram/bram-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 419,
+        "standingBounds": [
+          122,
+          16,
+          321,
+          435
+        ]
+      }
+    },
+    {
+      "id": "tessa",
+      "name": "Tessa",
+      "age": "adult",
+      "stage": "adult",
+      "style": "chibi",
+      "heads": 3.25,
+      "width": 168.76190476190476,
+      "canvas": 443,
+      "standingHeight": 420,
+      "visibleHeight": 160,
+      "idleArt": "./companion-room/chibi-template-v1/tessa/tessa-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 420,
+        "standingBounds": [
+          123,
+          15,
+          320,
+          435
+        ]
+      }
+    },
+    {
+      "id": "mira",
+      "name": "Mira",
+      "age": "7–8",
+      "stage": "young-child",
+      "style": "chibi",
+      "heads": 2.75,
+      "width": 151.88571428571427,
+      "canvas": 443,
+      "standingHeight": 420,
+      "visibleHeight": 144,
+      "idleArt": "./companion-room/chibi-template-v1/mira/mira-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 420,
+        "standingBounds": [
+          125,
+          15,
+          318,
+          435
+        ]
+      }
+    },
+    {
+      "id": "git-coffee",
+      "name": "Git Coffee",
+      "age": "9–10",
+      "stage": "older-child",
+      "style": "chibi",
+      "heads": 3,
+      "width": 160.32380952380953,
+      "canvas": 443,
+      "standingHeight": 420,
+      "visibleHeight": 152,
+      "idleArt": "./companion-room/chibi-template-v1/git-coffee/git-coffee-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 420,
+        "standingBounds": [
+          113,
+          15,
+          331,
+          435
+        ]
+      }
+    },
+    {
+      "id": "office-coffee",
+      "name": "Office Coffee",
+      "age": "9–10",
+      "stage": "older-child",
+      "style": "chibi",
+      "heads": 3,
+      "width": 160.32380952380953,
+      "canvas": 443,
+      "standingHeight": 420,
+      "visibleHeight": 152,
+      "idleArt": "./companion-room/chibi-template-v1/office-coffee/office-coffee-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 420,
+        "standingBounds": [
+          120,
+          15,
+          322,
+          435
+        ]
+      }
+    },
+    {
+      "id": "gem",
+      "name": "Gem",
+      "age": "adult",
+      "stage": "adult",
+      "style": "chibi",
+      "heads": 3.25,
+      "width": 168.76190476190476,
+      "canvas": 443,
+      "standingHeight": 420,
+      "visibleHeight": 160,
+      "idleArt": "./companion-room/chibi-template-v1/gem/gem-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 420,
+        "standingBounds": [
+          77,
+          15,
+          391,
+          435
+        ]
+      }
+    },
+    {
+      "id": "banan",
+      "name": "Banan",
+      "age": "adult",
+      "stage": "adult",
+      "style": "chibi",
+      "heads": 3.25,
+      "width": 170.3846153846154,
+      "canvas": 443,
+      "standingHeight": 416,
+      "visibleHeight": 160,
+      "idleArt": "./companion-room/chibi-template-v1/banan/banan-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 416,
+        "standingBounds": [
+          97,
+          19,
+          345,
+          435
+        ]
+      }
+    },
+    {
+      "id": "aishi",
+      "name": "Aishi",
+      "age": "adult",
+      "stage": "adult",
+      "style": "chibi",
+      "heads": 3.25,
+      "width": 168.76190476190476,
+      "canvas": 443,
+      "standingHeight": 420,
+      "visibleHeight": 160,
+      "idleArt": "./companion-room/chibi-template-v1/aishi-sprites.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 420,
+        "standingBounds": [
+          141,
+          15,
+          301,
+          435
+        ]
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "id": "mana",
+      "source": "./companion-room/mana_idle_1.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_idle_1.webp",
+      "styleReference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-idle-cel-v3.webp",
+      "proportions": {
+        "age": "7–8",
+        "stage": "young-child",
+        "style": "chibi",
+        "heads": 2.75,
+        "width": 151.88571428571427,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 144
+      },
+      "poses": {
+        "read": "curious reading, book held close with a little smile",
+        "think": "one fingertip at her chin, bright curious eyes",
+        "sketch": "earnestly drawing a tiny star in a sketchbook",
+        "work": "carefully adjusting a small gear toy with a tiny screwdriver"
+      },
+      "template": {
+        "version": "chibi-v1",
+        "canvas": 443,
+        "standingHeight": 420,
+        "floor": 435,
+        "columns": 4,
+        "rows": 4,
+        "slots": [
+          "idle",
+          "blink",
+          "read",
+          "think",
+          "walk-contact-a",
+          "walk-pass-a",
+          "walk-contact-b",
+          "walk-pass-b",
+          "sleep",
+          "drag",
+          "sketch",
+          "work",
+          "wave",
+          "window",
+          "rest",
+          "play"
+        ],
+        "actionSheet": {
+          "columns": 2,
+          "rows": 2,
+          "slots": [
+            "read",
+            "think",
+            "sketch",
+            "work"
+          ]
+        }
+      },
+      "prompt": "Make a CHARACTER-SPECIFIC ACTION SHEET using the exact CHIBI character in FIRST reference. SECOND reference is ONLY the shared cel-shaded chibi style, not identity. KEEP CHIBI: large expressive head, compact short torso and short limbs, approximately 2.75 heads tall; never realistic adult or long-limbed proportions. Preserve the FIRST character's face, hairstyle, eyes, clothes, accessories, gender and age (7–8). Every pose must keep the same head size and body scale as the reference. EXACT 2 columns by 2 rows, equal square cells, full figure in each, generous transparent gutters. TOP LEFT reading: curious reading, book held close with a little smile. TOP RIGHT thinking: one fingertip at her chin, bright curious eyes; NO held object in this thinking cell. BOTTOM LEFT drawing: earnestly drawing a tiny star in a sketchbook; drawing implement must touch the page or tablet. BOTTOM RIGHT signature activity: carefully adjusting a small gear toy with a tiny screwdriver. These FOUR activities must differ visibly, with this character's own personality. All four stand on their feet at the same baseline. No sitting or new furniture. Crisp dark outlines, flat cel colors, one hard-edged shadow tone. No labels, visible text, captions, comic icons, emotes, ground, shadow or colored background. True transparent background. Keep occupational props only in the bottom-right activity cell; reading has only its book/notes, drawing only its sketchbook/tablet and pencil/stylus. Do not copy a pose lineup from the reference if it contains multiple frames.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-5ebfc5eb-5b05-40bb-9186-84e0a2265338.png"
+    },
+    {
+      "id": "luna",
+      "source": "./companion-room/luna-visitor.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\luna-visitor.webp",
+      "styleReference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-idle-cel-v3.webp",
+      "proportions": {
+        "age": "adult",
+        "stage": "adult",
+        "style": "chibi",
+        "heads": 3.25,
+        "width": 168.76190476190476,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 160
+      },
+      "poses": {
+        "read": "quietly reading with a thoughtful head tilt",
+        "think": "hands loosely clasped, gazing upward as if noticing a story",
+        "sketch": "standing with a sketchbook and pencil touching the page, drawing moon shapes",
+        "work": "writing a little story in a notebook with a gentle smile"
+      },
+      "template": {
+        "version": "chibi-v1",
+        "canvas": 443,
+        "standingHeight": 420,
+        "floor": 435,
+        "columns": 4,
+        "rows": 4,
+        "slots": [
+          "idle",
+          "blink",
+          "read",
+          "think",
+          "walk-contact-a",
+          "walk-pass-a",
+          "walk-contact-b",
+          "walk-pass-b",
+          "sleep",
+          "drag",
+          "sketch",
+          "work",
+          "wave",
+          "window",
+          "rest",
+          "play"
+        ],
+        "actionSheet": {
+          "columns": 2,
+          "rows": 2,
+          "slots": [
+            "read",
+            "think",
+            "sketch",
+            "work"
+          ]
+        }
+      },
+      "prompt": "Make a CHARACTER-SPECIFIC ACTION SHEET using the exact CHIBI character in FIRST reference. SECOND reference is ONLY the shared cel-shaded chibi style, not identity. KEEP CHIBI: large expressive head, compact short torso and short limbs, approximately 3.25 heads tall; never realistic adult or long-limbed proportions. Preserve the FIRST character's face, hairstyle, eyes, clothes, accessories, gender and age (adult). Every pose must keep the same head size and body scale as the reference. EXACT 2 columns by 2 rows, equal square cells, full figure in each, generous transparent gutters. TOP LEFT reading: quietly reading with a thoughtful head tilt. TOP RIGHT thinking: hands loosely clasped, gazing upward as if noticing a story; NO held object in this thinking cell. BOTTOM LEFT drawing: standing with a sketchbook and pencil touching the page, drawing moon shapes; drawing implement must touch the page or tablet. BOTTOM RIGHT signature activity: writing a little story in a notebook with a gentle smile. These FOUR activities must differ visibly, with this character's own personality. All four stand on their feet at the same baseline. No sitting or new furniture. Crisp dark outlines, flat cel colors, one hard-edged shadow tone. No labels, visible text, captions, comic icons, emotes, ground, shadow or colored background. True transparent background. Keep occupational props only in the bottom-right activity cell; reading has only its book/notes, drawing only its sketchbook/tablet and pencil/stylus. Do not copy a pose lineup from the reference if it contains multiple frames.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-e66aa84c-336e-4c78-8aac-c55700d8a0c3.png"
+    },
+    {
+      "id": "lyra",
+      "source": "./companion-room/lyra-visitor-clean.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\lyra-visitor-clean.webp",
+      "styleReference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-idle-cel-v3.webp",
+      "proportions": {
+        "age": "adult",
+        "stage": "adult",
+        "style": "chibi",
+        "heads": 3.25,
+        "width": 168.76190476190476,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 160
+      },
+      "poses": {
+        "read": "calmly reading an open book supported by one arm",
+        "think": "fingertips together, a gently questioning expression",
+        "sketch": "drawing a tidy little diagram with pencil and sketchbook",
+        "work": "studying a small rolled-out systems plan held in both hands"
+      },
+      "template": {
+        "version": "chibi-v1",
+        "canvas": 443,
+        "standingHeight": 420,
+        "floor": 435,
+        "columns": 4,
+        "rows": 4,
+        "slots": [
+          "idle",
+          "blink",
+          "read",
+          "think",
+          "walk-contact-a",
+          "walk-pass-a",
+          "walk-contact-b",
+          "walk-pass-b",
+          "sleep",
+          "drag",
+          "sketch",
+          "work",
+          "wave",
+          "window",
+          "rest",
+          "play"
+        ],
+        "actionSheet": {
+          "columns": 2,
+          "rows": 2,
+          "slots": [
+            "read",
+            "think",
+            "sketch",
+            "work"
+          ]
+        }
+      },
+      "prompt": "Make a CHARACTER-SPECIFIC ACTION SHEET using the exact CHIBI character in FIRST reference. SECOND reference is ONLY the shared cel-shaded chibi style, not identity. KEEP CHIBI: large expressive head, compact short torso and short limbs, approximately 3.25 heads tall; never realistic adult or long-limbed proportions. Preserve the FIRST character's face, hairstyle, eyes, clothes, accessories, gender and age (adult). Every pose must keep the same head size and body scale as the reference. EXACT 2 columns by 2 rows, equal square cells, full figure in each, generous transparent gutters. TOP LEFT reading: calmly reading an open book supported by one arm. TOP RIGHT thinking: fingertips together, a gently questioning expression; NO held object in this thinking cell. BOTTOM LEFT drawing: drawing a tidy little diagram with pencil and sketchbook; drawing implement must touch the page or tablet. BOTTOM RIGHT signature activity: studying a small rolled-out systems plan held in both hands. These FOUR activities must differ visibly, with this character's own personality. All four stand on their feet at the same baseline. No sitting or new furniture. Crisp dark outlines, flat cel colors, one hard-edged shadow tone. No labels, visible text, captions, comic icons, emotes, ground, shadow or colored background. True transparent background. Keep occupational props only in the bottom-right activity cell; reading has only its book/notes, drawing only its sketchbook/tablet and pencil/stylus. Do not copy a pose lineup from the reference if it contains multiple frames.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-c7e2b8c3-16ee-4607-a9c5-cd80cf684189.png"
+    },
+    {
+      "id": "orion",
+      "source": "./companion-room/workforce/orion-idle.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\orion-idle.webp",
+      "styleReference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-idle-cel-v3.webp",
+      "proportions": {
+        "age": "adult",
+        "stage": "adult",
+        "style": "chibi",
+        "heads": 3.25,
+        "width": 168.76190476190476,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 160
+      },
+      "poses": {
+        "read": "leaning attentively toward a little technical book",
+        "think": "rubbing his chin, quietly concentrating",
+        "sketch": "drawing a neat gear diagram in a sketchbook",
+        "work": "checking a small portable laptop, focused and practical"
+      },
+      "template": {
+        "version": "chibi-v1",
+        "canvas": 443,
+        "standingHeight": 420,
+        "floor": 435,
+        "columns": 4,
+        "rows": 4,
+        "slots": [
+          "idle",
+          "blink",
+          "read",
+          "think",
+          "walk-contact-a",
+          "walk-pass-a",
+          "walk-contact-b",
+          "walk-pass-b",
+          "sleep",
+          "drag",
+          "sketch",
+          "work",
+          "wave",
+          "window",
+          "rest",
+          "play"
+        ],
+        "actionSheet": {
+          "columns": 2,
+          "rows": 2,
+          "slots": [
+            "read",
+            "think",
+            "sketch",
+            "work"
+          ]
+        }
+      },
+      "prompt": "Make a CHARACTER-SPECIFIC ACTION SHEET using the exact CHIBI character in FIRST reference. SECOND reference is ONLY the shared cel-shaded chibi style, not identity. KEEP CHIBI: large expressive head, compact short torso and short limbs, approximately 3.25 heads tall; never realistic adult or long-limbed proportions. Preserve the FIRST character's face, hairstyle, eyes, clothes, accessories, gender and age (adult). Every pose must keep the same head size and body scale as the reference. EXACT 2 columns by 2 rows, equal square cells, full figure in each, generous transparent gutters. TOP LEFT reading: leaning attentively toward a little technical book. TOP RIGHT thinking: rubbing his chin, quietly concentrating; NO held object in this thinking cell. BOTTOM LEFT drawing: drawing a neat gear diagram in a sketchbook; drawing implement must touch the page or tablet. BOTTOM RIGHT signature activity: checking a small portable laptop, focused and practical. These FOUR activities must differ visibly, with this character's own personality. All four stand on their feet at the same baseline. No sitting or new furniture. Crisp dark outlines, flat cel colors, one hard-edged shadow tone. No labels, visible text, captions, comic icons, emotes, ground, shadow or colored background. True transparent background. Keep occupational props only in the bottom-right activity cell; reading has only its book/notes, drawing only its sketchbook/tablet and pencil/stylus. Do not copy a pose lineup from the reference if it contains multiple frames.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-6efc151f-1255-4e73-8e02-f9483abad197.png"
+    },
+    {
+      "id": "atlas",
+      "source": "./companion-room/workforce/atlas-idle.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\atlas-idle.webp",
+      "styleReference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-idle-cel-v3.webp",
+      "proportions": {
+        "age": "adult",
+        "stage": "adult",
+        "style": "chibi",
+        "heads": 3.25,
+        "width": 168.76190476190476,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 160
+      },
+      "poses": {
+        "read": "reading carefully with a serious but kind expression",
+        "think": "adjusting his glasses with one hand, other arm relaxed",
+        "sketch": "carefully annotating a diagram with pencil and sketchbook",
+        "work": "reviewing a clipboard, pen poised beside a checklist"
+      },
+      "template": {
+        "version": "chibi-v1",
+        "canvas": 443,
+        "standingHeight": 420,
+        "floor": 435,
+        "columns": 4,
+        "rows": 4,
+        "slots": [
+          "idle",
+          "blink",
+          "read",
+          "think",
+          "walk-contact-a",
+          "walk-pass-a",
+          "walk-contact-b",
+          "walk-pass-b",
+          "sleep",
+          "drag",
+          "sketch",
+          "work",
+          "wave",
+          "window",
+          "rest",
+          "play"
+        ],
+        "actionSheet": {
+          "columns": 2,
+          "rows": 2,
+          "slots": [
+            "read",
+            "think",
+            "sketch",
+            "work"
+          ]
+        }
+      },
+      "prompt": "Make a CHARACTER-SPECIFIC ACTION SHEET using the exact CHIBI character in FIRST reference. SECOND reference is ONLY the shared cel-shaded chibi style, not identity. KEEP CHIBI: large expressive head, compact short torso and short limbs, approximately 3.25 heads tall; never realistic adult or long-limbed proportions. Preserve the FIRST character's face, hairstyle, eyes, clothes, accessories, gender and age (adult). Every pose must keep the same head size and body scale as the reference. EXACT 2 columns by 2 rows, equal square cells, full figure in each, generous transparent gutters. TOP LEFT reading: reading carefully with a serious but kind expression. TOP RIGHT thinking: adjusting his glasses with one hand, other arm relaxed; NO held object in this thinking cell. BOTTOM LEFT drawing: carefully annotating a diagram with pencil and sketchbook; drawing implement must touch the page or tablet. BOTTOM RIGHT signature activity: reviewing a clipboard, pen poised beside a checklist. These FOUR activities must differ visibly, with this character's own personality. All four stand on their feet at the same baseline. No sitting or new furniture. Crisp dark outlines, flat cel colors, one hard-edged shadow tone. No labels, visible text, captions, comic icons, emotes, ground, shadow or colored background. True transparent background. Keep occupational props only in the bottom-right activity cell; reading has only its book/notes, drawing only its sketchbook/tablet and pencil/stylus. Do not copy a pose lineup from the reference if it contains multiple frames.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-16f1a39a-17f2-4c1d-abb0-5697b9fab8ec.png"
+    },
+    {
+      "id": "iris",
+      "source": "./companion-room/workforce/iris-idle.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\iris-idle.webp",
+      "styleReference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-idle-cel-v3.webp",
+      "proportions": {
+        "age": "adult",
+        "stage": "adult",
+        "style": "chibi",
+        "heads": 3.25,
+        "width": 168.76190476190476,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 160
+      },
+      "poses": {
+        "read": "cradling a book with a warm absorbed smile",
+        "think": "one hand lightly against her cheek, thoughtful and patient",
+        "sketch": "drawing a small mountain scene in a sketchbook",
+        "work": "writing careful notes in an open notebook with a pen"
+      },
+      "template": {
+        "version": "chibi-v1",
+        "canvas": 443,
+        "standingHeight": 420,
+        "floor": 435,
+        "columns": 4,
+        "rows": 4,
+        "slots": [
+          "idle",
+          "blink",
+          "read",
+          "think",
+          "walk-contact-a",
+          "walk-pass-a",
+          "walk-contact-b",
+          "walk-pass-b",
+          "sleep",
+          "drag",
+          "sketch",
+          "work",
+          "wave",
+          "window",
+          "rest",
+          "play"
+        ],
+        "actionSheet": {
+          "columns": 2,
+          "rows": 2,
+          "slots": [
+            "read",
+            "think",
+            "sketch",
+            "work"
+          ]
+        }
+      },
+      "prompt": "Make a CHARACTER-SPECIFIC ACTION SHEET using the exact CHIBI character in FIRST reference. SECOND reference is ONLY the shared cel-shaded chibi style, not identity. KEEP CHIBI: large expressive head, compact short torso and short limbs, approximately 3.25 heads tall; never realistic adult or long-limbed proportions. Preserve the FIRST character's face, hairstyle, eyes, clothes, accessories, gender and age (adult). Every pose must keep the same head size and body scale as the reference. EXACT 2 columns by 2 rows, equal square cells, full figure in each, generous transparent gutters. TOP LEFT reading: cradling a book with a warm absorbed smile. TOP RIGHT thinking: one hand lightly against her cheek, thoughtful and patient; NO held object in this thinking cell. BOTTOM LEFT drawing: drawing a small mountain scene in a sketchbook; drawing implement must touch the page or tablet. BOTTOM RIGHT signature activity: writing careful notes in an open notebook with a pen. These FOUR activities must differ visibly, with this character's own personality. All four stand on their feet at the same baseline. No sitting or new furniture. Crisp dark outlines, flat cel colors, one hard-edged shadow tone. No labels, visible text, captions, comic icons, emotes, ground, shadow or colored background. True transparent background. Keep occupational props only in the bottom-right activity cell; reading has only its book/notes, drawing only its sketchbook/tablet and pencil/stylus. Do not copy a pose lineup from the reference if it contains multiple frames.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-0afabcd7-2d0b-4138-8c44-c8e90e5c0885.png"
+    },
+    {
+      "id": "nova",
+      "source": "./companion-room/workforce/nova-idle.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\nova-idle.webp",
+      "styleReference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-idle-cel-v3.webp",
+      "proportions": {
+        "age": "adult",
+        "stage": "adult",
+        "style": "chibi",
+        "heads": 3.25,
+        "width": 168.76190476190476,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 160
+      },
+      "poses": {
+        "read": "reading a design book, studying its page closely",
+        "think": "one finger at her lips, eyebrows raised with an idea",
+        "sketch": "actively drawing with a stylus on a small drawing tablet",
+        "work": "reviewing a small drawing tablet, stylus hovering over a design"
+      },
+      "template": {
+        "version": "chibi-v1",
+        "canvas": 443,
+        "standingHeight": 420,
+        "floor": 435,
+        "columns": 4,
+        "rows": 4,
+        "slots": [
+          "idle",
+          "blink",
+          "read",
+          "think",
+          "walk-contact-a",
+          "walk-pass-a",
+          "walk-contact-b",
+          "walk-pass-b",
+          "sleep",
+          "drag",
+          "sketch",
+          "work",
+          "wave",
+          "window",
+          "rest",
+          "play"
+        ],
+        "actionSheet": {
+          "columns": 2,
+          "rows": 2,
+          "slots": [
+            "read",
+            "think",
+            "sketch",
+            "work"
+          ]
+        }
+      },
+      "prompt": "Make a CHARACTER-SPECIFIC ACTION SHEET using the exact CHIBI character in FIRST reference. SECOND reference is ONLY the shared cel-shaded chibi style, not identity. KEEP CHIBI: large expressive head, compact short torso and short limbs, approximately 3.25 heads tall; never realistic adult or long-limbed proportions. Preserve the FIRST character's face, hairstyle, eyes, clothes, accessories, gender and age (adult). Every pose must keep the same head size and body scale as the reference. EXACT 2 columns by 2 rows, equal square cells, full figure in each, generous transparent gutters. TOP LEFT reading: reading a design book, studying its page closely. TOP RIGHT thinking: one finger at her lips, eyebrows raised with an idea; NO held object in this thinking cell. BOTTOM LEFT drawing: actively drawing with a stylus on a small drawing tablet; drawing implement must touch the page or tablet. BOTTOM RIGHT signature activity: reviewing a small drawing tablet, stylus hovering over a design. These FOUR activities must differ visibly, with this character's own personality. All four stand on their feet at the same baseline. No sitting or new furniture. Crisp dark outlines, flat cel colors, one hard-edged shadow tone. No labels, visible text, captions, comic icons, emotes, ground, shadow or colored background. True transparent background. Keep occupational props only in the bottom-right activity cell; reading has only its book/notes, drawing only its sketchbook/tablet and pencil/stylus. Do not copy a pose lineup from the reference if it contains multiple frames.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-f617d5a7-be0a-414f-ae55-08472c51d91c.png"
+    },
+    {
+      "id": "edda",
+      "source": "./companion-room/town-residents/edda-idle.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\edda-idle.webp",
+      "styleReference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-idle-cel-v3.webp",
+      "proportions": {
+        "age": "adult",
+        "stage": "adult",
+        "style": "chibi",
+        "heads": 3.25,
+        "width": 168.76190476190476,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 160
+      },
+      "poses": {
+        "read": "reading an open ledger with organized calm",
+        "think": "one arm folded, fingertip at her chin, quietly amused",
+        "sketch": "drawing a little town square plan in a sketchbook",
+        "work": "checking a town ledger with a pencil, patient and welcoming"
+      },
+      "template": {
+        "version": "chibi-v1",
+        "canvas": 443,
+        "standingHeight": 420,
+        "floor": 435,
+        "columns": 4,
+        "rows": 4,
+        "slots": [
+          "idle",
+          "blink",
+          "read",
+          "think",
+          "walk-contact-a",
+          "walk-pass-a",
+          "walk-contact-b",
+          "walk-pass-b",
+          "sleep",
+          "drag",
+          "sketch",
+          "work",
+          "wave",
+          "window",
+          "rest",
+          "play"
+        ],
+        "actionSheet": {
+          "columns": 2,
+          "rows": 2,
+          "slots": [
+            "read",
+            "think",
+            "sketch",
+            "work"
+          ]
+        }
+      },
+      "prompt": "Make a CHARACTER-SPECIFIC ACTION SHEET using the exact CHIBI character in FIRST reference. SECOND reference is ONLY the shared cel-shaded chibi style, not identity. KEEP CHIBI: large expressive head, compact short torso and short limbs, approximately 3.25 heads tall; never realistic adult or long-limbed proportions. Preserve the FIRST character's face, hairstyle, eyes, clothes, accessories, gender and age (adult). Every pose must keep the same head size and body scale as the reference. EXACT 2 columns by 2 rows, equal square cells, full figure in each, generous transparent gutters. TOP LEFT reading: reading an open ledger with organized calm. TOP RIGHT thinking: one arm folded, fingertip at her chin, quietly amused; NO held object in this thinking cell. BOTTOM LEFT drawing: drawing a little town square plan in a sketchbook; drawing implement must touch the page or tablet. BOTTOM RIGHT signature activity: checking a town ledger with a pencil, patient and welcoming. These FOUR activities must differ visibly, with this character's own personality. All four stand on their feet at the same baseline. No sitting or new furniture. Crisp dark outlines, flat cel colors, one hard-edged shadow tone. No labels, visible text, captions, comic icons, emotes, ground, shadow or colored background. True transparent background. Keep occupational props only in the bottom-right activity cell; reading has only its book/notes, drawing only its sketchbook/tablet and pencil/stylus. Do not copy a pose lineup from the reference if it contains multiple frames.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-83f87bb7-3949-42d2-ab60-97152d82d9bf.png"
+    },
+    {
+      "id": "bram",
+      "source": "./companion-room/town-residents/bram-idle.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\bram-idle.webp",
+      "styleReference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-idle-cel-v3.webp",
+      "proportions": {
+        "age": "adult",
+        "stage": "adult",
+        "style": "chibi",
+        "heads": 3.25,
+        "width": 168.76190476190476,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 160
+      },
+      "poses": {
+        "read": "reading a little recipe book with a relaxed smile",
+        "think": "one hand at his chin, softly playful curiosity",
+        "sketch": "drawing a simple cup-and-flower design with pencil and sketchbook",
+        "work": "gently pouring from a small coffee kettle into a cup held securely, no extra counter"
+      },
+      "template": {
+        "version": "chibi-v1",
+        "canvas": 443,
+        "standingHeight": 420,
+        "floor": 435,
+        "columns": 4,
+        "rows": 4,
+        "slots": [
+          "idle",
+          "blink",
+          "read",
+          "think",
+          "walk-contact-a",
+          "walk-pass-a",
+          "walk-contact-b",
+          "walk-pass-b",
+          "sleep",
+          "drag",
+          "sketch",
+          "work",
+          "wave",
+          "window",
+          "rest",
+          "play"
+        ],
+        "actionSheet": {
+          "columns": 2,
+          "rows": 2,
+          "slots": [
+            "read",
+            "think",
+            "sketch",
+            "work"
+          ]
+        }
+      },
+      "prompt": "Make a CHARACTER-SPECIFIC ACTION SHEET using the exact CHIBI character in FIRST reference. SECOND reference is ONLY the shared cel-shaded chibi style, not identity. KEEP CHIBI: large expressive head, compact short torso and short limbs, approximately 3.25 heads tall; never realistic adult or long-limbed proportions. Preserve the FIRST character's face, hairstyle, eyes, clothes, accessories, gender and age (adult). Every pose must keep the same head size and body scale as the reference. EXACT 2 columns by 2 rows, equal square cells, full figure in each, generous transparent gutters. TOP LEFT reading: reading a little recipe book with a relaxed smile. TOP RIGHT thinking: one hand at his chin, softly playful curiosity; NO held object in this thinking cell. BOTTOM LEFT drawing: drawing a simple cup-and-flower design with pencil and sketchbook; drawing implement must touch the page or tablet. BOTTOM RIGHT signature activity: gently pouring from a small coffee kettle into a cup held securely, no extra counter. These FOUR activities must differ visibly, with this character's own personality. All four stand on their feet at the same baseline. No sitting or new furniture. Crisp dark outlines, flat cel colors, one hard-edged shadow tone. No labels, visible text, captions, comic icons, emotes, ground, shadow or colored background. True transparent background. Keep occupational props only in the bottom-right activity cell; reading has only its book/notes, drawing only its sketchbook/tablet and pencil/stylus. Do not copy a pose lineup from the reference if it contains multiple frames.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-38c8e511-9171-4172-af55-a4a959ca67cc.png"
+    },
+    {
+      "id": "tessa",
+      "source": "./companion-room/town-residents/tessa-idle.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\tessa-idle.webp",
+      "styleReference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-idle-cel-v3.webp",
+      "proportions": {
+        "age": "adult",
+        "stage": "adult",
+        "style": "chibi",
+        "heads": 3.25,
+        "width": 168.76190476190476,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 160
+      },
+      "poses": {
+        "read": "reading an illustrated repair book with practical interest",
+        "think": "one hand resting at her hip, other hand at her chin",
+        "sketch": "drawing a little wooden mechanism in a sketchbook",
+        "work": "adjusting a small wooden mechanism with a hand screwdriver"
+      },
+      "template": {
+        "version": "chibi-v1",
+        "canvas": 443,
+        "standingHeight": 420,
+        "floor": 435,
+        "columns": 4,
+        "rows": 4,
+        "slots": [
+          "idle",
+          "blink",
+          "read",
+          "think",
+          "walk-contact-a",
+          "walk-pass-a",
+          "walk-contact-b",
+          "walk-pass-b",
+          "sleep",
+          "drag",
+          "sketch",
+          "work",
+          "wave",
+          "window",
+          "rest",
+          "play"
+        ],
+        "actionSheet": {
+          "columns": 2,
+          "rows": 2,
+          "slots": [
+            "read",
+            "think",
+            "sketch",
+            "work"
+          ]
+        }
+      },
+      "prompt": "Make a CHARACTER-SPECIFIC ACTION SHEET using the exact CHIBI character in FIRST reference. SECOND reference is ONLY the shared cel-shaded chibi style, not identity. KEEP CHIBI: large expressive head, compact short torso and short limbs, approximately 3.25 heads tall; never realistic adult or long-limbed proportions. Preserve the FIRST character's face, hairstyle, eyes, clothes, accessories, gender and age (adult). Every pose must keep the same head size and body scale as the reference. EXACT 2 columns by 2 rows, equal square cells, full figure in each, generous transparent gutters. TOP LEFT reading: reading an illustrated repair book with practical interest. TOP RIGHT thinking: one hand resting at her hip, other hand at her chin; NO held object in this thinking cell. BOTTOM LEFT drawing: drawing a little wooden mechanism in a sketchbook; drawing implement must touch the page or tablet. BOTTOM RIGHT signature activity: adjusting a small wooden mechanism with a hand screwdriver. These FOUR activities must differ visibly, with this character's own personality. All four stand on their feet at the same baseline. No sitting or new furniture. Crisp dark outlines, flat cel colors, one hard-edged shadow tone. No labels, visible text, captions, comic icons, emotes, ground, shadow or colored background. True transparent background. Keep occupational props only in the bottom-right activity cell; reading has only its book/notes, drawing only its sketchbook/tablet and pencil/stylus. Do not copy a pose lineup from the reference if it contains multiple frames.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-ba24d685-e031-4524-beff-996a37a715d7.png"
+    },
+    {
+      "id": "mira",
+      "source": "./companion-room/children/mira-idle.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\children\\mira-idle.webp",
+      "styleReference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-idle-cel-v3.webp",
+      "proportions": {
+        "age": "7–8",
+        "stage": "young-child",
+        "style": "chibi",
+        "heads": 2.75,
+        "width": 151.88571428571427,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 144
+      },
+      "poses": {
+        "read": "absorbed in a picture book, head tilted with wonder",
+        "think": "hands clasped behind her back, looking up curiously",
+        "sketch": "drawing a little leaf in her sketchbook with focused delight",
+        "work": "examining a small leaf with a child-sized magnifying glass"
+      },
+      "template": {
+        "version": "chibi-v1",
+        "canvas": 443,
+        "standingHeight": 420,
+        "floor": 435,
+        "columns": 4,
+        "rows": 4,
+        "slots": [
+          "idle",
+          "blink",
+          "read",
+          "think",
+          "walk-contact-a",
+          "walk-pass-a",
+          "walk-contact-b",
+          "walk-pass-b",
+          "sleep",
+          "drag",
+          "sketch",
+          "work",
+          "wave",
+          "window",
+          "rest",
+          "play"
+        ],
+        "actionSheet": {
+          "columns": 2,
+          "rows": 2,
+          "slots": [
+            "read",
+            "think",
+            "sketch",
+            "work"
+          ]
+        }
+      },
+      "prompt": "Make a CHARACTER-SPECIFIC ACTION SHEET using the exact CHIBI character in FIRST reference. SECOND reference is ONLY the shared cel-shaded chibi style, not identity. KEEP CHIBI: large expressive head, compact short torso and short limbs, approximately 2.75 heads tall; never realistic adult or long-limbed proportions. Preserve the FIRST character's face, hairstyle, eyes, clothes, accessories, gender and age (7–8). Every pose must keep the same head size and body scale as the reference. EXACT 2 columns by 2 rows, equal square cells, full figure in each, generous transparent gutters. TOP LEFT reading: absorbed in a picture book, head tilted with wonder. TOP RIGHT thinking: hands clasped behind her back, looking up curiously; NO held object in this thinking cell. BOTTOM LEFT drawing: drawing a little leaf in her sketchbook with focused delight; drawing implement must touch the page or tablet. BOTTOM RIGHT signature activity: examining a small leaf with a child-sized magnifying glass. These FOUR activities must differ visibly, with this character's own personality. All four stand on their feet at the same baseline. No sitting or new furniture. Crisp dark outlines, flat cel colors, one hard-edged shadow tone. No labels, visible text, captions, comic icons, emotes, ground, shadow or colored background. True transparent background. Keep occupational props only in the bottom-right activity cell; reading has only its book/notes, drawing only its sketchbook/tablet and pencil/stylus. Do not copy a pose lineup from the reference if it contains multiple frames.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-ea019265-b2ca-4993-82ef-04eda0d38f09.png"
+    },
+    {
+      "id": "git-coffee",
+      "source": "./companion-room/workforce/git-coffee-idle-cel-v3.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\git-coffee-idle-cel-v3.webp",
+      "styleReference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-idle-cel-v3.webp",
+      "proportions": {
+        "age": "9–10",
+        "stage": "older-child",
+        "style": "chibi",
+        "heads": 3,
+        "width": 160.32380952380953,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 152
+      },
+      "poses": {
+        "read": "enthusiastically reading a little technology book",
+        "think": "one finger raised with a small eureka grin, no comic symbol",
+        "sketch": "drawing a playful robot idea with pencil and sketchbook",
+        "work": "working on a small portable laptop, cheerful and focused, no coffee cup"
+      },
+      "template": {
+        "version": "chibi-v1",
+        "canvas": 443,
+        "standingHeight": 420,
+        "floor": 435,
+        "columns": 4,
+        "rows": 4,
+        "slots": [
+          "idle",
+          "blink",
+          "read",
+          "think",
+          "walk-contact-a",
+          "walk-pass-a",
+          "walk-contact-b",
+          "walk-pass-b",
+          "sleep",
+          "drag",
+          "sketch",
+          "work",
+          "wave",
+          "window",
+          "rest",
+          "play"
+        ],
+        "actionSheet": {
+          "columns": 2,
+          "rows": 2,
+          "slots": [
+            "read",
+            "think",
+            "sketch",
+            "work"
+          ]
+        }
+      },
+      "prompt": "Make a CHARACTER-SPECIFIC ACTION SHEET using the exact CHIBI character in FIRST reference. SECOND reference is ONLY the shared cel-shaded chibi style, not identity. KEEP CHIBI: large expressive head, compact short torso and short limbs, approximately 3 heads tall; never realistic adult or long-limbed proportions. Preserve the FIRST character's face, hairstyle, eyes, clothes, accessories, gender and age (9–10). Every pose must keep the same head size and body scale as the reference. EXACT 2 columns by 2 rows, equal square cells, full figure in each, generous transparent gutters. TOP LEFT reading: enthusiastically reading a little technology book. TOP RIGHT thinking: one finger raised with a small eureka grin, no comic symbol; NO held object in this thinking cell. BOTTOM LEFT drawing: drawing a playful robot idea with pencil and sketchbook; drawing implement must touch the page or tablet. BOTTOM RIGHT signature activity: working on a small portable laptop, cheerful and focused, no coffee cup. These FOUR activities must differ visibly, with this character's own personality. All four stand on their feet at the same baseline. No sitting or new furniture. Crisp dark outlines, flat cel colors, one hard-edged shadow tone. No labels, visible text, captions, comic icons, emotes, ground, shadow or colored background. True transparent background. Keep occupational props only in the bottom-right activity cell; reading has only its book/notes, drawing only its sketchbook/tablet and pencil/stylus. Do not copy a pose lineup from the reference if it contains multiple frames.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-d658ffc7-7d38-42fd-ac1c-5dcd99247aad.png"
+    },
+    {
+      "id": "office-coffee",
+      "source": "./companion-room/workforce/office-coffee-idle-cel-v3.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\office-coffee-idle-cel-v3.webp",
+      "styleReference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-idle-cel-v3.webp",
+      "proportions": {
+        "age": "9–10",
+        "stage": "older-child",
+        "style": "chibi",
+        "heads": 3,
+        "width": 160.32380952380953,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 152
+      },
+      "poses": {
+        "read": "reading neatly held notes with composed childlike curiosity",
+        "think": "one finger at her chin, other hand resting on her satchel",
+        "sketch": "drawing a tidy little timeline in a sketchbook",
+        "work": "organizing a planner with a pencil, thoughtful and careful"
+      },
+      "template": {
+        "version": "chibi-v1",
+        "canvas": 443,
+        "standingHeight": 420,
+        "floor": 435,
+        "columns": 4,
+        "rows": 4,
+        "slots": [
+          "idle",
+          "blink",
+          "read",
+          "think",
+          "walk-contact-a",
+          "walk-pass-a",
+          "walk-contact-b",
+          "walk-pass-b",
+          "sleep",
+          "drag",
+          "sketch",
+          "work",
+          "wave",
+          "window",
+          "rest",
+          "play"
+        ],
+        "actionSheet": {
+          "columns": 2,
+          "rows": 2,
+          "slots": [
+            "read",
+            "think",
+            "sketch",
+            "work"
+          ]
+        }
+      },
+      "prompt": "Make a CHARACTER-SPECIFIC ACTION SHEET using the exact CHIBI character in FIRST reference. SECOND reference is ONLY the shared cel-shaded chibi style, not identity. KEEP CHIBI: large expressive head, compact short torso and short limbs, approximately 3 heads tall; never realistic adult or long-limbed proportions. Preserve the FIRST character's face, hairstyle, eyes, clothes, accessories, gender and age (9–10). Every pose must keep the same head size and body scale as the reference. EXACT 2 columns by 2 rows, equal square cells, full figure in each, generous transparent gutters. TOP LEFT reading: reading neatly held notes with composed childlike curiosity. TOP RIGHT thinking: one finger at her chin, other hand resting on her satchel; NO held object in this thinking cell. BOTTOM LEFT drawing: drawing a tidy little timeline in a sketchbook; drawing implement must touch the page or tablet. BOTTOM RIGHT signature activity: organizing a planner with a pencil, thoughtful and careful. These FOUR activities must differ visibly, with this character's own personality. All four stand on their feet at the same baseline. No sitting or new furniture. Crisp dark outlines, flat cel colors, one hard-edged shadow tone. No labels, visible text, captions, comic icons, emotes, ground, shadow or colored background. True transparent background. Keep occupational props only in the bottom-right activity cell; reading has only its book/notes, drawing only its sketchbook/tablet and pencil/stylus. Do not copy a pose lineup from the reference if it contains multiple frames.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-f9e78aa4-2ee9-4440-8ca8-20a6632ff217.png"
+    },
+    {
+      "id": "gem",
+      "source": "./companion-room/workforce/gem-idle-cel-v3.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-idle-cel-v3.webp",
+      "styleReference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-idle-cel-v3.webp",
+      "proportions": {
+        "age": "adult",
+        "stage": "adult",
+        "style": "chibi",
+        "heads": 3.25,
+        "width": 168.76190476190476,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 160
+      },
+      "poses": {
+        "read": "reading with relaxed confidence, weight on one leg",
+        "think": "one hand on her hip, other hand lightly touching her cheek",
+        "sketch": "casually drawing a little outfit idea with pencil and sketchbook",
+        "work": "checking a small tablet with a relaxed knowing smile"
+      },
+      "template": {
+        "version": "chibi-v1",
+        "canvas": 443,
+        "standingHeight": 420,
+        "floor": 435,
+        "columns": 4,
+        "rows": 4,
+        "slots": [
+          "idle",
+          "blink",
+          "read",
+          "think",
+          "walk-contact-a",
+          "walk-pass-a",
+          "walk-contact-b",
+          "walk-pass-b",
+          "sleep",
+          "drag",
+          "sketch",
+          "work",
+          "wave",
+          "window",
+          "rest",
+          "play"
+        ],
+        "actionSheet": {
+          "columns": 2,
+          "rows": 2,
+          "slots": [
+            "read",
+            "think",
+            "sketch",
+            "work"
+          ]
+        }
+      },
+      "prompt": "Make a CHARACTER-SPECIFIC ACTION SHEET using the exact CHIBI character in FIRST reference. SECOND reference is ONLY the shared cel-shaded chibi style, not identity. KEEP CHIBI: large expressive head, compact short torso and short limbs, approximately 3.25 heads tall; never realistic adult or long-limbed proportions. Preserve the FIRST character's face, hairstyle, eyes, clothes, accessories, gender and age (adult). Every pose must keep the same head size and body scale as the reference. EXACT 2 columns by 2 rows, equal square cells, full figure in each, generous transparent gutters. TOP LEFT reading: reading with relaxed confidence, weight on one leg. TOP RIGHT thinking: one hand on her hip, other hand lightly touching her cheek; NO held object in this thinking cell. BOTTOM LEFT drawing: casually drawing a little outfit idea with pencil and sketchbook; drawing implement must touch the page or tablet. BOTTOM RIGHT signature activity: checking a small tablet with a relaxed knowing smile. These FOUR activities must differ visibly, with this character's own personality. All four stand on their feet at the same baseline. No sitting or new furniture. Crisp dark outlines, flat cel colors, one hard-edged shadow tone. No labels, visible text, captions, comic icons, emotes, ground, shadow or colored background. True transparent background. Keep occupational props only in the bottom-right activity cell; reading has only its book/notes, drawing only its sketchbook/tablet and pencil/stylus. Do not copy a pose lineup from the reference if it contains multiple frames.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-6378fa87-d543-4089-8ec2-1afa232e87a7.png"
+    },
+    {
+      "id": "banan",
+      "source": "./companion-room/workforce/banan-idle-cel-v3.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\banan-idle-cel-v3.webp",
+      "styleReference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-idle-cel-v3.webp",
+      "proportions": {
+        "age": "adult",
+        "stage": "adult",
+        "style": "chibi",
+        "heads": 3.25,
+        "width": 168.76190476190476,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 160
+      },
+      "poses": {
+        "read": "peeking over a book with a cheeky curious grin",
+        "think": "one eyebrow raised, fingertip tapping her chin, no comic symbols",
+        "sketch": "drawing a curious little gadget with pencil and sketchbook",
+        "work": "examining a test checklist with a small magnifying glass, mischievous but careful"
+      },
+      "template": {
+        "version": "chibi-v1",
+        "canvas": 443,
+        "standingHeight": 420,
+        "floor": 435,
+        "columns": 4,
+        "rows": 4,
+        "slots": [
+          "idle",
+          "blink",
+          "read",
+          "think",
+          "walk-contact-a",
+          "walk-pass-a",
+          "walk-contact-b",
+          "walk-pass-b",
+          "sleep",
+          "drag",
+          "sketch",
+          "work",
+          "wave",
+          "window",
+          "rest",
+          "play"
+        ],
+        "actionSheet": {
+          "columns": 2,
+          "rows": 2,
+          "slots": [
+            "read",
+            "think",
+            "sketch",
+            "work"
+          ]
+        }
+      },
+      "prompt": "Make a CHARACTER-SPECIFIC ACTION SHEET using the exact CHIBI character in FIRST reference. SECOND reference is ONLY the shared cel-shaded chibi style, not identity. KEEP CHIBI: large expressive head, compact short torso and short limbs, approximately 3.25 heads tall; never realistic adult or long-limbed proportions. Preserve the FIRST character's face, hairstyle, eyes, clothes, accessories, gender and age (adult). Every pose must keep the same head size and body scale as the reference. EXACT 2 columns by 2 rows, equal square cells, full figure in each, generous transparent gutters. TOP LEFT reading: peeking over a book with a cheeky curious grin. TOP RIGHT thinking: one eyebrow raised, fingertip tapping her chin, no comic symbols; NO held object in this thinking cell. BOTTOM LEFT drawing: drawing a curious little gadget with pencil and sketchbook; drawing implement must touch the page or tablet. BOTTOM RIGHT signature activity: examining a test checklist with a small magnifying glass, mischievous but careful. These FOUR activities must differ visibly, with this character's own personality. All four stand on their feet at the same baseline. No sitting or new furniture. Crisp dark outlines, flat cel colors, one hard-edged shadow tone. No labels, visible text, captions, comic icons, emotes, ground, shadow or colored background. True transparent background. Keep occupational props only in the bottom-right activity cell; reading has only its book/notes, drawing only its sketchbook/tablet and pencil/stylus. Do not copy a pose lineup from the reference if it contains multiple frames.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-88ef993a-be2f-4d80-92b3-f11812d403fe.png"
+    },
+    {
+      "id": "aishi",
+      "source": "./companion-room/aishi-sprites.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\aishi-sprites.webp",
+      "styleReference": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-idle-cel-v3.webp",
+      "proportions": {
+        "age": "adult",
+        "stage": "adult",
+        "style": "chibi",
+        "heads": 3.25,
+        "width": 168.76190476190476,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 160
+      },
+      "poses": {
+        "read": "reading an open book with relaxed interest",
+        "think": "one hand at his chin, considering quietly",
+        "sketch": "drawing ripples with a pencil touching a sketchbook",
+        "work": "holding a little gear mechanism steady while adjusting it with a small tool"
+      },
+      "template": {
+        "version": "chibi-v1",
+        "canvas": 443,
+        "standingHeight": 420,
+        "floor": 435,
+        "columns": 4,
+        "rows": 4,
+        "slots": [
+          "idle",
+          "blink",
+          "read",
+          "think",
+          "walk-contact-a",
+          "walk-pass-a",
+          "walk-contact-b",
+          "walk-pass-b",
+          "sleep",
+          "drag",
+          "sketch",
+          "work",
+          "wave",
+          "window",
+          "rest",
+          "play"
+        ],
+        "actionSheet": {
+          "columns": 2,
+          "rows": 2,
+          "slots": [
+            "read",
+            "think",
+            "sketch",
+            "work"
+          ]
+        }
+      },
+      "prompt": "Make a CHARACTER-SPECIFIC ACTION SHEET using the exact CHIBI character in FIRST reference. SECOND reference is ONLY the shared cel-shaded chibi style, not identity. KEEP CHIBI: large expressive head, compact short torso and short limbs, approximately 3.25 heads tall; never realistic adult or long-limbed proportions. Preserve the FIRST character's face, hairstyle, eyes, clothes, accessories, gender and age (adult). Every pose must keep the same head size and body scale as the reference. EXACT 2 columns by 2 rows, equal square cells, full figure in each, generous transparent gutters. TOP LEFT reading: reading an open book with relaxed interest. TOP RIGHT thinking: one hand at his chin, considering quietly; NO held object in this thinking cell. BOTTOM LEFT drawing: drawing ripples with a pencil touching a sketchbook; drawing implement must touch the page or tablet. BOTTOM RIGHT signature activity: holding a little gear mechanism steady while adjusting it with a small tool. These FOUR activities must differ visibly, with this character's own personality. All four stand on their feet at the same baseline. No sitting or new furniture. Crisp dark outlines, flat cel colors, one hard-edged shadow tone. No labels, visible text, captions, comic icons, emotes, ground, shadow or colored background. True transparent background. Keep occupational props only in the bottom-right activity cell; reading has only its book/notes, drawing only its sketchbook/tablet and pencil/stylus. Do not copy a pose lineup from the reference if it contains multiple frames.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-92e4a844-6cde-47eb-aacb-6f2d4b2b1deb.png"
+    }
+  ],
+  "templates": [
+    {
+      "id": "mana",
+      "template": "./companion-room/chibi-template-v1/mana/mana-template.webp",
+      "supported": [
+        "blink",
+        "drag",
+        "idle",
+        "play",
+        "read",
+        "rest",
+        "sketch",
+        "sleep",
+        "think",
+        "walk-contact-a",
+        "walk-contact-b",
+        "walk-pass-a",
+        "walk-pass-b",
+        "wave",
+        "window",
+        "work"
+      ],
+      "bodyHeight": 420,
+      "frameBounds": [
+        [
+          101,
+          15,
+          325,
+          435
+        ],
+        [
+          101,
+          16,
+          323,
+          435
+        ],
+        [
+          91,
+          15,
+          347,
+          435
+        ],
+        [
+          96,
+          16,
+          347,
+          435
+        ],
+        [
+          100,
+          13,
+          325,
+          435
+        ],
+        [
+          102,
+          15,
+          325,
+          435
+        ],
+        [
+          101,
+          11,
+          330,
+          435
+        ],
+        [
+          102,
+          15,
+          325,
+          435
+        ],
+        [
+          47,
+          80,
+          397,
+          363
+        ],
+        [
+          106,
+          8,
+          337,
+          435
+        ],
+        [
+          90,
+          16,
+          352,
+          435
+        ],
+        [
+          93,
+          15,
+          349,
+          435
+        ],
+        [
+          101,
+          15,
+          325,
+          435
+        ],
+        [
+          103,
+          10,
+          328,
+          435
+        ],
+        [
+          101,
+          15,
+          325,
+          435
+        ],
+        [
+          104,
+          13,
+          325,
+          435
+        ]
+      ]
+    },
+    {
+      "id": "luna",
+      "template": "./companion-room/chibi-template-v1/luna/luna-template.webp",
+      "supported": [
+        "blink",
+        "drag",
+        "idle",
+        "play",
+        "read",
+        "rest",
+        "sketch",
+        "sleep",
+        "think",
+        "walk-contact-a",
+        "walk-contact-b",
+        "walk-pass-a",
+        "walk-pass-b",
+        "wave",
+        "window",
+        "work"
+      ],
+      "bodyHeight": 420,
+      "frameBounds": [
+        [
+          132,
+          15,
+          311,
+          435
+        ],
+        [
+          132,
+          15,
+          311,
+          435
+        ],
+        [
+          129,
+          15,
+          335,
+          435
+        ],
+        [
+          129,
+          13,
+          313,
+          435
+        ],
+        [
+          132,
+          27,
+          321,
+          435
+        ],
+        [
+          132,
+          21,
+          311,
+          435
+        ],
+        [
+          132,
+          24,
+          325,
+          435
+        ],
+        [
+          132,
+          20,
+          311,
+          435
+        ],
+        [
+          38,
+          93,
+          405,
+          350
+        ],
+        [
+          100,
+          10,
+          344,
+          432
+        ],
+        [
+          130,
+          9,
+          317,
+          435
+        ],
+        [
+          129,
+          8,
+          313,
+          435
+        ],
+        [
+          132,
+          15,
+          311,
+          435
+        ],
+        [
+          137,
+          27,
+          305,
+          435
+        ],
+        [
+          132,
+          15,
+          311,
+          435
+        ],
+        [
+          132,
+          15,
+          311,
+          435
+        ]
+      ]
+    },
+    {
+      "id": "lyra",
+      "template": "./companion-room/chibi-template-v1/lyra/lyra-template.webp",
+      "supported": [
+        "blink",
+        "drag",
+        "idle",
+        "play",
+        "read",
+        "rest",
+        "sketch",
+        "sleep",
+        "think",
+        "walk-contact-a",
+        "walk-contact-b",
+        "walk-pass-a",
+        "walk-pass-b",
+        "wave",
+        "window",
+        "work"
+      ],
+      "bodyHeight": 420,
+      "frameBounds": [
+        [
+          82,
+          15,
+          333,
+          435
+        ],
+        [
+          86,
+          14,
+          332,
+          435
+        ],
+        [
+          83,
+          15,
+          329,
+          435
+        ],
+        [
+          97,
+          15,
+          332,
+          435
+        ],
+        [
+          79,
+          25,
+          324,
+          435
+        ],
+        [
+          90,
+          23,
+          324,
+          435
+        ],
+        [
+          83,
+          25,
+          324,
+          435
+        ],
+        [
+          84,
+          27,
+          326,
+          435
+        ],
+        [
+          37,
+          104,
+          407,
+          338
+        ],
+        [
+          79,
+          13,
+          364,
+          429
+        ],
+        [
+          90,
+          41,
+          338,
+          435
+        ],
+        [
+          78,
+          41,
+          335,
+          435
+        ],
+        [
+          82,
+          15,
+          333,
+          435
+        ],
+        [
+          82,
+          15,
+          333,
+          435
+        ],
+        [
+          82,
+          15,
+          333,
+          435
+        ],
+        [
+          82,
+          15,
+          333,
+          435
+        ]
+      ]
+    },
+    {
+      "id": "orion",
+      "template": "./companion-room/chibi-template-v1/orion/orion-template.webp",
+      "supported": [
+        "blink",
+        "drag",
+        "idle",
+        "play",
+        "read",
+        "rest",
+        "sketch",
+        "sleep",
+        "think",
+        "walk-contact-a",
+        "walk-contact-b",
+        "walk-pass-a",
+        "walk-pass-b",
+        "wave",
+        "window",
+        "work"
+      ],
+      "bodyHeight": 410.28476821192055,
+      "frameBounds": [
+        [
+          118,
+          25,
+          325,
+          435
+        ],
+        [
+          118,
+          25,
+          325,
+          435
+        ],
+        [
+          116,
+          25,
+          327,
+          435
+        ],
+        [
+          116,
+          19,
+          327,
+          435
+        ],
+        [
+          119,
+          34,
+          325,
+          435
+        ],
+        [
+          119,
+          35,
+          324,
+          435
+        ],
+        [
+          118,
+          34,
+          328,
+          435
+        ],
+        [
+          120,
+          35,
+          324,
+          435
+        ],
+        [
+          44,
+          108,
+          399,
+          335
+        ],
+        [
+          100,
+          18,
+          343,
+          425
+        ],
+        [
+          116,
+          10,
+          328,
+          435
+        ],
+        [
+          115,
+          7,
+          354,
+          435
+        ],
+        [
+          118,
+          25,
+          325,
+          435
+        ],
+        [
+          118,
+          25,
+          325,
+          435
+        ],
+        [
+          118,
+          25,
+          325,
+          435
+        ],
+        [
+          118,
+          25,
+          325,
+          435
+        ]
+      ]
+    },
+    {
+      "id": "atlas",
+      "template": "./companion-room/chibi-template-v1/atlas/atlas-template.webp",
+      "supported": [
+        "blink",
+        "drag",
+        "idle",
+        "play",
+        "read",
+        "rest",
+        "sketch",
+        "sleep",
+        "think",
+        "walk-contact-a",
+        "walk-contact-b",
+        "walk-pass-a",
+        "walk-pass-b",
+        "wave",
+        "window",
+        "work"
+      ],
+      "bodyHeight": 417.10016977928694,
+      "frameBounds": [
+        [
+          112,
+          18,
+          331,
+          435
+        ],
+        [
+          112,
+          19,
+          331,
+          435
+        ],
+        [
+          119,
+          18,
+          336,
+          435
+        ],
+        [
+          112,
+          17,
+          335,
+          435
+        ],
+        [
+          115,
+          30,
+          328,
+          435
+        ],
+        [
+          117,
+          29,
+          326,
+          435
+        ],
+        [
+          118,
+          30,
+          325,
+          435
+        ],
+        [
+          117,
+          28,
+          327,
+          435
+        ],
+        [
+          46,
+          102,
+          398,
+          341
+        ],
+        [
+          98,
+          16,
+          346,
+          428
+        ],
+        [
+          118,
+          6,
+          360,
+          435
+        ],
+        [
+          117,
+          7,
+          350,
+          435
+        ],
+        [
+          112,
+          18,
+          331,
+          435
+        ],
+        [
+          112,
+          18,
+          331,
+          435
+        ],
+        [
+          112,
+          18,
+          331,
+          435
+        ],
+        [
+          112,
+          18,
+          331,
+          435
+        ]
+      ]
+    },
+    {
+      "id": "iris",
+      "template": "./companion-room/chibi-template-v1/iris/iris-template.webp",
+      "supported": [
+        "blink",
+        "drag",
+        "idle",
+        "play",
+        "read",
+        "rest",
+        "sketch",
+        "sleep",
+        "think",
+        "walk-contact-a",
+        "walk-contact-b",
+        "walk-pass-a",
+        "walk-pass-b",
+        "wave",
+        "window",
+        "work"
+      ],
+      "bodyHeight": 420,
+      "frameBounds": [
+        [
+          98,
+          15,
+          334,
+          435
+        ],
+        [
+          96,
+          15,
+          334,
+          435
+        ],
+        [
+          98,
+          15,
+          334,
+          435
+        ],
+        [
+          115,
+          15,
+          354,
+          435
+        ],
+        [
+          108,
+          20,
+          337,
+          435
+        ],
+        [
+          98,
+          21,
+          328,
+          435
+        ],
+        [
+          93,
+          22,
+          329,
+          435
+        ],
+        [
+          102,
+          19,
+          328,
+          435
+        ],
+        [
+          39,
+          93,
+          403,
+          350
+        ],
+        [
+          95,
+          8,
+          349,
+          434
+        ],
+        [
+          100,
+          39,
+          342,
+          435
+        ],
+        [
+          100,
+          39,
+          339,
+          435
+        ],
+        [
+          98,
+          15,
+          334,
+          435
+        ],
+        [
+          98,
+          15,
+          334,
+          435
+        ],
+        [
+          98,
+          15,
+          334,
+          435
+        ],
+        [
+          98,
+          15,
+          334,
+          435
+        ]
+      ]
+    },
+    {
+      "id": "nova",
+      "template": "./companion-room/chibi-template-v1/nova/nova-template.webp",
+      "supported": [
+        "blink",
+        "drag",
+        "idle",
+        "play",
+        "read",
+        "rest",
+        "sketch",
+        "sleep",
+        "think",
+        "walk-contact-a",
+        "walk-contact-b",
+        "walk-pass-a",
+        "walk-pass-b",
+        "wave",
+        "window",
+        "work"
+      ],
+      "bodyHeight": 420,
+      "frameBounds": [
+        [
+          78,
+          15,
+          369,
+          435
+        ],
+        [
+          79,
+          16,
+          369,
+          435
+        ],
+        [
+          85,
+          16,
+          368,
+          435
+        ],
+        [
+          77,
+          19,
+          372,
+          435
+        ],
+        [
+          87,
+          24,
+          356,
+          435
+        ],
+        [
+          83,
+          26,
+          353,
+          435
+        ],
+        [
+          84,
+          23,
+          362,
+          435
+        ],
+        [
+          84,
+          25,
+          357,
+          435
+        ],
+        [
+          14,
+          81,
+          430,
+          361
+        ],
+        [
+          64,
+          14,
+          379,
+          429
+        ],
+        [
+          75,
+          9,
+          369,
+          435
+        ],
+        [
+          74,
+          10,
+          375,
+          435
+        ],
+        [
+          78,
+          15,
+          369,
+          435
+        ],
+        [
+          78,
+          15,
+          369,
+          435
+        ],
+        [
+          78,
+          15,
+          369,
+          435
+        ],
+        [
+          78,
+          15,
+          369,
+          435
+        ]
+      ]
+    },
+    {
+      "id": "edda",
+      "template": "./companion-room/chibi-template-v1/edda/edda-template.webp",
+      "supported": [
+        "blink",
+        "drag",
+        "idle",
+        "play",
+        "read",
+        "rest",
+        "sketch",
+        "sleep",
+        "think",
+        "walk-contact-a",
+        "walk-contact-b",
+        "walk-pass-a",
+        "walk-pass-b",
+        "wave",
+        "window",
+        "work"
+      ],
+      "bodyHeight": 414.5586776859504,
+      "frameBounds": [
+        [
+          128,
+          21,
+          315,
+          435
+        ],
+        [
+          128,
+          21,
+          315,
+          435
+        ],
+        [
+          129,
+          21,
+          343,
+          435
+        ],
+        [
+          130,
+          21,
+          313,
+          435
+        ],
+        [
+          129,
+          19,
+          314,
+          435
+        ],
+        [
+          130,
+          23,
+          314,
+          435
+        ],
+        [
+          130,
+          23,
+          322,
+          435
+        ],
+        [
+          129,
+          24,
+          314,
+          435
+        ],
+        [
+          39,
+          99,
+          404,
+          344
+        ],
+        [
+          90,
+          15,
+          353,
+          429
+        ],
+        [
+          128,
+          10,
+          353,
+          435
+        ],
+        [
+          129,
+          7,
+          353,
+          435
+        ],
+        [
+          128,
+          21,
+          315,
+          435
+        ],
+        [
+          128,
+          21,
+          315,
+          435
+        ],
+        [
+          128,
+          21,
+          315,
+          435
+        ],
+        [
+          128,
+          21,
+          315,
+          435
+        ]
+      ]
+    },
+    {
+      "id": "bram",
+      "template": "./companion-room/chibi-template-v1/bram/bram-template.webp",
+      "supported": [
+        "blink",
+        "drag",
+        "idle",
+        "play",
+        "read",
+        "rest",
+        "sketch",
+        "sleep",
+        "think",
+        "walk-contact-a",
+        "walk-contact-b",
+        "walk-pass-a",
+        "walk-pass-b",
+        "wave",
+        "window",
+        "work"
+      ],
+      "bodyHeight": 419.38255033557044,
+      "frameBounds": [
+        [
+          122,
+          16,
+          321,
+          435
+        ],
+        [
+          121,
+          16,
+          321,
+          435
+        ],
+        [
+          120,
+          16,
+          336,
+          435
+        ],
+        [
+          125,
+          16,
+          319,
+          435
+        ],
+        [
+          125,
+          23,
+          327,
+          435
+        ],
+        [
+          125,
+          22,
+          319,
+          435
+        ],
+        [
+          122,
+          26,
+          337,
+          435
+        ],
+        [
+          121,
+          24,
+          322,
+          435
+        ],
+        [
+          46,
+          112,
+          396,
+          332
+        ],
+        [
+          93,
+          10,
+          350,
+          432
+        ],
+        [
+          120,
+          8,
+          331,
+          435
+        ],
+        [
+          103,
+          6,
+          324,
+          435
+        ],
+        [
+          122,
+          16,
+          321,
+          435
+        ],
+        [
+          122,
+          16,
+          321,
+          435
+        ],
+        [
+          122,
+          16,
+          321,
+          435
+        ],
+        [
+          122,
+          16,
+          321,
+          435
+        ]
+      ]
+    },
+    {
+      "id": "tessa",
+      "template": "./companion-room/chibi-template-v1/tessa/tessa-template.webp",
+      "supported": [
+        "blink",
+        "drag",
+        "idle",
+        "play",
+        "read",
+        "rest",
+        "sketch",
+        "sleep",
+        "think",
+        "walk-contact-a",
+        "walk-contact-b",
+        "walk-pass-a",
+        "walk-pass-b",
+        "wave",
+        "window",
+        "work"
+      ],
+      "bodyHeight": 420,
+      "frameBounds": [
+        [
+          123,
+          15,
+          320,
+          435
+        ],
+        [
+          123,
+          15,
+          320,
+          435
+        ],
+        [
+          118,
+          15,
+          326,
+          435
+        ],
+        [
+          133,
+          15,
+          315,
+          435
+        ],
+        [
+          121,
+          20,
+          323,
+          435
+        ],
+        [
+          124,
+          18,
+          319,
+          435
+        ],
+        [
+          118,
+          23,
+          333,
+          435
+        ],
+        [
+          122,
+          18,
+          321,
+          435
+        ],
+        [
+          54,
+          96,
+          389,
+          347
+        ],
+        [
+          98,
+          14,
+          345,
+          428
+        ],
+        [
+          119,
+          44,
+          324,
+          435
+        ],
+        [
+          118,
+          44,
+          355,
+          435
+        ],
+        [
+          123,
+          15,
+          320,
+          435
+        ],
+        [
+          123,
+          15,
+          320,
+          435
+        ],
+        [
+          123,
+          15,
+          320,
+          435
+        ],
+        [
+          123,
+          15,
+          320,
+          435
+        ]
+      ]
+    },
+    {
+      "id": "mira",
+      "template": "./companion-room/chibi-template-v1/mira/mira-template.webp",
+      "supported": [
+        "blink",
+        "drag",
+        "idle",
+        "play",
+        "read",
+        "rest",
+        "sketch",
+        "sleep",
+        "think",
+        "walk-contact-a",
+        "walk-contact-b",
+        "walk-pass-a",
+        "walk-pass-b",
+        "wave",
+        "window",
+        "work"
+      ],
+      "bodyHeight": 420,
+      "frameBounds": [
+        [
+          125,
+          15,
+          318,
+          435
+        ],
+        [
+          124,
+          15,
+          319,
+          435
+        ],
+        [
+          120,
+          15,
+          324,
+          435
+        ],
+        [
+          129,
+          36,
+          315,
+          435
+        ],
+        [
+          125,
+          18,
+          339,
+          435
+        ],
+        [
+          125,
+          20,
+          317,
+          435
+        ],
+        [
+          121,
+          18,
+          337,
+          435
+        ],
+        [
+          125,
+          21,
+          318,
+          435
+        ],
+        [
+          58,
+          104,
+          385,
+          340
+        ],
+        [
+          91,
+          12,
+          352,
+          431
+        ],
+        [
+          125,
+          22,
+          318,
+          435
+        ],
+        [
+          115,
+          23,
+          327,
+          435
+        ],
+        [
+          111,
+          20,
+          332,
+          435
+        ],
+        [
+          125,
+          15,
+          318,
+          435
+        ],
+        [
+          123,
+          21,
+          320,
+          435
+        ],
+        [
+          111,
+          20,
+          332,
+          435
+        ]
+      ]
+    },
+    {
+      "id": "git-coffee",
+      "template": "./companion-room/chibi-template-v1/git-coffee/git-coffee-template.webp",
+      "supported": [
+        "blink",
+        "drag",
+        "idle",
+        "play",
+        "read",
+        "rest",
+        "sketch",
+        "sleep",
+        "think",
+        "walk-contact-a",
+        "walk-contact-b",
+        "walk-pass-a",
+        "walk-pass-b",
+        "wave",
+        "window",
+        "work"
+      ],
+      "bodyHeight": 420,
+      "frameBounds": [
+        [
+          113,
+          15,
+          331,
+          435
+        ],
+        [
+          112,
+          14,
+          331,
+          435
+        ],
+        [
+          120,
+          14,
+          323,
+          435
+        ],
+        [
+          117,
+          43,
+          325,
+          435
+        ],
+        [
+          114,
+          14,
+          327,
+          435
+        ],
+        [
+          116,
+          15,
+          328,
+          435
+        ],
+        [
+          115,
+          15,
+          327,
+          435
+        ],
+        [
+          116,
+          15,
+          327,
+          435
+        ],
+        [
+          45,
+          89,
+          399,
+          355
+        ],
+        [
+          71,
+          28,
+          371,
+          415
+        ],
+        [
+          117,
+          28,
+          328,
+          435
+        ],
+        [
+          114,
+          29,
+          345,
+          435
+        ],
+        [
+          115,
+          15,
+          328,
+          435
+        ],
+        [
+          113,
+          15,
+          331,
+          435
+        ],
+        [
+          113,
+          15,
+          331,
+          435
+        ],
+        [
+          113,
+          15,
+          331,
+          435
+        ]
+      ]
+    },
+    {
+      "id": "office-coffee",
+      "template": "./companion-room/chibi-template-v1/office-coffee/office-coffee-template.webp",
+      "supported": [
+        "blink",
+        "drag",
+        "idle",
+        "play",
+        "read",
+        "rest",
+        "sketch",
+        "sleep",
+        "think",
+        "walk-contact-a",
+        "walk-contact-b",
+        "walk-pass-a",
+        "walk-pass-b",
+        "wave",
+        "window",
+        "work"
+      ],
+      "bodyHeight": 420,
+      "frameBounds": [
+        [
+          120,
+          15,
+          322,
+          435
+        ],
+        [
+          120,
+          15,
+          323,
+          435
+        ],
+        [
+          118,
+          16,
+          331,
+          435
+        ],
+        [
+          116,
+          16,
+          327,
+          435
+        ],
+        [
+          117,
+          15,
+          338,
+          435
+        ],
+        [
+          117,
+          17,
+          326,
+          435
+        ],
+        [
+          116,
+          15,
+          327,
+          435
+        ],
+        [
+          116,
+          17,
+          326,
+          435
+        ],
+        [
+          45,
+          83,
+          397,
+          361
+        ],
+        [
+          91,
+          15,
+          352,
+          427
+        ],
+        [
+          118,
+          10,
+          324,
+          435
+        ],
+        [
+          114,
+          11,
+          332,
+          435
+        ],
+        [
+          110,
+          15,
+          337,
+          435
+        ],
+        [
+          120,
+          15,
+          322,
+          435
+        ],
+        [
+          120,
+          15,
+          322,
+          435
+        ],
+        [
+          120,
+          15,
+          322,
+          435
+        ]
+      ]
+    },
+    {
+      "id": "gem",
+      "template": "./companion-room/chibi-template-v1/gem/gem-template.webp",
+      "supported": [
+        "blink",
+        "drag",
+        "idle",
+        "play",
+        "read",
+        "rest",
+        "sketch",
+        "sleep",
+        "think",
+        "walk-contact-a",
+        "walk-contact-b",
+        "walk-pass-a",
+        "walk-pass-b",
+        "wave",
+        "window",
+        "work"
+      ],
+      "bodyHeight": 420,
+      "frameBounds": [
+        [
+          77,
+          15,
+          391,
+          435
+        ],
+        [
+          76,
+          14,
+          390,
+          435
+        ],
+        [
+          96,
+          16,
+          367,
+          435
+        ],
+        [
+          71,
+          16,
+          361,
+          435
+        ],
+        [
+          64,
+          16,
+          392,
+          435
+        ],
+        [
+          66,
+          16,
+          396,
+          435
+        ],
+        [
+          66,
+          16,
+          388,
+          435
+        ],
+        [
+          64,
+          16,
+          387,
+          435
+        ],
+        [
+          14,
+          72,
+          429,
+          371
+        ],
+        [
+          59,
+          14,
+          385,
+          429
+        ],
+        [
+          91,
+          38,
+          371,
+          435
+        ],
+        [
+          91,
+          38,
+          385,
+          435
+        ],
+        [
+          73,
+          16,
+          387,
+          435
+        ],
+        [
+          77,
+          15,
+          391,
+          435
+        ],
+        [
+          77,
+          15,
+          391,
+          435
+        ],
+        [
+          77,
+          15,
+          391,
+          435
+        ]
+      ]
+    },
+    {
+      "id": "banan",
+      "template": "./companion-room/chibi-template-v1/banan/banan-template.webp",
+      "supported": [
+        "blink",
+        "drag",
+        "idle",
+        "play",
+        "read",
+        "rest",
+        "sketch",
+        "sleep",
+        "think",
+        "walk-contact-a",
+        "walk-contact-b",
+        "walk-pass-a",
+        "walk-pass-b",
+        "wave",
+        "window",
+        "work"
+      ],
+      "bodyHeight": 416.3397435897436,
+      "frameBounds": [
+        [
+          97,
+          19,
+          345,
+          435
+        ],
+        [
+          97,
+          19,
+          346,
+          435
+        ],
+        [
+          95,
+          19,
+          347,
+          435
+        ],
+        [
+          97,
+          18,
+          346,
+          435
+        ],
+        [
+          97,
+          20,
+          346,
+          435
+        ],
+        [
+          97,
+          20,
+          346,
+          435
+        ],
+        [
+          96,
+          19,
+          359,
+          435
+        ],
+        [
+          97,
+          20,
+          345,
+          435
+        ],
+        [
+          28,
+          94,
+          415,
+          350
+        ],
+        [
+          44,
+          14,
+          399,
+          428
+        ],
+        [
+          95,
+          7,
+          364,
+          435
+        ],
+        [
+          92,
+          9,
+          361,
+          435
+        ],
+        [
+          94,
+          19,
+          352,
+          435
+        ],
+        [
+          97,
+          19,
+          345,
+          435
+        ],
+        [
+          97,
+          19,
+          345,
+          435
+        ],
+        [
+          97,
+          19,
+          345,
+          435
+        ]
+      ]
+    },
+    {
+      "id": "aishi",
+      "template": "./companion-room/chibi-template-v1/aishi/aishi-template.webp",
+      "supported": [
+        "blink",
+        "idle",
+        "read",
+        "sketch",
+        "think",
+        "walk-contact-a",
+        "walk-contact-b",
+        "walk-pass-a",
+        "walk-pass-b",
+        "work"
+      ],
+      "bodyHeight": 420,
+      "frameBounds": [
+        [
+          141,
+          15,
+          301,
+          435
+        ],
+        [
+          142,
+          15,
+          301,
+          435
+        ],
+        [
+          136,
+          15,
+          329,
+          435
+        ],
+        [
+          141,
+          16,
+          312,
+          435
+        ],
+        [
+          138,
+          19,
+          311,
+          435
+        ],
+        [
+          141,
+          15,
+          301,
+          435
+        ],
+        [
+          135,
+          20,
+          322,
+          435
+        ],
+        [
+          141,
+          15,
+          301,
+          435
+        ],
+        null,
+        null,
+        [
+          137,
+          19,
+          318,
+          435
+        ],
+        [
+          138,
+          19,
+          315,
+          435
+        ],
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "./companion-room/chibi-template-v1/aishi-sprites.webp",
+      "sha256": "987b08a4939479c702798f75d30c02c1fb373e62bc2bc12714ed29dbecf9f7fa"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/aishi/aishi-read.webp",
+      "sha256": "2143373ffd23955a0d8861605ff7de9aabe8de9530918251fde728c6149c2725"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/aishi/aishi-sketch.webp",
+      "sha256": "4daad115620b8c05efee8cbbb3310d49cfaf02108f52997c9312471bead05296"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/aishi/aishi-template.webp",
+      "sha256": "10d2f3b02ad7bf22c2b84fc36e4851b0709683bae68ed3d0d6fdebb1f52da985"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/aishi/aishi-think.webp",
+      "sha256": "01288d8588d6f654d8c071b39c4a6155dfd20f37b121fde5e9331e75454d3d3e"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/aishi/aishi-walk-contact-a.webp",
+      "sha256": "1c342aa22d85fde0f8dd28e6bd8285ce5902c1cf601f68fb77703d2032370a8b"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/aishi/aishi-walk-contact-b.webp",
+      "sha256": "b16b66033e29564326a2612dbfbf292dc50b75e24efb421a9877afb59b8fcbf2"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/aishi/aishi-walk-pass-a.webp",
+      "sha256": "64d2c7997b8e528735b4004fb0411e47bb51d097bc7efb86dfa5d5a0a05e3b10"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/aishi/aishi-walk-pass-b.webp",
+      "sha256": "64d2c7997b8e528735b4004fb0411e47bb51d097bc7efb86dfa5d5a0a05e3b10"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/aishi/aishi-work.webp",
+      "sha256": "a634872e3fefa1a0ac9bce4bae8c0236d45a626fd3a61dadf7ba7953664be876"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/atlas/atlas-blink.webp",
+      "sha256": "9012d8010113a00e5554b45b26791f0feb7ec8737f651a696d4b89205e644638"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/atlas/atlas-drag.webp",
+      "sha256": "602a95fed70e3db71b4e19b93e29e47719f6c27f41e8da2a5fc3c68c98ff3523"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/atlas/atlas-idle.webp",
+      "sha256": "f006808a5778ef72b75b229773a01bab3c53118df55730784cf78432b6ec30c0"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/atlas/atlas-read.webp",
+      "sha256": "b59cfee817ac0069c1ccc8e827841058ef8b0bb9dab75878f01de699d094cc5f"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/atlas/atlas-sketch.webp",
+      "sha256": "34c9f105104a1e9a505bf1738f80bc6f23a5abc06869b1ddfeac745a1545c0d2"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/atlas/atlas-sleep.webp",
+      "sha256": "0698c971798617fe5d7757a6231f28ce2e9faa23ebbfbffb372834114d85d4b8"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/atlas/atlas-template.webp",
+      "sha256": "ded7c85ee462ad9443ee22c4439982378dcb317f9e71b4c74ada1bd8c59fd7c4"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/atlas/atlas-think.webp",
+      "sha256": "ac113cfb77d9cb3344a2b113c3cad3e6201b619f796508e581cb1017aaa43258"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/atlas/atlas-walk-contact-a.webp",
+      "sha256": "1403392738d107859a642ab3876e2dc311e6fed54449d8a43ac56b9d6f48f359"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/atlas/atlas-walk-contact-b.webp",
+      "sha256": "2107dfae2dbffdfa3fecb185f8f6a08b8f563c9e5112b07e16fe96e5757237e5"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/atlas/atlas-walk-pass-a.webp",
+      "sha256": "c6e9619c05669d034ec262795ffc4a06650d6b3cba9868748e10e2d3629c9762"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/atlas/atlas-walk-pass-b.webp",
+      "sha256": "998d84e6ee6f24b9bca81684646c9de2cdb71e86f7ad62d019ae5d3b32170fb1"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/atlas/atlas-work.webp",
+      "sha256": "0859bff7e4e5b3e0c7b63aa30b697af45acf16e9989ff754d18e2d8ecd726207"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/banan/banan-blink.webp",
+      "sha256": "478adcb7d570b399d5dc24dd78515db1cde8fb75ceb4db05ce15789e35a42956"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/banan/banan-drag.webp",
+      "sha256": "12667ea525f9b02d695e25058f91f71ca62fd28c6970a9ae3f2a0001e151c05c"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/banan/banan-idle.webp",
+      "sha256": "a1014a6250be782d980e5647c1ebf019e5999d3f1302b1b7e598ae9c820348e8"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/banan/banan-read.webp",
+      "sha256": "41d7186374884686d736a1efb68ffc806380196887c21d29b7d0dfdce8fc839b"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/banan/banan-sketch.webp",
+      "sha256": "e87ac1613436d27bef42e9fdaa3ff21a97a999ba34cf4b0482b258bf04a2ad6e"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/banan/banan-sleep.webp",
+      "sha256": "7107c1682f59c556f75de2f8b6fb5ed1b80a40c087140c2726fc52844a62513b"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/banan/banan-template.webp",
+      "sha256": "44d99e55c3e1bfe820790e0a19b6bef188bfc27b576f9a08e7fa5497b697a56c"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/banan/banan-think.webp",
+      "sha256": "44130d2b9901d20e553901eafbb6fa132af974102974199a93cfc01ac3fbe1d7"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/banan/banan-walk-contact-a.webp",
+      "sha256": "50eabe790daf42c6bdaeb5d2338796aac0769324a5cbca5de81cfefa724e455e"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/banan/banan-walk-contact-b.webp",
+      "sha256": "fb9ec33cce292a9cd1e20769816ee404eb7dc91b1f079837a10c9bda4a55824b"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/banan/banan-walk-pass-a.webp",
+      "sha256": "8b81550719bb20b9f868ebaef848212a1a166e8c2c1e4897aa5af01e9af5a1e6"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/banan/banan-walk-pass-b.webp",
+      "sha256": "d6843c89351c2f997690af6bbbc3b2675eb741674512cc7184345e552e49c037"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/banan/banan-wave.webp",
+      "sha256": "b1109bd7467aba66fa9162fb6965818a25c1c0fe70628e792ec7d6cb20a32d16"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/banan/banan-window.webp",
+      "sha256": "a1014a6250be782d980e5647c1ebf019e5999d3f1302b1b7e598ae9c820348e8"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/banan/banan-work.webp",
+      "sha256": "6a51086901310515fa9ebf0de5d37f730cffca543a82d9636b124f7ed5dc343d"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/bram/bram-blink.webp",
+      "sha256": "937b311ae88c285e693e743c9964920c3b1e8a3ae38867b62300227b54150430"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/bram/bram-drag.webp",
+      "sha256": "a7b8b6705c263104e8b0a5e81fe642e96ee208db15cb65fb7fba80c253daa3b6"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/bram/bram-idle.webp",
+      "sha256": "933fa8cbaa6dc8dcd3ae3210330cfc0b2e02966ac88b8bf44a764181d1a12825"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/bram/bram-read.webp",
+      "sha256": "dfd19e7e5547dfd38b4a75438bef14a4e0d6eb478911f7cb76babd61c1e9a058"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/bram/bram-sketch.webp",
+      "sha256": "8c5dab7fb87542f0778256607fbbaac56d1060d784c28f27c275c219942deb76"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/bram/bram-sleep.webp",
+      "sha256": "48cc1be73af2279d2d306f1f13c4a6b1b13a2376aca594c83601fb78356c4503"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/bram/bram-template.webp",
+      "sha256": "005e18c7848f188a555a8d99ada4562f4530aa694b18e9eb9c6872acc866a3f9"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/bram/bram-think.webp",
+      "sha256": "731ecea316dd1ff4293827bc3a6345a6ead4d32b2625f70ae19fa7481e77dba7"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/bram/bram-walk-contact-a.webp",
+      "sha256": "491663708cd1853327ad7a2f9263273f211459084d80477f135f053355869ce0"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/bram/bram-walk-contact-b.webp",
+      "sha256": "f3097ebaa0f70c28d66ddbbe045d3f1686bf2cd4a7f42854f76eef19b919edf7"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/bram/bram-walk-pass-a.webp",
+      "sha256": "21e31d6f6382ed72657fb3c6652c0887bdad26a089fe16cefaad8c2fbbc255d5"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/bram/bram-walk-pass-b.webp",
+      "sha256": "29dc13c6c852d34bd9f882a94b7bcd83c8c368fa28edd1a6d85155912353b0f9"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/bram/bram-work.webp",
+      "sha256": "2aef9a5f678c7a31906287090b18fda96c81633c4578fa5a74e03471bdcff128"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/edda/edda-blink.webp",
+      "sha256": "9faddeb34326edd877c6d64bbef85ee3624ebe231d4910a00ad17e43d9072d8b"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/edda/edda-drag.webp",
+      "sha256": "3c857b9bd0016f57c1c71179ca52a09e336faa22676a3fc536c139aa4deeac3a"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/edda/edda-idle.webp",
+      "sha256": "07f3ccecb1eda944a242159c1fdd9174360b6c752821d57000260f5592029f79"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/edda/edda-read.webp",
+      "sha256": "8a4a6c7b822337e52a9b180b78b0a009d6554a0fffc5911e7094a1bac5a233a9"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/edda/edda-sketch.webp",
+      "sha256": "94b812acfc227e2474a3f9f414a0df041e460c40d1326ad5422f264fffbd6c8e"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/edda/edda-sleep.webp",
+      "sha256": "4ca0d84df998a8b07dc7a02580e27216471a328df913a3a5c7e99a5b19a98888"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/edda/edda-template.webp",
+      "sha256": "fb81303b6d22babe7f75dd2401d2838cbfe258003287205981cac002e1c7a4d3"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/edda/edda-think.webp",
+      "sha256": "73eaf33d54c52fe51f50b451ef8527cd4ca721966370b77b2792c1e493fc3921"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/edda/edda-walk-contact-a.webp",
+      "sha256": "2e49baf325505b927597ff71a7dcc637fe26cfcd73ef312fec4a8566dc0fc201"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/edda/edda-walk-contact-b.webp",
+      "sha256": "337e662ca1c66d8aefe0a79b61633fc780f117bf4051122bef90935be469b4c8"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/edda/edda-walk-pass-a.webp",
+      "sha256": "6cb9f90983c4087dd3bcd5703fef4f8f98aae84af504a1902c2142aba10128c4"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/edda/edda-walk-pass-b.webp",
+      "sha256": "b650224bea2eee81c7869798b6b39bec3d9ee0bf1b0915878d8950fd4a015c07"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/edda/edda-work.webp",
+      "sha256": "be6849508e56a72f919a6369edf7c94490248ed6439994cd137b7961b3eed22e"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/gem/gem-blink.webp",
+      "sha256": "dd382a26c5f3b135f2482d67fe8d93209afbff958d4d3264ecf09f7a7f8be618"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/gem/gem-drag.webp",
+      "sha256": "4193c609f3fedd55cdfc5e5ddfd6a2e426eb1dd6e87befd3103e9ab27e47897d"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/gem/gem-idle.webp",
+      "sha256": "4df859e66128a2056beef8731d3fc08077eb5994925ec0f917aea26e119fe2b8"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/gem/gem-read.webp",
+      "sha256": "a8c5e80131ae1456264118850a7bdfef8cfb514f0205f09dc987d53924a972c7"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/gem/gem-sketch.webp",
+      "sha256": "d921d44fe0fec35a4d9a723bdc5ea0d18a6dc8eb1c730a0adaa80544dbea637a"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/gem/gem-sleep.webp",
+      "sha256": "33c151f91ce6083534904d03e15c2b1243a529b84d4ef6a8d2feaae7e3256544"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/gem/gem-template.webp",
+      "sha256": "c0360bad0257a2dba2e087127000485a067e8ca357ad4e0b28ae5500b6ca1b87"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/gem/gem-think.webp",
+      "sha256": "6298df65790b30951d44fc1042856346d74f5663ea9343b02eb0d34a30f4cbc2"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/gem/gem-walk-contact-a.webp",
+      "sha256": "870994117aa51281a1f8b1997a8f7ad7168d901d35fcf668471926ccb49aaa84"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/gem/gem-walk-contact-b.webp",
+      "sha256": "0f01add5c5e5bce2ddac3b646cbeb6e24c92ba3a141491950524fe5633038f45"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/gem/gem-walk-pass-a.webp",
+      "sha256": "d9eceb7f2a65e8ced6a586d4bf0457428a038da2cd9a0ba66190bf268e1b4d53"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/gem/gem-walk-pass-b.webp",
+      "sha256": "2faf05c003144103808505eb4f0bb7a6c8209a7a07d77e8073d9129357b1c75e"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/gem/gem-wave.webp",
+      "sha256": "da03e6096e1d90fe45042dd9f4d3db876c73578711aca6d57c031fcd0867090e"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/gem/gem-window.webp",
+      "sha256": "4df859e66128a2056beef8731d3fc08077eb5994925ec0f917aea26e119fe2b8"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/gem/gem-work.webp",
+      "sha256": "90bdb7eccded69793cc3d90f75158d8989fe3137ecfa257b8d801916eeaa3f25"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/git-coffee/git-coffee-blink.webp",
+      "sha256": "43ab72d65e197ee61675f9ca80a58cb6812daccbaa86573a84d8b0dbbd3868a6"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/git-coffee/git-coffee-drag.webp",
+      "sha256": "dc0d948b71ab212c8f7625ea2a9e36432053477dbe9432727d17f2edfab17a5a"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/git-coffee/git-coffee-idle.webp",
+      "sha256": "0f09181ea63a0cec33ffc67348b63a2af57eb7282857800dfc68cc8e0b8ae03c"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/git-coffee/git-coffee-read.webp",
+      "sha256": "70f49f9959731be06bee80d5bfd0c40c1bd237b09c257e75e0d09237cf0b9ac1"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/git-coffee/git-coffee-sketch.webp",
+      "sha256": "56134a4eb1721b94639490cac09e416e7a2cab26fb298bf07c0d00e69ed9f418"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/git-coffee/git-coffee-sleep.webp",
+      "sha256": "a4b986e4008690acfcfa4673de4fc14e9c6eb56eff3a97a80f6b1c84f0afac9a"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/git-coffee/git-coffee-template.webp",
+      "sha256": "cc0771cb1dbc21a1b65023b482d4384cb6ae923b8b2734f1709c4ce887626411"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/git-coffee/git-coffee-think.webp",
+      "sha256": "5cd63bd7073d117a14b4dee81ac6352fb5b92c114dada45c1546bebe78a9b6a6"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/git-coffee/git-coffee-walk-contact-a.webp",
+      "sha256": "853b9be3c5333895ff21e50f7d2dee666cf633b00be3c2c428a5d6acc5a9e118"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/git-coffee/git-coffee-walk-contact-b.webp",
+      "sha256": "6fe8827b7bf0a9aac1c31e4f9876538b346ef543c47c01184f069eea375c3dad"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/git-coffee/git-coffee-walk-pass-a.webp",
+      "sha256": "187b92babf4eb3087eb5013ff85986c07d236c669d38fc684fa3c4b354e6445d"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/git-coffee/git-coffee-walk-pass-b.webp",
+      "sha256": "e6e89b6a8845e5a9335a5875b5466380b220673d0269f1708051eb1523e50fea"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/git-coffee/git-coffee-wave.webp",
+      "sha256": "6344ca619967de260b9a2e769acc55e1571ce77f61580fc6eec83e75a13192ac"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/git-coffee/git-coffee-window.webp",
+      "sha256": "0f09181ea63a0cec33ffc67348b63a2af57eb7282857800dfc68cc8e0b8ae03c"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/git-coffee/git-coffee-work.webp",
+      "sha256": "9a886f3fcdd2c1381614ecb6ca5f0d57b19c6cf9b133d8072766dace03316dd2"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/iris/iris-blink.webp",
+      "sha256": "66bada5379d1b9a5bd506c074fa466fe3f33d6c0f77917bb1cbcf27970749307"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/iris/iris-drag.webp",
+      "sha256": "50e4e3f193df046c90362883a52eb31ae0d57043672331344af4707261f271e4"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/iris/iris-idle.webp",
+      "sha256": "2695d63658c8e215f30538b0165aed92ea70aa515fc10f17a4feee0e232db401"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/iris/iris-read.webp",
+      "sha256": "6c859ee4802502963d34ba9ca56802eaac107d34948e3d89be82bfab84a77a51"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/iris/iris-sketch.webp",
+      "sha256": "120a78158858320202042ebecfb54bd5d1e0bca8598c00be6812d702a31a506c"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/iris/iris-sleep.webp",
+      "sha256": "d85ae7dd027c52caba9d746c7f968fb428aec7d9014114c59ac5f3ba540cce0f"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/iris/iris-template.webp",
+      "sha256": "719194b6dee1051ea97ed567589173e16a724291ab02346843e111c0ce49a964"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/iris/iris-think.webp",
+      "sha256": "5c04c61213f614af7f71c0ea77819a158c1a9802fd8e7db0840c42ab49be27b8"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/iris/iris-walk-contact-a.webp",
+      "sha256": "e130eb3c1caece13f62619d7c8bb0225dc0d676cc91ab9011c07525c935439b1"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/iris/iris-walk-contact-b.webp",
+      "sha256": "3d3e4baa98d75e3add18d23daaeaedc0e3aaaac7c31d920404da827e881cdf00"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/iris/iris-walk-pass-a.webp",
+      "sha256": "965793838cef5183702871dc0ad79fa2a95ef6dc9e2c809d7c1eb36781198411"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/iris/iris-walk-pass-b.webp",
+      "sha256": "eb1a1d2261c35b9086a6d806e717ce57ec7bc041cb9b557a4143cb29d79aa9b5"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/iris/iris-work.webp",
+      "sha256": "4974352e194a5e58d03c191d9e5fd994f7bdfc8acb991b51f4d6c1e03925f2af"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/luna/luna-blink.webp",
+      "sha256": "c5e208ec17e42edfc4d9b863787a2f8907519de6b73b22e581dff471ba6e44ca"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/luna/luna-drag.webp",
+      "sha256": "76958d503fc39c05edec27f213ee32723ed31ab764eebf17e1c5b65c6c99d202"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/luna/luna-idle.webp",
+      "sha256": "7723e390cb090ab7d27098232c52d385aee033fc74a44a9f3b42e8eff309a6f1"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/luna/luna-read.webp",
+      "sha256": "acbf2b37773188e267a9408d467a4b98b24d886f48151c2a12b59856d15bf37b"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/luna/luna-sketch.webp",
+      "sha256": "ccaf072c29bf31c99428157768d3e45d0ad37f82c08642325f1fb63ef0c7b9bb"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/luna/luna-sleep.webp",
+      "sha256": "3387c6ca1bd4fb8527d8c0426263fc30fe78452a43a4e3cc725f5448eb965b7c"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/luna/luna-template.webp",
+      "sha256": "6a38f4563b16fa92ecfc1b53f5e8d445a9f7bb670710a6fb63707c74b10c37ac"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/luna/luna-think.webp",
+      "sha256": "891ac7731d7f7f60be9c17cefa23c3b1d9b9597576639c427ab205ca1b1c5989"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/luna/luna-walk-contact-a.webp",
+      "sha256": "760cbc045ca7048fe3ff9e15a153309f49bd0291b151f58604ede3bf4661376e"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/luna/luna-walk-contact-b.webp",
+      "sha256": "278671a76737d5d96419612a7e0011826a50a7da5d9864d28d165b9988704a43"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/luna/luna-walk-pass-a.webp",
+      "sha256": "0401c3748b7a667b1f58516a467c96f477c1d2b4c7c57db0472a0fca355e72ad"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/luna/luna-walk-pass-b.webp",
+      "sha256": "6efb0392b50fa152298d34082b1f736dd62c973f34a16f32a1254c685cadca9f"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/luna/luna-window.webp",
+      "sha256": "b198f277d5333377464f7575aae7757689a395a84fc95c06dfbeeaf5342a3353"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/luna/luna-work.webp",
+      "sha256": "cb5384639053ea2aa99fd5caad3cca4aef99b72dad8101bad62328dba77eaaba"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/lyra/lyra-blink.webp",
+      "sha256": "2c1024c324c5d2e35db997cb10280038c86ab0f5dabc197e828f25591fbe2ba7"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/lyra/lyra-bottle.webp",
+      "sha256": "6579a6940098b41653be331474e0afaa7875baba1c86c6566dcb1095f1da6fd7"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/lyra/lyra-drag.webp",
+      "sha256": "65b7a6627fe0f993f4fafde15c04a3ca19101205815bb3c37cfb5cb1824e847d"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/lyra/lyra-idle.webp",
+      "sha256": "796029b5e1237fc232590cf803af88e442aa792217a971bd1adc6068af3aad82"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/lyra/lyra-read.webp",
+      "sha256": "2f95d5a07be82ef231d2761876979256c28527c03ae6072363997190bd56428d"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/lyra/lyra-sketch.webp",
+      "sha256": "2cda65f35aaf94756510a89457d58698e6487ab971415daccaf039d9fcd983cb"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/lyra/lyra-sleep.webp",
+      "sha256": "fd0c520754105dacfe98a816936b65c06b28ac23a0759b674e42b2d721b3e13a"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/lyra/lyra-template.webp",
+      "sha256": "7e4e0e8e649f4a197c2df177d222d229b2156793c32426c42c686f677b8190ce"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/lyra/lyra-think.webp",
+      "sha256": "44170a519d14c72bd5f1865e77c06fbefd1dde8fc1bbfca40eb750fbffadbe6a"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/lyra/lyra-walk-contact-a.webp",
+      "sha256": "95652664b65bd1e866c961ff3e16ae06e58151cc839491fd66a79cd329a5cb29"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/lyra/lyra-walk-contact-b.webp",
+      "sha256": "65d0aae85c9f3db5dd234e13b17312e7181bdc072262b4b9e5a6983d9d111653"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/lyra/lyra-walk-pass-a.webp",
+      "sha256": "a81d83800b1f790c22b6d2c78af253466b8c796934d9979e31b0ea2caf4a6212"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/lyra/lyra-walk-pass-b.webp",
+      "sha256": "5fe2b07f2a57c96b058e2a64594069c7fa52c081ad87328ff0466d417d176a04"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/lyra/lyra-work.webp",
+      "sha256": "c52b1e854616f2ce766d4cfa275159f304e3bc5342a296f943ed713e1ea7ef52"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-drag_1.webp",
+      "sha256": "0c30513e787877b0a24ae4906f1385e6c5b73a49701697b3641b7b206aa6b0be"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-drag_2.webp",
+      "sha256": "8c83e9e461655ed3c8a0c476d9ba2aa0b2365fd766f007669b3e2200dc98def5"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-drag_3.webp",
+      "sha256": "b32cfa8c03644992226c2b7b73bff8e7f8dbbdd3095d506175025a88647c514c"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-drag_4.webp",
+      "sha256": "068a7e1b0472a1531b8c56c0108fca9a9753be69673ea2ac265d88be9a68cf86"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-drag_5.webp",
+      "sha256": "4765bd2ba7a2b761b9258378feb96996604d08c98f2e6d0828b74ddfa311672d"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-drag_6.webp",
+      "sha256": "fa8d3503c1879c33825dd1ae222e193cb53c84852e53bb5f55d7db4ea870cc81"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-idle_1.webp",
+      "sha256": "2c6b694fc3a5c6996499a7f80501660dde001d08c46463c449548b34fed3c592"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-idle_2.webp",
+      "sha256": "8abdd25c2eaea6ddcd0d6ef329614faac2dc92f31276291f93e0026f6f3d4938"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-idle_3.webp",
+      "sha256": "41e2b60893cc1c17ed448eb8a50a46840ecf969da2650acfbbb4663a8d83b7c0"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-idle_4.webp",
+      "sha256": "22a7ac308b6455290ff54339a6c9f34b597a769379dc3c09e912e4c6ae24b68c"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-idle_5.webp",
+      "sha256": "1fde86face17fed4d6ba95e6934e0ef2caa9960f4f4533f383bdaf5a6e6b1a4c"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-idle_6.webp",
+      "sha256": "283880c244984edc2d83a0edb161d15e5055867d02d2f5e6b9935446d94e0a07"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-idle_7.webp",
+      "sha256": "136fb364d2650e90d0cbf3e282393c9cb038663e6917f9d577adda68f1c2f6fa"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-idle_8.webp",
+      "sha256": "3c75fb188482bc4ae00e76df07483261245d46a0f01cfa820bb16316dd751999"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-play_1.webp",
+      "sha256": "e799ba7580c7f560d3262587c72b1e528fc081e27aaee75b896fea2de7c80ddd"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-play_2.webp",
+      "sha256": "7fd4ec9008832c454f397af0908ebf8a75b2b416d4b0db7fb12d8acf3dae211d"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-play_3.webp",
+      "sha256": "ba9b841b4b8b0b6c250c1c8010aa0ce195bd6695bffcb35088470ba4b22db85f"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-read.webp",
+      "sha256": "bee0be0abd65e7085e0a0e5149961e36c8bac1e3ed11e7725d561e29dca7b911"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-sketch.webp",
+      "sha256": "bef2701b07f49506137f0fd57bd2f18ffdca1d6b7e534f9c946382253c6f208b"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-sleep_1.webp",
+      "sha256": "855f6b2a0b50636e27e9b41bc055f72778939809552f3367d5e66efdabf4e921"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-sleep_2.webp",
+      "sha256": "13ab87e0b04a459e13725a23e9ada25ce11bd601f706b1cf0c7a946d9b05c54f"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-sleep_3.webp",
+      "sha256": "4ebea9d8892ad217156f03fa8076492c39e1bc2ce0628a83dd5fd15de3054e1e"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-template.webp",
+      "sha256": "723cfd661959ca6f41aea63f838592c288db5019e32c5b84f24298711ee23c9e"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-think.webp",
+      "sha256": "005a0aa1a974cfab9f797f66c3e9c830623895375a66cb7b860a102d3d8ed1df"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-walk-contact-a.webp",
+      "sha256": "2641cec21154026bfee3a54a834399fb21bfc57bb6e66c61b376a059172629cd"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-walk-contact-b.webp",
+      "sha256": "c782361ab3428813d082401823c9d9f34264c197cca45ea20491b5c6a7885864"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-walk-pass-a.webp",
+      "sha256": "4cccaaad1d72feca1f710d351e1481ce49b1801eec354cfd48871ce4d33e159a"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-walk-pass-b.webp",
+      "sha256": "4cccaaad1d72feca1f710d351e1481ce49b1801eec354cfd48871ce4d33e159a"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-walk_1.webp",
+      "sha256": "2641cec21154026bfee3a54a834399fb21bfc57bb6e66c61b376a059172629cd"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-walk_2.webp",
+      "sha256": "4cccaaad1d72feca1f710d351e1481ce49b1801eec354cfd48871ce4d33e159a"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-walk_3.webp",
+      "sha256": "c782361ab3428813d082401823c9d9f34264c197cca45ea20491b5c6a7885864"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-water_1.webp",
+      "sha256": "430f05d66b955b600108dfb4f03cc09b2beb87d8409bca2f5020ec7bf78dc154"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-water_2.webp",
+      "sha256": "e3a51359e0806a4a273ddcbd3005b29d0fe8d8ee62069991adf6e116d1e43722"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-water_3.webp",
+      "sha256": "1051a54d640655e17df6e15c66d5a929e13685f2cbdd9f3a98ca10748d380462"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-window_1.webp",
+      "sha256": "e921714174b08d36b20d0ccad7ada968a1589825ebd59a82e6404f508dcde042"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-window_2.webp",
+      "sha256": "c75f6ccfea1f85aca5b8b515360fec5163fe537e4efef1c1274f1527df03e4a1"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-window_3.webp",
+      "sha256": "adfbe463053d98f262d6bdd1e5bc922216f7d2bff6588578f07aee9505a16a58"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mana/mana-work.webp",
+      "sha256": "9bab20a23eda885f315b7291d01815cba428e54ba7b901d71c5099c467bfd42e"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mira/mira-blink.webp",
+      "sha256": "dd0720b48c06ba77f2a17cc13da193ee543fe0561c3c5b5a02a2caf3495249ac"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mira/mira-drag.webp",
+      "sha256": "a8a14f75e016f6bd1dffad25ed903b33e00e028eefbbe70a909562a494297488"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mira/mira-idle.webp",
+      "sha256": "6267232972f3a22b0397a5edaf59b48d3b8d37df93a3f67ca5c8a07d4c2a1d86"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mira/mira-read.webp",
+      "sha256": "46f08cdf626b109b3ccc2eccdc1def03fd298f05bda3887116a23ead7bd173b1"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mira/mira-rest.webp",
+      "sha256": "4ce3907fb6569131775afbc3512574cf2dde82045b887265d604ddd38b35305d"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mira/mira-sketch.webp",
+      "sha256": "33f65ae15c24ad23df1d3098aacc5b3e10916de2a1279b046277c4d189f340db"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mira/mira-sleep.webp",
+      "sha256": "37d9fc7c79f4c747dfa1d04293522b929113b7d903e34fa5a233474b9ba2b1be"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mira/mira-template.webp",
+      "sha256": "8f454ad4af313ad362f5b6d8992d0a56a4d01a3ab3969847c157564f8b134783"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mira/mira-think.webp",
+      "sha256": "dfd12139f218a3f285741dd575ae2ec260011b2ee1ee7e4079a65fc183a07513"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mira/mira-walk-contact-a.webp",
+      "sha256": "ff1e8063715407a9d1774167709608eef067fe0f4385bd3fb4ea06da78a83527"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mira/mira-walk-contact-b.webp",
+      "sha256": "705e1360764e1885dbe7553fa4541509674b8bcd23cfd973d89d563b47d6e21e"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mira/mira-walk-pass-a.webp",
+      "sha256": "7239aaa3c0af44ba79646846671771f11dbd8d3337b17cd3b35686a807af1ee8"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mira/mira-walk-pass-b.webp",
+      "sha256": "35f44ad3a769fb9fa8f8b73347676019353993e042a2ebce8261fe47528b32c1"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mira/mira-wave.webp",
+      "sha256": "1e11c2e9a1df43ce73946ebca06d0d5ee58f6d8030a4251a5cc72845a66f30a3"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/mira/mira-work.webp",
+      "sha256": "ca17046a0cc093b9de5e3c96cfcd0d97bc8181e2972ca1d46a11ac9d440d9268"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/nova/nova-blink.webp",
+      "sha256": "c0de2a144bd0beee5a3ddc84c1c961a4dcd710a81ee0f46c16c38973b9d40a78"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/nova/nova-drag.webp",
+      "sha256": "a2fa1fce91f513c50680cedd5375eb7131232f134c22f2dbeb2f1f55af04c215"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/nova/nova-idle.webp",
+      "sha256": "8f56f568001077d7d39a4335a0721885ed8eb10f24507ec8e61ee0c83d7e2ab8"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/nova/nova-read.webp",
+      "sha256": "10b716169e776e5bddc065503730a8ba42715b08d0d60e78b6f43604340ec903"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/nova/nova-sketch.webp",
+      "sha256": "bb2a3862ab82c1979d0630d248712373f5e70f3a8a2a0b040e2dca04f7dbc7bf"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/nova/nova-sleep.webp",
+      "sha256": "6f4c181ae0ceca1eb2233d6e5bab1062268f1a89764400c17d388e1b0b437b08"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/nova/nova-template.webp",
+      "sha256": "2aba97c0ff1bce25adb68cb9e5f2bdfe6890e2a3d87b1fcdc6fa2a915672da8f"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/nova/nova-think.webp",
+      "sha256": "ee008fad4d7e91e1b820585f51ceac1497e91c7cdb35f8dc6f20fdee0317c3d3"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/nova/nova-walk-contact-a.webp",
+      "sha256": "a429fa70e3f5117d1ff1b43fcab01126b66d023ddac56ff85c27f1913dfb7d30"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/nova/nova-walk-contact-b.webp",
+      "sha256": "1c1d680273d6b17572d79ffeb9e2400c876f0edbc6e56dc6cfc97fdec222922d"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/nova/nova-walk-pass-a.webp",
+      "sha256": "944e95ee751384d0164e20021dd3ceaf1907b78982dcf4695f3e361f4637e229"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/nova/nova-walk-pass-b.webp",
+      "sha256": "8c4e5dd13a53cbf71d80bccb7a647bccf4e9cf4ec77a6702753e6aee0e00d474"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/nova/nova-work.webp",
+      "sha256": "ab5157486c0ffebd5b8636c87eef968893aca58bf3228a603df066de4010aecc"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/office-coffee/office-coffee-blink.webp",
+      "sha256": "40c367f400653f747ef6f53965278e97f1006843cd8a7431dfbeb4379d643f8c"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/office-coffee/office-coffee-drag.webp",
+      "sha256": "acffd1c03dbb4c202ff8bfe58a404d055a007d527617286c21f9f70c6ad17f52"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/office-coffee/office-coffee-idle.webp",
+      "sha256": "e51b0df920efe2063eb0968a6009b660151bbb7afd63ed6aed277d2328d8c717"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/office-coffee/office-coffee-read.webp",
+      "sha256": "1ca3e5072cf29f3ca9a1b65646b2f67124c1b1adc1b490e23cb8867d2c5aa33d"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/office-coffee/office-coffee-sketch.webp",
+      "sha256": "1ec32b3d731d1f4a195a6785037676d7da0c5d32c1735e7af0d3da4b3a8ab109"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/office-coffee/office-coffee-sleep.webp",
+      "sha256": "12d38352368518788886ee096104663ab7136e739eea364c480793a8d68f49c5"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/office-coffee/office-coffee-template.webp",
+      "sha256": "d4858b51f96c601c6e2e6844f14ebc73160ded1fa3f3371905aafdf0dba5cac7"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/office-coffee/office-coffee-think.webp",
+      "sha256": "ab3a717231e216fa06b6c3296518d307c5fb992df6d2f2a721c6a83a63909b96"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/office-coffee/office-coffee-walk-contact-a.webp",
+      "sha256": "8b8c5c3d06933fd37d879cb213a5cd8800ad6bc4967cdc243555ad9fcb1a41aa"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/office-coffee/office-coffee-walk-contact-b.webp",
+      "sha256": "62565ce39a242afb1408240f25d7670f16210693366f9c916d16ae13dfc0f204"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/office-coffee/office-coffee-walk-cycle-1.webp",
+      "sha256": "10cc8f713e939ad26ddb8dd430a445b30eca2470859d1e3ce2121e2883e77039"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/office-coffee/office-coffee-walk-cycle-2.webp",
+      "sha256": "35e024e7441fde9deb0388c640cd0d79307bbc5dfa746e4bce595b16e54dd046"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/office-coffee/office-coffee-walk-cycle-3.webp",
+      "sha256": "0802a8d9049658e72891562a44b74381920eb3f542e32a2adab749586c80b338"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/office-coffee/office-coffee-walk-cycle-4.webp",
+      "sha256": "b22244791911b28a4d66aefe33300267388e12ca02038c82f6527cce3279ec8b"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/office-coffee/office-coffee-walk-cycle-5.webp",
+      "sha256": "27586631ee835ff9e38ec7a6f2d14f594ea71adb9529781e3157924215ce9ad5"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/office-coffee/office-coffee-walk-cycle-6.webp",
+      "sha256": "9393ff591a6227cd7349176ff93edb0cc2d4c630397a6aab051730d7e6d80ead"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/office-coffee/office-coffee-walk-cycle-7.webp",
+      "sha256": "371e1d6807ee73c74a8243857edb9ef9dfd225dd86caae3146d596f59f1e5d5c"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/office-coffee/office-coffee-walk-cycle-8.webp",
+      "sha256": "9fc23890e3bdc6b931029e6d7dcb24b3fff4bc85eb93e5daea1fd6772009559a"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/office-coffee/office-coffee-walk-pass-a.webp",
+      "sha256": "6f9ad18601919645fd6f3cbe836af096bed83b0d8441243a7ca32a374c4933d9"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/office-coffee/office-coffee-walk-pass-b.webp",
+      "sha256": "5c1f9c8fd4c9e3afbecbdd76ccdaf93da8f870ac22e99c5428213827709ad1b9"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/office-coffee/office-coffee-wave.webp",
+      "sha256": "981c1caf73ba090635c1500478faaa12e0bfe0e7f1663b0cd429346062b6f5f6"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/office-coffee/office-coffee-window.webp",
+      "sha256": "e51b0df920efe2063eb0968a6009b660151bbb7afd63ed6aed277d2328d8c717"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/office-coffee/office-coffee-work.webp",
+      "sha256": "e38fd35dae1592655f9aa6643a4caa0982843679f08102425ecad6b6003307f0"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/orion/orion-blink.webp",
+      "sha256": "9c781d0b5d1a5c4db6d258730eefc5da681ded2710fafc8d02a71053b87039b9"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/orion/orion-drag.webp",
+      "sha256": "52558054550836ae8fac1361c7351221bacfeba92e028485824f14d43a36904e"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/orion/orion-idle.webp",
+      "sha256": "ea86733d7660ddddfd2846b52c42fef1314fd1afcd09a2180f1f00cd0b80392b"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/orion/orion-read.webp",
+      "sha256": "5b2758c91a79bc0a869773e24e116878ec346492cde4e31fd3508856584c96d3"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/orion/orion-sketch.webp",
+      "sha256": "c79e6120c93fb009b26bcf0f38de3524fd735856eecab4543c9eb5d361afe7ed"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/orion/orion-sleep.webp",
+      "sha256": "f1906f9d02990349bfa4e6d368b79c1b342977c94c7e48b23fd30027f4a065a0"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/orion/orion-template.webp",
+      "sha256": "095cdea5237fc8ce1cb87c3e8e9805277be11c159f161515674e8169a99bcdc9"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/orion/orion-think.webp",
+      "sha256": "5e9a7e48b4d7c87bef521fcbaeb3fe64d51c12e162f8ae6a1b8220517278ae68"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/orion/orion-walk-contact-a.webp",
+      "sha256": "511ccd23ca4036dc4d091d00aeba1226adcbc0dd8eb8cdd68eee824717ad676d"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/orion/orion-walk-contact-b.webp",
+      "sha256": "917e9a9b691cd6859641767193dcb5a2c5f1924ad9f2c123100fdb3851860536"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/orion/orion-walk-pass-a.webp",
+      "sha256": "2d21e2ad90a787890a49d02099568e7e3878d89667b618b55c5caad026202ff5"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/orion/orion-walk-pass-b.webp",
+      "sha256": "5d7248d246cede53cd76231ac11ed72a7e21e5a8d1369ef477dd9a4aed116674"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/orion/orion-work.webp",
+      "sha256": "3bf19defd8ee8bc6df9c42a95effed56c337486f549f4334abd4c616ea249315"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/tessa/tessa-blink.webp",
+      "sha256": "8959cf60a95f476e65ec873d63fee76c53d4086b2cc9014c6bf2fae6d1f2a31f"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/tessa/tessa-drag.webp",
+      "sha256": "257b5651e15c4b4bd5c0de7036e1e13487ff25d10e48ab2564bd179be0fbb861"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/tessa/tessa-idle.webp",
+      "sha256": "a0b96f421044b972d26c519aec87d559aa3a54f9fa4765e2dfb1b3531adf8d88"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/tessa/tessa-read.webp",
+      "sha256": "1d9db251ef24bdaede44b7ed9a65ea29f54707d134a49a694dd234be9ffc8fe7"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/tessa/tessa-sketch.webp",
+      "sha256": "83b7cca0d2dcdd4fd9cf815a807ba69bb768f9eaaeb3d5fa62eec34dc0d916c0"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/tessa/tessa-sleep.webp",
+      "sha256": "9c8ab7e4d4a3c37047d49204533e58037bfe7630aef6c4639a55a0ed90c81a6c"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/tessa/tessa-template.webp",
+      "sha256": "7084b0b3a253557dab390baf4762288b57170fa2d33aaefb17c670df842184c7"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/tessa/tessa-think.webp",
+      "sha256": "2522a61d776015fb54c828cc0ff1451338aa1f74c4a69a2c476576f0fc3a8166"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/tessa/tessa-walk-contact-a.webp",
+      "sha256": "8aa22b69f522561ae9c9240b341249bf1d60ad5f9845e490afcdad83ccd6a2e2"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/tessa/tessa-walk-contact-b.webp",
+      "sha256": "907c850198bbfb20559557db07cfa88cb1fef69ab7419131fd45a3950198aa06"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/tessa/tessa-walk-pass-a.webp",
+      "sha256": "34e9c6f85bc0692e4013519ea3d2797544453c0646b2d5bfc43c11ef243f4aa2"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/tessa/tessa-walk-pass-b.webp",
+      "sha256": "00bbf39d0f96325b57c9f4dbfac5da6229b0ae8d4447fb6e58cd23ab11441ee3"
+    },
+    {
+      "path": "./companion-room/chibi-template-v1/tessa/tessa-work.webp",
+      "sha256": "783f1e6d46aa0dcc8e799c7e3e88a34285f8c740f9df42a01e6c1dd576ec7e83"
+    }
+  ]
+}

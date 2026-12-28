@@ -1,0 +1,324 @@
+{
+  "mana": {
+    "canvasWidth": 443,
+    "standingHeight": 300,
+    "standingBounds": [
+      121,
+      135,
+      308,
+      435
+    ],
+    "heads": 2,
+    "sharedCanvasWidth": 168.76190476190476,
+    "proportionReference": "middle-child-v2"
+  },
+  "luna": {
+    "canvasWidth": 443,
+    "standingHeight": 420,
+    "standingBounds": [
+      132,
+      15,
+      311,
+      435
+    ]
+  },
+  "lyra": {
+    "canvasWidth": 443,
+    "standingHeight": 420,
+    "standingBounds": [
+      98,
+      15,
+      331,
+      435
+    ],
+    "heads": 3.25,
+    "sharedCanvasWidth": 168.76190476190476,
+    "proportionReference": "approved-lyra-master-v1"
+  },
+  "orion": {
+    "canvasWidth": 443,
+    "standingHeight": 420,
+    "standingBounds": [
+      107,
+      15,
+      335,
+      435
+    ],
+    "heads": 3.25,
+    "sharedCanvasWidth": 168.76190476190476,
+    "proportionReference": "shared-adult-template-v2"
+  },
+  "atlas": {
+    "canvasWidth": 443,
+    "standingHeight": 420,
+    "standingBounds": [
+      104,
+      15,
+      338,
+      435
+    ],
+    "heads": 3.25,
+    "sharedCanvasWidth": 168.76190476190476,
+    "proportionReference": "shared-adult-template-v2"
+  },
+  "iris": {
+    "canvasWidth": 443,
+    "standingHeight": 380,
+    "standingBounds": [
+      130,
+      55,
+      320,
+      435
+    ],
+    "heads": 3.25,
+    "sharedCanvasWidth": 177.2,
+    "proportionReference": "approved-compact-iris-v18"
+  },
+  "nova": {
+    "canvasWidth": 443,
+    "standingHeight": 416,
+    "standingBounds": [
+      72,
+      19,
+      370,
+      435
+    ],
+    "heads": 3.25,
+    "sharedCanvasWidth": 170.3846153846154,
+    "proportionReference": "shared-adult-template-v2"
+  },
+  "edda": {
+    "canvasWidth": 443,
+    "standingHeight": 380,
+    "standingBounds": [
+      139,
+      55,
+      305,
+      435
+    ],
+    "heads": 3.25,
+    "sharedCanvasWidth": 186.52631578947367,
+    "proportionReference": "approved-edda-v2"
+  },
+  "bram": {
+    "canvasWidth": 443,
+    "standingHeight": 380,
+    "standingBounds": [
+      133,
+      55,
+      310,
+      435
+    ],
+    "heads": 3.25,
+    "sharedCanvasWidth": 186.52631578947367,
+    "proportionReference": "approved-bram-v2"
+  },
+  "tessa": {
+    "canvasWidth": 443,
+    "standingHeight": 380,
+    "standingBounds": [
+      131,
+      55,
+      313,
+      435
+    ],
+    "heads": 3.25,
+    "sharedCanvasWidth": 186.52631578947367,
+    "proportionReference": "approved-tessa-v2"
+  },
+  "mira": {
+    "canvasWidth": 443,
+    "standingHeight": 300,
+    "standingBounds": [
+      145,
+      135,
+      297,
+      435
+    ],
+    "heads": 2,
+    "sharedCanvasWidth": 168.76190476190476,
+    "proportionReference": "middle-child-v2"
+  },
+  "git-coffee": {
+    "canvasWidth": 443,
+    "standingHeight": 350,
+    "standingBounds": [
+      132,
+      85,
+      312,
+      435
+    ],
+    "heads": 2.5,
+    "sharedCanvasWidth": 168.76190476190476,
+    "proportionReference": "rightmost-older-child-v2"
+  },
+  "office-coffee": {
+    "canvasWidth": 443,
+    "standingHeight": 350,
+    "standingBounds": [
+      135,
+      85,
+      309,
+      435
+    ],
+    "heads": 2.5,
+    "sharedCanvasWidth": 168.76190476190476,
+    "proportionReference": "rightmost-older-child-v2"
+  },
+  "gem": {
+    "canvasWidth": 443,
+    "standingHeight": 336,
+    "standingBounds": [
+      97,
+      99,
+      346,
+      435
+    ],
+    "heads": 3.25,
+    "sharedCanvasWidth": 210.95238095238096,
+    "proportionReference": "shared-adult-template-v2"
+  },
+  "banan": {
+    "canvasWidth": 443,
+    "standingHeight": 380,
+    "standingBounds": [
+      109,
+      55,
+      335,
+      435
+    ],
+    "heads": 3.25,
+    "sharedCanvasWidth": 186.52631578947367,
+    "proportionReference": "approved-banan-v2"
+  },
+  "aishi": {
+    "canvasWidth": 443,
+    "standingHeight": 413,
+    "standingBounds": [
+      139,
+      22,
+      305,
+      435
+    ],
+    "heads": 3.25,
+    "sharedCanvasWidth": 186.52631578947367,
+    "proportionReference": "exact-approved-standing-v15-restored-at-review-scale"
+  },
+  "neri": {
+    "canvasWidth": 443,
+    "standingHeight": 420,
+    "standingBounds": [
+      126,
+      15,
+      316,
+      435
+    ],
+    "sharedCanvasWidth": 168.76190476190476,
+    "heads": 3.2,
+    "proportionReference": "luna-full-v1"
+  },
+  "pax": {
+    "canvasWidth": 443,
+    "standingHeight": 420,
+    "standingBounds": [
+      125,
+      15,
+      318,
+      435
+    ],
+    "sharedCanvasWidth": 168.76190476190476,
+    "heads": 3.2,
+    "proportionReference": "luna-full-v1"
+  },
+  "soren": {
+    "canvasWidth": 443,
+    "standingHeight": 420,
+    "standingBounds": [
+      125,
+      15,
+      317,
+      435
+    ],
+    "sharedCanvasWidth": 168.76190476190476,
+    "heads": 3.25,
+    "proportionReference": "luna-full-v1"
+  },
+  "mallow": {
+    "canvasWidth": 443,
+    "standingHeight": 420,
+    "standingBounds": [
+      121,
+      15,
+      321,
+      435
+    ],
+    "sharedCanvasWidth": 168.76190476190476,
+    "heads": 3.25,
+    "proportionReference": "luna-full-v1"
+  },
+  "fenn": {
+    "canvasWidth": 443,
+    "standingHeight": 420,
+    "standingBounds": [
+      126,
+      15,
+      316,
+      435
+    ],
+    "sharedCanvasWidth": 168.76190476190476,
+    "heads": 3.25,
+    "proportionReference": "luna-full-v1"
+  },
+  "rhea": {
+    "canvasWidth": 443,
+    "standingHeight": 420,
+    "standingBounds": [
+      126,
+      15,
+      316,
+      435
+    ],
+    "sharedCanvasWidth": 168.76190476190476,
+    "heads": 3.25,
+    "proportionReference": "luna-full-v1"
+  },
+  "corin": {
+    "canvasWidth": 443,
+    "standingHeight": 420,
+    "standingBounds": [
+      134,
+      15,
+      308,
+      435
+    ],
+    "sharedCanvasWidth": 168.76190476190476,
+    "heads": 3.25,
+    "proportionReference": "luna-full-v1"
+  },
+  "solene": {
+    "canvasWidth": 443,
+    "standingHeight": 420,
+    "standingBounds": [
+      123,
+      15,
+      320,
+      435
+    ],
+    "sharedCanvasWidth": 168.76190476190476,
+    "heads": 3.25,
+    "proportionReference": "luna-full-v1"
+  },
+  "tavi": {
+    "canvasWidth": 443,
+    "standingHeight": 420,
+    "standingBounds": [
+      109,
+      15,
+      333,
+      435
+    ],
+    "sharedCanvasWidth": 168.76190476190476,
+    "heads": 3.25,
+    "proportionReference": "luna-full-v1"
+  }
+}

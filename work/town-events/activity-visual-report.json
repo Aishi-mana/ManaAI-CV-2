@@ -1,15 +1,36 @@
 {
-  "residents": 11,
-  "uniqueRoutinePlans": 62,
+  "residents": 25,
+  "uniqueRoutinePlans": 177,
   "areas": [
+    "git-coffee-home",
+    "git-coffee-room",
+    "office-coffee-room",
     "luna-home",
     "mira-home",
     "park",
     "community-garden",
-    "garden-lane",
-    "residential-lane",
-    "square",
+    "market",
+    "coast-lane",
+    "coast-apartments",
+    "tavi-home",
+    "beach",
     "district",
+    "swimming-cove",
+    "residential-lane",
+    "coffee-lane",
+    "garden-lane",
+    "square",
+    "soren-home",
+    "mallow-home",
+    "fenn-home",
+    "rhea-home",
+    "corin-home",
+    "solene-home",
+    "ellis-home",
+    "neri-home",
+    "pax-home",
+    "gem-home",
+    "banan-home",
     "orion-home",
     "atlas-home",
     "iris-home",
@@ -246,6 +267,17 @@
       "busy": false
     },
     {
+      "id": "iris",
+      "area": "market",
+      "point": {
+        "x": 68,
+        "y": 80
+      },
+      "pose": "read",
+      "status": "Iris is browsing the market book stall.",
+      "busy": false
+    },
+    {
       "id": "nova",
       "area": "nova-home",
       "point": {
@@ -309,6 +341,17 @@
       },
       "pose": "sketch",
       "status": "Nova is taking a quiet park break.",
+      "busy": false
+    },
+    {
+      "id": "nova",
+      "area": "beach",
+      "point": {
+        "x": 65,
+        "y": 83
+      },
+      "pose": "sketch",
+      "status": "Nova is sketching the shoreline.",
       "busy": false
     },
     {
@@ -563,6 +606,1259 @@
       "pose": "play",
       "status": "Mira is playing make-believe on her rug.",
       "busy": false
+    },
+    {
+      "id": "mira",
+      "area": "park",
+      "point": {
+        "x": 38,
+        "y": 76
+      },
+      "pose": "sketch",
+      "status": "Mira is drawing at the park pond.",
+      "busy": false
+    },
+    {
+      "id": "mira",
+      "area": "park",
+      "point": {
+        "x": 64,
+        "y": 78
+      },
+      "pose": "think",
+      "status": "Mira is exploring a familiar path through the park.",
+      "busy": false
+    },
+    {
+      "id": "git-coffee",
+      "area": "git-coffee-room",
+      "point": {
+        "x": 55,
+        "y": 65
+      },
+      "pose": "sleep",
+      "status": "Git Coffee is asleep in bed.",
+      "busy": true
+    },
+    {
+      "id": "git-coffee",
+      "area": "git-coffee-home",
+      "point": {
+        "x": 28,
+        "y": 77
+      },
+      "pose": "think",
+      "status": "Git Coffee is working on a small idea at home.",
+      "busy": false
+    },
+    {
+      "id": "git-coffee",
+      "area": "git-coffee-home",
+      "point": {
+        "x": 18,
+        "y": 71
+      },
+      "pose": "window",
+      "status": "Git Coffee is taking a quiet window break.",
+      "busy": false
+    },
+    {
+      "id": "git-coffee",
+      "area": "git-coffee-home",
+      "point": {
+        "x": 28,
+        "y": 77
+      },
+      "pose": "read",
+      "status": "Git Coffee is reading about a small idea in the living room.",
+      "busy": false
+    },
+    {
+      "id": "git-coffee",
+      "area": "git-coffee-room",
+      "point": {
+        "x": 46,
+        "y": 59
+      },
+      "pose": "think",
+      "status": "Git Coffee is thinking quietly at their own bedroom desk.",
+      "busy": false
+    },
+    {
+      "id": "git-coffee",
+      "area": "office",
+      "point": {
+        "x": 43,
+        "y": 73.3
+      },
+      "pose": "think",
+      "status": "Git Coffee is thinking through an implementation at the office.",
+      "busy": true
+    },
+    {
+      "id": "git-coffee",
+      "area": "park",
+      "point": {
+        "x": 40,
+        "y": 76
+      },
+      "pose": "think",
+      "status": "Git Coffee is spending some free time in the park.",
+      "busy": false
+    },
+    {
+      "id": "office-coffee",
+      "area": "office-coffee-room",
+      "point": {
+        "x": 55,
+        "y": 65
+      },
+      "pose": "sleep",
+      "status": "Office Coffee is asleep in bed.",
+      "busy": true
+    },
+    {
+      "id": "office-coffee",
+      "area": "git-coffee-home",
+      "point": {
+        "x": 58,
+        "y": 78
+      },
+      "pose": "read",
+      "status": "Office Coffee is reading at home.",
+      "busy": false
+    },
+    {
+      "id": "office-coffee",
+      "area": "git-coffee-home",
+      "point": {
+        "x": 30,
+        "y": 74
+      },
+      "pose": "window",
+      "status": "Office Coffee is taking a quiet window break.",
+      "busy": false
+    },
+    {
+      "id": "office-coffee",
+      "area": "office-coffee-room",
+      "point": {
+        "x": 46,
+        "y": 59
+      },
+      "pose": "think",
+      "status": "Office Coffee is thinking quietly at their own bedroom desk.",
+      "busy": false
+    },
+    {
+      "id": "office-coffee",
+      "area": "office",
+      "point": {
+        "x": 63,
+        "y": 59.3
+      },
+      "pose": "think",
+      "status": "Office Coffee is organizing project notes at the office.",
+      "busy": true
+    },
+    {
+      "id": "office-coffee",
+      "area": "park",
+      "point": {
+        "x": 60,
+        "y": 77
+      },
+      "pose": "read",
+      "status": "Office Coffee is spending some free time in the park.",
+      "busy": false
+    },
+    {
+      "id": "gem",
+      "area": "gem-home",
+      "point": {
+        "x": 65,
+        "y": 54
+      },
+      "pose": "sleep",
+      "status": "Gem is asleep in bed.",
+      "busy": true
+    },
+    {
+      "id": "gem",
+      "area": "gem-home",
+      "point": {
+        "x": 46,
+        "y": 59
+      },
+      "pose": "think",
+      "status": "Gem is working on a small idea at home.",
+      "busy": false
+    },
+    {
+      "id": "gem",
+      "area": "gem-home",
+      "point": {
+        "x": 23,
+        "y": 62
+      },
+      "pose": "window",
+      "status": "Gem is taking a quiet window break.",
+      "busy": false
+    },
+    {
+      "id": "gem",
+      "area": "cafe",
+      "point": {
+        "x": 65,
+        "y": 70
+      },
+      "pose": "idle",
+      "status": "Gem is taking a café break.",
+      "busy": false
+    },
+    {
+      "id": "gem",
+      "area": "office",
+      "point": {
+        "x": 43,
+        "y": 73.3
+      },
+      "pose": "think",
+      "status": "Gem is considering a generalist task at the office.",
+      "busy": true
+    },
+    {
+      "id": "gem",
+      "area": "park",
+      "point": {
+        "x": 44,
+        "y": 82
+      },
+      "pose": "read",
+      "status": "Gem is taking a quiet park break.",
+      "busy": false
+    },
+    {
+      "id": "banan",
+      "area": "banan-home",
+      "point": {
+        "x": 65,
+        "y": 54
+      },
+      "pose": "sleep",
+      "status": "Banan is asleep in bed.",
+      "busy": true
+    },
+    {
+      "id": "banan",
+      "area": "banan-home",
+      "point": {
+        "x": 46,
+        "y": 59
+      },
+      "pose": "think",
+      "status": "Banan is working on a small idea at home.",
+      "busy": false
+    },
+    {
+      "id": "banan",
+      "area": "banan-home",
+      "point": {
+        "x": 23,
+        "y": 62
+      },
+      "pose": "window",
+      "status": "Banan is taking a quiet window break.",
+      "busy": false
+    },
+    {
+      "id": "banan",
+      "area": "cafe",
+      "point": {
+        "x": 75,
+        "y": 70
+      },
+      "pose": "idle",
+      "status": "Banan is taking a café break.",
+      "busy": false
+    },
+    {
+      "id": "banan",
+      "area": "office",
+      "point": {
+        "x": 63,
+        "y": 59.3
+      },
+      "pose": "think",
+      "status": "Banan is reviewing a test plan at the office.",
+      "busy": true
+    },
+    {
+      "id": "banan",
+      "area": "park",
+      "point": {
+        "x": 49,
+        "y": 82
+      },
+      "pose": "read",
+      "status": "Banan is taking a quiet park break.",
+      "busy": false
+    },
+    {
+      "id": "neri",
+      "area": "neri-home",
+      "point": {
+        "x": 65,
+        "y": 54
+      },
+      "pose": "sleep",
+      "status": "Neri is asleep in bed.",
+      "busy": true
+    },
+    {
+      "id": "neri",
+      "area": "neri-home",
+      "point": {
+        "x": 46,
+        "y": 59
+      },
+      "pose": "sketch",
+      "status": "Neri is sketching at home.",
+      "busy": false
+    },
+    {
+      "id": "neri",
+      "area": "neri-home",
+      "point": {
+        "x": 23,
+        "y": 62
+      },
+      "pose": "window",
+      "status": "Neri is taking a quiet window break.",
+      "busy": false
+    },
+    {
+      "id": "neri",
+      "area": "swimming-cove",
+      "point": {
+        "x": 55,
+        "y": 66
+      },
+      "pose": "idle",
+      "status": "Neri is taking a quiet swim on her day off.",
+      "busy": false
+    },
+    {
+      "id": "neri",
+      "area": "cafe",
+      "point": {
+        "x": 31,
+        "y": 83
+      },
+      "pose": "idle",
+      "status": "Neri is taking a café break.",
+      "busy": false
+    },
+    {
+      "id": "neri",
+      "area": "market",
+      "point": {
+        "x": 47,
+        "y": 80
+      },
+      "pose": "idle",
+      "status": "Neri is browsing the market after her shore shift.",
+      "busy": false
+    },
+    {
+      "id": "neri",
+      "area": "park",
+      "point": {
+        "x": 54,
+        "y": 82
+      },
+      "pose": "read",
+      "status": "Neri is taking a quiet park break.",
+      "busy": false
+    },
+    {
+      "id": "neri",
+      "area": "beach",
+      "point": {
+        "x": 40,
+        "y": 76
+      },
+      "pose": "work",
+      "status": "Neri is checking a labeled shore sample at her workbench.",
+      "busy": true
+    },
+    {
+      "id": "neri",
+      "area": "beach",
+      "point": {
+        "x": 60,
+        "y": 77
+      },
+      "pose": "sketch",
+      "status": "Neri is sketching shore observations.",
+      "busy": true
+    },
+    {
+      "id": "pax",
+      "area": "pax-home",
+      "point": {
+        "x": 65,
+        "y": 54
+      },
+      "pose": "sleep",
+      "status": "Pax is asleep in bed.",
+      "busy": true
+    },
+    {
+      "id": "pax",
+      "area": "pax-home",
+      "point": {
+        "x": 46,
+        "y": 59
+      },
+      "pose": "read",
+      "status": "Pax is reading at home.",
+      "busy": false
+    },
+    {
+      "id": "pax",
+      "area": "pax-home",
+      "point": {
+        "x": 23,
+        "y": 62
+      },
+      "pose": "window",
+      "status": "Pax is taking a quiet window break.",
+      "busy": false
+    },
+    {
+      "id": "pax",
+      "area": "market",
+      "point": {
+        "x": 60,
+        "y": 76
+      },
+      "pose": "work",
+      "status": "Pax is checking a wrapping sample at the shared market bench.",
+      "busy": true
+    },
+    {
+      "id": "pax",
+      "area": "cafe",
+      "point": {
+        "x": 63,
+        "y": 83
+      },
+      "pose": "read",
+      "status": "Pax is taking his café lunch break.",
+      "busy": false
+    },
+    {
+      "id": "pax",
+      "area": "park",
+      "point": {
+        "x": 59,
+        "y": 82
+      },
+      "pose": "read",
+      "status": "Pax is taking a quiet park break.",
+      "busy": false
+    },
+    {
+      "id": "pax",
+      "area": "beach",
+      "point": {
+        "x": 64,
+        "y": 85
+      },
+      "pose": "think",
+      "status": "Pax is enjoying the shore on his day off.",
+      "busy": false
+    },
+    {
+      "id": "pax",
+      "area": "cafe",
+      "point": {
+        "x": 69,
+        "y": 83
+      },
+      "pose": "idle",
+      "status": "Pax is taking a café break.",
+      "busy": false
+    },
+    {
+      "id": "soren",
+      "area": "soren-home",
+      "point": {
+        "x": 65,
+        "y": 54
+      },
+      "pose": "sleep",
+      "status": "Soren is asleep in bed.",
+      "busy": true
+    },
+    {
+      "id": "soren",
+      "area": "soren-home",
+      "point": {
+        "x": 46,
+        "y": 59
+      },
+      "pose": "work",
+      "status": "Soren is working on a small idea at home.",
+      "busy": false
+    },
+    {
+      "id": "soren",
+      "area": "soren-home",
+      "point": {
+        "x": 23,
+        "y": 62
+      },
+      "pose": "window",
+      "status": "Soren is taking a quiet window break.",
+      "busy": false
+    },
+    {
+      "id": "soren",
+      "area": "beach",
+      "point": {
+        "x": 86,
+        "y": 78
+      },
+      "pose": "work",
+      "status": "Soren is on lifeguard duty beside the cove boardwalk.",
+      "busy": true
+    },
+    {
+      "id": "soren",
+      "area": "cafe",
+      "point": {
+        "x": 61,
+        "y": 83
+      },
+      "pose": "read",
+      "status": "Soren is on a lunch break.",
+      "busy": false
+    },
+    {
+      "id": "soren",
+      "area": "park",
+      "point": {
+        "x": 64,
+        "y": 82
+      },
+      "pose": "read",
+      "status": "Soren is taking a quiet park break.",
+      "busy": false
+    },
+    {
+      "id": "soren",
+      "area": "beach",
+      "point": {
+        "x": 70,
+        "y": 85
+      },
+      "pose": "think",
+      "status": "Soren is enjoying a quiet shore break.",
+      "busy": false
+    },
+    {
+      "id": "soren",
+      "area": "cafe",
+      "point": {
+        "x": 25,
+        "y": 70
+      },
+      "pose": "idle",
+      "status": "Soren is taking a café break.",
+      "busy": false
+    },
+    {
+      "id": "mallow",
+      "area": "mallow-home",
+      "point": {
+        "x": 65,
+        "y": 54
+      },
+      "pose": "sleep",
+      "status": "Mallow is asleep in bed.",
+      "busy": true
+    },
+    {
+      "id": "mallow",
+      "area": "mallow-home",
+      "point": {
+        "x": 46,
+        "y": 59
+      },
+      "pose": "work",
+      "status": "Mallow is working on a small idea at home.",
+      "busy": false
+    },
+    {
+      "id": "mallow",
+      "area": "mallow-home",
+      "point": {
+        "x": 23,
+        "y": 62
+      },
+      "pose": "window",
+      "status": "Mallow is taking a quiet window break.",
+      "busy": false
+    },
+    {
+      "id": "mallow",
+      "area": "market",
+      "point": {
+        "x": 17,
+        "y": 76
+      },
+      "pose": "work",
+      "status": "Mallow is tending Produce and flower stall.",
+      "busy": true
+    },
+    {
+      "id": "mallow",
+      "area": "cafe",
+      "point": {
+        "x": 31,
+        "y": 83
+      },
+      "pose": "read",
+      "status": "Mallow is on a lunch break.",
+      "busy": false
+    },
+    {
+      "id": "mallow",
+      "area": "park",
+      "point": {
+        "x": 69,
+        "y": 82
+      },
+      "pose": "read",
+      "status": "Mallow is taking a quiet park break.",
+      "busy": false
+    },
+    {
+      "id": "mallow",
+      "area": "beach",
+      "point": {
+        "x": 30,
+        "y": 85
+      },
+      "pose": "think",
+      "status": "Mallow is enjoying a quiet shore break.",
+      "busy": false
+    },
+    {
+      "id": "mallow",
+      "area": "cafe",
+      "point": {
+        "x": 35,
+        "y": 70
+      },
+      "pose": "idle",
+      "status": "Mallow is taking a café break.",
+      "busy": false
+    },
+    {
+      "id": "mallow",
+      "area": "coast-apartments",
+      "point": {
+        "x": 64,
+        "y": 79
+      },
+      "pose": "idle",
+      "busy": false,
+      "companion": "tavi",
+      "status": "Tavi and Mallow are checking whether the lobby plant needs water before deciding what it needs.",
+      "ambient": true
+    },
+    {
+      "id": "fenn",
+      "area": "fenn-home",
+      "point": {
+        "x": 65,
+        "y": 54
+      },
+      "pose": "sleep",
+      "status": "Fenn is asleep in bed.",
+      "busy": true
+    },
+    {
+      "id": "fenn",
+      "area": "fenn-home",
+      "point": {
+        "x": 46,
+        "y": 59
+      },
+      "pose": "read",
+      "status": "Fenn is reading at home.",
+      "busy": false
+    },
+    {
+      "id": "fenn",
+      "area": "fenn-home",
+      "point": {
+        "x": 23,
+        "y": 62
+      },
+      "pose": "window",
+      "status": "Fenn is taking a quiet window break.",
+      "busy": false
+    },
+    {
+      "id": "fenn",
+      "area": "beach",
+      "point": {
+        "x": 40,
+        "y": 85
+      },
+      "pose": "think",
+      "status": "Fenn is enjoying a quiet shore break.",
+      "busy": false
+    },
+    {
+      "id": "fenn",
+      "area": "cafe",
+      "point": {
+        "x": 65,
+        "y": 70
+      },
+      "pose": "idle",
+      "status": "Fenn is taking a café break.",
+      "busy": false
+    },
+    {
+      "id": "fenn",
+      "area": "park",
+      "point": {
+        "x": 34,
+        "y": 82
+      },
+      "pose": "read",
+      "status": "Fenn is taking a quiet park break.",
+      "busy": false
+    },
+    {
+      "id": "fenn",
+      "area": "market",
+      "point": {
+        "x": 64,
+        "y": 76
+      },
+      "pose": "read",
+      "status": "Fenn is tending Paper & Stories.",
+      "busy": true
+    },
+    {
+      "id": "fenn",
+      "area": "cafe",
+      "point": {
+        "x": 46,
+        "y": 83
+      },
+      "pose": "read",
+      "status": "Fenn is on a lunch break.",
+      "busy": false
+    },
+    {
+      "id": "rhea",
+      "area": "rhea-home",
+      "point": {
+        "x": 65,
+        "y": 54
+      },
+      "pose": "sleep",
+      "status": "Rhea is asleep in bed.",
+      "busy": true
+    },
+    {
+      "id": "rhea",
+      "area": "rhea-home",
+      "point": {
+        "x": 46,
+        "y": 59
+      },
+      "pose": "work",
+      "status": "Rhea is working on a small idea at home.",
+      "busy": false
+    },
+    {
+      "id": "rhea",
+      "area": "rhea-home",
+      "point": {
+        "x": 23,
+        "y": 62
+      },
+      "pose": "window",
+      "status": "Rhea is taking a quiet window break.",
+      "busy": false
+    },
+    {
+      "id": "rhea",
+      "area": "market",
+      "point": {
+        "x": 55,
+        "y": 76
+      },
+      "pose": "work",
+      "status": "Rhea is tending Ribbons & Little Things.",
+      "busy": true
+    },
+    {
+      "id": "rhea",
+      "area": "cafe",
+      "point": {
+        "x": 61,
+        "y": 83
+      },
+      "pose": "read",
+      "status": "Rhea is on a lunch break.",
+      "busy": false
+    },
+    {
+      "id": "rhea",
+      "area": "park",
+      "point": {
+        "x": 39,
+        "y": 82
+      },
+      "pose": "read",
+      "status": "Rhea is taking a quiet park break.",
+      "busy": false
+    },
+    {
+      "id": "rhea",
+      "area": "coast-apartments",
+      "point": {
+        "x": 64,
+        "y": 79
+      },
+      "pose": "idle",
+      "busy": false,
+      "companion": "solene",
+      "status": "Solene and Rhea are straightening the lobby cushions and clearing the shared table.",
+      "ambient": true
+    },
+    {
+      "id": "rhea",
+      "area": "beach",
+      "point": {
+        "x": 50,
+        "y": 85
+      },
+      "pose": "think",
+      "status": "Rhea is enjoying a quiet shore break.",
+      "busy": false
+    },
+    {
+      "id": "rhea",
+      "area": "cafe",
+      "point": {
+        "x": 75,
+        "y": 70
+      },
+      "pose": "idle",
+      "status": "Rhea is taking a café break.",
+      "busy": false
+    },
+    {
+      "id": "corin",
+      "area": "corin-home",
+      "point": {
+        "x": 65,
+        "y": 54
+      },
+      "pose": "sleep",
+      "status": "Corin is asleep in bed.",
+      "busy": true
+    },
+    {
+      "id": "corin",
+      "area": "corin-home",
+      "point": {
+        "x": 46,
+        "y": 59
+      },
+      "pose": "work",
+      "status": "Corin is working on a small idea at home.",
+      "busy": false
+    },
+    {
+      "id": "corin",
+      "area": "corin-home",
+      "point": {
+        "x": 23,
+        "y": 62
+      },
+      "pose": "window",
+      "status": "Corin is taking a quiet window break.",
+      "busy": false
+    },
+    {
+      "id": "corin",
+      "area": "market",
+      "point": {
+        "x": 82,
+        "y": 76
+      },
+      "pose": "work",
+      "status": "Corin is tending Shore Keepsakes.",
+      "busy": true
+    },
+    {
+      "id": "corin",
+      "area": "cafe",
+      "point": {
+        "x": 31,
+        "y": 83
+      },
+      "pose": "read",
+      "status": "Corin is on a lunch break.",
+      "busy": false
+    },
+    {
+      "id": "corin",
+      "area": "park",
+      "point": {
+        "x": 44,
+        "y": 82
+      },
+      "pose": "read",
+      "status": "Corin is taking a quiet park break.",
+      "busy": false
+    },
+    {
+      "id": "corin",
+      "area": "beach",
+      "point": {
+        "x": 60,
+        "y": 85
+      },
+      "pose": "think",
+      "status": "Corin is enjoying a quiet shore break.",
+      "busy": false
+    },
+    {
+      "id": "corin",
+      "area": "cafe",
+      "point": {
+        "x": 31,
+        "y": 83
+      },
+      "pose": "idle",
+      "status": "Corin is taking a café break.",
+      "busy": false
+    },
+    {
+      "id": "solene",
+      "area": "solene-home",
+      "point": {
+        "x": 65,
+        "y": 54
+      },
+      "pose": "sleep",
+      "status": "Solene is asleep in bed.",
+      "busy": true
+    },
+    {
+      "id": "solene",
+      "area": "solene-home",
+      "point": {
+        "x": 46,
+        "y": 59
+      },
+      "pose": "work",
+      "status": "Solene is working on a small idea at home.",
+      "busy": false
+    },
+    {
+      "id": "solene",
+      "area": "solene-home",
+      "point": {
+        "x": 23,
+        "y": 62
+      },
+      "pose": "window",
+      "status": "Solene is taking a quiet window break.",
+      "busy": false
+    },
+    {
+      "id": "solene",
+      "area": "market",
+      "point": {
+        "x": 42,
+        "y": 76
+      },
+      "pose": "work",
+      "status": "Solene is tending Thread & Tide Outfitters.",
+      "busy": true
+    },
+    {
+      "id": "solene",
+      "area": "cafe",
+      "point": {
+        "x": 46,
+        "y": 83
+      },
+      "pose": "read",
+      "status": "Solene is on a lunch break.",
+      "busy": false
+    },
+    {
+      "id": "solene",
+      "area": "beach",
+      "point": {
+        "x": 70,
+        "y": 85
+      },
+      "pose": "think",
+      "status": "Solene is enjoying a quiet shore break.",
+      "busy": false
+    },
+    {
+      "id": "solene",
+      "area": "cafe",
+      "point": {
+        "x": 69,
+        "y": 83
+      },
+      "pose": "idle",
+      "status": "Solene is taking a café break.",
+      "busy": false
+    },
+    {
+      "id": "solene",
+      "area": "park",
+      "point": {
+        "x": 49,
+        "y": 82
+      },
+      "pose": "read",
+      "status": "Solene is taking a quiet park break.",
+      "busy": false
+    },
+    {
+      "id": "solene",
+      "area": "coast-apartments",
+      "point": {
+        "x": 36,
+        "y": 79
+      },
+      "pose": "idle",
+      "busy": false,
+      "companion": "rhea",
+      "status": "Solene and Rhea are straightening the lobby cushions and clearing the shared table.",
+      "ambient": true
+    },
+    {
+      "id": "ellis",
+      "area": "ellis-home",
+      "point": {
+        "x": 65,
+        "y": 54
+      },
+      "pose": "sleep",
+      "status": "Ellis is asleep in bed.",
+      "busy": true
+    },
+    {
+      "id": "ellis",
+      "area": "ellis-home",
+      "point": {
+        "x": 46,
+        "y": 59
+      },
+      "pose": "sketch",
+      "status": "Ellis is sketching at home.",
+      "busy": false
+    },
+    {
+      "id": "ellis",
+      "area": "ellis-home",
+      "point": {
+        "x": 23,
+        "y": 62
+      },
+      "pose": "window",
+      "status": "Ellis is taking a quiet window break.",
+      "busy": false
+    },
+    {
+      "id": "ellis",
+      "area": "park",
+      "point": {
+        "x": 53,
+        "y": 72
+      },
+      "pose": "sketch",
+      "status": "Ellis is sketching a town route from the park path.",
+      "busy": true
+    },
+    {
+      "id": "ellis",
+      "area": "cafe",
+      "point": {
+        "x": 61,
+        "y": 83
+      },
+      "pose": "read",
+      "status": "Ellis is on a lunch break.",
+      "busy": false
+    },
+    {
+      "id": "ellis",
+      "area": "park",
+      "point": {
+        "x": 54,
+        "y": 82
+      },
+      "pose": "read",
+      "status": "Ellis is taking a quiet park break.",
+      "busy": false
+    },
+    {
+      "id": "ellis",
+      "area": "beach",
+      "point": {
+        "x": 30,
+        "y": 85
+      },
+      "pose": "think",
+      "status": "Ellis is enjoying a quiet shore break.",
+      "busy": false
+    },
+    {
+      "id": "ellis",
+      "area": "cafe",
+      "point": {
+        "x": 25,
+        "y": 70
+      },
+      "pose": "idle",
+      "status": "Ellis is taking a café break.",
+      "busy": false
+    },
+    {
+      "id": "ellis",
+      "area": "coast-apartments",
+      "point": {
+        "x": 64,
+        "y": 79
+      },
+      "pose": "idle",
+      "busy": false,
+      "companion": "tavi",
+      "status": "Tavi and Ellis are reviewing the shared-space route cards together.",
+      "ambient": true
+    },
+    {
+      "id": "tavi",
+      "area": "tavi-home",
+      "point": {
+        "x": 65,
+        "y": 54
+      },
+      "pose": "sleep",
+      "status": "Tavi is asleep in bed.",
+      "busy": true
+    },
+    {
+      "id": "tavi",
+      "area": "tavi-home",
+      "point": {
+        "x": 46,
+        "y": 59
+      },
+      "pose": "work",
+      "status": "Tavi is working on a small idea at home.",
+      "busy": false
+    },
+    {
+      "id": "tavi",
+      "area": "tavi-home",
+      "point": {
+        "x": 23,
+        "y": 62
+      },
+      "pose": "window",
+      "status": "Tavi is taking a quiet window break.",
+      "busy": false
+    },
+    {
+      "id": "tavi",
+      "area": "beach",
+      "point": {
+        "x": 40,
+        "y": 85
+      },
+      "pose": "think",
+      "status": "Tavi is enjoying a quiet shore break.",
+      "busy": false
+    },
+    {
+      "id": "tavi",
+      "area": "cafe",
+      "point": {
+        "x": 35,
+        "y": 70
+      },
+      "pose": "idle",
+      "status": "Tavi is taking a café break.",
+      "busy": false
+    },
+    {
+      "id": "tavi",
+      "area": "park",
+      "point": {
+        "x": 59,
+        "y": 82
+      },
+      "pose": "read",
+      "status": "Tavi is taking a quiet park break.",
+      "busy": false
+    },
+    {
+      "id": "tavi",
+      "area": "coast-apartments",
+      "point": {
+        "x": 83,
+        "y": 76
+      },
+      "pose": "work",
+      "status": "Tavi is checking the resident ledger at the apartment front desk.",
+      "busy": true
+    },
+    {
+      "id": "tavi",
+      "area": "cafe",
+      "point": {
+        "x": 31,
+        "y": 83
+      },
+      "pose": "read",
+      "status": "Tavi is on a lunch break.",
+      "busy": false
+    },
+    {
+      "id": "tavi",
+      "area": "coast-apartments",
+      "point": {
+        "x": 36,
+        "y": 79
+      },
+      "pose": "idle",
+      "busy": false,
+      "companion": "ellis",
+      "status": "Tavi and Ellis are reviewing the shared-space route cards together.",
+      "ambient": true
     },
     {
       "id": "luna",

@@ -1,5 +1,6 @@
 import ProjectCreationView from './ProjectCreationView';
-import {townActors,townCharacterIds,townCharacterName} from '../core/townCharacters';
+import {townCharacterIds,townCharacterName} from '../core/townCharacters';
+import PhonePortrait from './PhonePortrait';
 import {useState} from 'react';
 import {albumKeepsakeTitle,type KeepsakeAlbumEntry} from '../core/keepsakeAlbum';
 
@@ -12,7 +13,7 @@ export default function KeepsakeAlbum({entries,owner,timeZone,onOpenOwner}:{entr
  const owners:TownCharacter[]=[...townCharacterIds];
  if(!owner)return <div className="room-phone-list"><p>Event reminders, birthday cards, finished projects, and activity mementos from saved moments.</p><div className="town-project-grid">
   {owners.map(person=><button type="button" className="town-project-person" key={person} onClick={()=>onOpenOwner(person)}>
-   <img src={townActors[person].portrait} alt=""/><strong>{name(person)}</strong><span>{entries.filter(entry=>entry.owner===person).length} keepsakes</span>
+   <PhonePortrait character={person}/><strong>{name(person)}</strong><span>{entries.filter(entry=>entry.owner===person).length} keepsakes</span>
   </button>)}
  </div><p className="hint-soft">Saved keepsakes stay here as the town grows. Characters can choose and occasionally rotate their event display at home.</p></div>;
  const selected=entries.filter(entry=>entry.owner===owner&&(filter==='all'||entry.category===filter));

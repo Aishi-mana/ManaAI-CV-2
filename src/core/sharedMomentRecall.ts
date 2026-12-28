@@ -3,7 +3,7 @@ import {isTownCharacter} from './townCharacters';
 
 export function recallPartner(context:string):TownCharacter|undefined{
  if(!context.startsWith('NPC conversation:'))return;
- const partner=/Shared-moment partner: ([a-z]+)\./.exec(context)?.[1];
+ const partner=/Shared-moment partner: ([a-z-]+)\./.exec(context)?.[1];
  return isTownCharacter(partner)?partner:undefined;
 }
 

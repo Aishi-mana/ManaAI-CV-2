@@ -1,0 +1,98 @@
+{
+  "idle": {
+    "src": "./companion-room/mana-template-v2/mana-idle.webp",
+    "sha256": "165c68f13f18758c2ba56c73ad4688ddbf241be42f7fcb538cf15a10b2297e4c"
+  },
+  "blink": {
+    "src": "./companion-room/mana-template-v2/mana-blink.webp",
+    "sha256": "b90abe1665de5d34b528034be6b09f8e3aaa0a3444f3b64fccd03ad052f5a7bb"
+  },
+  "think": {
+    "src": "./companion-room/mana-template-v2/mana-think.webp",
+    "sha256": "b03349b52210e714c69d048a1eff3eb80cd772a8358f84ec3fd665ff4b02d820"
+  },
+  "wave": {
+    "src": "./companion-room/mana-template-v2/mana-wave.webp",
+    "sha256": "2dae01e832f60b877d17a1a065816a662970a9fce48c628ca1ddbf528d9a4f25"
+  },
+  "read": {
+    "src": "./companion-room/mana-template-v2/mana-read.webp",
+    "sha256": "5d3cad4b8bcd3a98fcb7a93bd5daa06b329616f731283b08553ae39547aaa8fe"
+  },
+  "sketch": {
+    "src": "./companion-room/mana-template-v2/mana-sketch.webp",
+    "sha256": "619e5c33030d1770fc47aa2057de18481972a9b3d278a890e844999d18a64e31"
+  },
+  "work": {
+    "src": "./companion-room/mana-template-v2/mana-work.webp",
+    "sha256": "25c62dfa9a3564483f15adbecd7d7661f5c09d31e08b3af981002ed18d791194"
+  },
+  "window": {
+    "src": "./companion-room/mana-template-v2/mana-window.webp",
+    "sha256": "275463c8043b39970d49e7e22ba8b947d5cff32228cc1e987706b51fa9075dd9"
+  },
+  "sleep": {
+    "src": "./companion-room/mana-template-v2/mana-sleep.webp",
+    "sha256": "3f892bb4a35673ee87457f6b98412622b5dc13bdfc40a24c4ef21ed02c5f5d15"
+  },
+  "drag": {
+    "src": "./companion-room/mana-template-v2/mana-drag.webp",
+    "sha256": "c84ad0a02f2c34980e90fabd8b57c5222536b6cfb9f00afe5fa33616ab7016b1"
+  },
+  "rest": {
+    "src": "./companion-room/mana-template-v2/mana-rest.webp",
+    "sha256": "bddeb8cb7d1367492fb232a8513606ae69c4fbf8848c5261394662469fabfd03"
+  },
+  "play": {
+    "src": "./companion-room/mana-template-v2/mana-play.webp",
+    "sha256": "8cdf3d138308ea1d2ce1f6a63f1b9245c8979cc62a972ef8e5d7f61db08bf100"
+  },
+  "water-a": {
+    "src": "./companion-room/mana-template-v2/mana-water-a.webp",
+    "sha256": "d5c04ea03b9e34bf571a074257755030c6cd62ac1dc147403fa4f2ff58ca4ac1"
+  },
+  "water-b": {
+    "src": "./companion-room/mana-template-v2/mana-water-b.webp",
+    "sha256": "ea388d59a97a8f6958e685025a016fa89ed24198af4d5591b1bedf088ce3b625"
+  },
+  "nap-a": {
+    "src": "./companion-room/mana-template-v2/mana-nap-a.webp",
+    "sha256": "6f5cd16d0670667685705a59f43fce4e63f3a879e7ee1ff03b599fb6f4bb98ff"
+  },
+  "nap-b": {
+    "src": "./companion-room/mana-template-v2/mana-nap-b.webp",
+    "sha256": "dd5052a9beb33fa98d53a6e9100f12ccf2044051d3aea6b069935977a6593870"
+  },
+  "walk-01": {
+    "src": "./companion-room/mana-template-v2/mana-walk-contact-a.webp",
+    "sha256": "96b6474063b1164b367ed8e3ed299a2608d04ee544bed8a89bd40059c4340f33"
+  },
+  "walk-02": {
+    "src": "./companion-room/mana-template-v2/mana-walk-down-a.webp",
+    "sha256": "4b2826c55a255203ed7eee9373bf38e7a71184522824e60631c8f7e1b1041c4b"
+  },
+  "walk-03": {
+    "src": "./companion-room/mana-template-v2/mana-walk-pass-a.webp",
+    "sha256": "c63a0f42ea5f6ce6d403fa301c85c6856aeb1daba81a8e7cb3591d47aed815ac"
+  },
+  "walk-04": {
+    "src": "./companion-room/mana-template-v2/mana-walk-up-a.webp",
+    "sha256": "61a57fe49a4471fd9daa2d05c95709fcf93effbb01a77aba93e2efa9b5014c37"
+  },
+  "walk-05": {
+    "src": "./companion-room/mana-template-v2/mana-walk-contact-b.webp",
+    "sha256": "0276300e58db11316fabafe6ea1ea81199e80fa7dcf70141b970cd6c7bd9a4af"
+  },
+  "walk-06": {
+    "src": "./companion-room/mana-template-v2/mana-walk-down-b.webp",
+    "sha256": "1d8298429a9cbd8a4111e93c77d66dc2dfb5835aba5160fc2efd58d16cab1baa"
+  },
+  "walk-07": {
+    "src": "./companion-room/mana-template-v2/mana-walk-pass-b.webp",
+    "sha256": "e0e29a71b3919f7ad576322d111cf2f140f8ac5474e7f9041d41ef8f9db43381"
+  },
+  "walk-08": {
+    "src": "./companion-room/mana-template-v2/mana-walk-up-b.webp",
+    "sha256": "5e65b4958fb8f6c0b69fe17fbdcb8643c45348836a9b2002624b955c51d6c49a"
+  }
+}

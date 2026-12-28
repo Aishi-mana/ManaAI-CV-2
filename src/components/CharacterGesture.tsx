@@ -1,3 +1,6 @@
+import {useWardrobeLook} from './WardrobeContext';
+import {townArt} from '../core/townArt';
+import ManaTownImage from './ManaTownImage';
 import {worldCharacterWidth} from '../core/worldCharacterSizing';
 import {createContext,useContext,useEffect,useRef,useState,type CSSProperties,type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
@@ -8,9 +11,15 @@ import {residentProfiles,type AllResidentId} from '../core/residentProfiles';
 type Character='mana'|AllResidentId;
 export const CharacterNightLighting=createContext(false);
 
-export default function CharacterGesture({character,className,style,children,onDrop,asleep=false}:{
- character:Character;className:string;style?:CSSProperties;children:ReactNode;onDrop?:(point:{x:number;y:number})=>void;asleep?:boolean;
+export default function CharacterGesture({character,className,style,children,onDrop,asleep=false,swimming=false,area,facing=1}:{
+ area?:string;facing?:number;swimming?:boolean;character:Character;className:string;style?:CSSProperties;children:ReactNode;onDrop?:(point:{x:number;y:number})=>void;asleep?:boolean;
 }){
+ // The visible sprite/actual-presence provider owns visits. Cached hidden room
+ // wrappers may still be mounted and must never start or clear a beach visit.
+ const look=useWardrobeLook(character,area,true,false);
+ const canvasScale=look.art?(swimming?look.art.swimCanvas??640:look.art.canvas??512)/443:1;
+ const bedTransform=typeof style?.transform==='string'?style.transform.replace(/translate\([^)]*\)\s*/,''):undefined;
+ const anchor=look.art?.swimAnchor??[440,220],swimCanvas=look.art?.swimCanvas??640;
  const start=useRef<{id:number;x:number;y:number;bounds:DOMRect;scene:Element|null;feet?:{x:number;y:number};dropAllowed:boolean}|undefined>(undefined);
  const dragged=useRef(false);
  const reactionTimer=useRef<number|undefined>(undefined);
@@ -38,8 +47,9 @@ export default function CharacterGesture({character,className,style,children,onD
   const timer=window.setInterval(()=>setFrame(value=>value%6+1),150);
   return ()=>clearInterval(timer);
  },[manaHeld]);
- const pose=character==='mana'?`./companion-room/mana_drag_${frame}.webp`:residentProfiles[character].drag;
- return <div className={`${className} character-gesture town-world-character`} style={{...style,'--town-character-width':`${worldCharacterWidth(character)}px`,'--town-character-size':worldCharacterWidth(character)} as CSSProperties} data-character={character} data-asleep={asleep||undefined}>
+ const pose=look.art?.poses?.drag??(character==='mana'?`./companion-room/mana_drag_${frame}.webp`:residentProfiles[character].drag);
+ const DragImage=character==='mana'&&!look.art?ManaTownImage:'img';
+ return <div className={`${className} character-gesture town-world-character`} style={{...style,'--wardrobe-bed-transform':bedTransform,'--town-character-width':`${worldCharacterWidth(character)*canvasScale}px`,'--town-character-size':worldCharacterWidth(character)*canvasScale,'--wardrobe-x':`${100*anchor[0]/swimCanvas}%`,'--wardrobe-y':`${100*anchor[1]/swimCanvas}%`} as CSSProperties} data-wardrobe-land={!!look.art&&!swimming||undefined} data-wardrobe-swim={swimming&&!!look.art||undefined} data-facing={facing} data-character={character} data-asleep={asleep||undefined} data-swimming={swimming||undefined}>
   <button type="button" className="character-gesture-hit" aria-label={`Interact with ${name}`} data-held={!!held}
    onPointerDown={event=>{
     if(event.button!==0||start.current)return;
@@ -82,10 +92,10 @@ export default function CharacterGesture({character,className,style,children,onD
     }
     clearTimeout(reactionTimer.current);
     reactionTimer.current=window.setTimeout(()=>setReaction(false),1300);
-   }}>{children}</button>
+   }}>{children}</button>{swimming&&<span className="swim-ripples" aria-hidden="true"/>}
   {reaction&&!held&&<span className="companion-room-greeting" role="status" aria-label={`${name} sends a heart`}>♥</span>}
   {reply&&<p className="manaverse-player-greeting scene-heart-line" role="status">{reply}</p>}
-  {held&&createPortal(<img className="character-drag-preview" data-night={night} src={pose} alt=""
+  {held&&createPortal(<DragImage className="character-drag-preview" data-activity-pose={character==='mana'?'drag':undefined} data-night={night} src={townArt(pose)} alt=""
    style={{left:held.left,top:held.top,width:held.width,height:held.height}}/>,document.body)}
  </div>;
 }

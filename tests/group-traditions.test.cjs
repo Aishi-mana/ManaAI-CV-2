@@ -25,7 +25,7 @@ test('invitations, missing attendees, duplicate days, future evidence and change
 test('traditions fade, skipped proposals cool down across reload, and weather and events retain priority',()=>{
  const rows=history(),slot=traditions.groupTraditionSlots('orion',people,rows,zone,[],now)[0],p=offered(slot);
  assert.equal(traditions.groupTraditionSlots('orion',people,rows,zone,[],new Date('2026-12-20T02:00:00Z')).length,0);
- assert.equal(traditions.groupTraditionSlots('orion',people,rows,zone,[],now,true).length,0);
+ assert.ok(traditions.groupTraditionSlots('orion',people,rows,zone,[],now,true).every(slot=>!load('src/core/destinationGroupSafety.ts').requiresGroupClearWeather({groupActivity:slot.activity,groupVenue:slot.groupVenue})));
  assert.equal(traditions.groupTraditionSlots('orion',people,rows,zone,[{id:'reserved',title:'Town event',date:'2026-11-29',start:'13:00',end:'17:00'}],now).length,0);
  const declined={...p,status:'cancelled',guests:[],invitations:p.invitations.map(i=>({...i,accepted:false,decision:'decline'}))},env=runtime(),api=env.load('src/core/companionRoom.ts');api.saveRoom(api.validateRoom({characterGatherings:[...rows,declined]}));
  const saved=api.loadRoom().characterGatherings;assert.equal(saved.length,3);assert.equal(traditions.groupTraditionSlots('orion',people,saved,zone,[],now).length,0);assert.equal(saved[2].groupTradition.sources.length,2);
@@ -51,14 +51,14 @@ test('the organizer chooses the tradition and every guest gives fresh consent; a
  }
 });
 
-test('a skipped tradition never books anyone, while a smaller occasion waits for fresh unanimous consent and can be cancelled',async()=>{
+test('a skipped tradition books nobody and a reduced roster cannot continue the exact-roster tradition',async()=>{
  for(const skip of [true,false]){
-  const env=runtime();env.advance(now.getTime()-env.now);const api=env.load('src/core/companionRoom.ts'),members=[...people,'nova'],room={current:api.validateRoom({characterGatherings:['2026-11-15','2026-11-22'].map(date=>completed(date,'creative','orion',members))})};let invitations=0,reconfirm=false,decisions=[];
+  const env=runtime();env.advance(now.getTime()-env.now);const api=env.load('src/core/companionRoom.ts'),members=[...people,'nova'],room={current:api.validateRoom({characterGatherings:['2026-11-15','2026-11-22'].map(date=>completed(date,'lunch','orion',members))})};let invitations=0,reconfirm=false,decisions=[];
   const opts={room,residentGroups:true,enabled:true,ready:true,busy:false,sheltering:false,timeZone:zone,events:[],lease:{current:undefined},extraPairs:env.load('src/core/workforce.ts').workforceFriendshipPairs(),free:()=>true,socialAllowed:id=>members.includes(id),decide:async(id,prompt)=>{if(prompt.includes('Return ONLY JSON {"decision"')){decisions.push(id);return JSON.stringify({decision:!reconfirm&&++invitations===3?'decline':'accept',text:'My own choice for this occasion.'});}if(skip)return '{"id":null}';const slot=dataArray(prompt).find(s=>s.tradition);return JSON.stringify({id:slot.id,guests:slot.available,text:'Another drawing afternoon?',reason:'I would like to return to our drawings.'});},start:()=>false,running:()=>false,cancel(){}};
   const hook=env.load('src/components/useCharacterGatherings.ts').useCharacterGatherings(opts);env.mount();hook.suggestion.request();await new Promise(resolve=>setImmediate(resolve));
   if(skip){assert.equal(invitations,0);assert.equal(room.current.characterGatherings.length,2);assert.ok(room.current.gatheringProposedAt);continue;}
-  let p=room.current.characterGatherings.find(p=>p.groupTradition);assert.ok(p);assert.equal(p.status,'pending');assert.equal(p.guests.length,2);assert.equal(traditions.groupTraditionGrounded(p,room.current.characterGatherings,zone,env.now),true);
-  reconfirm=true;decisions=[];await env.tasks[0](new AbortController().signal);p=room.current.characterGatherings.find(p=>p.groupTradition);assert.equal(p.status,'planned');assert.equal(new Set(decisions).size,3);assert.ok(decisions.includes(p.host));
+  let p=room.current.characterGatherings.find(p=>p.groupTradition);assert.ok(p);assert.equal(p.status,'pending');assert.equal(p.guests.length,2);assert.equal(traditions.groupTraditionGrounded(p,room.current.characterGatherings,zone,env.now),false);
+  reconfirm=true;decisions=[];env.tick();await env.tasks[0](new AbortController().signal);p=room.current.characterGatherings.find(p=>p.groupTradition);assert.equal(p.status,'cancelled');assert.equal(decisions.length,0);
   hook.cancelPlan(p.id);
   assert.equal(room.current.characterGatherings.find(row=>row.id===p.id).status,'cancelled');assert.equal(traditions.groupTraditionSlots(p.host,members,room.current.characterGatherings,zone,[],now).length,0);
  }

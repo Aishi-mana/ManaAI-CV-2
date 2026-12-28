@@ -86,7 +86,78 @@ def prepare_render_plan(request,plan):
     return result
 
 
+def compose_lines(p,root):
+    from singing_quality import Diction
+    from singing_composer import compose
+    from singing_story import history,write_story,interpret
+    from http.client import HTTPException
+    diction=Diction(root)
+    preferences=history(root)
+    text='\n'.join(p['lyrics'].strip().splitlines()[1:]).strip()
+    automatic=not text
+    from singing_ja_voice import japanese,write
+    if japanese(text) or (automatic and re.search(r'\bJapanese (?:lyrics|vocals|song)\b|\bin Japanese\b|日本語',p['prompt'],re.I)):
+        return compose(p,text or write(p),diction,preferences=preferences)
+    if automatic:
+        print('Planning the scene, turn and returning chorus…',flush=True)
+        try:
+            story=write_story(p,diction)
+            return compose(p,'\n'.join(line['lyrics'] for line in story),diction,True,story,preferences)
+        except (OSError,HTTPException,ValueError,IndexError,KeyError,TypeError,AttributeError):
+            if p['prompt'].startswith('Shared song themes.'):
+                print('Trying a shorter version of the shared song…',flush=True)
+                try:
+                    story=write_story(dict(p,seed=(p['seed']+1)%2147483648),diction)
+                    return compose(p,'\n'.join(line['lyrics'] for line in story),diction,True,story,preferences)
+                except (OSError,HTTPException,ValueError,IndexError,KeyError,TypeError,AttributeError) as exc:
+                    raise ValueError('No singable shared-moment plan. Check the local chat model or try a new variation.') from exc
+            print('Local story plan unavailable. Trying the music lyric planner.',flush=True)
+    if automatic:
+        out=Path(p['output']).resolve()
+        out.mkdir(parents=True,exist_ok=True)
+        request=build_request(dict(p,lyrics=''))
+        request['lm_mode']='inspire'
+        count=min(16,max(2,int(p['duration']/3.1)))
+        request['caption']+=f' Write {count} short lines in simple English, five to seven syllables per line. Follow the emotional arc of the idea.'
+        path=out/'mana-lyrics.json'
+        path.write_text(json.dumps(request,ensure_ascii=False),encoding='utf-8')
+        print('Writing original lyrics…',flush=True)
+        subprocess.run(['C:/AI/acestep.cpp/build/Release/ace-lm.exe','--models',
+                        'C:/AI/Manaverse-BGM-Generator/models','--request',str(path),'--max-seq','4096'],
+                       cwd=out,check=True,timeout=600,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        text=json.loads((out/'mana-lyrics0.json').read_text(encoding='utf-8')).get('lyrics','')
+    intent=None
+    if not automatic:
+        try:
+            intent=interpret(p,text)
+        except (OSError,HTTPException,ValueError,IndexError,KeyError,TypeError,AttributeError):
+            print('Using local lyric cues for delivery.',flush=True)
+    return compose(p,text,diction,automatic,intent,preferences)
+
+
 def run(p):
+    header=p.get('lyrics','').strip().splitlines()[:1] if isinstance(p.get('lyrics'),str) else []
+    if header in (['[Mana Score]'],['[Mana Compose]']):
+        validate(p)
+        if p.get('instrumental',True):
+            raise ValueError('Enable vocals to sing a Mana score.')
+        from singing_score import parse_lines,render_score
+        root=Path(p.get('data_root','C:/AI/ManaAI-CV-2')).resolve()
+        if header==['[Mana Compose]']:
+            from singing_identity import identity
+            p=dict(p,identity=identity(root,p.get('artisticFeedback')))
+        lines=compose_lines(p,root) if header==['[Mana Compose]'] else parse_lines(p['lyrics'])
+        result=render_score(dict(p,phraseScore=lines,data_root=root))
+        result['phraseScore']=lines
+        if header==['[Mana Compose]']:
+            result['artisticIdentity']=p['identity']
+            profile=p['identity']
+            choices=[profile[k] for k in ('influence','sound','rhythm','imagery') if profile.get(k)]
+            if choices:
+                result['singingReview']=result.get('singingReview','')+' · Musical influences · '+', '.join(choices)
+        result.update(mix=result['vocal'],kind='original',instrumental=False,lyricsAdjusted=False,
+                      generatedLyrics='\n'.join(line['lyrics'] for line in lines),durationLimited=False)
+        return result
     request=build_request(p)
     instrumental=bool(p.get('instrumental',True))
     out=Path(p['output']).resolve();out.mkdir(parents=True,exist_ok=True)

@@ -1,0 +1,16 @@
+{
+  "frames": 16,
+  "frameMs": 220,
+  "headAngle": 3,
+  "headSway": 0.15,
+  "nearArmAngle": 50,
+  "nearArmSway": 0.2,
+  "farArmSway": 0.15,
+  "legAngle": 15,
+  "nearArmOrder": 14,
+  "nearSleeveOrder": 14.1,
+  "blinkFrames": [
+    10,
+    11
+  ]
+}

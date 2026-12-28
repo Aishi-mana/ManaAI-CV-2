@@ -10,7 +10,7 @@ export function imageGenerationRequest(value:ImageGenerationRequest):ImageGenera
 
 }
 
-export interface ChatPictureRequest {prompt:string;negative?:string;backend?:'neta'|'sd'|'animagine'|'photon'|'qwen';/** Name of a previously successful, installed checkpoint; ignored when absent. */ preferredModel?:string;/** For autonomous art only: use a smaller local checkpoint unless a proven model is available. */ preferEfficientModel?:boolean;referenceAvatar?:boolean;clothingOnly?:boolean;qwenReferenceSource?:'sheet'|'avatar';referenceCast?:readonly string[];referenceMode?:'separate-cast'}
+export interface ChatPictureRequest {prompt:string;negative?:string;backend?:'neta'|'sd'|'animagine'|'illustrious'|'photon'|'qwen';/** Name of a previously successful, installed checkpoint; ignored when absent. */ preferredModel?:string;/** For autonomous art only: use a smaller local checkpoint unless a proven model is available. */ preferEfficientModel?:boolean;referenceAvatar?:boolean;clothingOnly?:boolean;qwenReferenceSource?:'sheet'|'avatar';referenceCast?:readonly string[];referenceMode?:'separate-cast'}
 
 /** Only explicit leading creation requests; questions and quoted discussion stay chat. */
 
@@ -28,7 +28,7 @@ export function requestedPicture(text:string,charName='Mana'):ChatPictureRequest
 
  let prompt=match[1].trim(),backend:ChatPictureRequest['backend'];
 
- prompt=prompt.replace(/\s+(?:using|with)\s+(netayume|animagine|stable diffusion|photon|qwen)[.!?]*$/i,(_,name:string)=>{backend=({qwen:'qwen',netayume:'neta',animagine:'animagine',photon:'photon','stable diffusion':'sd'} as const)[name.toLowerCase() as 'qwen'|'netayume'|'animagine'|'photon'|'stable diffusion'];return '';}).trim();
+ prompt=prompt.replace(/\s+(?:using|with)\s+(netayume|animagine|stable diffusion|photon|qwen|illustrious(?:[ -]xl)?(?:[ -]v?2(?:\.0)?)?(?:\.safetensors)?)[.!?]*$/i,(_,name:string)=>{backend=/^illustrious/i.test(name)?'illustrious':({qwen:'qwen',netayume:'neta',animagine:'animagine',photon:'photon','stable diffusion':'sd'} as const)[name.toLowerCase() as 'qwen'|'netayume'|'animagine'|'photon'|'stable diffusion'];return '';}).trim();
 
  if(/^(?:conclusions?|comparisons?|parallels?|attention|on your|from your)\b/i.test(prompt))return null;
 
@@ -53,6 +53,8 @@ export function choosePictureModel<T extends {name:string;kind:string}>(models:T
  if(choice==='neta')return models.find(m=>m.kind==='neta');
 
  if(choice==='animagine')return animagine;
+
+ if(choice==='illustrious')return models.find(m=>m.kind==='sdxl'&&m.name.toLowerCase()==='illustrious-xl-v2.0.safetensors');
 
  if(choice==='photon')return photon;
 

@@ -35,6 +35,16 @@ function runtime(streamChat){
 }
 const plain=value=>JSON.parse(JSON.stringify(value));
 
+test('shared moments inform the creative reason and are optional',()=>{
+ const {songbookIdeaMessages}=runtime(async()=>{});
+ const messages=songbookIdeaMessages({...context,sharedMoments:['sharing music','making art','learning','fourth']});
+ assert.match(messages[0].content,/creativeReason/);
+ assert.match(messages[0].content,/Never claim imagined details happened/);
+ assert.match(messages[1].content,/sharing music/);
+ assert.doesNotMatch(messages[1].content,/fourth/);
+ assert.doesNotMatch(songbookIdeaMessages(context)[1].content,/sharedMoments/);
+});
+
 test('Songbook asks local chat model for original lyrics without web or covers',()=>{
  const {songbookIdeaMessages}=runtime(async()=>{});
  const messages=plain(songbookIdeaMessages(context));

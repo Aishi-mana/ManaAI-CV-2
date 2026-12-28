@@ -31,7 +31,7 @@ function audit(){
  }
  const areas=[...new Set(manaverseDoorways.flatMap(([a,,b])=>[a,b]))],blockedMapConnections=[];
  for(const area of areas){const exits=manaverseDoorways.flatMap(([a,ap,b,bp])=>a===area?[ap]:b===area?[bp]:[]);for(const exit of exits)if(!manaverseWalkRoute(area,exits[0],exit).length)blockedMapConnections.push({area,from:exits[0],to:exit});}
- return {residents:11,uniqueRoutinePlans:plans.size,areas,unreachable,missingArt,blockedMapConnections,plans:[...plans.values()]};
+ return {residents:1+mobileResidentIds.length+residentIds.length,uniqueRoutinePlans:plans.size,areas,unreachable,missingArt,blockedMapConnections,plans:[...plans.values()]};
 }
 module.exports={audit,manaActivitySource};
 if(require.main===module){const report=audit();fs.writeFileSync(path.resolve(__dirname,'../work/town-events/activity-visual-report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({...report,plans:undefined},null,2));}

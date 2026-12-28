@@ -10,7 +10,7 @@ test('month of uneven history, busy schedules and declines consults every eligib
 
 test('resident-first consideration avoids degree starvation, deduplicates pairs and never admits an unsupervised child pair',()=>{
  const pairs=cast.flatMap((first,i)=>cast.slice(i+1).map(second=>({first,second})));let history={};const visits=Object.fromEntries(cast.map(id=>[id,0]));
- for(let n=0;n<22;n++){const pair=social.chooseSocialOpportunity([],pairs.concat(pairs),history,.83,now+n*60000);assert.ok(pair);if([pair.first,pair.second].includes('mira'))assert.ok([pair.first,pair.second].includes('luna'));visits[pair.first]++;visits[pair.second]++;history=social.recordSocialOpportunity(history,pair,now+n*60000);}
+ for(let n=0;n<22;n++){const pair=social.chooseSocialOpportunity([],pairs.concat(pairs),history,.83,now+n*60000);assert.ok(pair);assert.ok(load('src/core/townFamilies.ts').supervisedPair(pair.first,pair.second));visits[pair.first]++;visits[pair.second]++;history=social.recordSocialOpportunity(history,pair,now+n*60000);}
  assert.ok(cast.every(id=>visits[id]>0));assert.equal(social.chooseSocialOpportunity([],[{first:'mira',second:'atlas'}],{},.2,now),undefined);assert.equal(social.chooseSocialOpportunity([],[],history,.2,now),undefined);
  const one=[{first:'mana',second:'orion'}];assert.equal(social.chooseSocialOpportunity([],one.concat({first:'orion',second:'mana'}),{},.9,now).first,'mana');
 });

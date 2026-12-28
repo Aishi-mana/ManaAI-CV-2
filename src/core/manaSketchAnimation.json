@@ -1,0 +1,24 @@
+{
+  "frames": 16,
+  "frameMs": 180,
+  "armAngle": 90,
+  "strokeDegrees": 1.5,
+  "headAngle": 8,
+  "headSway": 0.2,
+  "nearArmOrder": 14,
+  "nearSleeveOrder": 14.1,
+  "blinkFrame": 11,
+  "pencilSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"36\" height=\"54\"><path d=\"M4 2 L29 44 L33 52 L26 47 L1 5 Z\" fill=\"#f4cb6d\" stroke=\"#343043\" stroke-width=\"1.1\"/><path d=\"M26 47 L33 52 L29 44\" fill=\"#e6bea0\" stroke=\"#343043\" stroke-width=\"1\"/><path d=\"M30 51 L33 52 L31 48\" fill=\"#343043\"/><path d=\"M1 5 L4 2 L7 7 L4 10 Z\" fill=\"#df93af\" stroke=\"#343043\" stroke-width=\"1\"/></svg>",
+  "book": {
+    "image": "./companion-room/modular-v1/mana-sketch-v1/sketchbook.png",
+    "order": 13.5,
+    "attachment": {
+      "bone": "root",
+      "x": 242,
+      "y": 305,
+      "width": 78,
+      "height": 54.878766643307635,
+      "angle": 0
+    }
+  }
+}

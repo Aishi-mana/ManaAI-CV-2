@@ -24,11 +24,16 @@ test('converted bundled WebP images match the verified migration manifest',()=>{
  assert.ok(after<before,'bundled artwork must use less space');
 });
 
-test('bundled artwork and source URLs have no missing literal files or leftover PNG copies',()=>{
- for(const dir of ['public','assets/avatar'])for(const file of walk(path.join(root,dir))){
-  assert.ok(!/\.(png|jpe?g)$/i.test(file),file);
+test('bundled artwork and literal source URLs resolve while intentionally authored PNG assets remain supported',()=>{
+ const manifest=JSON.parse(fs.readFileSync(path.join(root,'scripts/bundled-webp-manifest.json'),'utf8'));
+ const artRedirects=JSON.parse(fs.readFileSync(path.join(root,'src/core/townArtManifest.json'),'utf8'));
+ for(const [alias,target] of Object.entries(artRedirects)){
+  assert.ok(alias.startsWith('./companion-room/'),alias);
+  assert.ok(target.startsWith('./companion-room/'),target);
+  assert.ok(fs.existsSync(path.join(root,'public',target.slice(2))),`${alias} -> ${target}`);
  }
- for(const file of walk(path.join(root,'src')).filter(file=>/\.(tsx?|css|json)$/.test(file))){
+ for(const image of manifest.images)assert.equal(fs.existsSync(path.join(root,image.source)),false,image.source);
+ for(const file of walk(path.join(root,'src')).filter(file=>/\.(tsx?|css|json)$/.test(file)&&path.basename(file)!=='townArtManifest.json')){
   const source=fs.readFileSync(file,'utf8');
   for(const match of source.matchAll(/\.\/companion-room\/[A-Za-z0-9_/-]+\.(?:png|webp)/g)){
    assert.ok(fs.existsSync(path.join(root,'public',match[0].slice(2))),`${file}: ${match[0]}`);

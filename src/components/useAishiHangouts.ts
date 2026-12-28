@@ -4,6 +4,7 @@ import {uid} from '../core/types';
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import {roomSleepNight} from '../core/companionRoom';
 import {eveningWindDown} from '../core/eveningWindDown';
+import {journalClock} from '../core/clock';
 import {aishiHangoutKinds,hangoutName,hangoutNextDoor,type AishiHangout,type AishiHangoutKind,type PhoneHangoutReply} from '../core/aishiHangouts';
 import type {TownCharacter} from '../core/residentRelationships';
 import {manaverseWalkRoute} from '../core/manaverseNavigation';
@@ -14,7 +15,7 @@ type Options={enabled:boolean;ready:boolean;busy:boolean;sheltering:boolean;time
  hangout:AishiHangout|undefined;setHangout:(value:AishiHangout|undefined)=>void;area:ManaverseArea|undefined;point:StreetPoint|undefined;walking:boolean;joining:boolean;
  ownerReady:(owner:TownCharacter,area:ManaverseArea)=>boolean;context:(owner:TownCharacter)=>string;
  remoteAvailable?:(owner:TownCharacter)=>boolean;
- ask:(owner:TownCharacter,kind:AishiHangoutKind,context:string,signal:AbortSignal,remote?:boolean)=>Promise<{accepted:boolean;text:string}|undefined>;
+ ask:(owner:TownCharacter,kind:AishiHangoutKind,context:string,signal:AbortSignal,remote?:boolean)=>Promise<{accepted:boolean;text:string;guardianConsent?:string}|undefined>;
  go:(area:ManaverseArea)=>void;join:(scene:JoinedActivityScene)=>boolean|undefined;stop:()=>void;onComplete:(hangout:AishiHangout)=>void};
 function actor(root:HTMLElement|null,owner:TownCharacter){return root?.querySelector<HTMLElement>(`.companion-room-body:not([hidden]) .character-gesture:has(button[aria-label="Interact with ${hangoutName(owner)}"])`);}
 export function nearbyHangoutCharacters(root:HTMLElement|null):TownCharacter[]{
@@ -34,6 +35,7 @@ export function useAishiHangouts(options:Options){
  const attempts=useRef({key:'',count:0});
  const remoteRequest=useRef(false);
  const allowed=()=>{const state=latest.current;return state.enabled&&!state.busy&&!document.querySelector?.('.scene-open-chat')&&document.visibilityState==='visible'&&!roomSleepNight(new Date(),state.timeZone)&&!eveningWindDown(new Date(),state.timeZone);};
+ const minorHangoutAllowed=(owner:TownCharacter,kind:AishiHangoutKind)=>owner!=='mira'||kind!=='cafe'&&journalClock(new Date(),latest.current.timeZone).time>='09:00'&&journalClock(new Date(),latest.current.timeZone).time<'17:00';
  function cancel(reason='Hangout cancelled. No completed moment was recorded.'){
   request.current?.abort();if(latest.current.lease.current===request.current)latest.current.lease.current=undefined;
   request.current=undefined;setPending(undefined);
@@ -52,12 +54,13 @@ export function useAishiHangouts(options:Options){
   if(pending&&(options.walking||!remoteRequest.current&&!nearbyHangoutCharacters(options.root.current).includes(pending)))cancel('The invitation ended before it could be confirmed.');
  },[tick,options.enabled,options.busy,options.sheltering,options.hangout,pending]);
  function canInvitePhone(){const s=latest.current;return allowed()&&s.ready&&!s.sheltering&&!active.current&&!request.current&&!s.lease.current&&!s.walking&&!s.joining;}
- function startHangout(owner:TownCharacter,kind:AishiHangoutKind,text:string,expires?:number){
-  const next:AishiHangout={id:uid(),owner,kind,phase:'travelling',reply:text,expires:expires??Date.now()+10*60_000};active.current=next;latest.current.setHangout(next);stable.current=undefined;attempts.current={key:'',count:0};setMessage(`${hangoutName(owner)}: ${text}`);return next;
+ function startHangout(owner:TownCharacter,kind:AishiHangoutKind,text:string,expires?:number,guardianConsent?:string){
+  const next:AishiHangout={id:uid(),owner,kind,phase:'travelling',reply:text,expires:expires??Date.now()+10*60_000,...(guardianConsent?{guardianConsent}:{})};active.current=next;latest.current.setHangout(next);stable.current=undefined;attempts.current={key:'',count:0};setMessage(`${hangoutName(owner)}: ${text}`);return next;
  }
  async function invite(owner:TownCharacter,kind:AishiHangoutKind,remote=false,signal?:AbortSignal):Promise<PhoneHangoutReply|undefined>{
   const state=latest.current;
-  if(owner==='mira'){setMessage('Mira’s outings are arranged with Luna. You can still talk with her.');return;}
+  if(kind==='shop'&&(owner!=='mana'||remote))return;
+  if(!minorHangoutAllowed(owner,kind)){setMessage('Mira can visit familiar town places during daylight. Café visits need Luna nearby. You can still talk with her here.');return;}
   if(!canInvitePhone()||signal?.aborted||!remote&&!nearbyHangoutCharacters(state.root.current).includes(owner))return;
   const controller=new AbortController();request.current=controller;remoteRequest.current=remote;state.lease.current=controller;setPending(owner);setMessage('');
   const abort=()=>controller.abort();signal?.addEventListener('abort',abort,{once:true});
@@ -68,19 +71,22 @@ export function useAishiHangouts(options:Options){
    if(controller.signal.aborted||Date.now()>=deadline||!allowed()||latest.current.sheltering||latest.current.walking||!remote&&!nearbyHangoutCharacters(latest.current.root.current).includes(owner))return;
    if(!answer){setMessage('No reply yet. You can ask again when the AI is available.');return;}
    if(answer.accepted&&latest.current.remoteAvailable?.(owner)===false){setMessage('Their plans changed before the invitation could be confirmed.');return;}
+   if(kind==='shop'&&answer.accepted&&!answer.guardianConsent?.trim())return;
    if(!remote||!answer.accepted)setMessage(`${hangoutName(owner)}: ${answer.text}`);
-   if(answer.accepted&&!remote){const next=startHangout(owner,kind,answer.text);return {...answer,hangoutId:next.id};}
+   if(answer.accepted&&!remote){const next=startHangout(owner,kind,answer.text,undefined,answer.guardianConsent);return {...answer,hangoutId:next.id};}
    return answer;
   }catch(error){if(!controller.signal.aborted)setMessage('The invitation could not finish. You can try again.');}
   finally{if(timer!==undefined)window.clearTimeout(timer);signal?.removeEventListener('abort',abort);if(request.current===controller){request.current=undefined;setPending(undefined);}if(latest.current.lease.current===controller)latest.current.lease.current=undefined;}
  }
  function acceptOffer(owner:TownCharacter,kind:AishiHangoutKind,text:string){
+  if(kind==='shop')return false;
   const state=latest.current;
-  if(owner==='mira'||!allowed()||!state.ready||state.lease.current||state.remoteAvailable?.(owner)===false||state.sheltering||active.current||request.current||state.walking||state.joining||!nearbyHangoutCharacters(state.root.current).includes(owner))return false;
+  if(!minorHangoutAllowed(owner,kind)||!allowed()||!state.ready||state.lease.current||state.remoteAvailable?.(owner)===false||state.sheltering||active.current||request.current||state.walking||state.joining||!nearbyHangoutCharacters(state.root.current).includes(owner))return false;
   startHangout(owner,kind,text);return true;
  }
  function startPhoneHangout(owner:TownCharacter,kind:AishiHangoutKind,text:string){
-  const s=latest.current;if(owner==='mira'||!allowed()||!s.ready||s.lease.current||s.sheltering||active.current||request.current||s.walking||s.joining||!s.remoteAvailable?.(owner))return;
+  if(kind==='shop')return;
+  const s=latest.current;if(!minorHangoutAllowed(owner,kind)||!allowed()||!s.ready||s.lease.current||s.sheltering||active.current||request.current||s.walking||s.joining||!s.remoteAvailable?.(owner))return;
   const next=startHangout(owner,kind,text,Date.now()+10*60_000);return {hangoutId:next.id,expires:next.expires!};
  }
  useEffect(()=>{
@@ -94,6 +100,9 @@ export function useAishiHangouts(options:Options){
    if(attempts.current.count>5){cancel('The route is blocked. Move to clear floor and try again.');return;}
    state.go(next);return;
   }
+  // Shopping is open-ended browsing. Only actual shop transactions can grant
+  // clothing; ending this plan starts the guardian's normal return walk.
+  if(hangout.kind==='shop')return;
   if(!state.ownerReady(hangout.owner,destination))return;
   const npc=actor(state.root.current,hangout.owner);if(!npc)return;
   const feet={x:parseFloat(npc.style.left),y:parseFloat(npc.style.top)};if(!Number.isFinite(feet.x)||!Number.isFinite(feet.y))return;

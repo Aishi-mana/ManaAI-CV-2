@@ -1,0 +1,262 @@
+{
+  "id": "luna",
+  "name": "Luna",
+  "version": 1,
+  "release": "review",
+  "canvas": 443,
+  "floor": 435,
+  "standingHeight": 420,
+  "bones": {
+    "root": {
+      "x": 0,
+      "y": 0
+    },
+    "head": {
+      "x": 221.5,
+      "y": 120
+    },
+    "nearArm": {
+      "x": 185,
+      "y": 207
+    },
+    "farArm": {
+      "x": 260,
+      "y": 207
+    },
+    "nearLeg": {
+      "x": 202,
+      "y": 326
+    },
+    "farLeg": {
+      "x": 240,
+      "y": 326
+    }
+  },
+  "identity": [
+    {
+      "slot": "body",
+      "image": "./companion-room/modular-v1/luna/body.webp",
+      "attachment": {
+        "bone": "root",
+        "x": 186,
+        "y": 185,
+        "width": 79.25179856115108,
+        "height": 144
+      },
+      "order": 6
+    },
+    {
+      "slot": "head",
+      "image": "./companion-room/modular-v1/luna/head.webp",
+      "attachment": {
+        "bone": "head",
+        "x": -82,
+        "y": -73,
+        "width": 163.2,
+        "height": 153
+      },
+      "order": 11,
+      "blinkImage": "./companion-room/modular-v1/luna/blink.webp"
+    },
+    {
+      "slot": "farArm",
+      "image": "./companion-room/modular-v1/luna/far-arm.webp",
+      "attachment": {
+        "bone": "farArm",
+        "x": -11,
+        "y": -2,
+        "width": 60.214,
+        "height": 118
+      },
+      "order": 0
+    },
+    {
+      "slot": "nearArm",
+      "image": "./companion-room/modular-v1/luna/near-arm.webp",
+      "attachment": {
+        "bone": "nearArm",
+        "x": -34,
+        "y": -2,
+        "width": 55.0992,
+        "height": 118
+      },
+      "order": 9
+    },
+    {
+      "slot": "farLeg",
+      "image": "./companion-room/modular-v1/luna/far-leg.webp",
+      "attachment": {
+        "bone": "farLeg",
+        "x": -14,
+        "y": 0,
+        "width": 34.3587,
+        "height": 109
+      },
+      "order": 2
+    },
+    {
+      "slot": "nearLeg",
+      "image": "./companion-room/modular-v1/luna/near-leg.webp",
+      "attachment": {
+        "bone": "nearLeg",
+        "x": -14,
+        "y": 0,
+        "width": 38.6774,
+        "height": 109
+      },
+      "order": 4
+    }
+  ],
+  "outfits": [
+    {
+      "id": "usual",
+      "name": "Usual outfit",
+      "layers": [
+        {
+          "slot": "dress",
+          "image": "./companion-room/modular-v1/luna/dress.webp",
+          "attachment": {
+            "bone": "root",
+            "x": 169,
+            "y": 192,
+            "width": 111.2186,
+            "height": 145
+          },
+          "order": 7
+        },
+        {
+          "slot": "top",
+          "image": "./companion-room/modular-v1/luna/cardigan.webp",
+          "attachment": {
+            "bone": "root",
+            "x": 168,
+            "y": 192,
+            "width": 110.7429,
+            "height": 133
+          },
+          "order": 8
+        },
+        {
+          "slot": "farSleeve",
+          "image": "./companion-room/modular-v1/luna/far-sleeve.webp",
+          "attachment": {
+            "bone": "farArm",
+            "x": -12,
+            "y": -2,
+            "width": 57.1324,
+            "height": 92
+          },
+          "order": 1
+        },
+        {
+          "slot": "nearSleeve",
+          "image": "./companion-room/modular-v1/luna/near-sleeve.webp",
+          "attachment": {
+            "bone": "nearArm",
+            "x": -35,
+            "y": -2,
+            "width": 52.4525,
+            "height": 92
+          },
+          "order": 10
+        },
+        {
+          "slot": "farShoe",
+          "image": "./companion-room/modular-v1/luna/far-boot.webp",
+          "attachment": {
+            "bone": "farLeg",
+            "x": -19,
+            "y": 47,
+            "width": 44.3864,
+            "height": 62
+          },
+          "order": 3
+        },
+        {
+          "slot": "nearShoe",
+          "image": "./companion-room/modular-v1/luna/near-boot.webp",
+          "attachment": {
+            "bone": "nearLeg",
+            "x": -19,
+            "y": 47,
+            "width": 44.64,
+            "height": 62
+          },
+          "order": 5
+        },
+        {
+          "slot": "headwear",
+          "image": "./companion-room/modular-v1/luna/beret.webp",
+          "attachment": {
+            "bone": "head",
+            "x": -84,
+            "y": -105,
+            "width": 170.6353,
+            "height": 112
+          },
+          "order": 12
+        }
+      ]
+    },
+    {
+      "id": "dress-only",
+      "name": "Without cardigan",
+      "layers": [
+        {
+          "slot": "dress",
+          "image": "./companion-room/modular-v1/luna/dress.webp",
+          "attachment": {
+            "bone": "root",
+            "x": 169,
+            "y": 192,
+            "width": 111.2186,
+            "height": 145
+          },
+          "order": 7
+        },
+        {
+          "slot": "farShoe",
+          "image": "./companion-room/modular-v1/luna/far-boot.webp",
+          "attachment": {
+            "bone": "farLeg",
+            "x": -19,
+            "y": 47,
+            "width": 44.3864,
+            "height": 62
+          },
+          "order": 3
+        },
+        {
+          "slot": "nearShoe",
+          "image": "./companion-room/modular-v1/luna/near-boot.webp",
+          "attachment": {
+            "bone": "nearLeg",
+            "x": -19,
+            "y": 47,
+            "width": 44.64,
+            "height": 62
+          },
+          "order": 5
+        },
+        {
+          "slot": "headwear",
+          "image": "./companion-room/modular-v1/luna/beret.webp",
+          "attachment": {
+            "bone": "head",
+            "x": -84,
+            "y": -105,
+            "width": 170.6353,
+            "height": 112
+          },
+          "order": 12
+        }
+      ]
+    }
+  ],
+  "defaultOutfit": "usual",
+  "supportedPoses": [
+    "idle",
+    "blink",
+    "walk"
+  ]
+}

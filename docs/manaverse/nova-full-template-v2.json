@@ -1,0 +1,288 @@
+{
+  "version": 2,
+  "resident": "nova",
+  "age": "adult",
+  "status": "Shared adult template full set",
+  "canvas": 443,
+  "floor": 435,
+  "columns": 4,
+  "rows": 5,
+  "slots": [
+    "idle",
+    "blink",
+    "think",
+    "wave",
+    "read",
+    "sketch",
+    "work",
+    "window",
+    "sleep",
+    "drag",
+    "rest",
+    "play",
+    "walk-contact-a",
+    "walk-down-a",
+    "walk-pass-a",
+    "walk-up-a",
+    "walk-contact-b",
+    "walk-down-b",
+    "walk-pass-b",
+    "walk-up-b"
+  ],
+  "assets": {
+    "idle": "./companion-room/nova-template-v2/nova-idle.webp",
+    "blink": "./companion-room/nova-template-v2/nova-blink.webp",
+    "think": "./companion-room/nova-template-v2/nova-think.webp",
+    "wave": "./companion-room/nova-template-v2/nova-wave.webp",
+    "read": "./companion-room/nova-template-v2/nova-read.webp",
+    "sketch": "./companion-room/nova-template-v2/nova-sketch.webp",
+    "work": "./companion-room/nova-template-v2/nova-work.webp",
+    "window": "./companion-room/nova-template-v2/nova-window.webp",
+    "sleep": "./companion-room/nova-template-v2/nova-sleep.webp",
+    "drag": "./companion-room/nova-template-v2/nova-drag.webp",
+    "rest": "./companion-room/nova-template-v2/nova-rest.webp",
+    "play": "./companion-room/nova-template-v2/nova-play.webp",
+    "walk-contact-a": "./companion-room/nova-template-v2/nova-walk-contact-a.webp",
+    "walk-down-a": "./companion-room/nova-template-v2/nova-walk-down-a.webp",
+    "walk-pass-a": "./companion-room/nova-template-v2/nova-walk-pass-a.webp",
+    "walk-up-a": "./companion-room/nova-template-v2/nova-walk-up-a.webp",
+    "walk-contact-b": "./companion-room/nova-template-v2/nova-walk-contact-b.webp",
+    "walk-down-b": "./companion-room/nova-template-v2/nova-walk-down-b.webp",
+    "walk-pass-b": "./companion-room/nova-template-v2/nova-walk-pass-b.webp",
+    "walk-up-b": "./companion-room/nova-template-v2/nova-walk-up-b.webp"
+  },
+  "metrics": {
+    "idle": {
+      "bounds": [
+        72,
+        19,
+        370,
+        435
+      ],
+      "uniformSheetScale": 1.5757575757575757,
+      "sha256": "3f44248ee75f516abe92a2922a66f60bdf16e2ff88b8c29b5c2a022ea76fa29d"
+    },
+    "blink": {
+      "bounds": [
+        74,
+        19,
+        369,
+        435
+      ],
+      "uniformSheetScale": 1.5757575757575757,
+      "sha256": "2c3e6b6b9739a52cfb57086b33b48624343d1346ea3da87b47e500ccbc7428fc"
+    },
+    "think": {
+      "bounds": [
+        73,
+        24,
+        368,
+        435
+      ],
+      "uniformSheetScale": 1.5757575757575757,
+      "sha256": "cb670e611b53415e2abc93d9cafc4580a10fd4f74f3a848555920d567c5c1b80"
+    },
+    "wave": {
+      "bounds": [
+        73,
+        24,
+        372,
+        435
+      ],
+      "uniformSheetScale": 1.5757575757575757,
+      "sha256": "0818ecc483bea996abed6a4f6c2c70ff42e922c2ec7289da85a7fe2ef9a0d7e1"
+    },
+    "read": {
+      "bounds": [
+        76,
+        22,
+        375,
+        435
+      ],
+      "uniformSheetScale": 1.5757575757575757,
+      "sha256": "12e2143ed6abdcdfb3628f57f9d8dd48201f1e7bc008e04ba3fc2f42b0a95eff"
+    },
+    "sketch": {
+      "bounds": [
+        78,
+        22,
+        373,
+        435
+      ],
+      "uniformSheetScale": 1.5757575757575757,
+      "sha256": "47b00e263cd2d368a7ebcc1db8275b9bb098e30d898457b5641906e64195b83c"
+    },
+    "work": {
+      "bounds": [
+        73,
+        21,
+        372,
+        435
+      ],
+      "uniformSheetScale": 1.5757575757575757,
+      "sha256": "11dc568a67c09eb4ce81bd55c0be7a4e2b96fa1e95b2817bb3298b8504b78480"
+    },
+    "window": {
+      "bounds": [
+        70,
+        22,
+        368,
+        435
+      ],
+      "uniformSheetScale": 1.5757575757575757,
+      "sha256": "8ee879f332991e6cdabb5f3df1aa090b63a4608d7b679aa4a666e95f491179f8"
+    },
+    "sleep": {
+      "bounds": [
+        0,
+        102,
+        443,
+        342
+      ],
+      "uniformSheetScale": 1.5757575757575757,
+      "sha256": "948d38177ecd72bc918c5a3750be871420b7de08a4dc5a6182fea1f9278b9de8"
+    },
+    "drag": {
+      "bounds": [
+        70,
+        46,
+        375,
+        435
+      ],
+      "uniformSheetScale": 1.5757575757575757,
+      "sha256": "03a3e358f677d01661c7de7311f465a31ec37a6d2ec2d7ceabb19f80e7aa1d45"
+    },
+    "rest": {
+      "bounds": [
+        76,
+        93,
+        408,
+        435
+      ],
+      "uniformSheetScale": 1.5757575757575757,
+      "sha256": "869a7964b9b0b9f5614f5d19a9527e561a245b5aedaee885c4431de4756ca857"
+    },
+    "play": {
+      "bounds": [
+        71,
+        76,
+        391,
+        435
+      ],
+      "uniformSheetScale": 1.5757575757575757,
+      "sha256": "67ca1895b788cf3550f0aa3cef85f4e6c403a9160b2987d976bbcf84cd5c742a"
+    },
+    "walk-contact-a": {
+      "bounds": [
+        77,
+        30,
+        361,
+        435
+      ],
+      "uniformSheetScale": 1.5757575757575757,
+      "sha256": "8ed2be99ebd07a0928569b32ca1a3a5c4ae8b103bd13fc86181ef38ba21bcea8"
+    },
+    "walk-down-a": {
+      "bounds": [
+        75,
+        33,
+        363,
+        435
+      ],
+      "uniformSheetScale": 1.5757575757575757,
+      "sha256": "dec71decb3c706b6faab1e6b4573fe5c4430497002e99feaa556fc1cb647708f"
+    },
+    "walk-pass-a": {
+      "bounds": [
+        75,
+        33,
+        367,
+        434
+      ],
+      "uniformSheetScale": 1.5757575757575757,
+      "sha256": "cc2e7d302e3f4ed477d74878a908266422d9465afb8b2f0b7198267f621507c0"
+    },
+    "walk-up-a": {
+      "bounds": [
+        77,
+        33,
+        367,
+        435
+      ],
+      "uniformSheetScale": 1.5757575757575757,
+      "sha256": "07b1756d17b3599b08993e2fd09a4b769fea3e2701408509be3f5578697217e8"
+    },
+    "walk-contact-b": {
+      "bounds": [
+        78,
+        25,
+        365,
+        435
+      ],
+      "uniformSheetScale": 1.5757575757575757,
+      "sha256": "0b0915bab3329e61fe03e595c64e398b61f4e8f0610eb5f66ed43929da995610"
+    },
+    "walk-down-b": {
+      "bounds": [
+        74,
+        27,
+        366,
+        435
+      ],
+      "uniformSheetScale": 1.5757575757575757,
+      "sha256": "990ac5976b37cfdf344533d9334da62312d5ea8eaefad936cc764a011dd521d2"
+    },
+    "walk-pass-b": {
+      "bounds": [
+        73,
+        32,
+        365,
+        435
+      ],
+      "uniformSheetScale": 1.5757575757575757,
+      "sha256": "e5103c38f9c1a0c9b4141116b3e1a323d78315cf1c7edb539bb799f3ede877a4"
+    },
+    "walk-up-b": {
+      "bounds": [
+        75,
+        27,
+        365,
+        435
+      ],
+      "uniformSheetScale": 1.5757575757575757,
+      "sha256": "c69d20f1ebec7bb9e43b1dfd2bbe53a3fc8a526e36d3a6b5381d60d11439ecf4"
+    }
+  },
+  "walk": {
+    "frameMs": 90,
+    "frames": [
+      "./companion-room/nova-template-v2/nova-walk-contact-a.webp",
+      "./companion-room/nova-template-v2/nova-walk-down-a.webp",
+      "./companion-room/nova-template-v2/nova-walk-pass-a.webp",
+      "./companion-room/nova-template-v2/nova-walk-up-a.webp",
+      "./companion-room/nova-template-v2/nova-walk-contact-b.webp",
+      "./companion-room/nova-template-v2/nova-walk-down-b.webp",
+      "./companion-room/nova-template-v2/nova-walk-pass-b.webp",
+      "./companion-room/nova-template-v2/nova-walk-up-b.webp"
+    ],
+    "sourceFrameOrder": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "templateSource": "accepted Lyra full template"
+  },
+  "nova": "./companion-room/nova-template-v2/nova-full-template.webp",
+  "proportions": {
+    "heads": 3.25,
+    "standingHeight": 416,
+    "sharedCanvasWidth": 170.3846153846154,
+    "templateReference": "public/companion-room/luna-template-v1/luna-full-template.webp"
+  },
+  "method": "One built-in ImageGen complete full-body sheet; one common sheet scale, whole-figure registration and lossless encoding."
+}

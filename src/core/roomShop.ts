@@ -1,4 +1,5 @@
 import {isRecord} from './validation';
+import {townArt} from './townArt';
 import {cleanAccessory} from './generatedAccessories';
 import type {ImageAttachment} from './vision';
 
@@ -55,11 +56,11 @@ export function buyRoomPiece(shop:RoomShop,id:string):RoomShop{
 }
 
 export function furniturePrompt(description:string){
- return `Use the reference only for its camera angle and illustrated room sprite style. Draw one complete new object: ${description}. Match the reference isometric three-quarter camera: viewed slightly from above with the top and two sides visible where applicable, upright verticals, left and right edges diagonally receding, no straight-on or side-profile view. Preserve the reference orientation, with the front facing down and right. Single isolated object centered on a pure white background, generous margins, distinct colored edges. No room, floor, people, text, duplicate pieces, or cast shadow.`;
+ return `Use the reference only for its camera angle and clean cel-shaded anime game style: crisp dark outlines, flat colors and one sharply bounded shadow tone, no painterly texture or gradients. Draw one complete new object: ${description}. Match the reference isometric three-quarter camera: viewed slightly from above with the top and two sides visible where applicable, upright verticals, left and right edges diagonally receding, no straight-on or side-profile view. Preserve the reference orientation, with the front facing down and right. Single isolated object centered on a pure white background, generous margins, distinct colored edges. No room, floor, people, text, duplicate pieces, or cast shadow.`;
 }
 
 export async function prepareFurnitureReference(design:{reference:string},signal:AbortSignal){
- const bitmap=await createImageBitmap(await (await fetch('./companion-room/cartoon/'+design.reference,{signal})).blob());
+ const bitmap=await createImageBitmap(await (await fetch(townArt('./companion-room/cartoon/'+design.reference),{signal})).blob());
  try{
   signal.throwIfAborted();
   const canvas=document.createElement('canvas');
@@ -76,7 +77,7 @@ export async function prepareFurnitureReference(design:{reference:string},signal
  }finally{bitmap.close();}
 }
 
-export const ROOM_BACKGROUND_PROMPT='Redraw this exact empty isometric room in the same cartoon game style with new coordinated wall colors and wood or tile flooring. Preserve the exact outline, two wall planes, center seam, wall-to-floor boundaries, floor corners, and camera. No windows, furniture, lettering, decorations, or people. Show the complete room with margins on a pure white background. Keep the structural outlines dark and connected.';
+export const ROOM_BACKGROUND_PROMPT='Redraw this exact empty isometric room in a clean cel-shaded anime game style: crisp dark outlines, flat colors and hard-edged shadows, with new coordinated wall colors and wood or tile flooring. Preserve the exact outline, two wall planes, center seam, wall-to-floor boundaries, floor corners, and camera. No windows, furniture, lettering, decorations, or people. Show the complete room with margins on a pure white background. Keep the structural outlines dark and connected.';
 
 export function validRoomBackground(value:unknown):value is string{
  return typeof value==='string'&&value.length<=550_000&&/^data:image\/webp;base64,UklGR[A-Za-z0-9+/]*={0,2}$/.test(value)

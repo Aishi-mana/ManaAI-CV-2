@@ -1,4 +1,5 @@
-import {genderIdentityContext} from './core/genderIdentity';
+import {ManaTownAppearanceProvider} from './components/ManaTownImage';
+import {genderIdentityContext,genderAwareMessages} from './core/genderIdentity';
 import {sharedResponseContext} from './core/sharedInterestResponses';
 import {afternoonContext} from './core/residentAfternoons';
 import {townFamilyContext} from './core/townFamilies';
@@ -14,12 +15,14 @@ import {aishiCheckInPrompt,aishiPhonePrompt,readAishiPhoneReply} from './core/ai
 import {mergeManaPhoneFact} from './core/aishiPhoneMemories';
 import {choosePersonalFact,personalFactDialoguePrompt} from './core/personalFactDialogue';
 import {aishiHangoutPrompt} from './core/aishiHangouts';
+import {sceneRequestMessage} from './core/sceneRequestMessage';
 import {townGoalPrompt,readTownGoal,townGoalContext} from './core/townPersonalGoals';
 import {activityPreferencePrompt,readActivityPreference,activityPreferenceContext,manaPreferenceMemories} from './core/activityPreferences';
 import {friendshipHabitContext} from './core/friendshipHabits';
 import {groupJoinPrompt,readGroupJoinReply} from './core/aishiActivities';
 import {memoryInvitationPrompt,readMemoryInvitation} from './core/memoryInvitations';
 import {sharedMemoryContext} from './core/residentRelationships';
+import CharacterBuilder from "./components/CharacterBuilder";
 import GameDevWorkspace,{type GameDevEntry} from "./components/GameDevWorkspace";
 import CompanionRoom from "./components/CompanionRoom";
 import {SceneVoice,type SceneSpeaker} from './components/SceneVoice';
@@ -69,12 +72,17 @@ import {guideReady,type MidiPhraseFile,type MelodyRightsBasis} from './core/midi
 import {exportOpenUtauGuide} from './core/openUtauExport';
 import {loadSongbook,saveSongbook,setSongbookEnabled,dueWeeklySong,reserveWeeklySong,addSongDraft,completeSongAudio,completeSongVoice,markSongAudioError,markSongVoiceError,recordSongbookOutcome,SONGBOOK_LIMIT,type SongbookEntry} from './core/songbook';
 import {prepareWeeklySongIdea} from './core/songbookIdeas';
+import {songMoments,momentPrompt} from './core/songMemories';
 import {addCoverIdea,removeCoverIdea,approveWebCoverAudio,coverSearchQuery,pickCoverSource,type CoverSearchSource} from './core/coverDiscovery';
+import {planDelivery} from './core/lyricDelivery';
+import {loadWhisper} from './core/whisper';
+import {exploreOpenings} from './core/openingExplorer';
+import {japaneseAnimeHint} from './core/animeCoverPreference';
 import {eligibleCoverTracks,chooseLocalCover,chooseReadyWebCover,type LocalCoverTrack} from './core/coverSelection';
-import {configureWeeklyCover,setCoverMusicPreference,setLocalCoverFolder,approveLocalCoverFolder,dueWeeklyCover,reserveWeeklyCover,recordWeeklyCover,recordCoverOutcome,type WeeklyCoverKind} from './core/weeklyCovers';
+import {advanceOpeningSearch,configureWeeklyCover,setCoverMusicPreference,setLocalCoverFolder,approveLocalCoverFolder,dueWeeklyCover,reserveWeeklyCover,retryWebDiscovery,recordWeeklyCover,recordCoverOutcome,type WeeklyCoverKind} from './core/weeklyCovers';
 import {prepareCoverHandoff,type CoverHandoff,type CoverRightsBasis} from './core/coverHandoff';
 import {loadCustomVoice,singingVoiceReference} from './core/customVoice';
-import {STUDIO_PROJECT_LIMIT,generatedAudioPath,type StudioProject} from './core/musicStudio';
+import {artisticFeedback,singingChoices,STUDIO_PROJECT_LIMIT,generatedAudioPath,type StudioProject} from './core/musicStudio';
 import { prepareAvatarReference,prepareAvatarClothingMask } from './core/avatarReference';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import ChatPanel from "./components/ChatPanel";
@@ -137,6 +145,7 @@ import { activityContext } from "./core/activity";
 import { identityContext, memoryContext, loadIdentity, loadMemories, saveIdentity, saveMemories, retrieveReplyMemories, memoryFollowupText, memoriesToReinforce, reinforceMemories } from "./core/character";
 import { loadMemoryReviews, saveMemoryReviews, suggestMemories } from "./core/memorySuggestions";
 import { loadAvatarConfig, saveAvatarConfig } from "./core/avatar";
+import {CharacterProfileContext} from './components/CharacterProfiles';
 import type { AvatarConfig, Vowel } from "./core/avatar";
 import { cleanReply } from "./core/emotion";
 import { buildPayload, streamChat, echoedChatReply } from "./core/llm";
@@ -218,9 +227,14 @@ export default function App() {
   const [settings, setSettings] = useState<Settings>(loadSettings);
   const [practice,setPractice]=useState(loadPractice);
   const [showSkills,setShowSkills]=useState(false);
+  const [showCharacterBuilder,setShowCharacterBuilder]=useState(false);
   const [showGameDev,setShowGameDev]=useState(false),[gameDev,setGameDev]=useState(loadGameDev);
   const [gameDevEntry,setGameDevEntry]=useState<GameDevEntry>({tab:'projects'});
-  const [mainLayout,setMainLayout]=useState<1|2|3>(1);
+  const mainLayout=settings.mainLayout??1;
+  const setMainLayout=(layout:1|2|3)=>{
+    const next={...settings,mainLayout:layout};
+    setSettings(next);saveSettings(next);
+  };
   const [roomEditorOpen,setRoomEditorOpen]=useState(false);
   const [devTask,setDevTask]=useState<'development'|'playtest'|null>(null),[devPlaying,setDevPlaying]=useState(false);
   const devBusy=devTask!==null;
@@ -305,11 +319,16 @@ export default function App() {
   const journalRetryAfter = useRef(0);
   const journalOpenedAt = useRef(Date.now());
   const [reflectionDraft, setReflectionDraft] = useState("");
-  const [reflecting, setReflecting] = useState(false);
+  const [backgroundBusy, setReflecting] = useState(false);
+  const [studioBusy,setStudioBusy]=useState(false);
+  const reflecting=backgroundBusy||studioBusy;
   const [reflectionError, setReflectionError] = useState("");
   const reflectionSources = useRef({ sourceMessageIds: [] as string[], sourceMemoryIds: [] as string[], mood: "neutral" });
   const [identity, setIdentity] = useState(loadIdentity);
   const [memories, setMemories] = useState(loadMemories);
+  const musicMemories=useMemo(()=>songMoments(memories,episodes,sharedActivities,
+    songbook.entries.map(entry=>[entry.title,entry.concept,entry.creativeReason].join(' ')),
+    identity.interests),[memories,episodes,sharedActivities,songbook.entries,identity.interests]);
   const [memoryReviews, setMemoryReviews] = useState(loadMemoryReviews);
   const suggestions = useMemo(() => suggestMemories(messages, memories, memoryReviews, settings.charName), [messages, memories, memoryReviews, settings.charName]);
   const [savedCfg, setSavedCfg] = useState<AvatarConfig>(loadAvatarConfig);
@@ -508,7 +527,7 @@ export default function App() {
       else if(recall)system+=sharedMomentRecallPrompt(recall);
       if(channel==='scene'&&!privateScene&&!quickGreeting)system+=personalCue(speaker,context,!!message||/\bAishi (?:has arrived|just joined|is here|is present)\b/i.test(context),message);
       await streamChat({port:llama.port,temperature:.65,maxTokens:channel==='creation'?450:message?160:channel!=='scene'?180:70,signal:controller.signal,
-        messages:[{role:'system',content:system},{role:'user',content:message??(channel==='creation'?'Create the digital page as the requested JSON only.':channel==='phone'?'Write the phone text for this event.':privateScene?'Write the next spoken line to the named character.':'Say one short line for your in-world speech bubble.')}],
+        messages:[{role:'system',content:system},{role:'user',content:sceneRequestMessage(channel,privateScene,message)}],
         onToken:token=>{text+=token;}});
       if(controller.signal.aborted)return '';
       if(message||channel!=='scene')return text;
@@ -752,7 +771,7 @@ export default function App() {
   const devTick=useRef<()=>void>(()=>{});
   devTick.current=()=>{
     const state=gameDevRef.current;
-    if(sketchbookPlanning.current||sketchbookJob||showSketchbook||roomEditorOpen||showGameDev||showCode||showWardrobe||showBackgrounds||showOutfitPrototype||showImageGeneration||
+    if(sketchbookPlanning.current||sketchbookJob||showSketchbook||roomEditorOpen||showCharacterBuilder||showGameDev||showCode||showWardrobe||showBackgrounds||showOutfitPrototype||showImageGeneration||
        showSinging||showVision||showSavedImages||showDiary||showSettings||archiving||
        hasChatDraft.current||Date.now()-lastActivityAt.current<120000||document.visibilityState!=='visible')return;
     const now=new Date(),zone=journalRef.current.timeZone;
@@ -838,14 +857,14 @@ export default function App() {
         setInitiativeStatus("");
         return;
       }
-      if (document.visibilityState !== "visible" || sketchbookPlanning.current||sketchbookJob||showSketchbook||roomEditorOpen || showImageGeneration || showSinging || showSavedImages || showVision || showCode || showGameDev || showSkills || showNarratives || narrativeDraft || showEvents || showSettings || showMemories || showState || showDiary || showBackgrounds || showOutfitPrototype || showWardrobe || showGoals || showFollowups || showActivities || showChatArchives || showThoughts || thoughtDraft || archiving) return;
+      if (document.visibilityState !== "visible" || sketchbookPlanning.current||sketchbookJob||showSketchbook||roomEditorOpen || showImageGeneration || showSinging || showSavedImages || showVision || showCode || showCharacterBuilder || showGameDev || showSkills || showNarratives || narrativeDraft || showEvents || showSettings || showMemories || showState || showDiary || showBackgrounds || showOutfitPrototype || showWardrobe || showGoals || showFollowups || showActivities || showChatArchives || showThoughts || thoughtDraft || archiving) return;
       // A due daily journal has priority over initiating a chat.
       if (dueRoomAwareJournalDate()) return;
       void startConversation();
     };
     const timer = window.setInterval(check, 30_000);
     return () => window.clearInterval(timer);
-  }, [initiative, busy, reflecting, reflectionDraft, llama.status, storage.error, companion.state, identity, memories, settings, goals, interests, work, followups, showActivities, showFollowups, showSettings, showMemories, showState, showDiary, showBackgrounds, showOutfitPrototype, showWardrobe, showGoals,showChatArchives,showThoughts,showEvents,showCode,showGameDev,showSkills,showNarratives,narrativeDraft,thoughtDraft,archiving,showVision,showSavedImages,showSinging,showImageGeneration,showSketchbook,sketchbookJob,roomEditorOpen]);
+  }, [initiative, busy, reflecting, reflectionDraft, llama.status, storage.error, companion.state, identity, memories, settings, goals, interests, work, followups, showActivities, showFollowups, showSettings, showMemories, showState, showDiary, showBackgrounds, showOutfitPrototype, showWardrobe, showGoals,showChatArchives,showThoughts,showEvents,showCode,showGameDev,showCharacterBuilder,showSkills,showNarratives,narrativeDraft,thoughtDraft,archiving,showVision,showSavedImages,showSinging,showImageGeneration,showSketchbook,sketchbookJob,roomEditorOpen]);
 
   async function generateActivityReply(id:string){
     if(abortRef.current||busy||reflecting||storage.error||llama.status!=='ready')return;
@@ -856,7 +875,7 @@ export default function App() {
     try{
       await flushPersistence();
       if(ctrl.signal.aborted)throw new Error('Activity stopped');
-      await streamChat({port:llama.port,temperature:settings.temperature,signal:ctrl.signal,messages:sharedActivityPayload(session,settings.charName,settings.userName,identity.personality,personalityContext(loadPersonality())),onToken:token=>{content+=token;setActivityPreview(cleanReply(content,settings.charName).text);}});
+      await streamChat({port:llama.port,temperature:settings.temperature,signal:ctrl.signal,messages:genderAwareMessages(sharedActivityPayload(session,settings.charName,settings.userName,identity.personality,personalityContext(loadPersonality())),settings.userName,settings.userGender),onToken:token=>{content+=token;setActivityPreview(cleanReply(content,settings.charName).text);}});
       const text=cleanReply(content,settings.charName).text;
       if(ctrl.signal.aborted||!text)throw new Error('No completed activity reply');
       const current=sharedActivitiesRef.current.sessions.find(s=>s.id===id);
@@ -893,7 +912,7 @@ export default function App() {
     let content = "";
     try {
       await streamChat({ port:llama.port,temperature:0.4,signal:ctrl.signal,
-        messages:dailyJournalPayload(reflectionPayload(identity,writingState,sourceMessages,sourceMemories,settings.charName,settings.userName,journalRef.current.timeZone,new Date(),[],[],true),date,!sourceMessages.some((m)=>m.role==="user"),goals,journalRef.current.timeZone,gameActivity,roomActivity,favorite?ROOM_ACTIVITY_FURNITURE[favorite]:undefined),
+        messages:genderAwareMessages(dailyJournalPayload(reflectionPayload(identity,writingState,sourceMessages,sourceMemories,settings.charName,settings.userName,journalRef.current.timeZone,new Date(),[],[],true),date,!sourceMessages.some((m)=>m.role==="user"),goals,journalRef.current.timeZone,gameActivity,roomActivity,favorite?ROOM_ACTIVITY_FURNITURE[favorite]:undefined),settings.userName,settings.userGender),
         onToken:(token) => { content += token; } });
       const text = cleanReply(content,settings.charName).text;
       if (ctrl.signal.aborted || !text) throw new Error("No complete journal entry was generated");
@@ -934,7 +953,7 @@ export default function App() {
     const ctrl=new AbortController();abortRef.current=ctrl;setReflecting(true);setThoughtGenerating(true);setThoughtError('');
     let content='';
     try{
-      await streamChat({port:llama.port,temperature:0.4,signal:ctrl.signal,messages:thoughtPayload(identity,snapshot,sources,settings.charName,settings.userName),onToken:token=>{content+=token;}});
+      await streamChat({port:llama.port,temperature:0.4,signal:ctrl.signal,messages:genderAwareMessages(thoughtPayload(identity,snapshot,sources,settings.charName,settings.userName),settings.userName,settings.userGender),onToken:token=>{content+=token;}});
       const text=cleanReply(content,settings.charName).text;
       if(ctrl.signal.aborted||!text||text.length>2000)throw new Error('No complete short thought was generated.');
       setThoughtDraft({id:uid(),text,createdAt:new Date().toISOString(),mood:snapshot.mood,sources});
@@ -969,7 +988,7 @@ export default function App() {
     let content = "";
     try {
       await streamChat({ port: llama.port, temperature: 0.4, signal: ctrl.signal,
-        messages: reflectionPayload(identity, companion.state, sourceMessages, sourceMemories, settings.charName, settings.userName,journalRef.current.timeZone,new Date(),goals,work),
+        messages: genderAwareMessages(reflectionPayload(identity, companion.state, sourceMessages, sourceMemories, settings.charName, settings.userName,journalRef.current.timeZone,new Date(),goals,work),settings.userName,settings.userGender),
         onToken: (token) => { content += token; setReflectionDraft(cleanReply(content, settings.charName).text); } });
       if (!cleanReply(content, settings.charName).text) setReflectionError("No reflection was generated. Try again.");
     } catch (e) {
@@ -1111,7 +1130,8 @@ export default function App() {
       // Prefer a checkpoint that genuinely completed prior Sketchbook artwork.
       // On a fresh install, the drawer picks a smaller locally installed model
       // where possible; an unavailable saved checkpoint is never downloaded.
-      const preferredModel=lastSuccessfulSketchbookModel(sketchbookRef.current.entries);
+      const characterScene=/\b(?:character|portrait|adventurer|girl|boy|woman|man|wizard|artist|traveler|traveller|musician|baker|gardener|explorer)\b/i.test(prepared.pictureRequest.prompt);
+      const preferredModel=characterScene?'Illustrious-XL-v2.0.safetensors':lastSuccessfulSketchbookModel(sketchbookRef.current.entries);
       const pictureRequest={...prepared.pictureRequest,preferEfficientModel:true,
         ...(preferredModel?{preferredModel}:{})};
       setSketchbookJob({slotId,mode,prepared:{...prepared,pictureRequest},enabledAt:reserved.settings.enabledAt});
@@ -1296,7 +1316,7 @@ export default function App() {
         acknowledged:guideAcknowledged,token:'translationjob-'+uid(),
       });
       setTranslationHandoff(handoff);
-      setTranslationStatus('Reviewed English vocal guide imported. Music Studio is ready for a trained Mana-voice preview; no conversion has started yet.');
+      setTranslationStatus('Reviewed English vocal guide imported. Music Studio is ready for a singing preview; no conversion has started yet.');
       setShowSongbook(false);setShowSinging(true);
     }catch(error){
       setTranslationStatus(ctrl.signal.aborted?'English guide import cancelled. Saved text, MIDI and audio are safe.':
@@ -1437,13 +1457,13 @@ export default function App() {
       if(ctrl.signal.aborted)throw Error('Cover exploration stopped.');
       setSongbookStatus('Mana is choosing a song source to explore…');
       const chosen=await pickCoverSource({
-        sources,theme:theme.trim()||'traditional music',
+        sources,exclude:songbookRef.current.coverIdeas.map(i=>i.url),theme:theme.trim()||'traditional music',
         name:settings.charName,port:llama.port,signal:ctrl.signal,preference,
       });
       if(ctrl.signal.aborted)throw Error('Cover exploration stopped.');
       const next=addCoverIdea(songbookRef.current,{
         id:'cover-'+uid(),createdAt:new Date().toISOString(),
-        query:theme.trim()||'traditional music',
+        query:theme.trim()||(preference==='japanese-anime'?'Japanese anime themes':preference==='english-anime'?'English anime openings':'traditional music'),
         title:chosen.source.title,url:chosen.source.url,
         excerpt:chosen.source.snippets.join(' ').slice(0,850),
         reason:chosen.reason,
@@ -1467,15 +1487,13 @@ export default function App() {
     const song=songbookRef.current.entries.find(entry=>entry.id===id);
     if(!song||song.status!=='ready'||!song.audioPath)throw Error('Save a complete original recording before voice conversion.');
     if(ctrl.signal.aborted)throw Error('Voice conversion cancelled.');
-    // Songbook always uses Mana's trained singing model, never another selected
-    // character's profile or the chat/reference TTS voice.
     const config=loadCustomVoice();
-    const voiceProfile='mana-trained-v1' as const;
-    const reference=singingVoiceReference({...config,singingVoiceProfile:voiceProfile});
-    setSongbookStatus('Original WAV saved. Separating the guide vocal and converting it to Mana’s trained voice…');
+    const voiceProfile=config.singingVoiceProfile;
+    const reference=singingVoiceReference(config);
+    setSongbookStatus('Original WAV saved. Separating the guide vocal and converting it to the selected singing voice…');
     let nativeActive=false;
     try{
-      await invoke('singing_start',{
+      await invoke('singing_start',{artisticFeedback:artisticFeedback(initiativeRef.current.studio?.projects??[]),
         python:config.singingPython,repo:config.singingRepo,
         source:song.audioPath,reference,voiceProfile,
         genre:'original',start:0,seconds:1,wholeSong:true,
@@ -1524,8 +1542,8 @@ export default function App() {
         }});
       }
       setSongbookState(recordSongbookOutcome(next,
-        canAdd?'Mana’s trained-voice version is saved in Songbook and Music Studio.':
-        'Mana’s trained-voice WAV is saved in Songbook. Music Studio library is full.'));
+        canAdd?'Mana’s converted version is saved in Songbook and Music Studio.':
+        'Mana’s converted WAV is saved in Songbook. Music Studio library is full.'));
       await flushPersistence();
       setSongbookStatus('Mana finished singing! Her version is ready; the original guide is also preserved.');
     }finally{
@@ -1595,6 +1613,7 @@ export default function App() {
           name:settings.charName,mood:companion.state.mood,
           interests:identity.interests,
           recentSongTitles:songbookRef.current.entries.slice(0,5).map(song=>song.title),
+          sharedMoments:musicMemories,
           ...(creativeDirection==='anime-opening-original'?{creativeDirection}:{}),
         },
       });
@@ -1614,7 +1633,7 @@ export default function App() {
       // Keep the chat model available for composing; pause it only for music rendering.
       releaseGPU=await llama.pauseForImage(ctrl.signal);
       if(ctrl.signal.aborted)throw Error('Composition cancelled before music rendering.');
-      await invoke('original_song_start',{
+      await invoke('original_song_start',{artisticFeedback:artisticFeedback(initiativeRef.current.studio?.projects??[]),
         title:entry.title,prompt:entry.brief.prompt,lyrics:entry.brief.lyrics,
         style:entry.brief.style,instrumental:false,seed:entry.brief.seed,
         duration:entry.brief.duration,previewOnly:true,
@@ -1662,7 +1681,7 @@ export default function App() {
         }});
       }
       setSongbookState(recordSongbookOutcome(next,
-        'Original WAV saved. Converting the guide singer to Mana’s trained voice…'));
+        'Original WAV saved. Converting the guide singer to the selected singing voice…'));
       await flushPersistence(); // Keep the original even if conversion or the app later fails.
       await convertRecordedSongToManaVoice(entry.id,ctrl);
     }catch(error){
@@ -1691,27 +1710,55 @@ export default function App() {
   /** Two independent, opt-in slots. A local cover picks only from an approved
    * folder. A web cover uses only a previously reviewed/imported audio file;
    * otherwise Friday saves one new suggestion for owner review instead. */
+  function setOpeningHunt(start:boolean){
+    const book=songbookRef.current,w=book.weeklyCovers;
+    const hunt=start?{round:0,next:new Date().toISOString()}:undefined;
+    setSongbookState({...book,weeklyCovers:{...w,web:{...w.web,...(start?{openingPicks:true}:{}),hunt}}});
+    if(!start)setSongbookStatus('Opening search stopped.');
+  }
+  useEffect(()=>{
+    if(!inTauri||storage.error)return;
+    let active=true;
+    void invoke<boolean>('opening_search_requested').then(requested=>{
+      if(active&&requested&&!songbookRef.current.weeklyCovers.web.hunt)setOpeningHunt(true);
+    }).catch(()=>{});
+    return()=>{active=false;};
+  },[]);
+
   async function runScheduledCover(kind:WeeklyCoverKind,week:string){
+    return runCover(kind,week,false);
+  }
+
+  async function runCover(kind:WeeklyCoverKind,week:string,manual:boolean){
     if(!inTauri||songbookRunning.current||abortRef.current||llama.status!=='ready'||
       busy||reflecting||mediaOccupied()||storage.error||sketchbookPlanning.current||
       sketchbookJob||showSinging||!initiativeRef.current.studio||
-      initiativeRef.current.studio.projects.length>=STUDIO_PROJECT_LIMIT)return;
-    let scheduled;
-    try{scheduled=reserveWeeklyCover(songbookRef.current.weeklyCovers,kind,week,new Date());}
-    catch{return;}
-    setSongbookState({...songbookRef.current,weeklyCovers:scheduled});
+      initiativeRef.current.studio.projects.length>=STUDIO_PROJECT_LIMIT){
+      if(manual)setSongbookStatus('Music Studio is full or busy. Check the model and available space.');
+      return;
+    }
+    let scheduled=songbookRef.current.weeklyCovers;
+    let hunting=false;
+    const canRetry=!manual&&kind==='web'&&scheduled.web.lastSlot?.week!==week;
+    let searching=false;
+    if(!manual){
+      try{scheduled=reserveWeeklyCover(scheduled,kind,week,new Date());}
+      catch{return;}
+      setSongbookState({...songbookRef.current,weeklyCovers:scheduled});
+    }
     const ctrl=new AbortController();
     songbookController.current=ctrl;songbookRunning.current=true;
-    songbookRunningMode.current=kind==='local'?'cover-local':'cover-web';
+    songbookRunningMode.current=manual?'manual':kind==='local'?'cover-local':'cover-web';
     abortRef.current=ctrl;setSongbookBusy(true);setReflecting(true);
     let nativeStarted=false,releaseGPU:(()=>Promise<void>)|undefined;
     try{
       await flushPersistence(); // Reserve before discovery or any file/model work.
-      if(ctrl.signal.aborted||!songbookRef.current.weeklyCovers[kind].enabled)
+      if(ctrl.signal.aborted||(!manual&&!songbookRef.current.weeklyCovers[kind].enabled))
         throw Error('Weekly cover was disabled or cancelled.');
       let source='',sourceLabel='',title='',reason='',sourceUrl:string|undefined;
       let selectedTrack:string|undefined;
       let attribution:StudioProject['coverAttribution'];
+      const japaneseFull=scheduled.musicPreference==='japanese-anime';
       if(kind==='local'){
         const folder=scheduled.local.folder;
         setSongbookStatus('Mana is browsing titles in her approved local song folder…');
@@ -1732,66 +1779,182 @@ export default function App() {
         source=generatedAudioPath(imported.path);
       }else{
         const ready=songbookRef.current.coverIdeas.filter(idea=>
-          !!idea.approvedAudio&&!songbookRef.current.weeklyCovers.records.some(r=>
+          !!idea.approvedAudio&&(!japaneseFull||japaneseAnimeHint(idea.title))&&!songbookRef.current.weeklyCovers.records.some(r=>
             r.kind==='web'&&r.sourceUrl===idea.url));
-        if(!ready.length){
-          setSongbookStatus('No cleared web recording is queued. Mana is finding an inspiration to review…');
-          const sources=await invoke<CoverSearchSource[]>('search_web',{
-            query:coverSearchQuery('',scheduled.musicPreference),
+        const openings=scheduled.web.openingPicks===true;
+        const anime=!openings&&scheduled.musicPreference==='english-anime';
+        const fairUrl='https://commons.wikimedia.org/wiki/File:Scarborough_Fair.ogg';
+        const used=new Set([...scheduled.records.map(r=>r.sourceUrl),
+          ...initiativeRef.current.studio.projects.map(p=>p.coverAttribution?.sourceUrl)]);
+        if(!japaneseFull&&(manual||(!ready.length&&(openings||(scheduled.web.licensedImports&&(!anime||!used.has(fairUrl))))))){
+          searching=true;
+          const round=scheduled.web.hunt?.round??0;
+          if(openings){
+            hunting=true;
+            setSongbookState({...songbookRef.current,weeklyCovers:advanceOpeningSearch(scheduled)});
+            await flushPersistence();
+            ctrl.signal.throwIfAborted();
+          }
+          setSongbookStatus(openings&&round%24!==0?'Exploring fresh anime openings…':openings?'Checking The Day, Guren no Yumiya and ADAMAS for licensed English recordings…':anime?'Checking the English anime song catalog…':'Searching Internet Archive for licensed vocal recordings…');
+          let incomplete=false;
+          const catalog=openings&&round%24!==0?[]:await invoke<{id:string;url:string;title:string;song?:string}[]>('licensed_cover_search',{anime,openings}).catch(error=>{
+            if(!openings||ctrl.signal.aborted)throw error;
+            incomplete=true;
+            return [];
           });
-          if(ctrl.signal.aborted)throw Error('Web cover discovery stopped.');
-          const picked=await pickCoverSource({
-            sources,theme:scheduled.musicPreference==='english-anime'?'English anime openings':'traditional music',
+          if(ctrl.signal.aborted)throw Error('Search stopped.');
+          let pairs:[string,string][]|undefined;
+          const fresh=(item:typeof catalog[number])=>!used.has(item.url)&&(!openings||(
+            !!item.song&&!scheduled.records.some(r=>r.kind==='web'&&r.sourceLabel.startsWith(item.song+' · '))&&
+            !initiativeRef.current.studio?.projects.some(p=>p.coverAttribution?.sourceTitle.startsWith(item.song+' · '))));
+          let candidates=catalog.filter(fresh);
+          if(openings&&!candidates.length){
+            setSongbookStatus('Mana is choosing new openings and checking the web for English covers…');
+            const covered=[...scheduled.records.map(r=>r.sourceLabel),...initiativeRef.current.studio.projects.map(p=>p.coverAttribution?.sourceTitle??'')]
+              .filter(t=>t.includes(' · ')).map(t=>t.split(' · ')[0]);
+            const plan=await exploreOpenings(llama.port,ctrl.signal,scheduled.web.explored??[],
+              (query,videos)=>invoke<CoverSearchSource[]>('search_web',{query,videos}),covered,round);
+            ctrl.signal.throwIfAborted();
+            incomplete=incomplete||!!plan.errors;
+            if(plan.pairs.length){
+              pairs=plan.pairs;
+              setSongbookStatus('Checking recording permissions for '+pairs.map(p=>p[0]).join(', ')+'…');
+              candidates=(await invoke<typeof catalog>('licensed_cover_search',{anime,openings,pairs})).filter(fresh);
+              ctrl.signal.throwIfAborted();
+            }
+            for(const a of plan.attempts)if(a.result==='checking')
+              a.result=candidates.some(c=>c.song===a.song)?'eligible':'miss';
+            const book=songbookRef.current,w=book.weeklyCovers;
+            const history=[...plan.attempts,...(w.web.explored??[])];
+            const explored=[...history.slice(0,24),...history.slice(24).filter(a=>a.vote),
+              ...history.slice(24).filter(a=>!a.vote)].slice(0,36);
+            setSongbookState({...book,weeklyCovers:{...w,web:{...w.web,explored}}});
+            await flushPersistence();
+            ctrl.signal.throwIfAborted();
+          }
+          if(openings&&!candidates.length){
+            searching=false;
+            const msg=(incomplete?'Some web searches failed. ':'')+'No eligible English recording found for the original picks or Mana’s new suggestions. Nothing downloaded. Mana will try new openings when idle.';
+            if(!manual){
+              setSongbookState({...songbookRef.current,weeklyCovers:recordCoverOutcome(songbookRef.current.weeklyCovers,msg)});
+              await flushPersistence();
+            }
+            setSongbookStatus(msg);
+            return;
+          }
+          searching=false;
+          if(!candidates.length)throw Error(anime?'Scarborough Fair is already in your library or history. Queue another English vocal or use Find a cover idea.':'All available licensed singles have already been covered.');
+          const id=await chooseReadyWebCover({
+            ideas:candidates.map(item=>({...item,reason:openings?'English anime opening · CC BY 4.0':anime?'Traditional English song heard in WorldEnd · CC BY-SA 3.0':'Original vocal single · CC BY 3.0'})),
+            name:settings.charName,port:llama.port,signal:ctrl.signal,preference:scheduled.musicPreference,
+          });
+          const track=candidates.find(item=>item.id===id);
+          if(!track||ctrl.signal.aborted)throw Error('No licensed track selected.');
+          setSongbookStatus('Checking license and importing '+track.title+'…');
+          const imported=await invoke<{path:string;seconds:number}>('licensed_cover_import',pairs?{id,pairs}:{id});
+          if(ctrl.signal.aborted||!Number.isFinite(imported.seconds)||imported.seconds<1||imported.seconds>3600)
+            throw Error('Invalid or cancelled licensed recording.');
+          source=generatedAudioPath(imported.path);
+          sourceLabel=track.title;
+          title=track.title.replace(' (Single)','')+' · Mana cover';
+          sourceUrl=track.url;
+          reason=openings?'English vocal adaptation · CC BY 4.0':anime?'Vocal adaptation · CC BY-SA 3.0':'Vocal adaptation · CC BY 3.0';
+          attribution={ideaId:'cover-'+id,sourceTitle:track.title,sourceUrl:track.url,
+            rightsBasis:'licensed',licenseUrl:openings?'https://creativecommons.org/licenses/by/4.0/':anime?'https://creativecommons.org/licenses/by-sa/3.0/':'https://creativecommons.org/licenses/by/3.0/',reviewedAt:new Date().toISOString()};
+        }else{
+          if(japaneseFull){
+            setSongbookStatus('Checking the authorized Japanese anime playlist online…');
+            const available=await invoke<{id:string;title:string;reason:string}[]>('japanese_library',{pick:null});
+            ctrl.signal.throwIfAborted();
+            const fresh=available.filter(item=>!initiativeRef.current.studio?.projects.some(p=>p.source?.includes('library-'+item.id+'/')));
+            if(fresh.length){
+              const id=await chooseReadyWebCover({ideas:fresh,name:settings.charName,port:llama.port,signal:ctrl.signal,preference:'any'});
+              const track=fresh.find(t=>t.id===id);
+              ctrl.signal.throwIfAborted();
+              const now=songbookRef.current.weeklyCovers;
+              if(!track||now.musicPreference!=='japanese-anime'||(!manual&&!now.web.enabled))throw Error('Playlist selection cancelled.');
+              if(loadCustomVoice().singingVoiceProfile!=='mousey-trained-v2')throw Error('Select Mousey v2 for Japanese singing.');
+              sourceLabel=track.title;
+              title=sourceLabel.slice(0,94)+' · Mana cover';
+              reason=track.reason;
+              setSongbookStatus('Downloading '+sourceLabel+' from your music library…');
+              const downloaded=await invoke<{path:string}>('japanese_library',{pick:id});
+              source=generatedAudioPath(downloaded.path);
+              if(!source)throw Error('Invalid library audio.');
+            }
+          }
+          if(!source){
+          if(!ready.length){
+            searching=true;
+            setSongbookStatus('No cleared web recording is queued. Mana is finding an inspiration to review…');
+            const sources=await invoke<CoverSearchSource[]>('search_web',{
+              query:coverSearchQuery('',scheduled.musicPreference),
+            });
+            if(ctrl.signal.aborted)throw Error('Web cover discovery stopped.');
+            const picked=await pickCoverSource({
+              exclude:songbookRef.current.coverIdeas.map(i=>i.url),
+              sources,theme:japaneseFull?'Japanese anime themes':scheduled.musicPreference==='english-anime'?'English anime openings':'traditional music',
+              name:settings.charName,port:llama.port,signal:ctrl.signal,
+              preference:scheduled.musicPreference,
+            });
+            if(ctrl.signal.aborted)throw Error('Web cover discovery stopped.');
+            searching=false;
+            const next=addCoverIdea(songbookRef.current,{
+              id:'cover-'+uid(),createdAt:new Date().toISOString(),query:japaneseFull?'Japanese anime themes':scheduled.musicPreference==='english-anime'?'English anime openings':'traditional music',
+              title:picked.source.title,url:picked.source.url,
+              excerpt:picked.source.snippets.join(' ').slice(0,850),reason:picked.reason,
+            });
+            const msg='Friday web inspiration saved for rights review. No recording was downloaded or covered.';
+            setSongbookState({...next,weeklyCovers:recordCoverOutcome(next.weeklyCovers,msg)});
+            await flushPersistence();
+            setSongbookStatus(msg);
+            return;
+          }
+          setSongbookStatus('Mana is choosing from web songs with approved local recordings…');
+          const id=await chooseReadyWebCover({
+            ideas:ready.map(idea=>({id:idea.id,title:idea.title,reason:idea.reason})),
             name:settings.charName,port:llama.port,signal:ctrl.signal,
             preference:scheduled.musicPreference,
           });
-          if(ctrl.signal.aborted)throw Error('Web cover discovery stopped.');
-          const next=addCoverIdea(songbookRef.current,{
-            id:'cover-'+uid(),createdAt:new Date().toISOString(),query:'traditional music',
-            title:picked.source.title,url:picked.source.url,
-            excerpt:picked.source.snippets.join(' ').slice(0,850),reason:picked.reason,
-          });
-          const msg='Friday web inspiration saved for rights review. No recording was downloaded or covered.';
-          setSongbookState({...next,weeklyCovers:recordCoverOutcome(next.weeklyCovers,msg)});
-          await flushPersistence();
-          setSongbookStatus(msg);
-          return;
+          if(ctrl.signal.aborted)throw Error('Web cover stopped.');
+          const idea=ready.find(item=>item.id===id);
+          if(!idea?.approvedAudio)throw Error('Selected web song no longer has approved audio.');
+          source=generatedAudioPath(idea.approvedAudio.path);
+          sourceLabel=idea.approvedAudio.name;
+          title=(sourceLabel.slice(0,94)||'Reviewed song')+' · Mana cover';
+          sourceUrl=idea.url;
+          reason=idea.reason;
+          attribution={ideaId:idea.id,sourceTitle:idea.title,sourceUrl:idea.url,
+            rightsBasis:idea.approvedAudio.rightsBasis,reviewedAt:idea.approvedAudio.approvedAt};
+          }
         }
-        setSongbookStatus('Mana is choosing from web songs with approved local recordings…');
-        const id=await chooseReadyWebCover({
-          ideas:ready.map(idea=>({id:idea.id,title:idea.title,reason:idea.reason})),
-          name:settings.charName,port:llama.port,signal:ctrl.signal,
-          preference:scheduled.musicPreference,
-        });
-        if(ctrl.signal.aborted)throw Error('Web cover stopped.');
-        const idea=ready.find(item=>item.id===id);
-        if(!idea?.approvedAudio)throw Error('Selected web song no longer has approved audio.');
-        source=generatedAudioPath(idea.approvedAudio.path);
-        sourceLabel=idea.approvedAudio.name;
-        title=(sourceLabel.slice(0,94)||'Reviewed song')+' · Mana cover';
-        sourceUrl=idea.url;
-        reason=idea.reason;
-        attribution={ideaId:idea.id,sourceTitle:idea.title,sourceUrl:idea.url,
-          rightsBasis:idea.approvedAudio.rightsBasis,reviewedAt:idea.approvedAudio.approvedAt};
       }
       if(!source)throw Error('No valid local WAV was imported for cover generation.');
-      if(ctrl.signal.aborted||!songbookRef.current.weeklyCovers[kind].enabled)
+      if(ctrl.signal.aborted||(!manual&&!songbookRef.current.weeklyCovers[kind].enabled))
         throw Error('Weekly cover was cancelled before processing.');
-      setSongbookStatus('Preparing Mana’s trained singing voice: '+sourceLabel);
+      const config=loadCustomVoice();
+      if(japaneseFull&&config.singingVoiceProfile!=='mousey-trained-v2')throw Error('Select Mousey v2 for Japanese singing.');
+      const delivery=!japaneseFull&&config.singingVoiceProfile==='mousey-trained-v2'?await planDelivery({
+        projects:initiativeRef.current.studio.projects,path:source,start:0,seconds:3600,port:llama.port,signal:ctrl.signal,invoke,whisper:loadWhisper,status:setSongbookStatus,
+        lines:initiativeRef.current.studio.projects.find(p=>p.vocal===source||p.mix===source)?.lyrics
+      }):undefined;
+      ctrl.signal.throwIfAborted();
+      setSongbookStatus('Preparing the selected singing voice for '+sourceLabel);
       releaseGPU=await llama.pauseForImage(ctrl.signal);
       if(ctrl.signal.aborted)throw Error('Cover conversion cancelled.');
-      const config=loadCustomVoice();
-      const reference=singingVoiceReference({...config,singingVoiceProfile:'mana-trained-v1'});
-      await invoke('singing_start',{
+
+      const voiceProfile=config.singingVoiceProfile;
+      const reference=singingVoiceReference(config);
+      await invoke('singing_start',{artisticFeedback:artisticFeedback(initiativeRef.current.studio?.projects??[]),
         python:config.singingPython,repo:config.singingRepo,
-        source,reference,voiceProfile:'mana-trained-v1',
+        source,reference,voiceProfile,delivery,japaneseFull,savedTakes:singingChoices(initiativeRef.current.studio.projects,source),
         genre:'original',start:0,seconds:1,wholeSong:true,
         separate:true,extractor:'mega-lead',backingGain:1,previewOnly:true,
       });
       nativeStarted=true;
-      setSongbookStatus('Mana is singing her '+(kind==='local'?'local':'web-discovered')+' cover…');
+      setSongbookStatus('Mana is singing her '+(selectedTrack?'local':'web-discovered')+' cover…');
       const deadline=Date.now()+120*60_000;
-      let result:{mix?:string;vocal?:string;seconds?:number;error?:string}|undefined;
+      let result:{qualityNotes?:string;passages?:StudioProject['passages'];practiceReview?:StudioProject['practiceReview'];singingTake?:StudioProject['singingTake'];singingReview?:string;voiceProfile?:{profileId?:string};mix?:string;vocal?:string;seconds?:number;error?:string}|undefined;
       while(!ctrl.signal.aborted&&Date.now()<deadline){
         await new Promise<void>(resolve=>setTimeout(resolve,1500));
         if(ctrl.signal.aborted)break;
@@ -1804,6 +1967,8 @@ export default function App() {
         }
       }
       if(ctrl.signal.aborted)throw Error('Cover conversion stopped.');
+      if(result&&voiceProfile!=='mana-reference'&&result.voiceProfile?.profileId!==voiceProfile)
+        throw Error('The rendered singing voice does not match your selection. The cover was not saved.');
       const mix=generatedAudioPath(result?.mix),vocal=generatedAudioPath(result?.vocal);
       const seconds=result?.seconds;
       if(!mix||!vocal||typeof seconds!=='number'||!Number.isFinite(seconds)||
@@ -1813,7 +1978,7 @@ export default function App() {
       const projectId='studio-'+uid(),at=new Date().toISOString();
       const project:StudioProject={
         id:projectId,kind:'cover',title:title.slice(0,120),createdAt:at,
-        status:'ready',source,vocal,mix,instrumental:'',
+        status:'ready',qualityNotes:result?.qualityNotes,passages:result?.passages,practiceReview:result?.practiceReview,singingTake:result?.singingTake,singingReview:result?.singingReview,source,vocal,mix,instrumental:'',
         seconds,artwork:'',error:'',...(attribution?{coverAttribution:attribution}:{}),
         settings:{genre:'original',wholeSong:true,start:0,seconds:1,
           separate:true,backingGain:1,vocalGain:1,reference,extractor:'mega-lead'},
@@ -1825,23 +1990,47 @@ export default function App() {
       changeInitiative({...initiativeRef.current,studio:{
         projects:[project,...library.projects],selectedId:projectId,
       }});
+      const completed=hunting?{...current,web:{...current.web,hunt:undefined}}:{...current};
+      if(selectedTrack&&kind==='web'&&completed.local.folder===scheduled.local.folder){
+        completed.local={...completed.local,used:[selectedTrack,...completed.local.used.filter(t=>t!==selectedTrack)].slice(0,100)};
+      }
+      if(manual){
+        if(hunting||selectedTrack)setSongbookState({...songbookRef.current,weeklyCovers:recordCoverOutcome(completed,'Saved opening in Music Studio · '+title)});
+        await flushPersistence();
+        setSongbookStatus('Saved in Music Studio · '+title);
+        return;
+      }
       const record={
         id:'cover-record-'+uid(),kind,week,at,title:project.title,
         sourceLabel,projectId,mix,vocal,seconds,
         ...(sourceUrl?{sourceUrl}:{}),
       };
-      const next=recordWeeklyCover(current,record,selectedTrack);
-      const outcome='Mana saved her '+(kind==='local'?'local':'web-discovered')+
+      const next=recordWeeklyCover(completed,record,selectedTrack);
+      const outcome='Mana saved her '+(selectedTrack?'local':'web-discovered')+
         ' weekly cover: '+title+'. '+reason.slice(0,120);
       setSongbookState({...songbookRef.current,weeklyCovers:recordCoverOutcome(next,outcome)});
       await flushPersistence();
       setSongbookStatus(outcome);
     }catch(error){
-      const msg=(ctrl.signal.aborted?'Weekly cover stopped.':
+      if(hunting){
+        const book=songbookRef.current,w=book.weeklyCovers;
+        const msg=ctrl.signal.aborted?'Opening search stopped.':'Opening attempt failed. '+String(error)+(w.web.hunt?' Mana will try again when idle.':'');
+        const next=ctrl.signal.aborted?{...w,web:{...w.web,hunt:undefined}}:w;
+        setSongbookState({...book,weeklyCovers:recordCoverOutcome(next,msg)});
+        setSongbookStatus(msg);
+        return;
+      }
+      if(manual){
+        setSongbookStatus(ctrl.signal.aborted?'Licensed cover stopped.':'Licensed cover unavailable: '+String(error));
+        return;
+      }
+      const current=songbookRef.current.weeklyCovers;
+      const after=searching&&canRetry&&!ctrl.signal.aborted?retryWebDiscovery(current,week):current;
+      const msg=(after!==current?'Retrying discovery once in 30 minutes. ':'')+(ctrl.signal.aborted?'Weekly cover stopped.':
         kind==='local'?'Local weekly cover unavailable: ':'Web weekly cover unavailable: ')+
         (ctrl.signal.aborted?'':String(error));
       setSongbookState({...songbookRef.current,
-        weeklyCovers:recordCoverOutcome(songbookRef.current.weeklyCovers,msg)});
+        weeklyCovers:recordCoverOutcome(after,msg)});
       setSongbookStatus(msg+' No finished cover was added.');
     }finally{
       if(nativeStarted)await invoke('singing_stop').catch(()=>{});
@@ -1858,31 +2047,35 @@ export default function App() {
   // timezone. The normal Sunday original and Sketchbook keep priority.
   useEffect(()=>{
     const check=()=>{
+      const hunt=songbookRef.current.weeklyCovers.web.hunt;
+      const due=songbookRef.current.weeklyCovers.musicPreference!=='japanese-anime'&&!!hunt&&Date.parse(hunt.next)<=Date.now();
       if(songbookRunning.current||sketchbookPlanning.current||sketchbookJob||
         llama.status!=='ready'||llama.imageBusy||storage.error||busy||reflecting||
         abortRef.current||hasChatDraft.current||mediaOccupied()||autoOutfitRunning||
         diaryArtId||diaryArtQueue.length||journalWriting||initiativeGenerating||
         reflectionDraft||showImageGeneration||showSketchbook||showSongbook||
-        showSinging||showSavedImages||showVision||roomEditorOpen||showGameDev||
+        showSinging||showSavedImages||showVision||roomEditorOpen||showCharacterBuilder||showGameDev||
         showCode||showDiary||showSettings||showBackgrounds||showWardrobe||
         showOutfitPrototype||showMemories||showGoals||showState||showThoughts||
         showFollowups||showActivities||showEvents||showNarratives||showSkills||
-        showChatArchives||archiving||document.visibilityState!=='visible'||
-        Date.now()-lastActivityAt.current<300_000)return;
+        showChatArchives||archiving||(!due&&document.visibilityState!=='visible')||
+        Date.now()-lastActivityAt.current<(due&&hunt.round===0?0:300_000))return;
       if(dueWeeklySong(songbookRef.current,new Date()))return;
       const state=songbookRef.current.weeklyCovers;
+      if(due){void runCover('web','',true);return;}
+      if(document.visibilityState!=='visible')return;
       const kind:WeeklyCoverKind|null=dueWeeklyCover(state,'local',new Date())?'local':
-        dueWeeklyCover(state,'web',new Date())?'web':null;
+        !hunt&&dueWeeklyCover(state,'web',new Date())?'web':null;
       if(kind){const week=dueWeeklyCover(state,kind,new Date());if(week)void runScheduledCover(kind,week);}
     };
     check();
     const timer=window.setInterval(check,60_000);
     return()=>window.clearInterval(timer);
-  },[songbook,songbookBusy,sketchbook,sketchbookJob,llama.status,llama.imageBusy,
+  },[musicMemories,songbook,songbookBusy,sketchbook,sketchbookJob,llama.status,llama.imageBusy,
     storage.error,busy,reflecting,autoOutfitRunning,diaryArtId,diaryArtQueue,
     journalWriting,initiativeGenerating,reflectionDraft,roomEditorOpen,
     showImageGeneration,showOutfitPrototype,showWardrobe,showSinging,showSongbook,
-    showSavedImages,showSketchbook,showVision,showCode,showGameDev,showDiary,
+    showSavedImages,showSketchbook,showVision,showCode,showGameDev,showCharacterBuilder,showDiary,
     showSettings,showBackgrounds,showMemories,showState,showGoals,showThoughts,
     showActivities,showFollowups,showEvents,showNarratives,showSkills,
     showChatArchives,archiving]);
@@ -1897,7 +2090,7 @@ export default function App() {
         autoOutfitRunning||diaryArtId||diaryArtQueue.length||journalWriting||
         initiativeGenerating||reflectionDraft||showImageGeneration||showSketchbook||
         showSongbook||showSinging||showSavedImages||showVision||roomEditorOpen||
-        showGameDev||showCode||showDiary||showSettings||showBackgrounds||showWardrobe||
+        showCharacterBuilder||showGameDev||showCode||showDiary||showSettings||showBackgrounds||showWardrobe||
         showOutfitPrototype||showMemories||showGoals||showState||showThoughts||
         showFollowups||showActivities||showEvents||showNarratives||showSkills||
         showChatArchives||archiving||document.visibilityState!=='visible'||
@@ -1912,7 +2105,7 @@ export default function App() {
       storage.error,busy,reflecting,autoOutfitRunning,diaryArtId,diaryArtQueue,
       journalWriting,initiativeGenerating,reflectionDraft,roomEditorOpen,
       showImageGeneration,showOutfitPrototype,showWardrobe,showSinging,showSongbook,
-      showSavedImages,showSketchbook,showVision,showCode,showGameDev,showDiary,
+      showSavedImages,showSketchbook,showVision,showCode,showGameDev,showCharacterBuilder,showDiary,
       showSettings,showBackgrounds,showMemories,showState,showGoals,showThoughts,
       showActivities,showFollowups,showEvents,showNarratives,showSkills,
       showChatArchives,archiving]);
@@ -1927,7 +2120,7 @@ export default function App() {
         hasChatDraft.current||mediaOccupied()||Date.now()-lastActivityAt.current<300_000||
         document.visibilityState!=='visible'||roomEditorOpen||showImageGeneration||
         showOutfitPrototype||showWardrobe||showSinging||showSongbook||showSavedImages||showSketchbook||showVision||
-        showCode||showGameDev||showDiary||showSettings||showBackgrounds||showMemories||
+        showCode||showCharacterBuilder||showGameDev||showDiary||showSettings||showBackgrounds||showMemories||
         showState||showGoals||showThoughts||showActivities||showFollowups||
         showEvents||showNarratives||showSkills||showChatArchives||archiving)return;
       const slot=dueSketchbookSlot(sketchbookRef.current,new Date());
@@ -1940,7 +2133,7 @@ export default function App() {
       storage.error,busy,reflecting,autoOutfitRunning,diaryArtId,diaryArtQueue,
       journalWriting,initiativeGenerating,reflectionDraft,roomEditorOpen,
       showImageGeneration,showOutfitPrototype,showWardrobe,showSinging,showSongbook,showSavedImages,showSketchbook,
-      showVision,showCode,showGameDev,showDiary,showSettings,showBackgrounds,
+      showVision,showCode,showGameDev,showCharacterBuilder,showDiary,showSettings,showBackgrounds,
       showMemories,showState,showGoals,showThoughts,showActivities,showFollowups,
       showEvents,showNarratives,showSkills,showChatArchives,archiving]);
 
@@ -2275,7 +2468,7 @@ export default function App() {
     busy||reflecting||abortRef.current||reflectionDraft||journalWriting||diaryArtId||diaryArtQueue.length||
     initiativeGenerating||hasChatDraft.current||mediaOccupied()?'Wait until Mana finishes her current activity.':
     showImageGeneration||roomEditorOpen||showSinging||showOutfitPrototype||showWardrobe||
-    showVision||showCode||showGameDev||showDiary||showSettings||showBackgrounds||
+    showVision||showCode||showCharacterBuilder||showGameDev||showDiary||showSettings||showBackgrounds||
     showSavedImages||showMemories||showState||showGoals||showThoughts||showActivities||
     showFollowups||showEvents||showNarratives||showSkills||showChatArchives||
     archiving?'Close the other tool before drawing.':'';
@@ -2298,7 +2491,9 @@ export default function App() {
       />
      </div>
      <div className="layout-room" id="main-room-panel" inert={mainLayout===1}>
-      <SceneVoice.Provider value={{ready:mainLayout!==1&&!showSinging&&!showSongbook&&!showSavedImages&&!showSketchbook&&!showGameDev&&llama.status==='ready'&&!busy&&!reflecting&&!diaryArtId&&!showImageGeneration&&!autoOutfitRunning&&!storage.error,speak:speakInRoom}}>
+      <SceneVoice.Provider value={{ready:mainLayout!==1&&!showSinging&&!showSongbook&&!showSavedImages&&!showSketchbook&&!showCharacterBuilder&&!showGameDev&&llama.status==='ready'&&!busy&&!reflecting&&!diaryArtId&&!showImageGeneration&&!autoOutfitRunning&&!storage.error,speak:speakInRoom}}>
+      <ManaTownAppearanceProvider look={cfg} mode={settings.manaTownAvatar??'modular'}>
+      <CharacterProfileContext.Provider value={{userName:settings.userName,userGender:settings.userGender,userBirthday:settings.userBirthday,manaIdentity:identity,manaAssets:avatar.assets,manaConfig:cfg}}>
       <CompanionRoom onForgetManaMemory={id=>setMemories(previous=>previous.filter(memory=>memory.id!==id))} episodes={episodes} memories={memories} events={events} onActivity={recordRoomActivity} timeZone={journal.timeZone} onEditingChange={setRoomEditorOpen}
        manaSpeechReady={llama.status==='ready'&&!busy&&!reflecting&&!diaryArtId&&!showImageGeneration&&!autoOutfitRunning&&!storage.error}
        onGatheringDecision={(owner,prompt,signal)=>speakInRoom(prompt,signal,owner,undefined,'invitation')}
@@ -2356,7 +2551,9 @@ export default function App() {
        canGenerateFurniture={!busy&&!reflecting&&!autoOutfitRunning&&!diaryArtId&&!showImageGeneration&&!storage.error}
        beforeFurnitureGeneration={async cpu=>cpu?async()=>{}:llama.pauseForImage()}
        projects={gameDev.projects} onOpenGameDev={entry=>{setGameDevEntry(entry);setShowGameDev(true);}}
-       visible={mainLayout!==1&&!showSinging&&!showSongbook&&!showSavedImages&&!showSketchbook&&!showGameDev}/>
+       visible={mainLayout!==1&&!showSinging&&!showSongbook&&!showSavedImages&&!showSketchbook&&!showCharacterBuilder&&!showGameDev}/>
+      </CharacterProfileContext.Provider>
+      </ManaTownAppearanceProvider>
       </SceneVoice.Provider>
       {mainLayout!==1&&!roomEditorOpen&&<button className="btn layout-seam layout-avatar-toggle"
        aria-controls="main-avatar-panel" aria-expanded={mainLayout===2}
@@ -2401,13 +2598,14 @@ export default function App() {
           <button className="btn" onClick={()=>setShowSkills(true)}>Skills</button>
           <button className="btn" onClick={()=>{setGameDevEntry({tab:'projects'});setShowGameDev(true);}}>Mana's Game Dev</button>
           <button className="btn" onClick={()=>setMainLayout(2)}>Companion Room</button>
+          <button className="btn" onClick={()=>setShowCharacterBuilder(true)}>Character builder</button>
           <button className="btn" onClick={()=>setShowCode(true)}>Code playground</button>
           <button className="btn" disabled={busy||reflecting} onClick={()=>setShowVision(true)}>Images</button>
           <button className="btn" disabled={autoOutfitRunning||busy||reflecting} onClick={()=>{setChatPicture(undefined);setShowImageGeneration(true);}}>Create picture</button>
           <button className="btn" disabled={autoOutfitRunning||busy||reflecting||!avatar.assets||showImageGeneration} onClick={()=>{setAtelierCategory('outfit');setPrototypePicture(undefined);setShowOutfitPrototype(true);}}>Atelier</button>
           <button className="btn" onClick={()=>setShowSavedImages(true)}>Image gallery</button>
           <button className="btn" onClick={()=>setShowSketchbook(true)}>Sketchbook ({sketchbook.entries.length})</button>
-          <button className="btn" disabled={autoOutfitRunning||busy||reflecting} onClick={()=>setShowSinging(true)}>Songs</button>
+          <button className="btn" onClick={()=>{lastActivityAt.current=Date.now();setShowSinging(true);}}>Songs</button>
           <button className="btn" disabled={(autoOutfitRunning||busy||reflecting)&&!songbookBusy} onClick={()=>{lastActivityAt.current=Date.now();setShowSongbook(true);}}>Songbook ({songbook.entries.length})</button>
           </MoreTools>
         </header>
@@ -2480,7 +2678,7 @@ export default function App() {
         />
       </main>
 
-      <SingingDrawer active={showSinging&&!showSavedImages&&!showSongbook} initiative={initiative} onInitiative={changeInitiative} onBusy={setReflecting} coverHandoff={coverHandoff} onCoverHandoffConsumed={()=>setCoverHandoff(null)} translationHandoff={translationHandoff} onTranslationHandoffConsumed={()=>setTranslationHandoff(null)} onClose={()=>setShowSinging(false)}/>
+      <SingingDrawer memoryIdea={musicMemories.length?momentPrompt(musicMemories):undefined} chatPort={llama.status==='ready'?llama.port:undefined} active={showSinging&&!showSavedImages&&!showSongbook} initiative={initiative} onInitiative={changeInitiative} onBusy={setStudioBusy} externalBusy={autoOutfitRunning||busy||backgroundBusy} coverHandoff={coverHandoff} onCoverHandoffConsumed={()=>setCoverHandoff(null)} translationHandoff={translationHandoff} onTranslationHandoffConsumed={()=>setTranslationHandoff(null)} onClose={()=>setShowSinging(false)}/>
       {showSongbook&&<SongbookWorkspace name={settings.charName} state={songbook} status={songbookStatus}
         busy={songbookBusy} unavailableReason={songbookUnavailable}
         voiceUnavailableReason={songbookVoiceUnavailable}
@@ -2618,6 +2816,23 @@ export default function App() {
         onCompose={()=>{if(!songbookUnavailable){lastActivityAt.current=Date.now();void composeOriginalSong('manual-'+uid(),'manual');}}}
         onComposeAnime={()=>{if(!songbookUnavailable){lastActivityAt.current=Date.now();void composeOriginalSong('manual-'+uid(),'manual','anime-opening-original');}}}
         onStop={()=>songbookController.current?.abort()}
+        onLicensedCover={()=>{lastActivityAt.current=Date.now();void runCover('web','',true);}}
+        onOpeningHunt={()=>setOpeningHunt(false)}
+        onOpeningVote={(index,vote)=>{
+          const book=songbookRef.current,w=book.weeklyCovers;
+          const explored=w.web.explored?.map((a,i)=>i===index?{...a,vote:a.vote===vote?undefined:vote}:a);
+          setSongbookState({...book,weeklyCovers:{...w,web:{...w.web,explored}}});
+        }}
+        onOpeningPicks={enabled=>{
+          const current=songbookRef.current;
+          const weekly=enabled?configureWeeklyCover({...current.weeklyCovers,timeZone:journalRef.current.timeZone},'web',true):current.weeklyCovers;
+          setSongbookState({...current,weeklyCovers:{...weekly,web:{...weekly.web,openingPicks:enabled,...(!enabled?{hunt:undefined}:{})}}});
+        }}
+        onLicensedImports={enabled=>{
+          const current=songbookRef.current;
+          const weekly=current.weeklyCovers;
+          setSongbookState({...current,weeklyCovers:{...weekly,web:{...weekly.web,licensedImports:enabled}}});
+        }}
         onDiscoverCover={theme=>{lastActivityAt.current=Date.now();void discoverCoverIdea(theme);}}
         onRemoveCoverIdea={id=>{lastActivityAt.current=Date.now();setSongbookState(removeCoverIdea(songbookRef.current,id));}}
         onPrepareCover={(id,rights,acknowledged)=>{lastActivityAt.current=Date.now();void prepareReviewedCover(id,rights,acknowledged);}}
@@ -2636,7 +2851,7 @@ export default function App() {
           lastActivityAt.current=Date.now();
           const current=songbookRef.current;
           setSongbookState({...current,weeklyCovers:setCoverMusicPreference(current.weeklyCovers,preference)});
-          setSongbookStatus(preference==='english-anime'?
+          setSongbookStatus(preference==='japanese-anime'?'Japanese anime selection enabled for approved recordings.':preference==='english-anime'?
             'English anime opening covers preferred. Existing recordings are not translated or re-lyricized.':
             'General musical cover selection restored.');
         }}
@@ -2678,6 +2893,7 @@ export default function App() {
         onRemove={id=>{lastActivityAt.current=Date.now();if(sketchbookReviewingId===id)sketchbookReviewController.current?.abort();const next=removeSketchbookEntry(sketchbookRef.current,id);sketchbookRef.current=next;saveSketchbook(next);setSketchbook(next);setSketchbookStatus('Removed from Sketchbook. The picture is still in Image Gallery.');}}
         onClose={()=>{lastActivityAt.current=Date.now();sketchbookReviewController.current?.abort();setShowSketchbook(false);}}/>}
       {showVision&&<VisionDrawer exePath={settings.exePath} chatPort={llama.port} canDiscuss={llama.status==='ready'&&!busy&&!reflecting&&!storage.error} onBusy={setReflecting} onClose={()=>setShowVision(false)} onDiscuss={text=>{setShowVision(false);void send(text);}}/>}
+      {showCharacterBuilder&&<CharacterBuilder onClose={()=>setShowCharacterBuilder(false)}/>}
       {showSettings && (
         <SettingsDrawer
           settings={settings}
@@ -2739,7 +2955,7 @@ export default function App() {
         onClose={()=>{if(goalGenerating||workGenerating)abortRef.current?.abort();setShowGoals(false);}} />}
 
       {sketchbookJob&&<div className="diary-art-job"><strong>Mana’s Sketchbook</strong><p role="status">{sketchbookStatus}</p><ImageGenerationDrawer key={sketchbookJob.slotId} inline showSave={false} initialRequest={sketchbookJob.prepared.pictureRequest} available={!busy&&!reflecting&&!storage.error} beforeGenerate={async(cpu,signal)=>cpu?async()=>{}:llama.pauseForImage(signal)} onGenerated={image=>{void saveScheduledSketchbookImage(sketchbookJob,image);}} onFailure={error=>{if(sketchbookJob.mode==='manual')manualSketchbookId.current=null;recordDrawingStatus('failed','Sketchbook drawing failed: '+error);setSketchbookJob(null);setShowImageGeneration(false);}} onStopped={()=>{if(sketchbookJob.mode==='manual')manualSketchbookId.current=null;recordDrawingStatus('cancelled','Sketchbook drawing stopped.');setSketchbookJob(null);setShowImageGeneration(false);}} onClose={()=>{if(sketchbookJob.mode==='manual')manualSketchbookId.current=null;recordDrawingStatus('cancelled','Sketchbook drawing dismissed.');setSketchbookJob(null);setShowImageGeneration(false);}} onSave={()=>{}}/></div>}
-      {diaryArtId&&diaryArtRequest&&<div className="diary-art-job"><strong>Illustrating diary</strong><ImageGenerationDrawer key={diaryArtId} inline initialRequest={diaryArtRequest} available={!busy&&!reflecting&&!storage.error} beforeGenerate={async(_cpu,signal)=>llama.pauseForImage(signal)} prepareReferences={avatar.assets?async signal=>prepareDiaryReferenceSet(await prepareAvatarReference(avatar.assets!,cfg,signal,1024),diaryArtRequest.referenceCast,signal):undefined} onStopped={()=>finishDiaryArt('Illustration stopped. Diary text is saved; use Add illustration to retry.')} onFailure={message=>finishDiaryArt('Diary text is safe. Picture failed: '+message)} onGenerated={image=>{void retainDiaryArtwork(diaryArtId,image);}} onClose={()=>finishDiaryArt('Illustration cancelled. Diary text is saved; use Add illustration to retry.')} onSave={()=>{}}/></div>}
+      {diaryArtId&&diaryArtRequest&&<div className="diary-art-job"><strong>Illustrating diary</strong><ImageGenerationDrawer key={diaryArtId} inline initialRequest={diaryArtRequest} prepareReference={avatar.assets?signal=>prepareAvatarReference(avatar.assets!,cfg,signal,1024):undefined} available={!busy&&!reflecting&&!storage.error} beforeGenerate={async(_cpu,signal)=>llama.pauseForImage(signal)} prepareReferences={avatar.assets?async signal=>prepareDiaryReferenceSet(await prepareAvatarReference(avatar.assets!,cfg,signal,1024),diaryArtRequest.referenceCast,signal):undefined} onStopped={()=>finishDiaryArt('Illustration stopped. Diary text is saved; use Add illustration to retry.')} onFailure={message=>finishDiaryArt('Diary text is safe. Picture failed: '+message)} onGenerated={image=>{void retainDiaryArtwork(diaryArtId,image);}} onClose={()=>finishDiaryArt('Illustration cancelled. Diary text is saved; use Add illustration to retry.')} onSave={()=>{}}/></div>}
       {showDiary && <DiaryDrawer name={settings.charName} entries={diary} artworkStatus={diaryArtStatus} artworkBusy={!!diaryArtId||!!diaryArtQueue.length} onIllustrate={id=>setDiaryArtQueue(q=>q.includes(id)?q:[...q,id])} onRemoveIllustration={id=>setDiary(prev=>prev.map(e=>{if(e.id!==id)return e;const {illustration,...rest}=e;return rest;}))} draft={reflectionDraft} generating={reflecting}
         onRestore={(id)=>{const entry=diary.find((e)=>e.id===id);if(entry?.journalDate&&diary.some((e)=>!e.deletedAt&&e.journalDate===entry.journalDate)){setJournalStatus("An entry for that day already exists. Move it to Recently deleted before restoring the earlier one.");return;}setDiary((prev)=>prev.map((e)=>{if(e.id!==id)return e;const {deletedAt,...restored}=e;return restored;}));}}
         onPurge={(id)=>setDiary((prev)=>prev.filter((e)=>e.id!==id))}
@@ -2756,8 +2972,8 @@ export default function App() {
         onClose={() => { if (reflecting && !journalWriting) abortRef.current?.abort(); setShowDiary(false); }} />}
 
       {showBackgrounds&&<BackgroundPicker cfg={cfg} onChange={changeCfg} onClose={()=>setShowBackgrounds(false)}/>}
-      {avatar.assets&&<><GeneratedHair background assets={avatar.assets} cfg={cfg} available={!roomEditorOpen&&!autoOutfitRunning&&llama.status==='ready'&&!busy&&!reflecting&&!storage.error&&!showImageGeneration&&!showOutfitPrototype&&!showWardrobe&&!showGameDev&&!showSinging&&!showSongbook&&!showVision&&!showDiary&&!showSavedImages&&!showSketchbook} canAutoCreate={()=>!sketchbookPlanning.current&&!sketchbookJob&&!showSketchbook&&!showSongbook&&!songbookRunning.current&&Date.now()-lastActivityAt.current>120000&&!hasChatDraft.current&&!abortRef.current&&!mediaOccupied()} onRunningChange={setAutoOutfitRunning} beforeGenerate={()=>llama.pauseForImage()} onCreated={()=>{void avatar.reload();}}/><GeneratedAccessories background chooseIdea={chooseAccessoryIdea} assets={avatar.assets} cfg={cfg} available={!roomEditorOpen&&!autoOutfitRunning&&llama.status==='ready'&&!busy&&!reflecting&&!storage.error&&!showImageGeneration&&!showOutfitPrototype&&!showWardrobe&&!showGameDev&&!showSinging&&!showSongbook&&!showVision&&!showDiary&&!showSavedImages&&!showSketchbook} canAutoCreate={()=>!sketchbookPlanning.current&&!sketchbookJob&&!showSketchbook&&!showSongbook&&!songbookRunning.current&&Date.now()-lastActivityAt.current>120000&&!hasChatDraft.current&&!abortRef.current&&!mediaOccupied()} onRunningChange={setAutoOutfitRunning} beforeGenerate={()=>llama.pauseForImage()} onCreated={()=>{void avatar.reload();}}/></>}
-      {avatar.assets&&<GeneratedOutfits chooseIdea={chooseOutfitIdea} background timeZone={journal.timeZone} assets={avatar.assets} cfg={cfg} available={!roomEditorOpen&&!autoOutfitRunning&&llama.status==='ready'&&!busy&&!reflecting&&!storage.error&&!showImageGeneration&&!showOutfitPrototype&&!showWardrobe&&!showGameDev&&!showSinging&&!showSongbook&&!showVision&&!showDiary} canAutoCreate={()=>!sketchbookPlanning.current&&!sketchbookJob&&!showSketchbook&&!showSongbook&&!songbookRunning.current&&Date.now()-lastActivityAt.current>120000&&!hasChatDraft.current&&!abortRef.current&&!mediaOccupied()} onRunningChange={setAutoOutfitRunning} beforeGenerate={()=>llama.pauseForImage()} onSaved={(id,name)=>{changeCfg({...savedCfgRef.current,outfitNames:{...savedCfgRef.current.outfitNames,[id]:name}});void avatar.reload();}}/>}
+      {avatar.assets&&<><GeneratedHair background assets={avatar.assets} cfg={cfg} available={!roomEditorOpen&&!autoOutfitRunning&&llama.status==='ready'&&!busy&&!reflecting&&!storage.error&&!showImageGeneration&&!showOutfitPrototype&&!showWardrobe&&!showCharacterBuilder&&!showGameDev&&!showSinging&&!showSongbook&&!showVision&&!showDiary&&!showSavedImages&&!showSketchbook} canAutoCreate={()=>!sketchbookPlanning.current&&!sketchbookJob&&!showSketchbook&&!showSongbook&&!songbookRunning.current&&Date.now()-lastActivityAt.current>120000&&!hasChatDraft.current&&!abortRef.current&&!mediaOccupied()} onRunningChange={setAutoOutfitRunning} beforeGenerate={()=>llama.pauseForImage()} onCreated={()=>{void avatar.reload();}}/><GeneratedAccessories background chooseIdea={chooseAccessoryIdea} assets={avatar.assets} cfg={cfg} available={!roomEditorOpen&&!autoOutfitRunning&&llama.status==='ready'&&!busy&&!reflecting&&!storage.error&&!showImageGeneration&&!showOutfitPrototype&&!showWardrobe&&!showCharacterBuilder&&!showGameDev&&!showSinging&&!showSongbook&&!showVision&&!showDiary&&!showSavedImages&&!showSketchbook} canAutoCreate={()=>!sketchbookPlanning.current&&!sketchbookJob&&!showSketchbook&&!showSongbook&&!songbookRunning.current&&Date.now()-lastActivityAt.current>120000&&!hasChatDraft.current&&!abortRef.current&&!mediaOccupied()} onRunningChange={setAutoOutfitRunning} beforeGenerate={()=>llama.pauseForImage()} onCreated={()=>{void avatar.reload();}}/></>}
+      {avatar.assets&&<GeneratedOutfits chooseIdea={chooseOutfitIdea} background timeZone={journal.timeZone} assets={avatar.assets} cfg={cfg} available={!roomEditorOpen&&!autoOutfitRunning&&llama.status==='ready'&&!busy&&!reflecting&&!storage.error&&!showImageGeneration&&!showOutfitPrototype&&!showWardrobe&&!showCharacterBuilder&&!showGameDev&&!showSinging&&!showSongbook&&!showVision&&!showDiary} canAutoCreate={()=>!sketchbookPlanning.current&&!sketchbookJob&&!showSketchbook&&!showSongbook&&!songbookRunning.current&&Date.now()-lastActivityAt.current>120000&&!hasChatDraft.current&&!abortRef.current&&!mediaOccupied()} onRunningChange={setAutoOutfitRunning} beforeGenerate={()=>llama.pauseForImage()} onSaved={(id,name)=>{changeCfg({...savedCfgRef.current,outfitNames:{...savedCfgRef.current.outfitNames,[id]:name}});void avatar.reload();}}/>}
       {showOutfitPrototype&&avatar.assets&&<Atelier initialCategory={atelierCategory} onReviewSaved={()=>{setReturnToReview(true);setShowOutfitPrototype(false);setShowWardrobe(true);}} onWardrobeSaved={()=>avatar.reload()} assets={avatar.assets} cfg={cfg} initial={prototypePicture} available={!busy&&!reflecting&&!storage.error} beforeGenerate={async cpu=>cpu?async()=>{}:llama.pauseForImage()} onSaveImage={savePictureToLibrary} onClose={()=>setShowOutfitPrototype(false)}/>}
       {showWardrobe && wardrobe && (
         <Wardrobe chooseOutfitIdea={chooseOutfitIdea} chooseAccessoryIdea={chooseAccessoryIdea} onCreateItem={category=>{setPrototypePicture(undefined);setAtelierCategory(category);setShowWardrobe(false);setShowOutfitPrototype(true);}} initialReview={returnToReview||!!prototypePicture?.reviewId} creationAvailable={!autoOutfitRunning&&!busy&&!reflecting&&!storage.error&&!showImageGeneration} beforeOutfitGenerate={()=>llama.pauseForImage()} onOutfitSaved={()=>avatar.reload()} onEditOutfit={image=>{setAtelierCategory('outfit');setPrototypePicture(image);setShowWardrobe(false);setShowOutfitPrototype(true);}} assets={avatar.assets??undefined}
@@ -2784,4 +3000,3 @@ export default function App() {
     </div>
   );
 }
-

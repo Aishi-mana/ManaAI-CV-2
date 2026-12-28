@@ -25,17 +25,17 @@ function loader(mocks = {}, globals = {}) {
   return load;
 }
 const load=loader(),routine=load('src/core/friendshipRoutines.ts'),gather=load('src/core/characterGatherings.ts');
-const now=new Date('2026-11-28T02:00:00Z'),zone='Asia/Singapore',pairs=[{first:'mana',second:'orion'}];
+const now=new Date('2026-11-28T02:00:00Z'),zone='Asia/Singapore',pairs=[{first:'iris',second:'orion'}];
 const memory=(id,owner,partner,at,activity='Café break')=>({id:`${id}:${owner}:${partner}`,owner,with:partner,at,activity,fact:`${owner} and ${partner} shared a café break.`});
-const memories=[...['2026-11-20T04:00:00Z','2026-11-24T04:00:00Z'].flatMap((at,i)=>[memory('cafe-'+i,'mana','orion',at),memory('cafe-'+i,'orion','mana',at)])];
+const memories=[...['2026-11-20T04:00:00Z','2026-11-24T04:00:00Z'].flatMap((at,i)=>[memory('cafe-'+i,'iris','orion',at),memory('cafe-'+i,'orion','iris',at)])];
 const opportunities=(list=memories,people=pairs,history=[],events=[],shelter=false)=>routine.friendshipRoutineOpportunities(list,people,history,zone,events,now,shelter);
 const plan=(choice=opportunities()[0])=>({id:'friendship-plan',host:choice.host,guest:choice.guest,kind:choice.slot.kind,title:'',message:'Would you like a café break?',reply:'Yes, I would like to.',createdAt:now.toISOString(),startsAt:choice.slot.startsAt,endsAt:choice.slot.endsAt,status:'planned',friendship:{basis:choice.basis,mode:choice.mode,sources:choice.sources,lastTogether:choice.lastTogether,reason:'I would like to catch up over a quiet break.'}});
 test('close friends can choose existing projects without inventing progress or unsupported workshop trips',()=>{
  const goals=load('src/core/townPersonalGoals.ts'),notes=goals.readTownGoal('{"choice":"reading-notes","reason":"Collect useful notes."}','atlas',new Date('2026-11-25T02:00:00Z'));
  const own=memories.map(m=>({...m,id:m.id.replaceAll('orion','atlas'),owner:m.owner==='orion'?'atlas':m.owner,with:m.with==='orion'?'atlas':m.with}));
- const choices=routine.friendshipRoutineOpportunities(own,[{first:'mana',second:'atlas'}],[],zone,[],now,false,[notes]),project=choices.find(c=>c.projects?.includes(notes.id));assert.ok(project);assert.equal(project.slot.kind,'read');assert.equal(project.basis,'company');assert.match(project.facts.join(' '),/unfinished project/);assert.equal(notes.evidence.length,0);
+ const choices=routine.friendshipRoutineOpportunities(own,[{first:'iris',second:'atlas'}],[],zone,[],now,false,[notes]),project=choices.find(c=>c.projects?.includes(notes.id));assert.ok(project);assert.equal(project.slot.kind,'read');assert.equal(project.basis,'company');assert.match(project.facts.join(' '),/unfinished project/);assert.equal(notes.evidence.length,0);
  const saved={...plan(project),friendship:{...plan(project).friendship,projects:project.projects}};assert.equal(gather.validateCharacterGatherings([saved]).length,1);assert.ok(routine.friendshipPlanStillGrounded(saved,own,now.getTime(),[notes]));assert.equal(routine.friendshipPlanStillGrounded(saved,own,now.getTime(),[]),false);assert.equal(routine.friendshipPlanStillGrounded(saved,own,now.getTime(),[{...notes,completedAt:now.toISOString()}]),false);
- assert.ok(!routine.friendshipRoutineOpportunities(own,[{first:'mana',second:'atlas'}],[],zone,[],now,true,[notes]).some(c=>c.projects));
+ assert.ok(!routine.friendshipRoutineOpportunities(own,[{first:'iris',second:'atlas'}],[],zone,[],now,true,[notes]).some(c=>c.projects));
  assert.equal(gather.validateCharacterGatherings([{...saved,friendship:{...saved.friendship,projects:['same','same']}}]).length,0);
 });
 function completedOutings(){return ['2026-11-14','2026-11-17','2026-11-20'].map((day,i)=>({...plan(),id:'completed-'+i,friendship:undefined,createdAt:day+'T02:00:00Z',startsAt:day+'T04:00:00Z',endsAt:day+'T04:30:00Z',startedAt:day+'T04:00:00Z',completedAt:day+'T04:02:00Z',status:'completed'}));}
@@ -59,7 +59,7 @@ test('duplicate mirrors, one afternoon, future records and invitations never man
  assert.equal(opportunities(memories.map(m=>({...m,activity:'Project update',id:'project-update:'+m.id}))).length,0);
 });
 test('recent company, existing plans, work, town events and weather protect routines and variety',()=>{
- assert.equal(opportunities([...memories,memory('recent','mana','orion','2026-11-27T04:00:00Z')]).length,0);
+ assert.equal(opportunities([...memories,memory('recent','iris','orion','2026-11-27T04:00:00Z')]).length,0);
  assert.equal(opportunities(memories,pairs,[plan()]).length,0);
  const events=[{id:'first-day',title:'Town holiday',date:'2026-11-28',start:'10:00',end:'20:00'},{id:'second-day',title:'Town holiday',date:'2026-11-29',start:'10:00',end:'20:00'}];assert.equal(opportunities(memories,pairs,[],events).length,0);
  const drawing=memories.map(m=>({...m,id:m.id.replace('cafe','sketch'),activity:'Park sketching',fact:'They sketched together by the pond.'}));assert.ok(opportunities(drawing).some(c=>c.slot.kind==='sketch'));assert.ok(opportunities(drawing,pairs,[],[],true).every(c=>c.slot.kind==='cafe'));
@@ -69,12 +69,12 @@ test('saved friendship plans retain provenance without becoming recurring schedu
  const saved=gather.validateCharacterGatherings([plan()]);assert.equal(saved.length,1);assert.equal(saved[0].friendship.sources.length,2);assert.equal(saved[0].status,'planned');assert.equal(saved[0].completedAt,undefined);assert.ok(routine.friendshipPlanStillGrounded(saved[0],memories,now.getTime()));
  assert.equal(routine.friendshipPlanStillGrounded(saved[0],memories.filter(m=>m.id!==saved[0].friendship.sources[0]),now.getTime()),false);
  for(const patch of [{sources:['fake']},{sources:['same','same']},{lastTogether:'2026-12-01T04:00:00Z'},{reason:''}])assert.equal(gather.validateCharacterGatherings([{...plan(),friendship:{...plan().friendship,...patch}}]).length,0);
- assert.match(gather.characterGatheringContext(saved,'mana',now.getTime()),/freeTimeChoice/);
+ assert.match(gather.characterGatheringContext(saved,'iris',now.getTime()),/freeTimeChoice/);
 });
 test('older familiar company can inform free-time choices without inventing preferences or ignoring rest',()=>{
- const free=load('src/core/freeTimeChoices.ts'),context=free.freeTimeContext('mana',[],[],memories,zone,now,80);assert.ok(context.sources.some(s=>s.includes('Familiar company with Orion')));
- const forgotten=free.freeTimeContext('mana',[],[],memories.slice(0,2),zone,now,80);assert.ok(!forgotten.sources.some(s=>s.includes('Familiar company')));
- assert.equal(free.freeTimeSocialAllowed({mode:'quiet'}),false);assert.equal(free.freeTimeSocialAllowed({mode:'rest'}),false);assert.match(free.freeTimePrompt('mana',context),/never mean someone feels lonely/);
+ const free=load('src/core/freeTimeChoices.ts'),context=free.freeTimeContext('iris',[],[],memories,zone,now,80);assert.ok(context.sources.some(s=>s.includes('Familiar company with Orion')));
+ const forgotten=free.freeTimeContext('iris',[],[],memories.slice(0,2),zone,now,80);assert.ok(!forgotten.sources.some(s=>s.includes('Familiar company')));
+ assert.equal(free.freeTimeSocialAllowed({mode:'quiet'}),false);assert.equal(free.freeTimeSocialAllowed({mode:'rest'}),false);assert.match(free.freeTimePrompt('iris',context),/never mean someone feels lonely/);
 });
 function organizer(decide){
  let at=now.getTime(),run,tick,started=0;const effects=[],calls=[],room={current:{sharedMemories:memories}};
@@ -82,24 +82,24 @@ function organizer(decide){
  const react={useRef:current=>({current}),useState:initial=>[typeof initial==='function'?initial():initial,()=>{}],useEffect:fn=>effects.push(fn)};
  const math=Object.create(Math);math.random=()=>.1;
  const local=loader({react,'./useSceneTask':{useSceneTask:(_e,_r,_i,_l,fn)=>{run=fn;}},'../core/companionRoom':{saveRoom(){}}},{Date:ClockDate,Math:math,document:{visibilityState:'visible'},window:{setInterval:fn=>{tick=fn;return 1;},clearInterval(){}}});
- const options={groupCafe:true,extraPairs:pairs,room,enabled:true,ready:true,busy:false,sheltering:false,timeZone:zone,events:[],lease:{current:undefined},socialAllowed:()=>true,free:id=>id==='mana'||id==='orion',decide:async(owner,prompt,signal)=>{calls.push(owner);return decide(owner,prompt,signal);},start:()=>{started++;return true;},running:()=>true,cancel(){}};
+ const options={groupCafe:true,extraPairs:pairs,room,enabled:true,ready:true,busy:false,sheltering:false,timeZone:zone,events:[],lease:{current:undefined},socialAllowed:()=>true,free:id=>id==='iris'||id==='orion',decide:async(owner,prompt,signal)=>{calls.push(owner);return decide(owner,prompt,signal);},start:()=>{started++;return true;},running:()=>true,cancel(){}};
  const api=local('src/components/useCharacterGatherings.ts').useCharacterGatherings(options);effects.forEach(fn=>fn());
  return {room,options,api,calls,run:(signal=new AbortController().signal)=>run(signal),due:()=>{at=Date.parse(room.current.characterGatherings[0].startsAt);tick();return started;},tick:()=>tick()};
 }
-function invitation(){const c=opportunities().find(c=>c.host==='mana');return JSON.stringify({id:c.id,text:'Would you like a café break together?',reason:'I would enjoy catching up after our café afternoons.'});}
+function invitation(){const c=opportunities().find(c=>c.host==='iris');return JSON.stringify({id:c.id,text:'Would you like a café break together?',reason:'I would enjoy catching up after our café afternoons.'});}
 test('shared project invitations inform both characters and discard a goal completed during consent',async()=>{
  const goals=load('src/core/townPersonalGoals.ts');
  for(const stale of [false,true]){
   let h;h=organizer(async(owner,prompt)=>{if(prompt.includes('Options (data):')){const choices=JSON.parse(prompt.match(/Options \(data\): (\[.*\])\./s)[1]),choice=choices.find(c=>c.unfinishedProjects);assert.ok(choice);return JSON.stringify({id:choice.id,text:'Shall we work on your reading notes together?',reason:'It would be nice to share this session.'});}assert.match(prompt,/Proposed project session/);if(stale)h.room.current.personalGoals[0].completedAt=now.toISOString();return '{"accepted":true,"text":"I would like to."}';});
-  h.options.free=id=>id==='mana'||id==='atlas';h.room.current.sharedMemories=memories.map(m=>({...m,id:m.id.replaceAll('orion','atlas'),owner:m.owner==='orion'?'atlas':m.owner,with:m.with==='orion'?'atlas':m.with}));h.options.extraPairs=[{first:'mana',second:'atlas'}];h.room.current.personalGoals=[goals.readTownGoal('{"choice":"reading-notes","reason":"Keep notes."}','atlas',new Date('2026-11-25T02:00:00Z'))];
+  h.options.free=id=>id==='iris'||id==='atlas';h.room.current.sharedMemories=memories.map(m=>({...m,id:m.id.replaceAll('orion','atlas'),owner:m.owner==='orion'?'atlas':m.owner,with:m.with==='orion'?'atlas':m.with}));h.options.extraPairs=[{first:'iris',second:'atlas'}];h.room.current.personalGoals=[goals.readTownGoal('{"choice":"reading-notes","reason":"Keep notes."}','atlas',new Date('2026-11-25T02:00:00Z'))];
   await h.run();assert.equal(h.calls.length,2);if(stale)assert.equal(h.room.current.characterGatherings,undefined);else{assert.equal(h.room.current.characterGatherings[0].friendship.projects.length,1);assert.equal(h.room.current.personalGoals[0].evidence.length,0);}
  }
 });
 test('the live organizer asks both models and changes a free-time destination only after agreement',async()=>{
  const h=organizer(async(_owner,prompt)=>prompt.includes('one-time change')?invitation():'{"accepted":true,"text":"I would like that."}');await h.run();
- assert.deepEqual(h.calls,['mana','orion']);assert.equal(h.room.current.characterGatherings.length,1);const p=h.room.current.characterGatherings[0];assert.ok(p.friendship);assert.equal(p.status,'planned');assert.equal(p.kind,'cafe');assert.equal(p.startedAt,undefined);assert.equal(p.completedAt,undefined);
+ assert.deepEqual(h.calls,['iris','orion']);assert.equal(h.room.current.characterGatherings.length,1);const p=h.room.current.characterGatherings[0];assert.ok(p.friendship);assert.equal(p.status,'planned');assert.equal(p.kind,'cafe');assert.equal(p.startedAt,undefined);assert.equal(p.completedAt,undefined);
  const saved=load('src/core/companionRoom.ts').validateRoom(h.room.current);assert.equal(saved.characterGatherings[0].friendship.reason,p.friendship.reason);
- assert.equal(h.due(),1);assert.equal(h.room.current.characterGatherings[0].status,'going');h.api.record('cafe-meetup','A shared break',['mana']);assert.equal(h.room.current.characterGatherings[0].status,'going');h.api.record('cafe-meetup','A shared break',['mana','orion']);assert.equal(h.room.current.characterGatherings[0].status,'completed');
+ assert.equal(h.due(),1);assert.equal(h.room.current.characterGatherings[0].status,'going');h.api.record('cafe-meetup','A shared break',['iris']);assert.equal(h.room.current.characterGatherings[0].status,'going');h.api.record('cafe-meetup','A shared break',['iris','orion']);assert.equal(h.room.current.characterGatherings[0].status,'completed');
 });
 test('declines, quiet time, stale evidence and cancelled model requests leave ordinary routines intact',async()=>{
  const declined=organizer(async(_owner,prompt)=>prompt.includes('one-time change')?invitation():'{"accepted":false,"text":"A quiet afternoon for me."}');await declined.run();await declined.run();assert.equal(declined.calls.length,2);assert.equal(declined.room.current.characterGatherings[0].status,'cancelled');assert.equal(declined.room.current.characterGatherings[0].startedAt,undefined);
@@ -109,7 +109,7 @@ test('declines, quiet time, stale evidence and cancelled model requests leave or
 });
 test('forgetting source experiences cancels an unstarted routine choice but does not rewrite completed history',async()=>{
  const h=organizer(async(_owner,prompt)=>prompt.includes('one-time change')?invitation():'{"accepted":true,"text":"Yes."}');await h.run();h.room.current.sharedMemories=[];h.tick();assert.equal(h.room.current.characterGatherings[0].status,'cancelled');assert.match(h.room.current.characterGatherings[0].reason,/no longer available/);
- const done=organizer(async(_owner,prompt)=>prompt.includes('one-time change')?invitation():'{"accepted":true,"text":"Yes."}');await done.run();done.due();done.api.record('cafe-meetup','A shared break',['mana','orion']);done.room.current.sharedMemories=[];done.tick();assert.equal(done.room.current.characterGatherings[0].status,'completed');
+ const done=organizer(async(_owner,prompt)=>prompt.includes('one-time change')?invitation():'{"accepted":true,"text":"Yes."}');await done.run();done.due();done.api.record('cafe-meetup','A shared break',['iris','orion']);done.room.current.sharedMemories=[];done.tick();assert.equal(done.room.current.characterGatherings[0].status,'completed');
 });
 test('phone plans explain the actual friendship choice and offer cancellation without presenting a permanent habit',()=>{
  const React=require('react'),{renderToStaticMarkup}=require('react-dom/server'),List=load('src/components/CharacterGatheringList.tsx').default;
@@ -122,6 +122,6 @@ test('shared garden or festival time can inspire lunch without inventing a repea
 });
 test('friendship choices use exactly the pair activities supported by existing movement controllers',()=>{
  assert.deepEqual(Array.from(gather.gatheringKindsForPair('luna','orion')),['sketch','cafe']);assert.deepEqual(Array.from(gather.gatheringKindsForPair('lyra','atlas')),['read','cafe']);assert.deepEqual(Array.from(gather.gatheringKindsForPair('luna','lyra')),['sketch','read']);
- const records=memories.map(m=>({...m,id:m.id.replace('cafe','reading').replaceAll('mana','luna'),owner:m.owner==='mana'?'luna':m.owner,with:m.with==='mana'?'luna':m.with,activity:'Park reading',fact:'They read together.'}));
+ const records=memories.map(m=>({...m,id:m.id.replace('cafe','reading').replaceAll('iris','luna'),owner:m.owner==='iris'?'luna':m.owner,with:m.with==='iris'?'luna':m.with,activity:'Park reading',fact:'They read together.'}));
  assert.ok(opportunities(records,[{first:'luna',second:'orion'}]).every(c=>c.slot.kind!=='read'));
 });

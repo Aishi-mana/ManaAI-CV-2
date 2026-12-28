@@ -71,7 +71,7 @@ test('every doorway supports an actual approach and transfer in both directions'
 });
 
 test('invalid and suspended movement ticks cannot advance a walker or finish an activity',()=>{
- const plan={area:'park',point:{x:44,y:78},pose:'read',status:'Reading.',busy:false},start={...w.initialStaff('atlas',new Date('2026-11-29T20:00:00+08:00'),zone),area:'park',point:{x:44,y:78},hold:39900,planKey:JSON.stringify(['park',{x:44,y:78},'read'])};
+  const plan={area:'park',point:{x:44,y:78},pose:'read',status:'Reading.',busy:false},start={...w.initialStaff('atlas',new Date('2026-11-29T20:00:00+08:00'),zone),area:'park',point:{x:44,y:78},hold:39900,planKey:JSON.stringify([plan.area,plan.point,plan.pose,plan.companion,plan.ambient])};
  for(const dt of [NaN,-100,Infinity,60000]){const result=w.stepStaff(start,plan,dt);assert.equal(result.completed,undefined);assert.equal(result.actor.hold,39900);assert.ok(Number.isFinite(result.actor.elapsed));}
 });
 test('all workforce plans and thresholds are reachable at every scheduled hour',()=>{
@@ -85,11 +85,11 @@ test('all workforce plans and thresholds are reachable at every scheduled hour',
 });
 test('every workforce actor walks each doorway from home to office and back without bypassing exits',()=>{
  for(const id of p.workforceIds){const now=new Date('2026-11-30T23:00:00+08:00');let a=w.initialStaff(id,now,zone);let transfers=0;
-  for(const plan of [w.workforcePlan(id,new Date('2026-11-30T09:00:00+08:00'),zone),w.workforcePlan(id,now,zone)]){
+  for(const plan of [w.workforcePlan(id,new Date(`2026-11-30T${id==='gem'||id==='banan'?'14':'09'}:00:00+08:00`),zone),w.workforcePlan(id,now,zone)]){
    let n=0;
    while((a.area!==plan.area||Math.hypot(a.point.x-plan.point.x,a.point.y-plan.point.y)>.1||a.walking)&&n++<10000){
     const before=a;a=w.stepStaff(a,plan,150).actor;assert.ok(!a.blocked,`${id} blocked in ${a.area} at ${JSON.stringify(a.point)}`);
-    if(before.area!==a.area){const passage=doors.manaversePassage(before.area,a.area);assert.ok(passage);assert.ok(Math.hypot(before.point.x-passage.exit.x,before.point.y-passage.exit.y)<2,`${id} bypassed exit`);assert.deepEqual(JSON.stringify(a.point),JSON.stringify(passage.entry));transfers++;}
+    if(before.area!==a.area){const passage=doors.manaversePassage(before.area,a.area);assert.ok(passage);assert.ok(load('src/core/manaverseMovement.ts').sceneTravelMs(before.area,before.point,passage.exit)<=151,`${id} bypassed exit`);assert.deepEqual(JSON.stringify(a.point),JSON.stringify(passage.entry));transfers++;}
    }
    assert.ok(n<10000,`${id} never arrived`);
   }
@@ -112,18 +112,18 @@ test('workforce core memories and phone history survive room validation without 
  assert.match(phone.workforcePhonePrompt('iris','iris',saved.workforcePhone,'At home.'),/not a physical visit/);
 });
 test('all new home and animation assets are bundled as WebP',()=>{
- for(const id of p.workforceIds){for(const pose of ['idle','blink','walk-1','walk-2','read','think','drag','sleep','home'])assert.ok(fs.statSync(`public/companion-room/workforce/${id}-${pose}.webp`).size>1000);
- assert.ok(fs.statSync(`public/companion-room/portraits/${id}-fullbody-v1.webp`).size>1000);}
+ for(const id of p.workforceIds){for(const pose of ['idle','blink','walk-1','walk-2','read','think','drag','sleep','home'])assert.ok(fs.statSync(`public/companion-room/workforce/${id==='office-coffee'&&pose==='home'?'git-coffee':id}-${pose}.webp`).size>1000);
+ assert.ok(fs.statSync(load('src/core/townPortraits.ts').townPortraits[id].path.replace('./','public/')).size>1000);}
 });
 
 test('Atlas sleeps with his head toward the pillow regardless of his last walking direction',()=>{
  assert.equal(p.residentProfiles.atlas.sleep.facing,-1);for(const id of ['orion','iris','nova'])assert.equal(p.residentProfiles[id].sleep.facing,1);
  const actor=w.initialStaff('atlas',new Date('2026-11-30T23:00:00+08:00'),zone);assert.equal(actor.pose,'sleep');
- const source=fs.readFileSync('src/components/WorkforceActors.tsx','utf8');assert.ok(source.includes('asleep?p.sleep.facing:a.facing'));
+ const source=fs.readFileSync('src/components/WorkforceActors.tsx','utf8');assert.ok(source.includes('asleep?p.sleep.facing??1:a.facing'));
 });
 test('away summaries preserve all workforce routine targets while retaining old report compatibility',()=>{
  const r=load('src/core/manaverseReturn.ts');const now=new Date('2026-11-30T23:00:00+08:00');
- const targets=r.currentReturnTargets({},zone,now);for(const id of p.workforceIds)assert.equal(targets[id],`${id}-home`);
+ const targets=r.currentReturnTargets({},zone,now);for(const id of p.workforceIds)assert.equal(targets[id],p.residentProfiles[id].upstairs??p.residentProfiles[id].home);
  const report={from:'2026-11-30T10:00:00Z',to:now.toISOString(),timeZone:zone,targets,sleeping:true,zoneChanged:false,energyAdded:0,missedGatherings:0,expiredVisits:0};
  const saved=r.validateManaverseReturn({report}).report;for(const id of p.workforceIds)assert.equal(saved.targets[id],targets[id]);
  const old={...report,targets:{mana:'bedroom',luna:'luna-home',lyra:'lyra-room'}};assert.ok(r.validateManaverseReturn({report:old}).report);assert.equal(r.validateManaverseReturn({report:old}).report.targets.atlas,undefined);
@@ -210,7 +210,7 @@ test('new service residents have clear routes to every scheduled activity and ho
  }
 });
 test('neighborhood exits are separate, reachable, and use both park sides, plaza stairs and Second Street end',()=>{
- const n=load('src/core/townNeighborhoods.ts');assert.equal(n.neighborhoodConnections.length,4);
+  const n=load('src/core/townNeighborhoods.ts');assert.equal(n.neighborhoodConnections.length,12);
  assert.equal(doors.manaversePassage('street','residential-lane'),undefined);
  assert.ok(doors.manaversePassage('park','garden-lane'));assert.ok(doors.manaversePassage('park','residential-lane'));assert.ok(doors.manaversePassage('square','garden-lane'));assert.ok(doors.manaversePassage('district','residential-lane'));
  for(const area of ['park','square','district','garden-lane','residential-lane']){
@@ -246,10 +246,10 @@ test('every newer resident can text, with persistent cooldowns and per-contact u
  assert.equal(phone.readWorkforceText('{"text":null}'),'');assert.match(phone.workforceCheckInPrompt('mira','mira',[],'Mira is drawing at home.',true),/No meetings, schedule changes/);
 });
 
-function phoneHarness(write){
+function phoneHarness(write,contact='iris'){
  let now=Date.parse('2026-11-30T02:00:00Z'),run,count=0;const calls=[],room={current:{workforcePhone:[]}},conditions={awake:true,free:true,enabled:true};
  class Clock extends Date{constructor(...args){super(...(args.length?args:[now]));}static now(){return now;}}
- const background={enabled:true,ready:true,lease:{current:undefined},canStart:()=>conditions.enabled,free:id=>id==='iris'&&conditions.free};
+ const background={enabled:true,ready:true,lease:{current:undefined},canStart:()=>conditions.enabled,free:id=>id===contact&&conditions.free};
  const react={useRef:v=>({current:v}),useState:v=>[typeof v==='function'?v():v,()=>{}],useEffect(){}};
  const mod=loader({react,'./useSceneTask':{useSceneTask:(_enabled,_ready,_interval,_lease,fn)=>run=fn},'../core/companionRoom':{saveRoom(){}}},{Date:Clock,document:{visibilityState:'visible'},crypto:{randomUUID:()=>`text-${++count}`}})('src/components/useWorkforcePhone.ts');
  const api=mod.useWorkforcePhone(room,async(speaker,prompt,signal)=>{calls.push({speaker,prompt});return write?write(speaker,prompt,signal):JSON.stringify({text:speaker==='mana'?'That sounds lovely.':'I’m having a quiet drawing break.'});},()=> 'Both are free at home.',()=>conditions.awake,background);
@@ -261,6 +261,17 @@ test('new residents initiate with their own model and Mana replies once; reading
  const phone=load('src/core/workforcePhone.ts');assert.equal(phone.workforceUnreadContacts(h.room.current.workforcePhone,h.room.current.workforcePhoneState)[0],'iris');h.api.markRead('iris');
  const restored=load('src/core/companionRoom.ts').validateRoom(JSON.parse(JSON.stringify(h.room.current)));assert.equal(phone.workforceUnreadContacts(restored.workforcePhone,restored.workforcePhoneState).length,0);
  await h.run();assert.equal(h.calls.length,2,'one completed check-in does not immediately create another');
+});
+
+test('each Coffee twin, Gem, Banan, Neri and Pax initiates through their own model and receives Mana’s automatic reply',async()=>{
+ for(const contact of [...p.newWorkforceIds,...p.destinationResidentIds]){
+  const h=phoneHarness(undefined,contact);await h.run();
+  assert.equal(h.calls.map(c=>c.speaker).join(','),`${contact},mana`);
+  assert.match(h.calls[1].prompt,/quiet drawing break/);
+  const saved=load('src/core/companionRoom.ts').validateRoom(JSON.parse(JSON.stringify(h.room.current)));
+  assert.equal(saved.workforcePhone.length,2);assert.ok(saved.workforcePhone.every(message=>message.contact===contact));
+  await h.run();assert.equal(h.calls.length,2,'the completed exchange must keep its cooldown');
+ }
 });
 test('sleep, work and model failures never create fabricated phone conversations',async()=>{
  for(const condition of ['awake','free','enabled']){const h=phoneHarness();h.conditions[condition]=false;await h.run();assert.equal(h.calls.length,0,condition);assert.equal(h.room.current.workforcePhone.length,0);}

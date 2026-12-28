@@ -1,0 +1,30 @@
+{
+  "id": "mana-silver-waves-match-v1",
+  "name": "Soft silver waves \u2014 fit and cleanup",
+  "layers": [
+    {
+      "slot": "backHair",
+      "image": "./companion-room/modular-v1/mana-silver-waves-match-v1/hair-back.webp",
+      "order": -2,
+      "attachment": {
+        "bone": "head",
+        "x": -84,
+        "y": -126,
+        "width": 170,
+        "height": 198.78832116788323
+      }
+    },
+    {
+      "slot": "frontHair",
+      "image": "./companion-room/modular-v1/mana-silver-waves-match-v1/hair-front.webp",
+      "order": 6,
+      "attachment": {
+        "bone": "head",
+        "x": -69,
+        "y": -130,
+        "width": 143,
+        "height": 180.125
+      }
+    }
+  ]
+}

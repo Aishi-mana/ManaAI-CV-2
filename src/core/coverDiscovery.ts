@@ -68,7 +68,7 @@ export function removeCoverIdea<T extends {coverIdeas:CoverIdea[]}>(state:T,id:s
 export function coverSearchQuery(theme:string,preference:CoverMusicPreference='any'):string{
  const value=theme.trim().replace(/\s+/g,' ');
  if(value.length>120)throw Error('Use a theme of up to 120 characters.');
- if(preference==='english-anime')return coverPreferenceSearchTheme(value,preference);
+ if(preference!=='any')return coverPreferenceSearchTheme(value,preference);
  return value?value+' song public domain composition sheet music recording rights':
   'public domain traditional songs music history sheet music';
 }
@@ -95,10 +95,10 @@ export function readCoverPick(text:string,sourceCount:number):{index:number;reas
 }
 export async function pickCoverSource(args:{
  sources:CoverSearchSource[];theme:string;name:string;port:number;signal:AbortSignal;
- preference?:CoverMusicPreference;
+ preference?:CoverMusicPreference;exclude?:string[];
 }):Promise<{source:CoverSearchSource;reason:string}>{
- const sources=rankCoverCandidates(verifiedCoverSources(args.sources),source=>source.title,args.preference??'any');
- if(!sources.length)throw Error('No safe source pages were returned by web search.');
+ const sources=rankCoverCandidates(verifiedCoverSources(args.sources.filter(s=>!args.exclude?.includes(s.url))),source=>source.title,args.preference??'any');
+ if(!sources.length)throw Error('No new safe source pages were returned. Try another song or theme.');
  let output='';
  await streamChat({
   port:args.port,signal:args.signal,temperature:.35,maxTokens:150,rejectTruncated:true,

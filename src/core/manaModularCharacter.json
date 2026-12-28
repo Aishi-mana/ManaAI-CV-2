@@ -1,0 +1,121 @@
+{
+  "id": "mana",
+  "name": "Mana",
+  "version": 1,
+  "release": "review",
+  "canvas": 443,
+  "floor": 435,
+  "standingHeight": 300,
+  "bones": {
+    "root": {
+      "x": 0,
+      "y": 0
+    },
+    "head": {
+      "x": 230,
+      "y": 256
+    },
+    "nearArm": {
+      "x": 193,
+      "y": 269
+    },
+    "farArm": {
+      "x": 258,
+      "y": 269
+    },
+    "nearLeg": {
+      "x": 211,
+      "y": 350
+    },
+    "farLeg": {
+      "x": 244,
+      "y": 350
+    }
+  },
+  "identity": [
+    {
+      "slot": "head",
+      "image": "./companion-room/modular-v1/mana-base-v1/head.webp",
+      "attachment": {
+        "bone": "head",
+        "x": -58,
+        "y": -121,
+        "width": 112,
+        "height": 125
+      },
+      "order": 10
+    },
+    {
+      "slot": "body",
+      "image": "./companion-room/modular-v1/mana-base-v1/torso.webp",
+      "attachment": {
+        "bone": "root",
+        "x": 184,
+        "y": 248,
+        "width": 87,
+        "height": 112
+      },
+      "order": 6
+    },
+    {
+      "slot": "nearArm",
+      "image": "./companion-room/modular-v1/mana-base-v1/arm-right-matched-v3.webp",
+      "attachment": {
+        "bone": "nearArm",
+        "x": -33.2222,
+        "y": -6,
+        "width": 43.7778,
+        "height": 80
+      },
+      "order": 8
+    },
+    {
+      "slot": "farArm",
+      "image": "./companion-room/modular-v1/mana-base-v1/arm-left-straight-v2.webp",
+      "attachment": {
+        "bone": "farArm",
+        "x": -13,
+        "y": -6,
+        "width": 39.2233,
+        "height": 80
+      },
+      "order": 0
+    },
+    {
+      "slot": "nearLeg",
+      "image": "./companion-room/modular-v1/mana-base-v1/leg-right.webp",
+      "attachment": {
+        "bone": "nearLeg",
+        "x": -20,
+        "y": -7,
+        "width": 40,
+        "height": 92
+      },
+      "order": 4
+    },
+    {
+      "slot": "farLeg",
+      "image": "./companion-room/modular-v1/mana-base-v1/leg-left.webp",
+      "attachment": {
+        "bone": "farLeg",
+        "x": -18,
+        "y": -7,
+        "width": 37,
+        "height": 92
+      },
+      "order": 2
+    }
+  ],
+  "outfits": [
+    {
+      "id": "base",
+      "name": "Underwear base",
+      "layers": []
+    }
+  ],
+  "defaultOutfit": "base",
+  "supportedPoses": [
+    "idle",
+    "walk"
+  ]
+}

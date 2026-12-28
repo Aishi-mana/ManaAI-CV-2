@@ -1,6 +1,6 @@
 # Mira — Luna’s little sister
 
-Mira is seven to eight, the same age as Mana. She is curious, earnest, a little mischievous, and fond of drawing, picture books, make-believe, and small discoveries. She admires Luna while having opinions of her own. Her yellow cardigan, blue dress, midnight-blue bob, amber eyes, and moon clip identify her across world sprites and her cel-shaded child-proportion diary portrait.
+Mira is seven, the same age as Mana. She is curious, earnest, a little mischievous, and fond of drawing, picture books, make-believe, and small discoveries. She admires Luna while having opinions of her own. Her yellow cardigan, blue dress, midnight-blue bob, amber eyes, and moon clip identify her across world sprites and her cel-shaded child-proportion diary portrait.
 
 ## Household and routine
 
@@ -10,11 +10,11 @@ Her routine runs 07:00–19:00, with drawing, picture books, thinking up games, 
 
 ## Supervised company
 
-Mira periodically visits downstairs. After some company she returns to her own activities instead of staying attached to Luna. An outing starts only after she has actually met Luna at home; she never heads out alone to find an already absent guardian. She follows Luna’s observed position with her own walking route. Missing guardian presence makes her wait. No predicted schedule is treated as actual attendance, and no new late outing is started.
+Mira can follow supported familiar daytime routines in the park, Town Square, streets and library without an escort. These choices do not imply a purchase, group agreement or completed visit. Family outings remain a separate path: she meets Luna at home first and follows Luna's observed location. The family-event planner starts before 17:00 and returns the household when that daytime window closes; sleeping and late-hour routines remain in control.
 
 A completed forty-second stationary moment near Luna can enter their separate shared memory histories. If Mana is genuinely stationary nearby too, it can include Mana. AI lines distinguish Luna’s little sister from Mana’s same-age peer. Pausing, walking, missing people, and merely being invited do not establish shared time.
 
-Supported gathering pairs involving Mira require Luna; a group organized by Luna can include Mira and other friends. Timing excludes late plans. Adult solo home visits, furniture shopping journeys, garden work assignments, and solo Aishi hangout invitations do not send her off independently. Her phone thread remains available for conversation; its invitation area explains that outings are arranged with Luna. Other trusted-adult escort workflows are not implemented yet.
+Familiar daytime pair activities can include supported peers. Cafe conversations and orders retain their guardian rules. A shared-interest cafe invitation involving another friend includes Luna as a separate invitee: both friend and guardian answer independently. An accompanied option remains visible beside independent reading choices. A decline cancels that offer and preserves actual replies without implying attendance. Beach and market group outings also require Luna. Adult furniture-shopping and unsupported work tasks do not become Mira's solo errands. Her phone and supported short hangout choices remain available.
 
 ## Identity and persistence
 
@@ -27,3 +27,5 @@ Existing characters and saved histories retain their identities. Shared event lo
 The test suite covers independent memories, shared-house map grouping, both indoor doorway directions, every hourly routine destination, real bedtime transfers, absent guardians, independent following, bounded downstairs company, restricted solo errands, art presence, unique cast/event points, and phone contact behavior. Production builds pass. The room/sleep composite was visually inspected; live-model conversation and in-app interaction still need user observation. No development server was started for this task.
 
 Art generation source prompts and final asset locations are recorded in `mira-art.json`.
+
+2026-12-18 verification: Mira tests pass 11/11; the supervised-interest, group-plan, alternatives, knowledge-boundary and destination-group regression passes 62/62. Live-model and native acceptance remain open.

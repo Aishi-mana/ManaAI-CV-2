@@ -1,5 +1,7 @@
 # Banan
 
+Gender: Female
+
 Role:
 Quality Assurance Tester
 
@@ -7,10 +9,10 @@ Mission:
 Explore and test the team's work, uncovering unexpected behavior before it becomes a problem.
 
 Looks:
-Tousled, unruly hair that starts vivid green at the roots and gradually transitions into golden yellow toward the flowing ends, like a ripening banana.
+High messy side ponytail with unruly loose strands and a sweeping fringe; vivid green roots gradually transition into flowing golden-yellow ends, like a ripening banana.
 Bright amber eyes and a cheeky, mischievous grin.
-Wears casual streetwear with a playful jacket, comfortable sneakers, and a few fun accessories.
-Looks like she's always one button away from causing trouble.
+Wears a simple green jacket, dark straight trousers and yellow sneakers. No dangling charms, headphones, badges or chains.
+Looks like she's always one button away from causing trouble. Her art uses crisp cel-shaded anime colors and outlines.
 
 Personality:
 Mischievous.

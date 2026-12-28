@@ -2,19 +2,22 @@ import {journalClock,validTimeZone} from './clock';
 import {generatedAudioPath} from './musicStudio';
 
 export type WeeklyCoverKind='local'|'web';
-export type CoverMusicPreference='any'|'english-anime';
-export const COVER_MUSIC_PREFERENCES:readonly CoverMusicPreference[]=['any','english-anime'];
-export const validCoverMusicPreference=(x:unknown):x is CoverMusicPreference=>x==='any'||x==='english-anime';
+export type CoverMusicPreference='any'|'english-anime'|'japanese-anime';
+export const COVER_MUSIC_PREFERENCES:readonly CoverMusicPreference[]=['any','english-anime','japanese-anime'];
+export const validCoverMusicPreference=(x:unknown):x is CoverMusicPreference=>x==='any'||x==='english-anime'||x==='japanese-anime';
 export interface WeeklyCoverRecord{
  id:string;kind:WeeklyCoverKind;week:string;at:string;title:string;
  sourceLabel:string;projectId:string;mix:string;vocal:string;seconds:number;
  sourceUrl?:string;
 }
+export interface OpeningAttempt{
+ song:string;show:string;why:string;result:'unconfirmed'|'checking'|'eligible'|'miss';vote?:'more'|'less';
+}
 export interface WeeklyCovers{
  timeZone:string;
  musicPreference:CoverMusicPreference;
  local:{enabled:boolean;enabledAt:string|null;folder:string;rightsApproved:boolean;used:string[];lastSlot?:{week:string;at:string}};
- web:{enabled:boolean;enabledAt:string|null;lastSlot?:{week:string;at:string}};
+ web:{hunt?:{round:number;next:string};explored?:OpeningAttempt[];openingPicks?:boolean;licensedImports?:boolean;retryAt?:string;enabled:boolean;enabledAt:string|null;lastSlot?:{week:string;at:string}};
  records:WeeklyCoverRecord[];
  lastOutcome?:{at:string;message:string};
 }
@@ -34,6 +37,15 @@ const lastSlot=(v:unknown):{week:string;at:string}|undefined=>{
 };
 const stringSet=(value:unknown,max:number)=>Array.isArray(value)?[...new Set(
  value.filter(x=>typeof x==='string'&&x.length<1200).slice(0,max) as string[])]:[];
+function validHunt(raw:unknown):raw is {round:number;next:string}{
+ const value=raw as {round:number;next:string}|null;
+ return !!value&&stamp(value.next)&&Number.isSafeInteger(value.round)&&value.round>=0;
+}
+export function advanceOpeningSearch(state:WeeklyCovers,now=Date.now()):WeeklyCovers{
+ const round=(state.web.hunt?.round??0)+1;
+ const delay=Math.min(60,5*2**Math.min(round-1,4));
+ return {...state,web:{...state.web,hunt:{round,next:new Date(now+delay*60000).toISOString()}}};
+}
 export function defaultWeeklyCovers(timeZone='Asia/Singapore'):WeeklyCovers{
  return {timeZone,musicPreference:'any',local:{enabled:false,enabledAt:null,folder:'',rightsApproved:false,used:[]},
   web:{enabled:false,enabledAt:null},records:[]};
@@ -43,6 +55,10 @@ export function validateWeeklyCovers(value:unknown,timeZone='Asia/Singapore'):We
  const zone=validTimeZone(raw.timeZone)?raw.timeZone:timeZone;
  const local=raw.local&&typeof raw.local==='object'?raw.local as Record<string,unknown>:{};
  const web=raw.web&&typeof raw.web==='object'?raw.web as Record<string,unknown>:{};
+ const explored:OpeningAttempt[]=Array.isArray(web.explored)?web.explored.slice(0,36).flatMap(x=>
+  x&&(x.song===''?x.result==='unconfirmed':true)&&[x.song===''?x.show:x.song,x.show].every(n=>typeof n==='string'&&/^[\p{L}\p{N} !&.,?'-]{2,70}$/u.test(n))&&
+  typeof x.why==='string'&&['unconfirmed','eligible','miss'].includes(x.result)?
+   [{song:x.song,show:x.show,why:x.why.slice(0,140),result:x.result,...(x.vote==='more'||x.vote==='less'?{vote:x.vote}:{})}]:[]):[];
  const folder=folderName(local.folder)?local.folder:'';
  const rightsApproved=!!folder&&local.rightsApproved===true;
  const atLocal=stamp(local.enabledAt)?local.enabledAt:null;
@@ -51,7 +67,8 @@ export function validateWeeklyCovers(value:unknown,timeZone='Asia/Singapore'):We
   timeZone:zone,musicPreference:validCoverMusicPreference(raw.musicPreference)?raw.musicPreference:'any',
   local:{enabled:local.enabled===true&&rightsApproved&&!!atLocal,enabledAt:atLocal,
    folder,rightsApproved,used:stringSet(local.used,100),...(lastSlot(local.lastSlot)?{lastSlot:lastSlot(local.lastSlot)}:{})},
-  web:{enabled:web.enabled===true&&!!atWeb,enabledAt:atWeb,...(lastSlot(web.lastSlot)?{lastSlot:lastSlot(web.lastSlot)}:{})},
+  web:{...(web.openingPicks===true&&validHunt(web.hunt)?{hunt:web.hunt}:{}),...(explored.length?{explored}:{}),...(web.openingPicks===true?{openingPicks:true}:{}),...(web.licensedImports===true?{licensedImports:true}:{}),...(stamp(web.retryAt)&&lastSlot(web.lastSlot)?{retryAt:web.retryAt}:{}),
+   enabled:web.enabled===true&&!!atWeb,enabledAt:atWeb,...(lastSlot(web.lastSlot)?{lastSlot:lastSlot(web.lastSlot)}:{})},
   records:[],
  };
  const ids=new Set<string>(),slots=new Set<string>();
@@ -112,12 +129,26 @@ export function dueWeeklyCover(state:WeeklyCovers,kind:WeeklyCoverKind,now=new D
  if(local.date+'T'+local.time<date+'T'+COVER_TIME)return null;
  const enabledAt=journalClock(new Date(cfg.enabledAt),state.timeZone);
  if(enabledAt.date+'T'+enabledAt.time>date+'T'+COVER_TIME)return null;
- if(cfg.lastSlot?.week===slot||state.records.some(r=>r.kind===kind&&r.week===slot))return null;
+ if(state.records.some(r=>r.kind===kind&&r.week===slot))return null;
+ if(cfg.lastSlot?.week===slot){
+  if(kind!=='web'||!state.web.retryAt||!(Date.parse(state.web.retryAt)<=now.getTime()))return null;
+ }
  return slot;
 }
 export function reserveWeeklyCover(state:WeeklyCovers,kind:WeeklyCoverKind,week:string,now=new Date()):WeeklyCovers{
  if(dueWeeklyCover(state,kind,now)!==week)throw Error('Weekly cover slot is not due.');
+ if(kind==='web'){
+  const {retryAt,...web}=state.web;
+  return {...state,web:{...web,lastSlot:{week,at:now.toISOString()}}};
+ }
  return {...state,[kind]:{...state[kind],lastSlot:{week,at:now.toISOString()}}};
+}
+// Only discovery may retry. A reservation for rendering is always final.
+export function retryWebDiscovery(state:WeeklyCovers,week:string,now=new Date()):WeeklyCovers{
+ if(!state.web.enabled||state.web.lastSlot?.week!==week)return state;
+ const next=new Date(now.getTime()+30*60_000);
+ const candidate={...state,web:{...state.web,retryAt:next.toISOString()}};
+ return dueWeeklyCover(candidate,'web',next)===week?candidate:state;
 }
 export function recordWeeklyCover(state:WeeklyCovers,record:WeeklyCoverRecord,usedSource?:string):WeeklyCovers{
  const validated=validateWeeklyCovers({...state,records:[record,...state.records]},state.timeZone);

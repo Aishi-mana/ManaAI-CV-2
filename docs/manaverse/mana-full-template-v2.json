@@ -1,0 +1,319 @@
+{
+  "version": 2,
+  "resident": "mana",
+  "status": "Middle-child proportion reference review",
+  "age": "7\u20138",
+  "canvas": 443,
+  "floor": 435,
+  "columns": 4,
+  "rows": 6,
+  "slots": [
+    "idle",
+    "blink",
+    "think",
+    "wave",
+    "read",
+    "sketch",
+    "work",
+    "window",
+    "sleep",
+    "drag",
+    "rest",
+    "play",
+    "walk-contact-a",
+    "walk-down-a",
+    "walk-pass-a",
+    "walk-up-a",
+    "walk-contact-b",
+    "walk-down-b",
+    "walk-pass-b",
+    "walk-up-b",
+    "water-a",
+    "water-b",
+    "nap-a",
+    "nap-b"
+  ],
+  "assets": {
+    "idle": "./companion-room/mana-template-v2/mana-idle.webp",
+    "blink": "./companion-room/mana-template-v2/mana-blink.webp",
+    "think": "./companion-room/mana-template-v2/mana-think.webp",
+    "wave": "./companion-room/mana-template-v2/mana-wave.webp",
+    "read": "./companion-room/mana-template-v2/mana-read.webp",
+    "sketch": "./companion-room/mana-template-v2/mana-sketch.webp",
+    "work": "./companion-room/mana-template-v2/mana-work.webp",
+    "window": "./companion-room/mana-template-v2/mana-window.webp",
+    "sleep": "./companion-room/mana-template-v2/mana-sleep.webp",
+    "drag": "./companion-room/mana-template-v2/mana-drag.webp",
+    "rest": "./companion-room/mana-template-v2/mana-rest.webp",
+    "play": "./companion-room/mana-template-v2/mana-play.webp",
+    "walk-contact-a": "./companion-room/child-walk-v4/mana/walk-contact-a.webp",
+    "walk-down-a": "./companion-room/child-walk-v4/mana/walk-down-a.webp",
+    "walk-pass-a": "./companion-room/child-walk-v4/mana/walk-pass-a.webp",
+    "walk-up-a": "./companion-room/child-walk-v4/mana/walk-up-a.webp",
+    "walk-contact-b": "./companion-room/child-walk-v4/mana/walk-contact-b.webp",
+    "walk-down-b": "./companion-room/child-walk-v4/mana/walk-down-b.webp",
+    "walk-pass-b": "./companion-room/child-walk-v4/mana/walk-pass-b.webp",
+    "walk-up-b": "./companion-room/child-walk-v4/mana/walk-up-b.webp",
+    "water-a": "./companion-room/mana-template-v2/mana-water-a.webp",
+    "water-b": "./companion-room/mana-template-v2/mana-water-b.webp",
+    "nap-a": "./companion-room/mana-template-v2/mana-nap-a.webp",
+    "nap-b": "./companion-room/mana-template-v2/mana-nap-b.webp"
+  },
+  "metrics": {
+    "idle": {
+      "bounds": [
+        121,
+        135,
+        308,
+        435
+      ],
+      "scale": 0.5172413793103449,
+      "sha256": "165c68f13f18758c2ba56c73ad4688ddbf241be42f7fcb538cf15a10b2297e4c"
+    },
+    "blink": {
+      "bounds": [
+        121,
+        135,
+        308,
+        435
+      ],
+      "scale": 0.5172413793103449,
+      "sha256": "b90abe1665de5d34b528034be6b09f8e3aaa0a3444f3b64fccd03ad052f5a7bb"
+    },
+    "think": {
+      "bounds": [
+        120,
+        136,
+        310,
+        435
+      ],
+      "scale": 0.5172413793103449,
+      "sha256": "b03349b52210e714c69d048a1eff3eb80cd772a8358f84ec3fd665ff4b02d820"
+    },
+    "wave": {
+      "bounds": [
+        120,
+        136,
+        310,
+        435
+      ],
+      "scale": 0.5172413793103449,
+      "sha256": "2dae01e832f60b877d17a1a065816a662970a9fce48c628ca1ddbf528d9a4f25"
+    },
+    "read": {
+      "bounds": [
+        121,
+        136,
+        315,
+        435
+      ],
+      "scale": 0.5136986301369864,
+      "sha256": "5d3cad4b8bcd3a98fcb7a93bd5daa06b329616f731283b08553ae39547aaa8fe"
+    },
+    "sketch": {
+      "bounds": [
+        122,
+        136,
+        315,
+        435
+      ],
+      "scale": 0.5136986301369864,
+      "sha256": "619e5c33030d1770fc47aa2057de18481972a9b3d278a890e844999d18a64e31"
+    },
+    "work": {
+      "bounds": [
+        118,
+        137,
+        315,
+        435
+      ],
+      "scale": 0.5136986301369864,
+      "sha256": "25c62dfa9a3564483f15adbecd7d7661f5c09d31e08b3af981002ed18d791194"
+    },
+    "window": {
+      "bounds": [
+        131,
+        135,
+        309,
+        435
+      ],
+      "scale": 0.25996533795493937,
+      "sha256": "275463c8043b39970d49e7e22ba8b947d5cff32228cc1e987706b51fa9075dd9"
+    },
+    "sleep": {
+      "bounds": [
+        78,
+        134,
+        366,
+        309
+      ],
+      "scale": 0.5084745762711864,
+      "sha256": "3f892bb4a35673ee87457f6b98412622b5dc13bdfc40a24c4ef21ed02c5f5d15"
+    },
+    "drag": {
+      "bounds": [
+        125,
+        147,
+        314,
+        435
+      ],
+      "scale": 0.5084745762711864,
+      "sha256": "c84ad0a02f2c34980e90fabd8b57c5222536b6cfb9f00afe5fa33616ab7016b1"
+    },
+    "rest": {
+      "bounds": [
+        110,
+        169,
+        321,
+        435
+      ],
+      "scale": 0.5084745762711864,
+      "sha256": "bddeb8cb7d1367492fb232a8513606ae69c4fbf8848c5261394662469fabfd03"
+    },
+    "play": {
+      "bounds": [
+        125,
+        135,
+        306,
+        435
+      ],
+      "scale": 0.5084745762711864,
+      "sha256": "8cdf3d138308ea1d2ce1f6a63f1b9245c8979cc62a972ef8e5d7f61db08bf100"
+    },
+    "walk-contact-a": {
+      "bounds": [
+        128,
+        144,
+        306,
+        435
+      ],
+      "sha256": "4993f1bb6966f5e94d33770f61aaf9ae206f13284a1d7174c450f8c3e2e64472"
+    },
+    "walk-down-a": {
+      "bounds": [
+        132,
+        139,
+        304,
+        435
+      ],
+      "sha256": "ce93167120ef4f197a6f42921233d32997f2c5a4c65b0549e94555f0eaff0f91"
+    },
+    "walk-pass-a": {
+      "bounds": [
+        138,
+        139,
+        299,
+        435
+      ],
+      "sha256": "6c793d04c28aebeaa2e8167e0788c8b9e973693e54fb4b74797f45055bc7b9bb"
+    },
+    "walk-up-a": {
+      "bounds": [
+        133,
+        135,
+        299,
+        435
+      ],
+      "sha256": "7941e4902ac741dcacd47cec27e8d8238f65ee0b7e1f4f8500b0cccce9d759cb"
+    },
+    "walk-contact-b": {
+      "bounds": [
+        129,
+        142,
+        313,
+        435
+      ],
+      "sha256": "6156f2282b6174d08c4c50770ec938fe21dab4885b98874f5f0d27371921b0ad"
+    },
+    "walk-down-b": {
+      "bounds": [
+        131,
+        140,
+        303,
+        435
+      ],
+      "sha256": "ff43c511d35b7d9e8924317293f4079d8456c5dc045883e39c6667ee166bfd97"
+    },
+    "walk-pass-b": {
+      "bounds": [
+        136,
+        140,
+        301,
+        435
+      ],
+      "sha256": "ca774efdcf6be21e10e22e0d60b51afef9eb4b587d4244abba0c6bf90a317cbe"
+    },
+    "walk-up-b": {
+      "bounds": [
+        133,
+        137,
+        300,
+        435
+      ],
+      "sha256": "6df670d58514e545f6a9e8b6fb23cecefe7fbbee6783acff074c6a43b0f72ec1"
+    },
+    "water-a": {
+      "bounds": [
+        124,
+        135,
+        330,
+        435
+      ],
+      "scale": 0.5208333333333334,
+      "sha256": "d5c04ea03b9e34bf571a074257755030c6cd62ac1dc147403fa4f2ff58ca4ac1"
+    },
+    "water-b": {
+      "bounds": [
+        124,
+        135,
+        323,
+        435
+      ],
+      "scale": 0.5208333333333334,
+      "sha256": "ea388d59a97a8f6958e685025a016fa89ed24198af4d5591b1bedf088ce3b625"
+    },
+    "nap-a": {
+      "bounds": [
+        126,
+        145,
+        311,
+        435
+      ],
+      "scale": 0.5208333333333334,
+      "sha256": "6f5cd16d0670667685705a59f43fce4e63f3a879e7ee1ff03b599fb6f4bb98ff"
+    },
+    "nap-b": {
+      "bounds": [
+        126,
+        145,
+        311,
+        435
+      ],
+      "scale": 0.5208333333333334,
+      "sha256": "dd5052a9beb33fa98d53a6e9100f12ccf2044051d3aea6b069935977a6593870"
+    }
+  },
+  "walk": {
+    "frameMs": 90,
+    "frames": [
+      "./companion-room/child-walk-v4/mana/walk-contact-a.webp",
+      "./companion-room/child-walk-v4/mana/walk-down-a.webp",
+      "./companion-room/child-walk-v4/mana/walk-pass-a.webp",
+      "./companion-room/child-walk-v4/mana/walk-up-a.webp",
+      "./companion-room/child-walk-v4/mana/walk-contact-b.webp",
+      "./companion-room/child-walk-v4/mana/walk-down-b.webp",
+      "./companion-room/child-walk-v4/mana/walk-pass-b.webp",
+      "./companion-room/child-walk-v4/mana/walk-up-b.webp"
+    ],
+    "revision": "full-body generated walk with opposing arm swings and hip/knee movement"
+  },
+  "atlas": "./companion-room/child-walk-v4/mana/full-template.webp",
+  "method": "Built-in ImageGen full-body walking drawings; uniform scale, head registration, transparent padding and lossless encoding. Stationary poses unchanged.",
+  "proportions": {
+    "heads": 2,
+    "standingHeight": 300,
+    "adultStandingHeight": 420,
+    "sharedCanvasWidth": 168.76190476190476,
+    "bakedRelativeHeight": true
+  }
+}

@@ -2,15 +2,15 @@ const {test}=require('node:test'),assert=require('node:assert/strict');
 const {loader}=require('../scripts/manaverse-balance-audit.cjs');
 const {audit}=require('../scripts/manaverse-activity-visual-audit.cjs');
 const load=loader();
-test('all residents routine targets and all 29 connected maps retain reachable activity and transfer spots',()=>{
- const report=audit();assert.equal(report.residents,11);assert.equal(report.areas.length,29);assert.ok(report.uniqueRoutinePlans>=62);
+test('all residents routine targets and all connected maps retain reachable activity and transfer spots',()=>{
+ const report=audit();assert.equal(report.residents,load('src/core/townCharacters.ts').townCharacterIds.length);assert.equal(report.areas.length,Object.keys(load('src/components/ManaverseMap.tsx').manaversePlaces).length);assert.ok(report.uniqueRoutinePlans>=62);
  assert.deepEqual(report.unreachable,[]);assert.deepEqual(report.missingArt,[]);assert.deepEqual(report.blockedMapConnections,[]);
 });
 test('shared activity art distinguishes drawing, reading, neutral thought and walking without nonexistent assets',()=>{
  const {residentActivityArt:art}=load('src/core/residentActivityArt.ts');
- assert.match(art('luna','sketch'),/luna-sketch/);assert.match(art('luna','read'),/luna-write/);assert.match(art('luna','think'),/luna-visitor/);
- assert.match(art('lyra','sketch'),/lyra-think/);assert.match(art('lyra','read'),/lyra-read/);
- assert.match(art('mira','sketch'),/mira-sketch/);assert.match(art('mira','play'),/mira-wave/);
+ assert.match(art('luna','sketch'),/luna-sketch/);assert.match(art('luna','read'),/luna-read/);assert.match(art('luna','think'),/luna-think/);
+ assert.match(art('lyra','sketch'),/lyra-sketch/);assert.match(art('lyra','read'),/lyra-read/);
+ assert.match(art('mira','sketch'),/mira-sketch/);assert.match(art('mira','play'),/mira-play/);
  for(const id of load('src/core/residentProfiles.ts').allResidentIds)for(const pose of ['read','sketch','sleep','water'])assert.doesNotMatch(art(id,pose,true,1),/-(read|sketch|sleep|water)\./);
 });
 test('shared home plans retain their actual activity and turn both friends toward each other on arrival',()=>{
@@ -46,5 +46,26 @@ test('shared sprite rendering uses activity art and facing for original and newe
  const Sprite=loader({}, {performance})('src/components/TownActivitySprite.tsx').default;
  for(const [id,pose,file] of [['luna','sketch','luna-sketch'],['lyra','read','lyra-read'],['mira','sketch','mira-sketch'],['iris','read','iris-read']]){
   const html=renderToStaticMarkup(React.createElement(Sprite,{id,pose,walking:false,facing:-1}));assert.ok(html.includes(file));assert.match(html,/scale:-1 1/);
+ }
+});
+
+test('park reading and sketching display the shared action drawing instead of writing or neutral thought',()=>{
+ const React=require('react'),{renderToStaticMarkup}=require('react-dom/server'),local=loader({}, {performance});
+ const Park=local('src/components/ManaversePark.tsx').default,walker={point:{x:60,y:45},frame:0,facing:1,walking:false};
+ const common={follow:false,onPan(){},exit(){}};
+ const reading=renderToStaticMarkup(React.createElement(Park,{...common,residents:[{contact:'luna',walker}],aishiReading:'luna'}));
+ assert.match(reading,/luna-template-v1\/luna-read.webp/);assert.doesNotMatch(reading,/luna-work.webp/);
+ const sketching=renderToStaticMarkup(React.createElement(Park,{...common,residents:[],walker,friendActivity:{owner:'mana',kind:'sketch',point:{x:65,y:45}}}));
+ assert.match(sketching,/mana-template-v2\/mana-sketch.webp/);assert.doesNotMatch(sketching,/mana-think.webp/);
+ assert.equal(local('src/components/useParkChat.ts').parkActivities.sketch.manaPose,'sketch');
+});
+
+test('Mana keeps sleep and play actions while walking always removes their props',()=>{
+ const React=require('react'),{renderToStaticMarkup}=require('react-dom/server'),Sprite=loader({}, {performance})('src/components/TownActivitySprite.tsx').default;
+ for(const pose of ['sleep','play']){
+  const render=walking=>renderToStaticMarkup(React.createElement(Sprite,{id:'mana',pose,walking,facing:1,visible:false}));
+  assert.match(render(false),new RegExp(`mana-template-v2/mana-${pose}.webp`));
+  const firstWalk=loader()('src/core/manaOutfits.ts').manaOriginalTownAsset(loader()('src/core/spriteTemplate.ts').chibiWalkArt('mana')[0]).src;
+  assert.ok(render(true).includes(`src="${firstWalk}"`),'walking selects the shared walk rather than retaining a stationary prop');
  }
 });

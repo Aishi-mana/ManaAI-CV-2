@@ -110,11 +110,60 @@ test('The UI only offers automated covers with opt-in and owner review',()=>{
  assert.match(app,/reserveWeeklyCover\(/);
  assert.match(app,/await flushPersistence\(\); \/\/ Reserve before discovery/);
  assert.match(app,/await llama\.pauseForImage\(ctrl\.signal\)/);
- assert.match(app,/voiceProfile:'mana-trained-v1'/);
+ assert.match(app,/const voiceProfile=config\.singingVoiceProfile/);
  assert.match(app,/if\(!ready\.length\)/);
  assert.match(ui,/Weekly local cover/);
  assert.match(ui,/Weekly web cover or new suggestion/);
  assert.match(ui,/Queue audio for Friday/);
  assert.match(rust,/pub fn singing_local_cover_files/);
  assert.match(rust,/pub fn singing_import_folder_track/);
+});
+
+test('Licensed search is opt-in and a failed Friday discovery can retry once after reload',()=>{
+ const base=weekly.configureWeeklyCover(weekly.defaultWeeklyCovers('Asia/Manila'),'web',true,at('2026-11-23T00:00:00Z'));
+ assert.ok(!base.web.licensedImports);
+ const slot='2026-11-22', start=at('2026-11-27T04:01:00Z');
+ base.web.licensedImports=true;
+ const reserved=weekly.reserveWeeklyCover(base,'web',slot,start);
+ const pending=weekly.validateWeeklyCovers(plain(weekly.retryWebDiscovery(reserved,slot,start)));
+ assert.equal(pending.web.licensedImports,true);
+ assert.equal(weekly.dueWeeklyCover(pending,'web',at('2026-11-27T04:30:00Z')),null);
+ const later=at('2026-11-27T04:31:00Z');
+ assert.equal(weekly.dueWeeklyCover(pending,'web',later),slot);
+ assert.equal(weekly.dueWeeklyCover(weekly.configureWeeklyCover(pending,'web',false,later),'web',later),null);
+ const final=weekly.reserveWeeklyCover(pending,'web',slot,later);
+ assert.equal(final.web.retryAt,undefined);
+ assert.equal(weekly.dueWeeklyCover(final,'web',at('2026-11-28T04:31:00Z')),null);
+ assert.equal(weekly.retryWebDiscovery(reserved,slot,at('2026-11-28T15:55:00Z')),reserved);
+});
+
+test('Targeted searches require explicit opt-in and survive validation',()=>{
+ const base=weekly.defaultWeeklyCovers();
+ for(const value of [false,undefined,'true',1,true]){
+  base.web.openingPicks=value;
+  assert.equal(!!weekly.validateWeeklyCovers(plain(base)).web.openingPicks,value===true);
+ }
+});
+
+test('Local opening preferences are bounded and survive reload',()=>{
+ const base=weekly.defaultWeeklyCovers();
+ const example={song:'Example',show:'Series',why:'Energy',result:'miss',vote:'more'};
+ base.web.explored=[{...example,song:'http://bad'},{...example,song:'',result:'unconfirmed'},...Array(50).fill(example)];
+ const saved=weekly.validateWeeklyCovers(plain(base)).web.explored;
+ assert.equal(saved.length,35);
+ assert.equal(saved[0].song,'');
+ assert.equal(saved[1].vote,'more');
+});
+
+test('Ongoing searches resume across weeks with capped waits and require opening mode',()=>{
+ let state=weekly.defaultWeeklyCovers();
+ state.web.openingPicks=true;
+ let now=Date.parse('2026-12-26T23:59:00Z');
+ for(const minutes of [5,10,20,40,60,60]){
+  state=weekly.validateWeeklyCovers(plain(weekly.advanceOpeningSearch(state,now)));
+  assert.equal(Date.parse(state.web.hunt.next)-now,minutes*60000);
+  now=Date.parse(state.web.hunt.next);
+ }
+ state.web.openingPicks=false;
+ assert.equal(weekly.validateWeeklyCovers(plain(state)).web.hunt,undefined);
 });

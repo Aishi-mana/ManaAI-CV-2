@@ -1,0 +1,42 @@
+{
+  "id": "mana-default-hair-match-v1",
+  "name": "Default hair \u2014 fit and cleanup",
+  "layers": [
+    {
+      "slot": "backHair",
+      "image": "./companion-room/modular-v1/mana-default-hair-match-v1/hair-back.webp",
+      "order": -2,
+      "attachment": {
+        "bone": "head",
+        "x": -84,
+        "y": -126,
+        "width": 170,
+        "height": 217
+      }
+    },
+    {
+      "slot": "frontHair",
+      "image": "./companion-room/modular-v1/mana-default-hair-match-v1/hair-front.webp",
+      "order": 6,
+      "attachment": {
+        "bone": "head",
+        "x": -69,
+        "y": -130,
+        "width": 143,
+        "height": 190
+      }
+    },
+    {
+      "slot": "ahoge",
+      "image": "./companion-room/modular-v1/mana-default-hair-match-v1/ahoge.webp",
+      "order": 6.1,
+      "attachment": {
+        "bone": "head",
+        "x": -5,
+        "y": -147,
+        "width": 21,
+        "height": 17
+      }
+    }
+  ]
+}

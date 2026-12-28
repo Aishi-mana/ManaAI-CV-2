@@ -38,13 +38,14 @@ export default function WeatherReactions({root,area,characters,active,timeZone}:
   const check=()=>{
    const state=latest.current,element=state.root.current;
    if(!available()||!element){setReaction(undefined);return;}
-   if(!state.topic||!state.voice?.ready)return;
+   const topic=state.topic;
+   if(!topic||!state.voice?.ready)return;
    const present=SPEAKERS.filter(id=>state.characters[id]?.location===state.area&&actorAnchor(element,id));
    for(const speaker of [...present].sort((a,b)=>gate.current!.lastFor(a)-gate.current!.lastFor(b))){
-    if(!gate.current!.claim(speaker,state.topic))continue;
+    if(!gate.current!.claim(speaker,topic))continue;
     const activity=state.characters[speaker]?.activity;
     setReaction({area:state.area,speaker,anchor:actorAnchor(element,speaker)!,key:state.key,activity,
-     context:weatherReactionPrompt({...state,place:manaversePlaces[state.area],activity,present:present.filter(id=>id!==speaker).map(nameOf),topic:state.topic})+`\nObservation time: ${Date.now()}`});
+     context:weatherReactionPrompt({...state,place:manaversePlaces[state.area]??state.area,activity,present:present.filter(id=>id!==speaker).map(nameOf),topic})+`\nObservation time: ${Date.now()}`});
     break;
    }
   };

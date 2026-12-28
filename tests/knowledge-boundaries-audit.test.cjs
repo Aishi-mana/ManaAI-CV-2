@@ -4,7 +4,7 @@ const audit=require('../scripts/manaverse-knowledge-audit.cjs');
 const {NOW,iso,newsFixture}=audit;
 const load=loader(),knowledge=load('src/core/newsKnowledge.ts');
 test('all residents and both workforce phone speakers receive only their authorized knowledge',()=>{
- const report=audit.audit();assert.equal(report.residents,11);assert.equal(report.audienceChecks,121);assert.equal(report.phoneChecks,16);
+ const report=audit.audit();assert.equal(report.residents,25);assert.equal(report.audienceChecks,625);assert.equal(report.phoneChecks,44);
  assert.equal(report.unauthorizedKnowledge,0);assert.equal(report.missingDirectKnowledge,0);assert.equal(report.phoneLeaks,0);
  assert.ok(report.phone.every(r=>r.ownCore));assert.equal(report.correctionVisibleToListener,true);assert.equal(report.correctionVisibleToStranger,false);
  assert.deepEqual(Array.from(knowledge.ownConversationFacts('atlas',['I enjoy coffee.','Aishi likes PRIVATE-USER-FACT.','Luna shared PRIVATE-FRIEND-FACT.','UNATTRIBUTED-LEGACY-FACT'])),['I enjoy coffee.']);

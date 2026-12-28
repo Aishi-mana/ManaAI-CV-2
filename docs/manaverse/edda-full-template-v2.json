@@ -1,0 +1,388 @@
+{
+  "version": 2,
+  "resident": "edda",
+  "age": "adult",
+  "status": "Approved compact Edda design, consistent whole-source set",
+  "canvas": 443,
+  "floor": 435,
+  "columns": 4,
+  "rows": 5,
+  "slots": [
+    "idle",
+    "blink",
+    "think",
+    "wave",
+    "read",
+    "sketch",
+    "work",
+    "window",
+    "sleep",
+    "drag",
+    "rest",
+    "play",
+    "walk-contact-a",
+    "walk-down-a",
+    "walk-pass-a",
+    "walk-up-a",
+    "walk-contact-b",
+    "walk-down-b",
+    "walk-pass-b",
+    "walk-up-b"
+  ],
+  "assets": {
+    "idle": "./companion-room/edda-template-v2/edda-idle.webp",
+    "blink": "./companion-room/edda-template-v2/edda-blink.webp",
+    "think": "./companion-room/edda-template-v2/edda-think.webp",
+    "wave": "./companion-room/edda-template-v2/edda-wave.webp",
+    "read": "./companion-room/edda-template-v2/edda-read.webp",
+    "sketch": "./companion-room/edda-template-v2/edda-sketch.webp",
+    "work": "./companion-room/edda-template-v2/edda-work.webp",
+    "window": "./companion-room/edda-template-v2/edda-window.webp",
+    "sleep": "./companion-room/edda-template-v2/edda-sleep.webp",
+    "drag": "./companion-room/edda-template-v2/edda-drag.webp",
+    "rest": "./companion-room/edda-template-v2/edda-rest.webp",
+    "play": "./companion-room/edda-template-v2/edda-play.webp",
+    "walk-contact-a": "./companion-room/edda-template-v2/edda-walk-contact-a.webp",
+    "walk-down-a": "./companion-room/edda-template-v2/edda-walk-down-a.webp",
+    "walk-pass-a": "./companion-room/edda-template-v2/edda-walk-pass-a.webp",
+    "walk-up-a": "./companion-room/edda-template-v2/edda-walk-up-a.webp",
+    "walk-contact-b": "./companion-room/edda-template-v2/edda-walk-contact-b.webp",
+    "walk-down-b": "./companion-room/edda-template-v2/edda-walk-down-b.webp",
+    "walk-pass-b": "./companion-room/edda-template-v2/edda-walk-pass-b.webp",
+    "walk-up-b": "./companion-room/edda-template-v2/edda-walk-up-b.webp"
+  },
+  "metrics": {
+    "idle": {
+      "bounds": [
+        139,
+        55,
+        305,
+        435
+      ],
+      "uniformSheetScale": 1.4559386973180077,
+      "sha256": "cd638ad0409e59e6b06b2d153b332f0a4dfb453e9c4ab0697066e2d4d992e242"
+    },
+    "blink": {
+      "bounds": [
+        139,
+        55,
+        305,
+        435
+      ],
+      "uniformSheetScale": 1.4559386973180077,
+      "sha256": "e1e2b0ec2a9d0c41c4656c71a3efcfe294aeb91207f282137122323ccdcd9668"
+    },
+    "think": {
+      "bounds": [
+        139,
+        55,
+        304,
+        435
+      ],
+      "uniformSheetScale": 1.4559386973180077,
+      "sha256": "fc135a60f699e020ee6105a2b249c152896751adbf0a7ee50c43925031a3fc6f"
+    },
+    "wave": {
+      "bounds": [
+        128,
+        55,
+        316,
+        435
+      ],
+      "uniformSheetScale": 1.4559386973180077,
+      "sha256": "0f2f7338f9d453aa63f2d309e5e74111e118f3576fab5fec45b61eceb3d75741"
+    },
+    "read": {
+      "bounds": [
+        139,
+        54,
+        318,
+        435
+      ],
+      "uniformSheetScale": 1.4559386973180077,
+      "sha256": "2c65bfee81d484e0c873338d0b5041122fcb248353ab5e01f8e4770c056626d2"
+    },
+    "sketch": {
+      "bounds": [
+        140,
+        54,
+        303,
+        435
+      ],
+      "uniformSheetScale": 1.4559386973180077,
+      "sha256": "89a0d7e7774f463b6092c0b15bd5c743026a640565cf1afd7f17e81deeb72851"
+    },
+    "work": {
+      "bounds": [
+        139,
+        54,
+        312,
+        435
+      ],
+      "uniformSheetScale": 1.4559386973180077,
+      "sha256": "3148723e05827f9b9521237c02b6ba570a0e6ce64e19faa3eadf7d998783652f"
+    },
+    "window": {
+      "bounds": [
+        139,
+        54,
+        305,
+        435
+      ],
+      "uniformSheetScale": 1.4559386973180077,
+      "sha256": "48ad20b0878ffda4fc4d6cf6d27ed6a5f5bbdeb4835f1db285341c57be6daa65"
+    },
+    "sleep": {
+      "bounds": [
+        25,
+        132,
+        418,
+        310
+      ],
+      "uniformSheetScale": 1.4559386973180077,
+      "sha256": "51bab94ad37f215f0822c250e623797bf99f46358aa1ac4e22d77c30e8d79758"
+    },
+    "drag": {
+      "bounds": [
+        120,
+        70,
+        328,
+        435
+      ],
+      "uniformSheetScale": 1.4559386973180077,
+      "sha256": "ec6285e44d7265ae9c818dd4177bfdba193f194f4e5a64d178ff5c46cc008607"
+    },
+    "rest": {
+      "bounds": [
+        137,
+        102,
+        354,
+        435
+      ],
+      "uniformSheetScale": 1.4559386973180077,
+      "sha256": "d3280d6077e496d0450de46fb27384997d5acb19c38dfdb82a188e526216347d"
+    },
+    "play": {
+      "bounds": [
+        125,
+        100,
+        339,
+        435
+      ],
+      "uniformSheetScale": 1.4559386973180077,
+      "sha256": "0024689586f26ea3d2a64de68c554303432753dc475c5f60b37128dfb3e35661"
+    },
+    "walk-contact-a": {
+      "bounds": [
+        141,
+        79,
+        310,
+        435
+      ],
+      "uniformSheetScale": 1.4559386973180077,
+      "sha256": "7953e68de915452a30053606d95eb333c3699bb8ced6c8cfbba68d8e5900dd58",
+      "wholeFrameTranslation": [
+        0,
+        0
+      ]
+    },
+    "walk-down-a": {
+      "bounds": [
+        141,
+        79,
+        301,
+        434
+      ],
+      "uniformSheetScale": 1.4559386973180077,
+      "sha256": "63a9c71fc2367dd1ace920162d6837bc799bec2b993e8b953b0ca09948523ab3",
+      "wholeFrameTranslation": [
+        0,
+        -1
+      ]
+    },
+    "walk-pass-a": {
+      "bounds": [
+        141,
+        79,
+        301,
+        433
+      ],
+      "uniformSheetScale": 1.4559386973180077,
+      "sha256": "4262339269db8d298161077735b0341a67467a9df74e193fa20e98a2773c2257",
+      "wholeFrameTranslation": [
+        0,
+        -2
+      ]
+    },
+    "walk-up-a": {
+      "bounds": [
+        142,
+        80,
+        325,
+        435
+      ],
+      "uniformSheetScale": 1.4559386973180077,
+      "sha256": "dd5323df660512a2cc79bb453fcee479abd6c905b48e50484d783329563bf03f",
+      "wholeFrameTranslation": [
+        1,
+        0
+      ]
+    },
+    "walk-contact-b": {
+      "bounds": [
+        142,
+        79,
+        302,
+        435
+      ],
+      "uniformSheetScale": 1.4559386973180077,
+      "sha256": "edb4c1e8831aedccfc658af78af2a3490c886eaa437b3f95ba6d5f854f394cae",
+      "wholeFrameTranslation": [
+        0,
+        0
+      ]
+    },
+    "walk-down-b": {
+      "bounds": [
+        141,
+        78,
+        301,
+        433
+      ],
+      "uniformSheetScale": 1.4559386973180077,
+      "sha256": "b335690b2ed5fef10815c4d3fef66f36afabb9f1cf5e50a46235384da3918e0a",
+      "wholeFrameTranslation": [
+        0,
+        -2
+      ]
+    },
+    "walk-pass-b": {
+      "bounds": [
+        142,
+        76,
+        302,
+        430
+      ],
+      "uniformSheetScale": 1.4559386973180077,
+      "sha256": "cba01b8fc81bf3fb76a2a9da66dd15dde2703ae5c4274e8f2fb906d74083ff62",
+      "wholeFrameTranslation": [
+        1,
+        -5
+      ]
+    },
+    "walk-up-b": {
+      "bounds": [
+        141,
+        77,
+        326,
+        434
+      ],
+      "uniformSheetScale": 1.4559386973180077,
+      "sha256": "f175c505563dd63cb9b9bc33fbf8745dd4855deac4060299f17ca06aea2d8587",
+      "wholeFrameTranslation": [
+        0,
+        -1
+      ]
+    }
+  },
+  "walk": {
+    "frameMs": 90,
+    "frames": [
+      "./companion-room/edda-template-v2/edda-walk-contact-a.webp",
+      "./companion-room/edda-template-v2/edda-walk-down-a.webp",
+      "./companion-room/edda-template-v2/edda-walk-pass-a.webp",
+      "./companion-room/edda-template-v2/edda-walk-up-a.webp",
+      "./companion-room/edda-template-v2/edda-walk-contact-b.webp",
+      "./companion-room/edda-template-v2/edda-walk-down-b.webp",
+      "./companion-room/edda-template-v2/edda-walk-pass-b.webp",
+      "./companion-room/edda-template-v2/edda-walk-up-b.webp"
+    ],
+    "sourceFrameOrder": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "templateSource": "Lyra-reference low-step Edda walk; whole set regenerated together",
+    "alignment": [
+      {
+        "pose": "walk-contact-a",
+        "translation": [
+          0,
+          0
+        ],
+        "correlation": 1.0000000000000002
+      },
+      {
+        "pose": "walk-down-a",
+        "translation": [
+          0,
+          -1
+        ],
+        "correlation": 0.931452689690031
+      },
+      {
+        "pose": "walk-pass-a",
+        "translation": [
+          0,
+          -2
+        ],
+        "correlation": 0.9556304488557058
+      },
+      {
+        "pose": "walk-up-a",
+        "translation": [
+          1,
+          0
+        ],
+        "correlation": 0.9389104864990486
+      },
+      {
+        "pose": "walk-contact-b",
+        "translation": [
+          0,
+          0
+        ],
+        "correlation": 0.8999227099972444
+      },
+      {
+        "pose": "walk-down-b",
+        "translation": [
+          0,
+          -2
+        ],
+        "correlation": 0.9191017716224995
+      },
+      {
+        "pose": "walk-pass-b",
+        "translation": [
+          1,
+          -5
+        ],
+        "correlation": 0.9477174476269222
+      },
+      {
+        "pose": "walk-up-b",
+        "translation": [
+          0,
+          -1
+        ],
+        "correlation": 0.9134992518581766
+      }
+    ]
+  },
+  "atlas": "./companion-room/edda-template-v2/edda-full-template.webp",
+  "proportions": {
+    "heads": 3.25,
+    "standingHeight": 380,
+    "sharedCanvasWidth": 186.52631578947367,
+    "templateReference": "public/companion-room/luna-template-v1/luna-full-template.webp",
+    "visibleHeight": 160
+  },
+  "method": "One built-in ImageGen complete full-body sheet; one common sheet scale, whole-figure registration and lossless encoding.",
+  "approvedReference": "work/town-events/edda-standing-v2/edda-standing.png"
+}

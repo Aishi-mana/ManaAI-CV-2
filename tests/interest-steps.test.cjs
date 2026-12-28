@@ -58,7 +58,7 @@ test('private kept thoughts reach only the owner’s next-step context and never
  assert.equal(react(first.plans[0],'again','Cannot invent a note from a baseline trial.').note,undefined);
 });
 function harness(owner='atlas',config={}){
- const env=runtime();env.advance(base+7*day+(owner==='bram'?2*3600000:0)-env.now);const roomApi=env.load('src/core/companionRoom.ts'),saved=seed(owner),room={current:roomApi.validateRoom({energy:100,residentAfternoons:saved})};let done=0,reflection=0;
+ const env=runtime();env.advance(base+7*day+(owner==='neri'?2*86400000:owner==='pax'?3*86400000:owner==='bram'?2*3600000:0)-env.now);for(let day=0;day<7&&!env.load('src/core/residentAfternoons.ts').afternoonWindow({},owner,zone,[],new Date(env.now));day++)env.advance(86400000);const roomApi=env.load('src/core/companionRoom.ts'),saved=seed(owner),room={current:roomApi.validateRoom({energy:100,residentAfternoons:saved})};let done=0,reflection=0;
  const opts={enabled:true,ready:true,busy:false,sheltering:false,events:[],objects:[],presence:()=>({[owner]:{area:owner==='mana'?'living':env.load('src/core/residentProfiles.ts').residentProfiles[owner].home,point:{x:40,y:73},walking:false}}),free:id=>id===owner,mode:()=>undefined,interests:()=>Array.from({length:30},(_,i)=>'Old fact '+i),decide:async(id,prompt)=>{
   assert.equal(id,owner);if(prompt.includes('Reflect only on YOUR')){reflection++;config.reflect?.({room,env});return '{"decision":"again","reason":"I would like another small look.","note":"I wonder which detail I would compare next."}';}
   assert.match(prompt,/Your own earlier interest sessions/);config.choose?.({room,env,opts});return JSON.stringify({id:'interest-step:'+saved.plans[0].choice.interest+':detail',reason:'I want to return to one detail.'});

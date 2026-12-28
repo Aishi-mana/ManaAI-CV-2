@@ -29,7 +29,7 @@ function playerHarness(){
  const refs=[],states=[],frames=new Map();let ref=0,state=0,clock=0,serial=0;
  const react={useRef:value=>refs[ref++]??(refs[ref-1]={current:value}),useState:value=>{const i=state++;if(!(i in states))states[i]=typeof value==='function'?value():value;return [states[i],next=>states[i]=typeof next==='function'?next(states[i]):next];},useEffect(){},useLayoutEffect(){}};
  const doc={visibilityState:'visible'},furniture={},layout=undefined;
- const local=loader({react,'./SceneVoice':{useSceneLine:()=>undefined}},{document:doc,performance:{now:()=>clock},window:{matchMedia:()=>({matches:false})},requestAnimationFrame:fn=>{frames.set(++serial,fn);return serial;},cancelAnimationFrame:id=>frames.delete(id)});
+ const local=loader({react,'./PlayerWardrobeAppearance':{default:()=>null},'./SceneVoice':{useSceneLine:()=>undefined}},{document:doc,performance:{now:()=>clock},window:{matchMedia:()=>({matches:false})},requestAnimationFrame:fn=>{frames.set(++serial,fn);return serial;},cancelAnimationFrame:id=>frames.delete(id)});
  const hook=local('src/components/useManaversePlayer.tsx').useManaversePlayer;
  const render=()=>{ref=0;state=0;return hook('living',()=>{},furniture,layout,()=>{},()=>assert.fail('walking alone must not complete an activity'));};
  let api=render();api.diveIn();api=render();

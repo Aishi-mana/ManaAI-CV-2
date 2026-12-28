@@ -1,0 +1,378 @@
+{
+  "version": 2,
+  "resident": "aishi",
+  "age": "adult",
+  "canvas": 443,
+  "floor": 435,
+  "slots": [
+    "idle",
+    "blink",
+    "think",
+    "wave",
+    "read",
+    "sketch",
+    "work",
+    "window",
+    "sleep",
+    "drag",
+    "rest",
+    "play",
+    "walk-contact-a",
+    "walk-down-a",
+    "walk-pass-a",
+    "walk-up-a",
+    "walk-contact-b",
+    "walk-down-b",
+    "walk-pass-b",
+    "walk-up-b"
+  ],
+  "assets": {
+    "idle": "./companion-room/aishi-standing-v15/aishi-idle.webp",
+    "blink": "./companion-room/aishi-blink-v4/aishi-blink.webp",
+    "think": "./companion-room/aishi-actions-v3/aishi-think.webp",
+    "wave": "./companion-room/aishi-actions-v3/aishi-wave.webp",
+    "read": "./companion-room/aishi-actions-v3/aishi-read.webp",
+    "sketch": "./companion-room/aishi-actions-v3/aishi-sketch.webp",
+    "work": "./companion-room/aishi-actions-v3/aishi-work.webp",
+    "window": "./companion-room/aishi-actions-v3/aishi-window.webp",
+    "sleep": "./companion-room/aishi-actions-v3/aishi-sleep.webp",
+    "drag": "./companion-room/aishi-actions-v3/aishi-drag.webp",
+    "rest": "./companion-room/aishi-actions-v3/aishi-rest.webp",
+    "play": "./companion-room/aishi-actions-v3/aishi-play.webp",
+    "walk-contact-a": "./companion-room/aishi-template-v2/aishi-walk-contact-a.webp",
+    "walk-down-a": "./companion-room/aishi-template-v2/aishi-walk-down-a.webp",
+    "walk-pass-a": "./companion-room/aishi-template-v2/aishi-walk-pass-a.webp",
+    "walk-up-a": "./companion-room/aishi-template-v2/aishi-walk-up-a.webp",
+    "walk-contact-b": "./companion-room/aishi-template-v2/aishi-walk-contact-b.webp",
+    "walk-down-b": "./companion-room/aishi-template-v2/aishi-walk-down-b.webp",
+    "walk-pass-b": "./companion-room/aishi-template-v2/aishi-walk-pass-b.webp",
+    "walk-up-b": "./companion-room/aishi-template-v2/aishi-walk-up-b.webp"
+  },
+  "metrics": {
+    "idle": {
+      "bounds": [
+        139,
+        22,
+        305,
+        435
+      ],
+      "uniformSourceScale": 0.2965964951780555,
+      "source": "work/town-events/aishi-standing-v15/aishi-standing.png",
+      "sha256": "27766a59e151bdaad739ea60c22d1907a37bbeaf3ada87c78b85a00aad263faa"
+    },
+    "blink": {
+      "source": "work/town-events/aishi-blink-continuity-20261219/source.png",
+      "sourceSha256": "9e9aab9211f621cbf952fbbfd15ced37a713764196cdfd72eb08a5f14568a8aa",
+      "src": "./companion-room/aishi-blink-v4/aishi-blink.webp",
+      "sha256": "1cf5e8f07a8a3aa6dbf165b1f1e563d46ca7830327dad33cf52ffe81c0316263",
+      "bounds": [
+        138,
+        23,
+        306,
+        435
+      ],
+      "idleBounds": [
+        139,
+        22,
+        305,
+        435
+      ],
+      "idleSha256": "27766a59e151bdaad739ea60c22d1907a37bbeaf3ada87c78b85a00aad263faa",
+      "uniformSourceScale": 0.35664939550949915,
+      "translation": [
+        0,
+        1
+      ],
+      "method": "Built-in imagegen edit of restored standing source; complete figure uniformly resized and translated only. No body-part edits, splicing, nonuniform stretch or alpha cleanup. Other poses preserved."
+    },
+    "think": {
+      "source": "work/town-events/aishi-actions-master-v15-preview-v1/think.png",
+      "sourceSha256": "d2e37259ba2c705dcfb0ce2a23dcf00541f14ba717bed1e7797d384e7f961612",
+      "sha256": "3a088f15d7c000145c45dc733ae12505c4aea4b3cf6ea3d4bf83724bee67458f",
+      "bounds": [
+        141,
+        22,
+        299,
+        436
+      ],
+      "translation": [
+        -35,
+        -50
+      ],
+      "scale": 1
+    },
+    "wave": {
+      "source": "work/town-events/aishi-actions-master-v15-preview-v1/wave.png",
+      "sourceSha256": "5e4832f503f528fc82a5189bdbe6798fa739158e48858aff45447d21db30c8f9",
+      "sha256": "2ae0b22c3e6e7ab873a6ccebb255b613578ffcb0a64ee055dda6f5fc6bb04847",
+      "bounds": [
+        126,
+        22,
+        315,
+        435
+      ],
+      "translation": [
+        -35,
+        -50
+      ],
+      "scale": 1
+    },
+    "read": {
+      "source": "work/town-events/aishi-actions-master-v15-preview-v1/read.png",
+      "sourceSha256": "b85916d4202a253126c5e472e264ffdf6cd602586879bacc5287ce9c8be0b543",
+      "sha256": "51ca15789625d5e65918454aa574b430395dd7f945ae3caa00103c319c2bcca9",
+      "bounds": [
+        129,
+        15,
+        314,
+        435
+      ],
+      "translation": [
+        -35,
+        -50
+      ],
+      "scale": 1
+    },
+    "sketch": {
+      "source": "work/town-events/aishi-actions-master-v15-preview-v1/sketch.png",
+      "sourceSha256": "75b19e0eed4e452997fce4d0d19934b85fc4a62e9505657eae39cc1c8202ac74",
+      "sha256": "14026811f6e2dbf985bf40e1fb9e27d5cc0267f1cb0352911123d2365f88372d",
+      "bounds": [
+        136,
+        12,
+        305,
+        435
+      ],
+      "translation": [
+        -35,
+        -50
+      ],
+      "scale": 1
+    },
+    "work": {
+      "source": "work/town-events/aishi-actions-master-v15-preview-v1/work.png",
+      "sourceSha256": "4979b7ec6858511d43acbe780a5992831386008340a67aa4e3d8702b46f25d01",
+      "sha256": "28bd4b10171526d4e4c0bf917be0a27e1c6114bcc3da57b83498a6afdfded20c",
+      "bounds": [
+        126,
+        11,
+        316,
+        434
+      ],
+      "translation": [
+        -35,
+        -50
+      ],
+      "scale": 1
+    },
+    "window": {
+      "source": "work/town-events/aishi-actions-master-v15-preview-v1/window.png",
+      "sourceSha256": "d449d196089fb36b227dd5bc46c19e02dae0b21e158f4e936eb659f5523652fd",
+      "sha256": "0ffa5e8dafbd27042b5cdb098f4be04bbd957de69893917494cc95aba4d0d189",
+      "bounds": [
+        140,
+        12,
+        301,
+        435
+      ],
+      "translation": [
+        -35,
+        -50
+      ],
+      "scale": 1
+    },
+    "sleep": {
+      "source": "work/town-events/aishi-actions-master-v15-preview-v1/sleep.png",
+      "sourceSha256": "e6d3d8f8eb3e5fb672683ab6d5d9d164c938ffff7ba5e0d623cdcc0bc39f744f",
+      "sha256": "fcc363b36227e0fe3efce8a8d99a78f8f54c1248f21730c8ae6e49d94ecd7926",
+      "bounds": [
+        11,
+        100,
+        432,
+        343
+      ],
+      "translation": [
+        -34,
+        -139
+      ],
+      "scale": 1
+    },
+    "drag": {
+      "source": "work/town-events/aishi-actions-master-v15-preview-v1/carry.png",
+      "sourceSha256": "e7dae0749bb74f8ebe670471658951314a5912417c9a409aa9546075262e8189",
+      "sha256": "875744c204c16ddfea7a320a79dad3ceaf9c785ea1daa21f085656e491ffc399",
+      "bounds": [
+        133,
+        22,
+        307,
+        435
+      ],
+      "translation": [
+        -35,
+        -50
+      ],
+      "scale": 1
+    },
+    "rest": {
+      "source": "work/town-events/aishi-actions-master-v15-preview-v1/rest.png",
+      "sourceSha256": "5c93eb115937a52fa9ccaec254a67c8fd882c2fab7682c06ba0e5c873f9d5ad0",
+      "sha256": "9594d3bc9d505fc679c5fd533320e32546009ee17fa37d9506638a7c2a535bc3",
+      "bounds": [
+        80,
+        78,
+        362,
+        431
+      ],
+      "translation": [
+        -35,
+        -50
+      ],
+      "scale": 1
+    },
+    "play": {
+      "source": "work/town-events/aishi-actions-master-v15-preview-v1/play.png",
+      "sourceSha256": "c0bfe331807b7207c726a1aea8f2cef386ba5849d50bc9d9ad10f6bc3c5606f3",
+      "sha256": "a5bfd9145b825e869294dd257e14503841c924bdc84974178a35f560a4537497",
+      "bounds": [
+        92,
+        75,
+        350,
+        432
+      ],
+      "translation": [
+        -35,
+        -50
+      ],
+      "scale": 1
+    },
+    "walk-contact-a": {
+      "bounds": [
+        128,
+        56,
+        315,
+        435
+      ],
+      "uniformSourceScale": 0.892018779342723,
+      "source": "corrected-source.png",
+      "sha256": "30b6b9cc731b17d3077d15115d0e365906cf61054646665957169451f582978e"
+    },
+    "walk-down-a": {
+      "bounds": [
+        141,
+        55,
+        301,
+        435
+      ],
+      "uniformSourceScale": 0.892018779342723,
+      "source": "corrected-source.png",
+      "sha256": "d6aaaa228aa0ac1af006fee819d6ccf71a37945a2a772636c7246d34a69b55bd"
+    },
+    "walk-pass-a": {
+      "bounds": [
+        141,
+        55,
+        302,
+        435
+      ],
+      "uniformSourceScale": 0.892018779342723,
+      "source": "corrected-source.png",
+      "sha256": "a12395933cf2314929e320f6e765255b4d9987c6214dff8e4cc63d583bbdc116"
+    },
+    "walk-up-a": {
+      "bounds": [
+        128,
+        58,
+        314,
+        435
+      ],
+      "uniformSourceScale": 0.892018779342723,
+      "source": "corrected-source.png",
+      "sha256": "c356dc0ebac9479f32615d70ac5f425bc6c21ec0d85e0ded0435ef7016107bdd"
+    },
+    "walk-contact-b": {
+      "bounds": [
+        128,
+        59,
+        315,
+        435
+      ],
+      "uniformSourceScale": 0.892018779342723,
+      "source": "corrected-source.png",
+      "sha256": "283893421bdf9ddaa9efbe42f8072f1118912afed62813d557d64070a103cf78"
+    },
+    "walk-down-b": {
+      "bounds": [
+        141,
+        56,
+        301,
+        435
+      ],
+      "uniformSourceScale": 0.892018779342723,
+      "source": "corrected-source.png",
+      "sha256": "925a16f1b49c8ffdde67e2829f97e2694eeddf49aa4cde4370e4be764a2868bd"
+    },
+    "walk-pass-b": {
+      "bounds": [
+        141,
+        56,
+        302,
+        435
+      ],
+      "uniformSourceScale": 0.892018779342723,
+      "source": "corrected-source.png",
+      "sha256": "dda78ccfdf6f2fce9527e8aedccb55b0c97ed2b5f579646a8b249e9944fdb259"
+    },
+    "walk-up-b": {
+      "bounds": [
+        128,
+        57,
+        315,
+        435
+      ],
+      "uniformSourceScale": 0.892018779342723,
+      "source": "corrected-source.png",
+      "sha256": "3d94e9f9cd1aa4ed8c1e6b92fcf9980ca038db2abf10a50fb5acee21df3ee8c3"
+    }
+  },
+  "walk": {
+    "frameMs": 120,
+    "frames": [
+      "./companion-room/aishi-template-v2/aishi-walk-contact-a.webp",
+      "./companion-room/aishi-template-v2/aishi-walk-down-a.webp",
+      "./companion-room/aishi-template-v2/aishi-walk-pass-a.webp",
+      "./companion-room/aishi-template-v2/aishi-walk-up-a.webp",
+      "./companion-room/aishi-template-v2/aishi-walk-contact-b.webp",
+      "./companion-room/aishi-template-v2/aishi-walk-down-b.webp",
+      "./companion-room/aishi-template-v2/aishi-walk-pass-b.webp",
+      "./companion-room/aishi-template-v2/aishi-walk-up-b.webp"
+    ],
+    "sourceFrameOrder": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "sourceSha256": "b2349944b8cd7cd20addc7eea9a202db745a508ba4d5c89de8242092196d5010",
+    "acceptedPreviewSha256": "d0e9bbf5d87f828a89dfd770c3b6ecefd79f1253ca2cd93ff64c2eee1be45456",
+    "method": "Unchanged accepted whole drawings, order and timing; uniform whole-figure packaging only"
+  },
+  "approvedCorrections": "sleep-carry-v2.png",
+  "sourceHashes": {
+    "action-sheet-source.png": "9092c9d763bd41106e7569684f113d94f7f948d49b9d0b62a37ed787ab78ad76",
+    "corrected-source.png": "b2349944b8cd7cd20addc7eea9a202db745a508ba4d5c89de8242092196d5010",
+    "sleep-carry-v2.png": "439a10418ce005760118cc54c02b1b1a1d25659ed025104d7cd7663635016eab"
+  },
+  "standingRestoration": {
+    "sourceSha256": "75f99f2b84b557df3f8572cb2934e3a13a3f7c44d8d4f88c839d31dab3dfa331",
+    "referenceScale": 0.2994483845547675,
+    "worldHeight": 173.89473684210526,
+    "walkUnchanged": true,
+    "blink": "Matching v4 reference-guided blink, registered to restored idle; see work/town-events/aishi-blink-continuity-20261219/registration.json",
+    "remainingPoses": "Corrected actions installed after explicit review approval; exact standing and accepted walk retained"
+  },
+  "correctedActionsInstallation": "docs/manaverse/aishi-corrected-assets-v3.json"
+}

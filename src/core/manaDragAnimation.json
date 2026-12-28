@@ -1,0 +1,16 @@
+{
+  "frames": 16,
+  "frameMs": 150,
+  "nearArmAngle": 22,
+  "farArmAngle": 18,
+  "armSway": 1.5,
+  "nearLegAngle": 6,
+  "farLegAngle": 4,
+  "legSway": 1.2,
+  "lift": -4,
+  "liftSway": 0.5,
+  "bodySway": 1.5,
+  "pivotX": 225,
+  "pivotY": 250,
+  "blinkFrame": 11
+}

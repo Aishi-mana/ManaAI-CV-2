@@ -1,4 +1,5 @@
 import {invoke} from '@tauri-apps/api/core';
+import {hasManaTownOutfit} from '../core/manaOutfits';
 import type {CreativeOutfitIdea,OutfitIdeaHistory} from '../core/generatedOutfits';
 import GeneratedHair from './GeneratedHair';
 import type {AccessoryIdea} from '../core/generatedAccessories';
@@ -36,6 +37,7 @@ export default function Wardrobe({chooseOutfitIdea,chooseAccessoryIdea,initialRe
  <main className="wardrobe-collection">{itemsError&&<p role="alert" className="msg-error">{itemsError}</p>}{notice&&<p role="status">{notice}</p>}<nav className="tabs" aria-label="Wardrobe categories">{TABS.map(t=><button key={t.key} className="tab" aria-pressed={tab===t.key} onClick={()=>{setTab(t.key);setQuery('');setFilter('all');setRename(null);}}>{t.label}</button>)}</nav>
  {(isInventory||tab==='looks')&&<div className="wardrobe-rename">{tab==='outfit'&&<button className="btn" onClick={()=>{setRename(cfg.outfit);setNewName(label(data.outfits,cfg.outfit));}}>Rename equipped outfit</button>}{rename!==null&&<form onSubmit={e=>{e.preventDefault();try{onChange(renameWardrobeItem(cfg,tab as RenameCategory,rename,newName));setRename(null);setNotice('Renamed to '+newName.trim()+'.');}catch(error){setNotice(String(error));}}}><label>{tab==='looks'?'Look name':'Item name'}<input aria-label={tab==='outfit'?'Rename outfit':'Rename item'} maxLength={tab==='looks'?60:80} value={newName} onChange={e=>setNewName(e.target.value)}/></label><button className="btn primary" type="submit" disabled={!newName.trim()}>Save name</button><button className="btn" type="button" onClick={()=>setRename(null)}>Cancel</button></form>}</div>}
 
+ {(tab==='outfit'||tab==='looks')&&<p className="hint-soft">{hasManaTownOutfit(cfg.outfit)?'Manaverse clothes match this outfit.':'Manaverse clothes use Default until this outfit has a matching town set.'}</p>}
  {tab==='hair'&&<div className="grid2">
  <label className="field">Front hair<select value={cfg.hairstyle} onChange={e=>{
   const currentBack=cfg.backHairstyle??data.hairs.find(hair=>hair.name===cfg.hairstyle&&hair.hasBackHair)?.name;

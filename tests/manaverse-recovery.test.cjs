@@ -77,3 +77,18 @@ test('unfinished visits and lessons release ownership on reload while completed 
 test('future or malformed recovery marks cannot suppress legitimate recovery',()=>{
  const room=savedTown();assert.equal(roomApi.validateRoom({...room,manaverseRecoveredThrough:'bad'}).manaverseRecoveredThrough,undefined);assert.equal(ret.prepareManaverseReturn({...room,manaverseRecoveredThrough:'2099-01-01T00:00:00Z'},{checkpoint:{at:from,timeZone:zone}},zone,now).room.energy,55);
 });
+
+test('missing town clocks start at detection time without replaying plant history, while saved clocks survive',()=>{
+ const detected=Date.now(),oldWatering='2020-01-01T00:00:00.000Z';
+ const migrated=roomApi.validateRoom({wateredAt:oldWatering});
+ assert.ok(Date.parse(migrated.townSimulationAt)>=detected);
+ assert.ok(Date.parse(migrated.townSimulationAt)<=Date.now());
+ assert.equal(migrated.townNeedsAt,migrated.townSimulationAt);
+ const saved='2026-11-23T04:00:00.000Z',needs='2026-11-23T04:30:00.000Z';
+ const restored=roomApi.validateRoom({...migrated,townSimulationAt:saved,townNeedsAt:needs});
+ assert.equal(restored.townSimulationAt,saved);assert.equal(restored.townNeedsAt,needs);
+ const explicit=roomApi.validateRoom({wateredAt:oldWatering},undefined,saved);
+ assert.equal(explicit.townSimulationAt,saved);
+ const sentinel=roomApi.validateRoom({townSimulationAt:'1970-01-01T00:00:00.000Z',townNeedsAt:'1970-01-01T00:00:00.000Z'},undefined,saved);
+ assert.equal(sentinel.townSimulationAt,saved);assert.equal(sentinel.townNeedsAt,saved);
+});

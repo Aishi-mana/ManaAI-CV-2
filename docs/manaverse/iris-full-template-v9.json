@@ -1,0 +1,288 @@
+{
+  "version": 10,
+  "resident": "iris",
+  "age": "adult",
+  "status": "Luna and Lyra reference full cel-shaded set",
+  "canvas": 443,
+  "floor": 435,
+  "columns": 4,
+  "rows": 5,
+  "slots": [
+    "idle",
+    "blink",
+    "think",
+    "wave",
+    "read",
+    "sketch",
+    "work",
+    "window",
+    "sleep",
+    "drag",
+    "rest",
+    "play",
+    "walk-contact-a",
+    "walk-down-a",
+    "walk-pass-a",
+    "walk-up-a",
+    "walk-contact-b",
+    "walk-down-b",
+    "walk-pass-b",
+    "walk-up-b"
+  ],
+  "assets": {
+    "idle": "./companion-room/iris-template-v10/iris-idle.webp",
+    "blink": "./companion-room/iris-template-v10/iris-blink.webp",
+    "think": "./companion-room/iris-template-v10/iris-think.webp",
+    "wave": "./companion-room/iris-template-v10/iris-wave.webp",
+    "read": "./companion-room/iris-template-v10/iris-read.webp",
+    "sketch": "./companion-room/iris-template-v10/iris-sketch.webp",
+    "work": "./companion-room/iris-template-v10/iris-work.webp",
+    "window": "./companion-room/iris-template-v10/iris-window.webp",
+    "sleep": "./companion-room/iris-template-v10/iris-sleep.webp",
+    "drag": "./companion-room/iris-template-v10/iris-drag.webp",
+    "rest": "./companion-room/iris-template-v10/iris-rest.webp",
+    "play": "./companion-room/iris-template-v10/iris-play.webp",
+    "walk-contact-a": "./companion-room/iris-template-v10/iris-walk-contact-a.webp",
+    "walk-down-a": "./companion-room/iris-template-v10/iris-walk-down-a.webp",
+    "walk-pass-a": "./companion-room/iris-template-v10/iris-walk-pass-a.webp",
+    "walk-up-a": "./companion-room/iris-template-v10/iris-walk-up-a.webp",
+    "walk-contact-b": "./companion-room/iris-template-v10/iris-walk-contact-b.webp",
+    "walk-down-b": "./companion-room/iris-template-v10/iris-walk-down-b.webp",
+    "walk-pass-b": "./companion-room/iris-template-v10/iris-walk-pass-b.webp",
+    "walk-up-b": "./companion-room/iris-template-v10/iris-walk-up-b.webp"
+  },
+  "metrics": {
+    "idle": {
+      "bounds": [
+        128,
+        55,
+        323,
+        435
+      ],
+      "uniformSheetScale": 1.3818181818181818,
+      "sha256": "8efcdd1b74600b7740319c800e8da0d8c915185243c1847e793f18b71755bd34"
+    },
+    "blink": {
+      "bounds": [
+        129,
+        55,
+        323,
+        435
+      ],
+      "uniformSheetScale": 1.3818181818181818,
+      "sha256": "c21868991dfd6114616e434348dfef14b05598389bc63cfaacb300eab7e252d5"
+    },
+    "think": {
+      "bounds": [
+        130,
+        55,
+        321,
+        435
+      ],
+      "uniformSheetScale": 1.3818181818181818,
+      "sha256": "598e92bf2c822340ed60e7b57e19817e723f0bc5d9fd32cc46153c66b3777d70"
+    },
+    "wave": {
+      "bounds": [
+        123,
+        55,
+        326,
+        435
+      ],
+      "uniformSheetScale": 1.3818181818181818,
+      "sha256": "a7345528cbcf7ce2d543b542e9071698987808409ce4b8bba87877878d4cbad8"
+    },
+    "read": {
+      "bounds": [
+        125,
+        43,
+        328,
+        435
+      ],
+      "uniformSheetScale": 1.3818181818181818,
+      "sha256": "9cb9b50d32c2cab11ed060b93ea09854f97649abf51ba219462bac5f16e081b4"
+    },
+    "sketch": {
+      "bounds": [
+        125,
+        43,
+        325,
+        435
+      ],
+      "uniformSheetScale": 1.3818181818181818,
+      "sha256": "19b55b462a8d5f5e2558294cfe7e871e842e2dcc899c881040fdaf68563ccbc8"
+    },
+    "work": {
+      "bounds": [
+        127,
+        43,
+        326,
+        435
+      ],
+      "uniformSheetScale": 1.3818181818181818,
+      "sha256": "fc61e99a93ba57afaee4fdb180013a958eb8b29632489ecf4ca2bc985ab770f1"
+    },
+    "window": {
+      "bounds": [
+        128,
+        43,
+        328,
+        435
+      ],
+      "uniformSheetScale": 1.3818181818181818,
+      "sha256": "ace2268b87a16205e21012c11b1ecedfe8fb78b760592d0e2ce4abd43088c0de"
+    },
+    "sleep": {
+      "bounds": [
+        10,
+        125,
+        433,
+        320
+      ],
+      "uniformSheetScale": 1.3818181818181818,
+      "sha256": "405a5b73a00dfff697f5ac4a027b075a55c6a386ef19cfa840f3746287bf44a5"
+    },
+    "drag": {
+      "bounds": [
+        128,
+        85,
+        342,
+        435
+      ],
+      "uniformSheetScale": 1.3818181818181818,
+      "sha256": "25cef16e80cccbb000660c938f527ddfac69cbf6891d4a0c57fdb9b731648e72"
+    },
+    "rest": {
+      "bounds": [
+        122,
+        99,
+        379,
+        434
+      ],
+      "uniformSheetScale": 1.3818181818181818,
+      "sha256": "1ab62f473bcfc84a1746af1e21a2994488b45c697eb20406342ad949670e65d1"
+    },
+    "play": {
+      "bounds": [
+        123,
+        87,
+        332,
+        435
+      ],
+      "uniformSheetScale": 1.3818181818181818,
+      "sha256": "e62385ecc2820e78d2d380aa4ec0dd92bb951c34c0392da3630d4698a1b9d7d9"
+    },
+    "walk-contact-a": {
+      "bounds": [
+        118,
+        72,
+        318,
+        435
+      ],
+      "uniformSheetScale": 1.3818181818181818,
+      "sha256": "c3313ff5f3d69086fb6bb934dbee64efee6cca8531ea75b27af9d4d9a8980aa0"
+    },
+    "walk-down-a": {
+      "bounds": [
+        126,
+        70,
+        314,
+        435
+      ],
+      "uniformSheetScale": 1.3818181818181818,
+      "sha256": "931065d84c23eb7eca53ef6eb714d3a67e2130029ba173cb755e7a2793690608"
+    },
+    "walk-pass-a": {
+      "bounds": [
+        126,
+        70,
+        310,
+        435
+      ],
+      "uniformSheetScale": 1.3818181818181818,
+      "sha256": "238635601c40cc7437f735f89345c0a83f63be94a558ed07a90c6de9411e4d21"
+    },
+    "walk-up-a": {
+      "bounds": [
+        124,
+        72,
+        330,
+        435
+      ],
+      "uniformSheetScale": 1.3818181818181818,
+      "sha256": "3c5a05dbf491a448ed2925d175aa1a8ed08d388bc20a18098475f9ea317c8470"
+    },
+    "walk-contact-b": {
+      "bounds": [
+        128,
+        63,
+        331,
+        435
+      ],
+      "uniformSheetScale": 1.3818181818181818,
+      "sha256": "0384114a603d138e75d068eeaa20c49d35cd8b1a63ba05fca15c86cd1ee25316"
+    },
+    "walk-down-b": {
+      "bounds": [
+        123,
+        62,
+        312,
+        435
+      ],
+      "uniformSheetScale": 1.3818181818181818,
+      "sha256": "6805c5558e8ace0e4322ee846a7b1da97b60ff0247b9d2f87f7cc67e2a132e6a"
+    },
+    "walk-pass-b": {
+      "bounds": [
+        123,
+        62,
+        316,
+        435
+      ],
+      "uniformSheetScale": 1.3818181818181818,
+      "sha256": "95d26e3d3817c006548299492f8df5de19017ceda5712406841337d122b06a03"
+    },
+    "walk-up-b": {
+      "bounds": [
+        121,
+        63,
+        324,
+        435
+      ],
+      "uniformSheetScale": 1.3818181818181818,
+      "sha256": "3c8981f19029f099d965cf29899cad35cc34680bf08abc065d1cc8be7dac3bce"
+    }
+  },
+  "walk": {
+    "frameMs": 90,
+    "frames": [
+      "./companion-room/iris-template-v10/iris-walk-contact-a.webp",
+      "./companion-room/iris-template-v10/iris-walk-down-a.webp",
+      "./companion-room/iris-template-v10/iris-walk-pass-a.webp",
+      "./companion-room/iris-template-v10/iris-walk-up-a.webp",
+      "./companion-room/iris-template-v10/iris-walk-contact-b.webp",
+      "./companion-room/iris-template-v10/iris-walk-down-b.webp",
+      "./companion-room/iris-template-v10/iris-walk-pass-b.webp",
+      "./companion-room/iris-template-v10/iris-walk-up-b.webp"
+    ],
+    "sourceFrameOrder": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "templateSource": "Lyra-reference low-step Iris walk; whole set regenerated together"
+  },
+  "atlas": "./companion-room/iris-template-v10/iris-full-template.webp",
+  "proportions": {
+    "heads": 3.25,
+    "standingHeight": 380,
+    "sharedCanvasWidth": 186.52631578947367,
+    "templateReference": "public/companion-room/luna-template-v1/luna-full-template.webp"
+  },
+  "method": "One built-in ImageGen complete full-body sheet; one common sheet scale, whole-figure registration and lossless encoding."
+}

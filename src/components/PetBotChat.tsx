@@ -1,3 +1,4 @@
+import {townArt} from '../core/townArt';
 import SceneChatPortal from './SceneChatPortal';
 import {worldCharacterWidth} from '../core/worldCharacterSizing';
 import {SCENE_BUBBLE_MS} from './SceneVoice';
@@ -99,7 +100,7 @@ export default function PetBotChat({memory, ready, roomContext, objects, entry, 
       if(!open)onOpen();
       setOpen(!open);
     }}>
-    <img src={ROOM_ART+'pet_bot.webp'} style={{scale:`${facing} 1`}} alt="" draggable={false}/>
+    <img src={townArt(ROOM_ART+'pet_bot.webp')} style={{scale:`${facing} 1`}} alt="" draggable={false}/>
     {charging&&<span className="pet-bot-charge-icon" aria-hidden="true">ϟ</span>}
    </button>
    {(!bedtime&&!characterChatOpen&&(open||line||waiting))&&<SceneChatPortal open={open} speaker={'pet-bot'}><div className={`companion-room-thought pet-bot-overlay ${open?'scene-open-chat':'scene-pet-line'}`} data-speaker="pet-bot" style={anchor}>

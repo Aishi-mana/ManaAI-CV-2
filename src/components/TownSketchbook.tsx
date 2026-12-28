@@ -1,15 +1,15 @@
+import {townArt} from '../core/townArt';
 import {useMemo,useState} from 'react';
 import {townSketchbookDays,filterTownSketchbook,sketchbookPeople,type TownSketchMoment} from '../core/townSketchbook';
 import type {RecordedEvent} from '../core/events';
 import type {SharedMemory} from '../core/residentRelationships';
 import {friendName,type Friend} from '../core/friendshipHabits';
-import {residentProfiles} from '../core/residentProfiles';
+import PhonePortrait from './PhonePortrait';
 import {manaversePlaces,type ManaverseArea} from './ManaverseMap';
 
-const portrait=(person:Friend)=>person==='mana'?'./companion-room/mana_idle_1.webp':person==='aishi'?'./companion-room/aishi-sprites.webp':residentProfiles[person].avatar;
 function People({people}:{people:Friend[]}){
  return <span className="town-sketchbook-people" aria-label={people.map(friendName).join(', ')}>
-  {people.map(person=><span key={person} aria-hidden="true" className="town-sketchbook-portrait" data-person={person} style={{backgroundImage:`url("${portrait(person)}")`}}/>)}
+  {people.map(person=><span key={person} aria-hidden="true" className="town-sketchbook-portrait" data-person={person}><PhonePortrait character={person}/></span>)}
  </span>;
 }
 function placeArt(area?:ManaverseArea){
@@ -43,7 +43,7 @@ export default function TownSketchbook({events,memories,timeZone,date,onOpenDay,
   {date?<>
    <h3><time dateTime={date}>{dateLabel(date)}</time></h3>
    {page?.moments.length?page.moments.map(moment=><article className="town-sketchbook-moment" key={moment.id}>
-    <div className="town-sketchbook-place-art"><img loading="lazy" src={placeArt(moment.area)} alt=""/><Doodle kind={moment.kind}/><span>{kindLabels[moment.kind]}</span></div>
+    <div className="town-sketchbook-place-art"><img loading="lazy" src={townArt(placeArt(moment.area))} alt=""/><Doodle kind={moment.kind}/><span>{kindLabels[moment.kind]}</span></div>
     <div className="town-sketchbook-moment-body"><People people={moment.people}/><h4>{moment.title}</h4>
      <p className="town-sketchbook-byline">{moment.people.map(friendName).join(' · ')}<time dateTime={moment.at}> · {new Intl.DateTimeFormat(undefined,{timeZone,hour:'numeric',minute:'2-digit'}).format(new Date(moment.at))}</time></p>
      <p>{moment.text}</p>
@@ -53,7 +53,7 @@ export default function TownSketchbook({events,memories,timeZone,date,onOpenDay,
   </>:filtered.length?<div className="town-sketchbook-days">{filtered.slice(0,shown).map(day=>{
    const cover=day.moments[0],people=sketchbookPeople.filter(person=>day.moments.some(moment=>moment.people.includes(person)));
    return <button className="town-sketchbook-day" type="button" key={day.date} aria-label={`Open town sketchbook for ${day.date}`} onClick={()=>onOpenDay(day.date)}>
-    <div className="town-sketchbook-day-cover"><img loading="lazy" src={placeArt(cover.area)} alt=""/><Doodle kind={cover.kind}/></div>
+    <div className="town-sketchbook-day-cover"><img loading="lazy" src={townArt(placeArt(cover.area))} alt=""/><Doodle kind={cover.kind}/></div>
     <time dateTime={day.date}>{dateLabel(day.date)}</time><People people={people}/><span>{day.moments.length} {day.moments.length===1?'moment':'moments'}</span>
    </button>;
   })}{filtered.length>shown&&<button className="btn" type="button" onClick={()=>setShown(value=>value+30)}>Load more days</button>}</div>:<p>{days.length?'No matching moments. Try Everyone or clear your search.':'Your first pages will appear after a shared activity, small favor, workshop session, or evening wind-down.'}</p>}

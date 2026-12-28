@@ -1,0 +1,43 @@
+{
+  "character": "Ellis",
+  "source": "work/town-events/ellis-full-template-v1/ellis-full-template-reset-v1.png",
+  "canvas": 443,
+  "standingHeight": 420,
+  "floor": 435,
+  "columns": 4,
+  "rows": 5,
+  "walkFrameMs": 90,
+  "slots": [
+    "idle",
+    "blink",
+    "think",
+    "wave",
+    "read",
+    "sketch",
+    "work",
+    "window",
+    "sleep",
+    "drag",
+    "rest",
+    "play",
+    "walk-contact-a",
+    "walk-down-a",
+    "walk-pass-a",
+    "walk-up-a",
+    "walk-contact-b",
+    "walk-down-b",
+    "walk-pass-b",
+    "walk-up-b"
+  ],
+  "walk": [
+    "./companion-room/ellis-template-v1/walk-contact-a.png",
+    "./companion-room/ellis-template-v1/walk-down-a.png",
+    "./companion-room/ellis-template-v1/walk-pass-a.png",
+    "./companion-room/ellis-template-v1/walk-up-a.png",
+    "./companion-room/ellis-template-v1/walk-contact-b.png",
+    "./companion-room/ellis-template-v1/walk-down-b.png",
+    "./companion-room/ellis-template-v1/walk-pass-b.png",
+    "./companion-room/ellis-template-v1/walk-up-b.png"
+  ],
+  "notes": "The accepted drawings are preserved as whole frames. Packaging applies the shared canvas, uniform scale and floor alignment only."
+}

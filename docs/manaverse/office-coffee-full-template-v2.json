@@ -1,0 +1,296 @@
+{
+  "version": 2,
+  "resident": "office-coffee",
+  "age": "9\u201310",
+  "status": "Rightmost older-child reference",
+  "canvas": 443,
+  "floor": 435,
+  "columns": 4,
+  "rows": 5,
+  "slots": [
+    "idle",
+    "blink",
+    "think",
+    "wave",
+    "read",
+    "sketch",
+    "work",
+    "window",
+    "sleep",
+    "drag",
+    "rest",
+    "play",
+    "walk-contact-a",
+    "walk-down-a",
+    "walk-pass-a",
+    "walk-up-a",
+    "walk-contact-b",
+    "walk-down-b",
+    "walk-pass-b",
+    "walk-up-b"
+  ],
+  "assets": {
+    "idle": "./companion-room/office-coffee-template-v3/office-coffee-idle.webp",
+    "blink": "./companion-room/office-coffee-template-v3/office-coffee-blink.webp",
+    "think": "./companion-room/office-coffee-template-v3/office-coffee-think.webp",
+    "wave": "./companion-room/office-coffee-template-v3/office-coffee-wave.webp",
+    "read": "./companion-room/office-coffee-template-v3/office-coffee-read.webp",
+    "sketch": "./companion-room/office-coffee-template-v3/office-coffee-sketch.webp",
+    "work": "./companion-room/office-coffee-template-v3/office-coffee-work.webp",
+    "window": "./companion-room/office-coffee-template-v3/office-coffee-window.webp",
+    "sleep": "./companion-room/office-coffee-template-v3/office-coffee-sleep.webp",
+    "drag": "./companion-room/office-coffee-template-v3/office-coffee-drag.webp",
+    "rest": "./companion-room/office-coffee-template-v3/office-coffee-rest.webp",
+    "play": "./companion-room/office-coffee-template-v3/office-coffee-play.webp",
+    "walk-contact-a": "./companion-room/office-coffee-template-v3/office-coffee-walk-contact-a.webp",
+    "walk-down-a": "./companion-room/office-coffee-template-v3/office-coffee-walk-down-a.webp",
+    "walk-pass-a": "./companion-room/office-coffee-template-v3/office-coffee-walk-pass-a.webp",
+    "walk-up-a": "./companion-room/office-coffee-template-v3/office-coffee-walk-up-a.webp",
+    "walk-contact-b": "./companion-room/office-coffee-walk-v4/office-coffee-walk-contact-b.webp",
+    "walk-down-b": "./companion-room/office-coffee-walk-v4/office-coffee-walk-down-b.webp",
+    "walk-pass-b": "./companion-room/office-coffee-walk-v4/office-coffee-walk-pass-b.webp",
+    "walk-up-b": "./companion-room/office-coffee-walk-v5/office-coffee-walk-up-b.webp"
+  },
+  "metrics": {
+    "idle": {
+      "bounds": [
+        135,
+        85,
+        309,
+        435
+      ],
+      "scale": 1.0355029585798816,
+      "sha256": "9531578414ea29323d4741998c20af7390ad12a2fd85a9f026737ac0c71a51c2"
+    },
+    "blink": {
+      "bounds": [
+        133,
+        87,
+        309,
+        435
+      ],
+      "scale": 1.0355029585798816,
+      "sha256": "126e4c212fc1e2c63c7890ac68faae10acad416438a001141af6a636dde24cc5"
+    },
+    "think": {
+      "bounds": [
+        131,
+        87,
+        312,
+        435
+      ],
+      "scale": 1.0355029585798816,
+      "sha256": "74b5746261e232dfd16288a358da04832851d9a20c1f05adfcd8758e5064d7ef"
+    },
+    "wave": {
+      "bounds": [
+        125,
+        86,
+        322,
+        435
+      ],
+      "scale": 1.0355029585798816,
+      "sha256": "84be9ca1a4c00a28e5d9b1bd6ea9940337fd9db2ed1e3522f589029ef7a1c706"
+    },
+    "read": {
+      "bounds": [
+        132,
+        80,
+        318,
+        435
+      ],
+      "scale": 1.0355029585798816,
+      "sha256": "1bef42b5d9ee48d174c1aedfbeebea1898b9d21e1703740b65e23a5c8eada8af"
+    },
+    "sketch": {
+      "bounds": [
+        133,
+        79,
+        309,
+        435
+      ],
+      "scale": 1.0355029585798816,
+      "sha256": "851355193281f7a38b36403026814f584b2107e155f27b63518ed06d8d8fb950"
+    },
+    "work": {
+      "bounds": [
+        130,
+        80,
+        334,
+        435
+      ],
+      "scale": 1.0355029585798816,
+      "sha256": "5b814e2732dae89e73d82207c732610be64c72ac0760899cfc6f421af9346304"
+    },
+    "window": {
+      "bounds": [
+        132,
+        80,
+        311,
+        435
+      ],
+      "scale": 1.0355029585798816,
+      "sha256": "a9ba6e6ef6318dadd4a1cd88817a2d0295702396af7c8a71b12a6d356c8d769b"
+    },
+    "sleep": {
+      "bounds": [
+        50,
+        140,
+        392,
+        302
+      ],
+      "scale": 1.0355029585798816,
+      "sha256": "9cabc15145920d3cc40d2bffaea46245cf7763960ded36cf30089d573722e56e"
+    },
+    "drag": {
+      "bounds": [
+        133,
+        99,
+        330,
+        435
+      ],
+      "scale": 1.0355029585798816,
+      "sha256": "e4a2d67fccc1e0615fcc31f043867f2a5b0ca85324d9570f832476c1c9258a0d"
+    },
+    "rest": {
+      "bounds": [
+        133,
+        91,
+        316,
+        435
+      ],
+      "scale": 1.0355029585798816,
+      "sha256": "820b6a626bad3afe4c3f9b1827192145658478c529dd39721bd4638c9ee8b2d7"
+    },
+    "play": {
+      "bounds": [
+        128,
+        135,
+        358,
+        435
+      ],
+      "scale": 1.0355029585798816,
+      "sha256": "c6eaa5d463bc692459128a50e9c9d932c9a0055f4387252b31599546d5a961a6"
+    },
+    "walk-contact-a": {
+      "bounds": [
+        145,
+        86,
+        303,
+        435
+      ],
+      "scale": 0.8373205741626795,
+      "sha256": "b0ac6493608a28ece57c85d6e7b62c6de582f1c5f62a8a98e702ddff9b22cdc1"
+    },
+    "walk-down-a": {
+      "bounds": [
+        145,
+        85,
+        297,
+        435
+      ],
+      "scale": 0.8373205741626795,
+      "sha256": "ebfc2419f62ca15fb28d41f9915aba516caeb1eee14cf3a74f13680b2ee5ef72"
+    },
+    "walk-pass-a": {
+      "bounds": [
+        146,
+        86,
+        298,
+        435
+      ],
+      "scale": 0.8373205741626795,
+      "sha256": "a8cb21b3549eae5ece98fe5a0895f477967b37c65dfa459bd5dcc02803dc414e"
+    },
+    "walk-up-a": {
+      "bounds": [
+        145,
+        101,
+        307,
+        435
+      ],
+      "scale": 0.8373205741626795,
+      "sha256": "875c8f52fc7fa7855927944dd52a5452e1896110df8b250231732f3a02705227"
+    },
+    "walk-contact-b": {
+      "bounds": [
+        142,
+        94,
+        312,
+        435
+      ],
+      "scale": 0.5902192242833052,
+      "sha256": "8f341cab430589b26c2287db86379d31ed52cb1357c9fbcc9cf8a1441df67fbf"
+    },
+    "walk-down-b": {
+      "bounds": [
+        143,
+        93,
+        301,
+        435
+      ],
+      "scale": 0.5902192242833052,
+      "sha256": "68c8cd6139a15a28232b5758020ef0044cb6793c6b3210337bb76973cf6a745a"
+    },
+    "walk-pass-b": {
+      "bounds": [
+        142,
+        85,
+        301,
+        435
+      ],
+      "scale": 0.5902192242833052,
+      "sha256": "8d132cbfd61c5550b92109a0ab3af9841aa448b9ddca16e1768c62411e39d942"
+    },
+    "walk-up-b": {
+      "bounds": [
+        142,
+        90,
+        304,
+        435
+      ],
+      "scale": 0.3542094455852156,
+      "sha256": "c339b7a7db47c3b91cb35b558235427c5ae148108b89aa88fafd72f00c16ff41"
+    }
+  },
+  "walk": {
+    "frameMs": 90,
+    "frames": [
+      "./companion-room/office-coffee-template-v3/office-coffee-walk-contact-a.webp",
+      "./companion-room/office-coffee-template-v3/office-coffee-walk-down-a.webp",
+      "./companion-room/office-coffee-template-v3/office-coffee-walk-pass-a.webp",
+      "./companion-room/office-coffee-template-v3/office-coffee-walk-up-a.webp",
+      "./companion-room/office-coffee-walk-v4/office-coffee-walk-down-b.webp",
+      "./companion-room/office-coffee-walk-v4/office-coffee-walk-pass-b.webp",
+      "./companion-room/office-coffee-walk-v5/office-coffee-walk-up-b.webp",
+      "./companion-room/office-coffee-walk-v4/office-coffee-walk-contact-b.webp"
+    ],
+    "sourceFrameOrder": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      4
+    ],
+    "revision": "v5: two-arm cleanup in new frame4; new half uses user-requested 2-3-4-1",
+    "newHalfOrder": [
+      2,
+      3,
+      4,
+      1
+    ]
+  },
+  "atlas": "./companion-room/office-coffee-walk-v5/office-coffee-full-template.webp",
+  "proportions": {
+    "heads": 2.5,
+    "standingHeight": 350,
+    "adultStandingHeight": 420,
+    "sharedCanvasWidth": 168.76190476190476,
+    "bakedRelativeHeight": true
+  },
+  "method": "Built-in ImageGen full-body cutouts; crop, uniform registration and lossless encoding only.",
+  "artRevision": "v3"
+}

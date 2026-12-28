@@ -1,5 +1,5 @@
 import {interestTopics,isInterestTopic,validateInterestReflections,explorationPose,type InterestTopic} from './residentInterests';
-import {residentProfiles} from './residentProfiles';
+import {residentProfiles,residentHomeActivityPoint} from './residentProfiles';
 import {isRecord} from './validation';
 import {isTownCharacter,townCharacterName,type TownCharacter} from './townCharacters';
 import type {AfternoonOption,ResidentAfternoons} from './residentAfternoons';
@@ -49,7 +49,7 @@ export function readInterestDirection(raw:unknown,candidates:readonly InterestDi
 }
 export function interestDirectionOption(d:InterestDirection):AfternoonOption|undefined{
  if(d.path==='pause')return;
- const pose=d.path==='sketchbook'?'sketch':explorationPose(d.owner),point=d.owner==='mana'?{x:78,y:69}:residentProfiles[d.owner].activities.find(a=>a.pose===pose)?.position??{x:46,y:59};
+ const pose=d.path==='sketchbook'?'sketch':explorationPose(d.owner),point=d.owner==='mana'?{x:78,y:69}:residentHomeActivityPoint(d.owner,pose);
  const label=interestTopics[d.topic].toLowerCase(),title=d.path==='sketchbook'?`Sketchbook practice with ${label}`:d.path==='compare'?`Comparing ${label} in ${pose==='write'?'my notebook':'my reading'}`:d.path==='questions'?`Following my own question about ${label}`:`Studying a small detail of ${label}`;
  return {id:`personal-direction:${d.topic}:${d.path}`,directionId:d.id,interest:d.topic,activity:pose,pose,area:d.owner==='mana'?'living':residentProfiles[d.owner].home,point:{...point},title,cost:0};
 }

@@ -10,6 +10,8 @@ import type {RoomState} from '../core/companionRoom';
 import HomeVisitList,{type HomeVisitControls} from './HomeVisitList';
 import SharedTownEventPanel,{type SharedEventControls} from './SharedTownEventPanel';
 import PhonePortrait from './PhonePortrait';
+import CharacterProfiles from './CharacterProfiles';
+import type {TownActorId} from '../core/townCharacters';
 import WorkforcePhoneThread from './WorkforcePhoneThread';
 import {mobileResidentIds,type MobileResidentId} from '../core/residentProfiles';
 import type {WorkforceMessage} from '../core/workforcePhone';
@@ -19,7 +21,6 @@ import type {AwayReport} from '../core/manaverseReturn';
 import CharacterGatheringList from './CharacterGatheringList';
 import type {CharacterGathering} from '../core/characterGatherings';
 import {townActors,townActorIds} from '../core/townCharacters';
-import {townPortraits} from '../core/townPortraits';
 import KeepsakeAlbum from './KeepsakeAlbum';
 import {keepDialogFocus} from '../core/dialogFocus';
 import {keepsakeAlbumEntries} from '../core/keepsakeAlbum';
@@ -29,12 +30,14 @@ import TownToday from './TownToday';
 import TownWeatherControls from './TownWeather';
 import type {TownTodayState} from '../core/townToday';
 import {latestPhoneIncoming,phoneMessageReadKey,unreadPhoneContacts,type PhoneReadState} from '../core/phoneReadState';
+import {useManaverseSceneViewport} from './SceneInteraction';
 import TownPersonalGoals from './TownPersonalGoals';
 import TownDailyIntentions from './TownDailyIntentions';
 import FriendshipHabits from './FriendshipHabits';
 import TownSketchbook from './TownSketchbook';
 import TownProjects from './TownProjects';
 import type {TownPersonalGoal,TownGoalId} from '../core/townPersonalGoals';
+import type {ImageAttachment} from '../core/vision';
 import type {PetBotFriends} from '../core/petBot';
 import type {SharedMemory,TownCharacter} from '../core/residentRelationships';
 import type {Memory} from '../core/character';
@@ -48,6 +51,7 @@ import ManaverseMap,{type ManaverseArea,type MapCharacters} from './ManaverseMap
 import {ROOM_CONTACTS,pendingHostVisit,pendingVisitRequest,phoneMessage,phoneReply,visitIsDue,phoneCanSend,type PhoneMessage,type RoomContact} from '../core/roomPhone';
 
 const phoneApps=[
+ {id:'profiles',label:'Profiles',art:<><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="9" r="3"/><path d="M6 19a6 6 0 0 1 12 0"/></>},
  {id:'wallet',label:'Wallet',art:<><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M16 10h5v6h-5z"/></>},
  {id:'weather',label:'Weather',art:<><path d="M6 15a4 4 0 1 1 1-8 5 5 0 0 1 10-1 4.5 4.5 0 0 1 0 9H6"/><path d="m7 18-1 3m6-3-1 3m6-3-1 3"/></>},
  {id:'contacts',label:'Contacts',art:<><circle cx="12" cy="8" r="3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></>},
@@ -71,11 +75,15 @@ function PhoneAppIcon({app,unread}:{app:PhoneApp;unread:boolean}){
  </span>;
 }
 
-export default function RoomPhone({eventKeepsakes=[],economyRoom,homeVisits,sharedEvents,staffPhone={messages:[],busy:false,status:"",send:()=>{}},staffPhoneReady=false,awayReport,gatheringSuggestion,onCancelCharacterGathering,characterGatherings=[],activityKeepsakes=[],birthdayVisits=[],onStartTownProject,preferenceSummaries=[],backgroundActive,visible,sleeping,messages,onSend,readMessages,onReadMessages,timeZone,events,projects,meetup,meetupPlace,area,characters,onChooseArea,onMapOpenChange,diving,pondSketch,libraryStory,manaKeepsake,sharedKeepsake,coreMemories,onForgetMemory,sharedMemories,onForgetSharedMemory,petBotMemories,onForgetPetMemory,manaMemories,onForgetManaMemory,petBotFriends,onForgetPetFriend,personalGoals,today}:{
+export default function RoomPhone({eventKeepsakes=[],economyRoom,homeVisits,sharedEvents,staffPhone={messages:[],busy:false,status:"",send:()=>{}},staffPhoneReady=false,awayReport,gatheringSuggestion,onCancelCharacterGathering,characterGatherings=[],activityKeepsakes=[],birthdayVisits=[],onStartTownProject,illustrationAvailable=false,beforeGenerateProjectArt,onSaveTownProjectIllustration,onRemoveTownProjectIllustration,preferenceSummaries=[],backgroundActive,visible,sleeping,messages,onSend,readMessages,onReadMessages,timeZone,events,projects,meetup,meetupPlace,area,characters,onChooseArea,onMapOpenChange,diving,pondSketch,libraryStory,manaKeepsake,sharedKeepsake,coreMemories,onForgetMemory,sharedMemories,onForgetSharedMemory,petBotMemories,onForgetPetMemory,manaMemories,onForgetManaMemory,petBotFriends,onForgetPetFriend,personalGoals,today}:{
  eventKeepsakes?:ActivityKeepsake[];economyRoom?:React.RefObject<RoomState>;homeVisits?:HomeVisitControls;sharedEvents?:SharedEventControls;
  staffPhone:{messages:WorkforceMessage[];busy:boolean;status:string;send:(id:MobileResidentId)=>void;unread?:MobileResidentId[];markRead?:(id:MobileResidentId)=>void};staffPhoneReady:boolean;
  backgroundActive?:boolean;activityKeepsakes?:ActivityKeepsake[];birthdayVisits?:TownGuestbookVisit[];
  onStartTownProject?:(owner:TownCharacter,choice:TownGoalId)=>boolean;
+ illustrationAvailable?:boolean;
+ beforeGenerateProjectArt?:(cpu:boolean,signal:AbortSignal)=>Promise<()=>Promise<void>>;
+ onSaveTownProjectIllustration?:(id:string,image:ImageAttachment)=>void|Promise<void>;
+ onRemoveTownProjectIllustration?:(id:string)=>void|Promise<void>;
  preferenceSummaries?:{owner:TownCharacter;likes:string[];reason?:string;forNow?:string;choiceReason?:string}[];
  readMessages:PhoneReadState;onReadMessages:(read:PhoneReadState)=>void;
  today:TownTodayState;
@@ -102,7 +110,12 @@ export default function RoomPhone({eventKeepsakes=[],economyRoom,homeVisits,shar
 }){
  const phoneActive=backgroundActive??visible;
  const [open,setOpen]=useState(false);
- const [screen,setScreen]=useState<'home'|'thread'|'staff-thread'|'memory-details'|'town-sketchbook-day'|'town-project-detail'|'keepsake-owner'|PhoneApp['id']>('home');
+ // The room phone stays mounted while the viewed map area changes. Re-scan the
+ // active scene pane on each area switch so its portal follows the new map.
+ const {marker:sceneMarker,pane:scenePane,sceneOverlayStyle,overlayRoot}=useManaverseSceneViewport(area);
+ const [screen,setScreen]=useState<'home'|'thread'|'staff-thread'|'memory-details'|'town-sketchbook-day'|'town-project-detail'|'keepsake-owner'|'character-profile'|PhoneApp['id']>('home');
+ const [profileOwner,setProfileOwner]=useState<TownActorId>('mana');
+ const openProfile=(id:TownActorId)=>{setProfileOwner(id);setScreen('character-profile');};
  const [albumOwner,setAlbumOwner]=useState<TownCharacter>('mana');
  const album=useMemo(()=>open&&(screen==='keepsake-album'||screen==='keepsake-owner')?keepsakeAlbumEntries(activityKeepsakes,personalGoals,birthdayVisits,events,sharedMemories,timeZone,Date.now(),eventKeepsakes):[],[open,screen,activityKeepsakes,personalGoals,birthdayVisits,events,sharedMemories,timeZone,eventKeepsakes]);
  const [projectOwner,setProjectOwner]=useState<TownCharacter>('mana');
@@ -179,11 +192,20 @@ export default function RoomPhone({eventKeepsakes=[],economyRoom,homeVisits,shar
   setScreen(destination);
   setOpen(true);
  };
- const close=()=>{setOpen(false);launcher.current?.focus();};
- const room=open&&visible?button.current?.closest('.companion-room'):null;
- const back=()=>setScreen(screen==='thread'||screen==='staff-thread'?'messages':screen==='memory-details'?'memories':screen==='town-sketchbook-day'?'town-sketchbook':screen==='town-project-detail'?'town-projects':screen==='keepsake-owner'?'keepsake-album':'home');
+ const close=()=>{setOpen(false);(launcher.current?.isConnected?launcher.current:button.current)?.focus();};
+ useEffect(()=>{
+  if(!open||!visible||typeof document==='undefined'||!document.addEventListener)return;
+  const closeOnEscape=(event:KeyboardEvent)=>{
+   if(event.key!=='Escape'||event.defaultPrevented)return;
+   event.preventDefault();event.stopPropagation();close();
+  };
+  document.addEventListener('keydown',closeOnEscape);
+  return()=>document.removeEventListener('keydown',closeOnEscape);
+ },[open,visible]);
+  const room=open&&visible?(scenePane??button.current?.closest('.companion-room')):null;
+ const back=()=>setScreen(screen==='character-profile'?'profiles':screen==='thread'||screen==='staff-thread'?'messages':screen==='memory-details'?'memories':screen==='town-sketchbook-day'?'town-sketchbook':screen==='town-project-detail'?'town-projects':screen==='keepsake-owner'?'keepsake-album':'home');
  const memoryName=memoryCharacters.find(character=>character.id===memoryOwner)!.name;
- const title={wallet:'Wallet',home:'Mana’s phone','keepsake-album':'Keepsake Album','keepsake-owner':`${albumOwner==='mana'?'Mana':residentProfiles[albumOwner].name}’s keepsakes`,weather:'Town weather',contacts:'Contacts',messages:'Messages',thread:profile.name,'staff-thread':residentProfiles[staffContact].name,map:'Manaverse Map',stories:'Home Stories',plans:'Plans',today:'Today around town',memories:'Memories','memory-details':`${memoryName}’s memories`,'town-sketchbook':'Town Sketchbook','town-sketchbook-day':'A day in town','town-projects':'Little Projects','town-project-detail':`${projectOwner==='mana'?'Mana':residentProfiles[projectOwner].name}’s projects`}[screen];
+ const title={profiles:'Characters','character-profile':townActors[profileOwner].name,wallet:'Wallet',home:'Mana’s phone','keepsake-album':'Keepsake Album','keepsake-owner':`${albumOwner==='mana'?'Mana':residentProfiles[albumOwner].name}’s keepsakes`,weather:'Town weather',contacts:'Contacts',messages:'Messages',thread:profile.name,'staff-thread':residentProfiles[staffContact].name,map:'Manaverse Map',stories:'Home Stories',plans:'Plans',today:'Today around town',memories:'Memories','memory-details':`${memoryName}’s memories`,'town-sketchbook':'Town Sketchbook','town-sketchbook-day':'A day in town','town-projects':'Little Projects','town-project-detail':`${projectOwner==='mana'?'Mana':residentProfiles[projectOwner].name}’s projects`}[screen];
  const visitStatus=(visit:PhoneMessage,confirmed=false)=>{
   if(!visit.scheduledFor)return sleeping?'Waiting until Mana wakes up':confirmed?'Confirmed':'Proposed';
   const time=clock.format(new Date(visit.scheduledFor));
@@ -193,6 +215,7 @@ export default function RoomPhone({eventKeepsakes=[],economyRoom,homeVisits,shar
  const homeTime=new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit',timeZone});
  const clock=new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone});
  return <>
+  <span ref={sceneMarker} hidden/>
   {visible&&<div className="room-phone-shortcuts">
    <button type="button" className="btn room-phone-shortcut" aria-expanded={shortcutsOpen}
     aria-controls="room-phone-shortcut-apps" aria-label={shortcutsOpen?'Hide phone shortcuts':'Show phone shortcuts'}
@@ -216,7 +239,7 @@ export default function RoomPhone({eventKeepsakes=[],economyRoom,homeVisits,shar
     <path d="M10.5 18h3" strokeLinecap="round"/>
    </svg>
   </button>}
-  {room&&createPortal(<div className="room-phone-overlay"
+  {room&&scenePane&&sceneOverlayStyle&&overlayRoot&&createPortal(<div className="room-phone-overlay scene-interaction-overlay" style={sceneOverlayStyle} data-scene-interaction-overlay onWheel={event=>event.stopPropagation()}
    onClick={event=>{if(event.target===event.currentTarget)close();}}>
    <section className="room-phone" id="room-phone" role="dialog" aria-modal="true" aria-labelledby="room-phone-title"
     onKeyDown={event=>{keepDialogFocus(event);if(event.key==='Escape'){event.preventDefault();event.stopPropagation();close();}}}>
@@ -237,6 +260,9 @@ export default function RoomPhone({eventKeepsakes=[],economyRoom,homeVisits,shar
       {app.id==='messages'&&unread&&<span className="room-phone-sr-only">, unread messages</span>}
      </button>)}
     </nav>}
+    {(screen==='profiles'||screen==='character-profile')&&<CharacterProfiles key={screen} characters={characters} selected={screen==='character-profile'?profileOwner:undefined} onSelect={openProfile} goals={personalGoals} timeZone={timeZone}
+     onChooseArea={location=>{onChooseArea(location);setScreen('map');}}
+     onMessage={screen==='character-profile'&&profileOwner!=='mana'&&profileOwner!=='aishi'&&profileOwner!=='pet-bot'?id=>{if((mobileResidentIds as readonly string[]).includes(id)){setStaffContact(id as MobileResidentId);setScreen('staff-thread');}else if(id==='luna'||id==='lyra'){setContact(id);setScreen('thread');}}:undefined}/ >}
     {screen==='stories'&&<div className="room-phone-list room-phone-stories">
      {stories.length===0?<p>Completed room activities and published games will appear here.</p>:
       stories.slice(0,historyShown).map(({date,entries})=><details key={date}>
@@ -249,12 +275,13 @@ export default function RoomPhone({eventKeepsakes=[],economyRoom,homeVisits,shar
      date={screen==='town-sketchbook-day'?sketchbookDay:undefined} onOpenDay={date=>{setSketchbookDay(date);setScreen('town-sketchbook-day');}}
      onViewPlace={destination=>{onChooseArea(destination);close();}}/>}
     {(screen==='keepsake-album'||screen==='keepsake-owner')&&<KeepsakeAlbum key={screen==='keepsake-owner'?albumOwner:'grid'} entries={album} owner={screen==='keepsake-owner'?albumOwner:undefined} timeZone={timeZone} onOpenOwner={owner=>{setAlbumOwner(owner);setScreen('keepsake-owner');}}/>}
-    {screen==='town-projects'&&economyRoom&&<ResidentTownProjectBoard room={economyRoom}/>}
+    {screen==='town-projects'&&economyRoom&&<ResidentTownProjectBoard room={economyRoom} timeZone={timeZone}/>}
     {(screen==='town-projects'||screen==='town-project-detail')&&<TownProjects collaborations={characterGatherings} goals={personalGoals} owner={screen==='town-project-detail'?projectOwner:undefined} timeZone={timeZone}
+     illustrationAvailable={illustrationAvailable} beforeGenerate={beforeGenerateProjectArt} onSaveIllustration={onSaveTownProjectIllustration} onRemoveIllustration={onRemoveTownProjectIllustration}
      onOpenOwner={owner=>{setProjectOwner(owner);setScreen('town-project-detail');}} onStart={onStartTownProject}/>}
     {screen==='map'&&<ManaverseMap diving={diving} area={area} characters={characters}
      onChoose={destination=>{onChooseArea(destination);close();}}/>}
-    {screen==='wallet'&&economyRoom&&<TownWallet room={economyRoom} owner="mana"/>}
+    {screen==='wallet'&&economyRoom&&<TownWallet room={economyRoom} owner="mana" timeZone={timeZone}/>}
     {screen==='weather'&&<div className="room-phone-list"><TownWeatherControls/></div>}
     {screen==='today'&&<TownToday state={today} pendingVisit={pendingVisit} hostVisit={hostVisit} timeZone={timeZone} now={now}
      onView={destination=>{onChooseArea(destination);close();}}/>}
@@ -264,7 +291,7 @@ export default function RoomPhone({eventKeepsakes=[],economyRoom,homeVisits,shar
      {gatheringSuggestion&&<section><button className="btn" disabled={gatheringSuggestion.busy} onClick={gatheringSuggestion.request}>{gatheringSuggestion.busy?'Considering invitations…':'Suggest a group plan'}</button>{gatheringSuggestion.requestInterest&&<button className="btn" disabled={gatheringSuggestion.busy} onClick={gatheringSuggestion.requestInterest}>Suggest sharing an interest</button>}{gatheringSuggestion.status&&<p role="status">{gatheringSuggestion.status}</p>}</section>}
      {homeVisits&&<HomeVisitList {...homeVisits}/>}
      {sharedEvents&&<SharedTownEventPanel {...sharedEvents}/>}<CharacterGatheringList responses={economyRoom?.current.sharedInterestResponses} onCancel={onCancelCharacterGathering} plans={characterGatherings} timeZone={timeZone}/>
-     {economyRoom&&<ResidentTownProjectBoard room={economyRoom}/>}
+     {economyRoom&&<ResidentTownProjectBoard room={economyRoom} timeZone={timeZone}/>}
      {economyRoom&&<NewsFollowupFeed room={economyRoom.current}/>}
      {economyRoom&&<SmallNewsFeed room={economyRoom.current}/>}
      {economyRoom&&<ResidentAfternoonPlans state={economyRoom.current.residentAfternoons} timeZone={timeZone}/>}
@@ -325,13 +352,13 @@ export default function RoomPhone({eventKeepsakes=[],economyRoom,homeVisits,shar
     </div>}
     {screen==='staff-thread'&&<WorkforcePhoneThread id={staffContact} messages={staffPhone.messages} busy={staffPhone.busy} status={staffPhone.status} ready={staffPhoneReady} onSend={staffPhone.send}/>}
     {(screen==='contacts'||screen==='messages')&&<div className="room-phone-list">
-     {mobileResidentIds.map(id=><button key={id} className="room-phone-row" onClick={()=>{setStaffContact(id);setScreen('staff-thread');}}><PhonePortrait character={id}/><span><strong>{residentProfiles[id].name}</strong><small>{screen==='contacts'?residentProfiles[id].description:[...staffPhone.messages].reverse().find(m=>m.contact===id)?.text??'No messages yet'}</small></span>{screen==='messages'&&staffUnread.includes(id)&&<span className="room-phone-new" aria-label="Unread"/>}</button>)}
      {screen==='messages'&&unread&&<button className="btn" type="button" onClick={()=>{onReadMessages(Object.fromEntries(unreadContacts.map(id=>[id,phoneMessageReadKey(incoming[id]!)])));staffUnread.forEach(id=>staffPhone.markRead?.(id));}}>Mark all read</button>}
+     {mobileResidentIds.map(id=><button key={id} className="room-phone-row" onClick={()=>{if(screen==='contacts'){openProfile(id);return;}setStaffContact(id);setScreen('staff-thread');}}><PhonePortrait character={id}/><span><strong>{residentProfiles[id].name}</strong><small>{screen==='contacts'?residentProfiles[id].description:[...staffPhone.messages].reverse().find(m=>m.contact===id)?.text??'No messages yet'}</small></span>{screen==='messages'&&staffUnread.includes(id)&&<span className="room-phone-new" aria-label="Unread"/>}</button>)}
      {(Object.keys(ROOM_CONTACTS) as RoomContact[]).map(id=>{
       const person=ROOM_CONTACTS[id];
       const preview=[...messages].reverse().find(message=>message.contact===id);
       const newMessage=unreadContacts.includes(id);
-      return <button key={id} className="room-phone-row" onClick={()=>{setContact(id);setScreen('thread');}}>
+      return <button key={id} className="room-phone-row" onClick={()=>{if(screen==='contacts'){openProfile(id);return;}setContact(id);setScreen('thread');}}>
        <PhonePortrait character={id}/>
        <span><strong>{person.name}</strong><small>{screen==='contacts'?person.description:preview?(preview.text??'Waiting for AI message…'):'No messages yet'}</small></span>
        {screen==='messages'&&newMessage&&<span className="room-phone-new" aria-label="Unread"/>}
@@ -396,8 +423,6 @@ export default function RoomPhone({eventKeepsakes=[],economyRoom,homeVisits,shar
     {screen!=='home'&&<button className="room-phone-home" onClick={()=>setScreen('home')} aria-label="Phone home"><span/></button>}
    </div>
    </section>
-  </div>,room)}
+  </div>,overlayRoot)}
  </>;
 }
-
-

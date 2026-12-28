@@ -13,6 +13,7 @@ function describe(schedule:DecorationSchedule){
 export default function TownDecorationControls({settings,onChange,clock,events}:{settings:TownDecorationSettings;onChange:(settings:TownDecorationSettings)=>void;clock:TownEventCalendar['clock'];events:TownEventCalendar['active']}){
  const [draft,setDraft]=useState<DecorationSchedule>();
  const [error,setError]=useState('');
+ const year=clock.date.slice(0,4);
  const [layoutSchedule,setLayoutSchedule]=useState<DecorationSchedule>();
  const schedules=validateTownDecorations(settings).schedules;
  const activeIds=new Set(activeDecorationSchedules(events,settings,clock.date).map(schedule=>schedule.id));
@@ -40,7 +41,7 @@ export default function TownDecorationControls({settings,onChange,clock,events}:
   <p>Choose decorations and when they appear in Town Square. Overlapping schedules combine their decorations.</p>
   <p>Town calendar: <time dateTime={clock.date}>{clock.date}</time> · {clock.time}</p>
   {!draft&&<>
-   <button className="btn" type="button" onClick={()=>{setError('');setDraft({id:crypto.randomUUID(),name:'',enabled:true,decorations:['garlands','lights'],trigger:'dates',start:`${new Date().getFullYear()}-12-01`,end:`${new Date().getFullYear()}-12-31`,yearly:true,event:'@other'});}}>Add decoration schedule</button>
+   <button className="btn" type="button" onClick={()=>{setError('');setDraft({id:crypto.randomUUID(),name:'',enabled:true,decorations:['garlands','lights'],trigger:'dates',start:`${year}-12-01`,end:`${year}-12-31`,yearly:true,event:'@other'});}}>Add decoration schedule</button>
    <div className="town-decoration-schedules">
     {schedules.map(schedule=><article key={schedule.id}>
      <label><input type="checkbox" checked={schedule.enabled} onChange={event=>onChange({schedules:schedules.map(item=>item.id===schedule.id?{...item,enabled:event.target.checked}:item)})}/><strong>{schedule.name}</strong></label>

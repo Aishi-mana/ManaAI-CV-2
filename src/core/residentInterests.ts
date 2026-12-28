@@ -1,4 +1,4 @@
-import {residentProfiles} from './residentProfiles';
+import {residentProfiles,residentHomeActivityPoint} from './residentProfiles';
 import {townCharacterName,type TownCharacter} from './townCharacters';
 import {isRecord} from './validation';
 import {journalClock} from './clock';
@@ -13,7 +13,7 @@ const day=86400000;
 const familiar:Partial<Record<TownCharacter,readonly InterestTopic[]>>={mana:['mechanisms'],luna:['stories','sketching','nature'],lyra:['nature'],mira:['stories','sketching','nature'],orion:['mechanisms'],atlas:['mechanisms'],iris:['stories'],nova:['sketching'],edda:['nature','stories'],tessa:['mechanisms']};
 export function explorationPose(owner:TownCharacter){return owner==='luna'?'write':'read';}
 export function interestExplorations(owner:TownCharacter,state:ResidentAfternoons,now=new Date()):AfternoonOption[]{
- const area=owner==='mana'?'living':residentProfiles[owner].home,pose=explorationPose(owner),position=owner==='mana'?{x:78,y:69}:residentProfiles[owner].activities.find(a=>a.pose===pose)?.position??{x:46,y:59};
+ const area=owner==='mana'?'living':residentProfiles[owner].home,pose=explorationPose(owner),position=owner==='mana'?{x:78,y:69}:residentHomeActivityPoint(owner,pose);
  return (Object.keys(interestTopics) as InterestTopic[]).filter(topic=>!familiar[owner]?.includes(topic)).filter(topic=>{const last=interestReflections(state,owner,now.getTime()).filter(r=>r.topic===topic).slice(-1)[0];return !last||now.getTime()-Date.parse(last.at)>=(last.decision==='not-now'?14*day:last.decision==='curious'?2*day:day);}).map(topic=>({id:'explore:'+topic,activity:pose,pose,area,point:{...position},title:owner==='luna'?'Exploring a mechanism idea in my notebook':topic==='stories'?'Exploring a little story':topic==='nature'?'Exploring nature through reading':topic==='mechanisms'?'Reading about little mechanisms':'Exploring drawing ideas through reading',cost:0,interest:topic}));
 }
 export function validateInterestReflections(raw:unknown,plans:readonly ResidentAfternoon[]):InterestReflection[]{

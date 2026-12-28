@@ -66,12 +66,15 @@ function harness(state=pantry(),decision=async()=>'{"accepted":true,"text":"I wo
  const hook=loader({react:{useRef:v=>({current:v}),useState:v=>[typeof v==='function'?v():v,()=>{}],useEffect:fn=>effects.push(fn)},'../core/companionRoom':{saveRoom(){}},'./useSceneTask':{useSceneTask:(enabled,ready,ms,lease,run)=>auto=run}},{Date:Clock,document:{visibilityState:'visible'},performance:{now:()=>now},window:{setTimeout,clearTimeout,setInterval:fn=>{tick=fn;return 1;},clearInterval(){}},clearTimeout})('src/components/useCafeKitchen.ts');
  const api=hook.useCafeKitchen(options);effects.forEach(fn=>fn());return {api,options,p,events,auto:signal=>auto(signal),step:n=>{for(let i=0;i<n;i++){now+=250;tick();}}};
 }
+function makeHungry(t,id='mana'){
+ t.options.room.current.needs={version:1,hunger:{[id]:100},thirst:{},restfulness:{},fedBy:[],homeMeals:[],foodGifts:[],drinkGifts:[],foodGiftDeclines:[],snacksEaten:[],drinksTaken:[],usedMarketDrinks:[]};
+}
 test('café payments are atomic, protect savings, and recheck funds after AI consent',async()=>{
  const economy=load('src/core/townEconomy.ts'),t=harness(cooked()),id=t.options.room.current.garden.kitchen.batches[0].id;
  t.options.room.current.economy=economy.validateTownEconomy(undefined);t.options.room.current.economy.balances.aishi=3;
  assert.equal(await t.api.order(id),false);assert.equal(t.options.room.current.garden.kitchen.batches[0].remaining,3);assert.equal(t.options.room.current.economy.receipts.length,0);
  t.options.room.current.economy.balances.aishi=4;assert.equal(await t.api.order(id),true);assert.equal(t.options.room.current.economy.balances.aishi,0);assert.equal(t.options.room.current.economy.balances['cafe-till'],84);assert.equal(t.options.room.current.garden.kitchen.batches[0].remaining,2);
- t.p.aishi.walking=true;t.step(1);assert.equal(t.options.room.current.economy.receipts.length,1);assert.equal(t.options.room.current.economy.balances.aishi,0);
+ t.p.aishi.walking=true;t.step(1);assert.equal(t.options.room.current.economy.receipts.length,2,'the interrupted serving adds one matching refund receipt');assert.equal(t.options.room.current.economy.balances.aishi,4);assert.equal(t.options.room.current.economy.balances['cafe-till'],80);assert.equal(t.options.room.current.garden.kitchen.batches[0].remaining,3);
  let release;const late=harness(cooked(),()=>new Promise(r=>release=r));late.options.room.current.economy=economy.validateTownEconomy(undefined);const pending=late.api.order(late.options.room.current.garden.kitchen.batches[0].id);late.options.room.current.economy.balances.aishi=0;release('{"accepted":true,"text":"Yes."}');assert.equal(await pending,false);assert.equal(late.options.room.current.garden.kitchen.batches[0].remaining,3);assert.equal(late.options.room.current.economy.receipts.length,0);
 });
 test('supper reservation blocks new cooking and late cooking consent without blocking prepared meals',async()=>{
@@ -83,9 +86,10 @@ test('cooking waits for real visible work, consumes only on completion, and inte
  const t=harness();assert.equal(await t.api.cook('crop-1'),true);t.step(79);assert.equal(t.options.room.current.garden.kitchen,undefined);t.step(1);assert.equal(t.options.room.current.garden.kitchen.batches[0].remaining,3);assert.equal(t.events.length,1);assert.equal(JSON.stringify(t.events[0][3]),'["bram"]');
  const stopped=harness();await stopped.api.cook('crop-1');stopped.step(40);stopped.p.bram.walking=true;stopped.step(1);assert.equal(stopped.options.room.current.garden.kitchen,undefined);assert.equal(stopped.events.length,0);assert.equal(k.availableCafeIngredients(stopped.options.room.current.garden,at).length,1);
 });
-test('a served meal interrupted by movement stays spent but never becomes a completed memory on reload',async()=>{
+test('a served meal interrupted by movement is refunded and returned but never becomes a completed memory on reload',async()=>{
  const t=harness(cooked());await t.api.order(t.options.room.current.garden.kitchen.batches[0].id);assert.equal(t.options.room.current.garden.kitchen.batches[0].remaining,2);t.step(40);t.p.aishi.walking=true;t.step(1);assert.ok(t.options.room.current.garden.kitchen.meals[0].interruptedAt);assert.equal(t.events.length,0);
- const s=harness(cooked());await s.api.order(s.options.room.current.garden.kitchen.batches[0].id);const reopen=harness(JSON.parse(JSON.stringify(s.options.room.current.garden)));assert.equal(reopen.options.room.current.garden.kitchen.batches[0].remaining,2);assert.ok(reopen.options.room.current.garden.kitchen.meals[0].interruptedAt);assert.equal(reopen.events.length,0);
+ assert.equal(t.options.room.current.economy.balances.aishi,100);assert.equal(t.options.room.current.economy.balances['cafe-till'],80);assert.equal(t.options.room.current.garden.kitchen.batches[0].remaining,3);
+ const s=harness(cooked());await s.api.order(s.options.room.current.garden.kitchen.batches[0].id);const reopen=harness(JSON.parse(JSON.stringify(s.options.room.current.garden)));assert.equal(reopen.options.room.current.garden.kitchen.batches[0].remaining,3);assert.ok(reopen.options.room.current.garden.kitchen.meals[0].interruptedAt);assert.equal(reopen.events.length,0);
 });
 test('completed meals record only actual diners, with planter and cook named only as provenance',async()=>{
  const t=harness(cooked());const id=t.options.room.current.garden.kitchen.batches[0].id;await t.api.order(id);t.step(80);assert.equal(t.events.length,1);assert.equal(JSON.stringify(t.events[0][3]),'["aishi"]');assert.match(t.events[0][2],/planted by Luna/);assert.match(t.events[0][2],/Bram prepared/);
@@ -101,7 +105,7 @@ test('counter and meal seat match reachable café floor and shared routines',()=
  const bram=workforce.workforcePlan('bram',new Date('2026-07-10T10:00:00Z'),'UTC');assert.equal(JSON.stringify(bram.point),JSON.stringify(k.cafeKitchenCounter));
 });
 test('NPCs independently order and only recent nearby finished diners form a shared meal memory',async()=>{
- const calls=[],t=harness(cooked(),async(id)=>{calls.push(id);return '{"accepted":true,"text":"I would like a bowl."}';});const id=t.options.room.current.garden.kitchen.batches[0].id;
+ const calls=[],t=harness(cooked(),async(id)=>{calls.push(id);return '{"accepted":true,"text":"I would like a bowl."}';});makeHungry(t);t.p.mana.point=k.cafeMealSeat;const id=t.options.room.current.garden.kitchen.batches[0].id;
  await t.api.order(id);t.step(80);await t.auto(new AbortController().signal); // Aishi does not get a generated personal reaction.
  await t.auto(new AbortController().signal);assert.equal(calls[calls.length-1],'mana');t.step(80);
  assert.equal(t.events.length,2);assert.equal(JSON.stringify(t.events[1][3]),'["mana","aishi"]');assert.equal(t.options.room.current.garden.kitchen.batches[0].remaining,1);
@@ -109,14 +113,14 @@ test('NPCs independently order and only recent nearby finished diners form a sha
 });
 
 test('the café menu offers only today’s real portions and distinguishes an absent Bram from unavailable AI',()=>{
- const jsx=(type,props)=>({type,props}),view=loader({react:{useLayoutEffect(){},useRef:v=>({current:v}),useState:()=>[undefined,()=>{}]},'react/jsx-runtime':{jsx,jsxs:jsx},'react-dom':{createPortal:n=>n}})('src/components/CafeSpecials.tsx').default;
+ const jsx=(type,props)=>({type,props}),view=loader({react:{useEffect(){},useLayoutEffect(){},useRef:v=>({current:v}),useState:v=>[v===false?true:undefined,()=>{}]},'react/jsx-runtime':{jsx,jsxs:jsx},'react-dom':{createPortal:n=>n}})('src/components/CafeSpecials.tsx').default;
  const props={root:{current:null},area:'cafe',day,diving:true,ready:true,aiReady:false,busy:false,pending:false,state:cooked().kitchen,ingredients:[],message:'',onCook(){},onOrder(){}};
- const text=n=>n==null?'':Array.isArray(n)?n.map(text).join(' '):typeof n==='object'?text(n.props?.children):String(n);
+ const text=n=>n==null?'':Array.isArray(n)?n.map(text).join(' ').replace(/\s+/g,' '):typeof n==='object'?text(n.props?.children):String(n);
  const today=text(view(props));assert.match(today,/Garden carrot soup/);assert.match(today,/3 serving/);assert.match(today,/Character responses are not ready/);assert.doesNotMatch(today,/Bram is away/);
  props.day='2026-07-11';assert.doesNotMatch(text(view(props)),/Take a seat and order/);assert.match(text(view(props)),/No fresh servings/);
 });
 
 test('external order signals cannot bypass another request and cancelled consent never spends or serves',async()=>{
- let calls=0;const t=harness(cooked(),async()=>{calls++;return '{"accepted":true,"text":"Yes."}';}),other=new AbortController(),external=new AbortController();t.p.mana.point=k.cafeMealSeat;t.options.lease.current=other;await t.auto(external.signal);assert.equal(calls,0);assert.equal(t.options.lease.current,other);
- let release;const waiting=harness(cooked(),()=>new Promise(r=>release=r)),signal=new AbortController();waiting.p.mana.point=k.cafeMealSeat;const pending=waiting.auto(signal.signal);assert.ok(waiting.options.lease.current);signal.abort();await pending;assert.equal(waiting.options.lease.current,undefined);release('{"accepted":true,"text":"Yes, I will serve it."}');await new Promise(r=>setImmediate(r));assert.equal(waiting.options.room.current.garden.kitchen.batches[0].remaining,3);assert.equal(waiting.options.room.current.economy,undefined);
+ let calls=0;const t=harness(cooked(),async()=>{calls++;return '{"accepted":true,"text":"Yes."}';}),other=new AbortController(),external=new AbortController();makeHungry(t);t.p.mana.point=k.cafeMealSeat;t.options.lease.current=other;await t.auto(external.signal);assert.equal(calls,0);assert.equal(t.options.lease.current,other);
+ let release;const waiting=harness(cooked(),()=>new Promise(r=>release=r)),signal=new AbortController();makeHungry(waiting);waiting.p.mana.point=k.cafeMealSeat;const pending=waiting.auto(signal.signal);assert.ok(waiting.options.lease.current);signal.abort();await pending;assert.equal(waiting.options.lease.current,undefined);release('{"accepted":true,"text":"Yes, I will serve it."}');await new Promise(r=>setImmediate(r));assert.equal(waiting.options.room.current.garden.kitchen.batches[0].remaining,3);assert.equal(waiting.options.room.current.economy,undefined);
 });

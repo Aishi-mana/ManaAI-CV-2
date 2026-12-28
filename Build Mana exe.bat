@@ -26,6 +26,12 @@ if not exist node_modules (
   )
 )
 
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\prepare-mana-launch.ps1" -ExecutablePath "%~dp0src-tauri\target\release\mana.exe"
+if errorlevel 1 (
+  pause
+  exit /b 1
+)
+
 echo.
 echo Building the standalone Mana app. This takes several minutes the first time...
 echo.

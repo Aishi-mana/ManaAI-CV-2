@@ -1,0 +1,80 @@
+{
+  "id": "mana-default-outfit-match-v1",
+  "name": "Default hoodie outfit \u2014 fit and cleanup",
+  "layers": [
+    {
+      "slot": "top",
+      "image": "./companion-room/modular-v1/mana-default-outfit-match-v1/hoodie.webp",
+      "order": 4.3,
+      "attachment": {
+        "bone": "root",
+        "x": 189,
+        "y": 266,
+        "width": 78,
+        "height": 97.26785714285714
+      }
+    },
+    {
+      "slot": "nearSleeve",
+      "image": "./companion-room/modular-v1/mana-default-outfit-match-v1/sleeve-near.webp",
+      "order": 4.4,
+      "attachment": {
+        "bone": "nearArm",
+        "x": -42.42588582104879,
+        "y": -12.273675403897721,
+        "width": 55.86699613919181,
+        "height": 104.4215582287512
+      }
+    },
+    {
+      "slot": "farSleeve",
+      "image": "./companion-room/modular-v1/mana-default-outfit-match-v1/sleeve-far.webp",
+      "order": 0.25,
+      "attachment": {
+        "bone": "farArm",
+        "x": -12.070177350725443,
+        "y": -12.273889995756587,
+        "width": 49.25509967971075,
+        "height": 109.56746663445861
+      }
+    },
+    {
+      "slot": "bottom",
+      "image": "./companion-room/modular-v1/mana-default-outfit-match-v1/shorts.webp",
+      "order": 3.4,
+      "attachment": {
+        "bone": "root",
+        "x": 183,
+        "y": 322,
+        "width": 91,
+        "height": 63.850828729281766
+      }
+    },
+    {
+      "slot": "nearShoe",
+      "image": "./companion-room/modular-v1/mana-default-outfit-match-v1/white-sock-shoe.webp",
+      "order": 3.1,
+      "attachment": {
+        "bone": "nearLeg",
+        "x": -25,
+        "y": 12.316017316017323,
+        "width": 50,
+        "height": 82.68398268398268,
+        "angle": -3
+      }
+    },
+    {
+      "slot": "farShoe",
+      "image": "./companion-room/modular-v1/mana-default-outfit-match-v1/black-sock-shoe.webp",
+      "order": 1.25,
+      "attachment": {
+        "bone": "farLeg",
+        "x": -23,
+        "y": 11.376237623762378,
+        "width": 46,
+        "height": 85.62376237623762,
+        "angle": -3
+      }
+    }
+  ]
+}

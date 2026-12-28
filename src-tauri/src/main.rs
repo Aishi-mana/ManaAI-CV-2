@@ -10,5 +10,14 @@ fn set_taskbar_identity(){
 }
 fn main() {
     #[cfg(target_os="windows")]set_taskbar_identity();
-    mana_lib::run()
+    let mut context = tauri::generate_context!();
+    // Exercise the installed build with an isolated database and WebView profile.
+    if std::env::var("MANA_FEEDBACK_QA").as_deref() == Ok("1") {
+        let config = context.config_mut();
+        config.identifier = "com.mana.feedbackqa".into();
+        for window in &mut config.app.windows {
+            window.title = "Mana Feedback QA".into();
+        }
+    }
+    mana_lib::run_with_context(context)
 }

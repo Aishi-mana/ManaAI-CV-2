@@ -1,0 +1,1011 @@
+{
+  "scope": "Review candidates and separately recorded installed packages. The runtime catalog/asset manifest remain authoritative.",
+  "candidates": [
+    {
+      "item": "soren:outfit-2",
+      "version": 4,
+      "path": "work/town-events/wardrobe-expansion-v1/soren-outfit-2-review-v4/soren-outfit-2-full-sheet-v4.png",
+      "status": "rejected",
+      "review": {
+        "characterOnly": "fail",
+        "poses": "fail",
+        "gait": "changes-required",
+        "notes": [
+          "Contains drawn window and loose props; superseded by character-only attempts.",
+          "Third-row order differs from canonical sleep, drag, rest, play.",
+          "Eight occupied walk cells do not establish eight correct gait phases."
+        ]
+      }
+    },
+    {
+      "item": "soren:outfit-2",
+      "version": 5,
+      "path": "work/town-events/wardrobe-expansion-v1/soren-outfit-2-review-v5/soren-outfit-2-full-sheet-v5.png",
+      "status": "rejected",
+      "review": {
+        "characterOnly": "fail",
+        "poses": "fail",
+        "gait": "changes-required",
+        "notes": [
+          "Contains drawn window and loose props; superseded by character-only attempts.",
+          "Third-row order differs from canonical sleep, drag, rest, play.",
+          "Eight occupied walk cells do not establish eight correct gait phases."
+        ]
+      }
+    },
+    {
+      "item": "mallow:outfit-2",
+      "version": 4,
+      "path": "work/town-events/wardrobe-expansion-v1/mallow-outfit-2-review-v4/mallow-outfit-2-full-sheet-v4.png",
+      "status": "rejected",
+      "review": {
+        "characterOnly": "fail",
+        "poses": "fail",
+        "gait": "changes-required",
+        "notes": [
+          "Contains drawn window and loose props; superseded by character-only attempts.",
+          "Third-row order differs from canonical sleep, drag, rest, play.",
+          "Eight occupied walk cells do not establish eight correct gait phases."
+        ]
+      }
+    },
+    {
+      "item": "fenn:outfit-2",
+      "version": 1,
+      "path": "work/town-events/wardrobe-expansion-v1/fenn-outfit-2-review-20261218-v1/full-sheet.png",
+      "status": "rejected",
+      "review": {
+        "characterOnly": "fail",
+        "poses": "fail",
+        "gait": "changes-required",
+        "notes": [
+          "Contains drawn window and loose props; superseded by character-only attempts.",
+          "Third-row order differs from canonical sleep, drag, rest, play.",
+          "Eight occupied walk cells do not establish eight correct gait phases."
+        ]
+      }
+    },
+    {
+      "item": "corin:outfit-2",
+      "version": 1,
+      "path": "work/town-events/wardrobe-expansion-v1/corin-outfit-2-review-20261218-v1/full-sheet.png",
+      "status": "rejected",
+      "review": {
+        "characterOnly": "fail",
+        "poses": "fail",
+        "gait": "changes-required",
+        "notes": [
+          "Contains drawn window and loose props; superseded by character-only attempts.",
+          "Third-row order differs from canonical sleep, drag, rest, play.",
+          "Eight occupied walk cells do not establish eight correct gait phases."
+        ]
+      }
+    },
+    {
+      "item": "rhea:outfit-3",
+      "version": 1,
+      "path": "work/town-events/wardrobe-expansion-v1/rhea-outfit-3-review-20261218-v1/full-sheet.png",
+      "status": "rejected",
+      "review": {
+        "characterOnly": "fail",
+        "poses": "fail",
+        "gait": "changes-required",
+        "notes": [
+          "Contains drawn window and loose props; superseded by character-only attempts.",
+          "Third-row order differs from canonical sleep, drag, rest, play.",
+          "Eight occupied walk cells do not establish eight correct gait phases."
+        ]
+      }
+    },
+    {
+      "item": "solene:outfit-3",
+      "version": 1,
+      "path": "work/town-events/wardrobe-expansion-v1/solene-outfit-3-review-20261218-v1/full-sheet.png",
+      "status": "rejected",
+      "review": {
+        "characterOnly": "fail",
+        "poses": "fail",
+        "gait": "changes-required",
+        "notes": [
+          "Contains drawn window and loose props; superseded by character-only attempts.",
+          "Third-row order differs from canonical sleep, drag, rest, play.",
+          "Eight occupied walk cells do not establish eight correct gait phases."
+        ]
+      }
+    },
+    {
+      "item": "fenn:outfit-2",
+      "version": 2,
+      "path": "work/town-events/wardrobe-expansion-v1/fenn-outfit-2-character-only-v2/full-sheet.png",
+      "status": "superseded",
+      "review": {
+        "characterOnly": "fail",
+        "poses": "fail",
+        "gait": "changes-required",
+        "notes": [
+          "standing sleep; superseded by v3",
+          "Static sheet review only; no runtime installation or native animation acceptance."
+        ]
+      }
+    },
+    {
+      "item": "fenn:outfit-2",
+      "version": 3,
+      "path": "work/town-events/wardrobe-expansion-v1/fenn-outfit-2-character-only-v3/full-sheet.png",
+      "status": "superseded",
+      "review": {
+        "characterOnly": "pass",
+        "poses": "pending-scale-review",
+        "gait": "changes-required",
+        "notes": [
+          "Sleep corrected. Walk phase 4 extends forward instead of the required up pose; phase order still needs repair.",
+          "Static sheet review only; no runtime installation or native animation acceptance.",
+          "Alpha>32 ink reaches an assumed equal-cell boundary in the sheet audit. Do not auto-slice: inspect whole-body cell bounds and padding first.",
+          "New reference-guided walk strips replace generic phase invention. Half B v4 copied the wrong first-half poses and was rejected. Half B v5 uses only its four actual source poses; static arm/leg correspondence is improved.",
+          "Computed unchanged-PNG registration places eight alternative walk figures inside 443px with floor y435. Cross-half cardigan details and visual animation remain pending; old full-sheet actions still require work.",
+          "Superseded by reference-guided continuity-v6 sources and twenty reviewed installed PNGs. The old full sheet and walk alternatives are historical; they are not the installed drawings."
+        ],
+        "registration": "changes-required"
+      },
+      "registrationPlan": "work/town-events/wardrobe-expansion-v1/fenn-registration-plan-20261218.json",
+      "registeredPreview": "work/town-events/wardrobe-expansion-v1/fenn-registered-preview-20261218.html",
+      "walkAlternatives": [
+        {
+          "path": "work/town-events/wardrobe-expansion-v1/fenn-outfit-2-reference-walk-v4/walk-1-4.png",
+          "firstFrame": 1,
+          "columns": 4,
+          "rows": 1
+        },
+        {
+          "path": "work/town-events/wardrobe-expansion-v1/fenn-outfit-2-reference-walk-v5/walk-5-8.png",
+          "firstFrame": 5,
+          "columns": 4,
+          "rows": 1
+        }
+      ],
+      "supersededSources": [
+        {
+          "path": "work/town-events/wardrobe-expansion-v1/fenn-outfit-2-reference-walk-v4/walk-5-8-rejected-style-leak.png",
+          "reason": "The extra style reference leaked first-half poses into the second half; rejected."
+        }
+      ],
+      "registeredReview": {
+        "characterOnly": "pass-static",
+        "gait": "reference-guided eight-frame alternative; animation review pending",
+        "registration": "computed geometry passes: all eight inside 443px canvas, zero floor spread at y435",
+        "clothingConsistency": "pending: cardigan hem/button differences between halves",
+        "installed": false
+      }
+    },
+    {
+      "item": "tavi:outfit-2",
+      "version": 1,
+      "path": "work/town-events/wardrobe-expansion-v1/tavi-outfit-2-character-only-v1/full-sheet.png",
+      "status": "superseded",
+      "review": {
+        "characterOnly": "pass",
+        "poses": "pending-scale-review",
+        "gait": "changes-required",
+        "notes": [
+          "No windows or props. Opposite-half walking arm exchange and down/pass separation remain inadequate.",
+          "Static sheet review only; no runtime installation or native animation acceptance.",
+          "Dedicated v2 walk strips use installed frames 1\u00e2\u20ac\u201c4 and 5\u00e2\u20ac\u201c8 as exact pose references. Static anatomy follows originals more closely; cross-strip scale/anchor/clothing continuity and animation remain pending.",
+          "Alpha>32 ink reaches an assumed equal-cell boundary in the sheet audit. Do not auto-slice: inspect whole-body cell bounds and padding first.",
+          "Reference walk strips: floor fractions 0.9599 (frames 1\u00e2\u20ac\u201c4) versus 0.9434\u00e2\u20ac\u201c0.9503 (5\u00e2\u20ac\u201c8), visible-height fractions 0.9227\u00e2\u20ac\u201c0.9268 versus 0.9019\u00e2\u20ac\u201c0.9088. Cross-half registration/scale is not yet consistent.",
+          "Follow-up component audit finds all 20 original full-sheet figures intact; the earlier equal-cell edge flag is a grid mismatch, not proof of source clipping.",
+          "New 12 action frames follow installed poses, and second walk half v3 is closer in scale. A separate unchanged-PNG CSS review registers all 20 reference-guided frames with uniform whole-figure scale/translation. Do not confuse computed geometry with native approval.",
+          "Remaining review: cross-batch jacket buttons/line weight, head/body consistency, transparent compositing, and visual eight-frame continuity; no set installed.",
+          "Superseded by reviewed buttonless continuity-v4 sources, rendered to 20 native 512px PNGs and installed. This old full sheet is not the installed art."
+        ],
+        "registration": "changes-required"
+      },
+      "walkAlternatives": [
+        {
+          "path": "work/town-events/wardrobe-expansion-v1/tavi-outfit-2-walk-reference-v2/walk-1-4.png",
+          "firstFrame": 1,
+          "columns": 4,
+          "rows": 1
+        },
+        {
+          "path": "work/town-events/wardrobe-expansion-v1/tavi-outfit-2-walk-reference-v3/walk-5-8.png",
+          "firstFrame": 5,
+          "columns": 4,
+          "rows": 1
+        }
+      ],
+      "registeredPreview": "work/town-events/wardrobe-expansion-v1/tavi-registered-preview-20261218.html",
+      "registrationPlan": "work/town-events/wardrobe-expansion-v1/tavi-registration-plan-20261218.json",
+      "poseAlternatives": [
+        {
+          "path": "work/town-events/wardrobe-expansion-v1/tavi-outfit-2-reference-poses-v2/poses-1-4.png",
+          "poses": [
+            "idle",
+            "blink",
+            "think",
+            "wave"
+          ]
+        },
+        {
+          "path": "work/town-events/wardrobe-expansion-v1/tavi-outfit-2-reference-poses-v2/poses-5-8.png",
+          "poses": [
+            "read",
+            "sketch",
+            "work",
+            "window"
+          ]
+        },
+        {
+          "path": "work/town-events/wardrobe-expansion-v1/tavi-outfit-2-reference-poses-v3/poses-9-12.png",
+          "poses": [
+            "sleep",
+            "drag",
+            "rest",
+            "play"
+          ]
+        }
+      ],
+      "supersededSources": [
+        {
+          "path": "work/town-events/wardrobe-expansion-v1/tavi-outfit-2-walk-reference-v2/walk-5-8.png",
+          "reason": "Replaced by closer scale-matched half B v3"
+        },
+        {
+          "path": "work/town-events/wardrobe-expansion-v1/tavi-outfit-2-reference-poses-v2/poses-9-12.png",
+          "reason": "Horizontal sleeper crowded the neighboring pose; replaced with 2x2 v3 layout"
+        }
+      ],
+      "registeredReview": {
+        "characterOnly": "pass-static",
+        "poses": "reference-guided; visual consistency pending",
+        "gait": "eight reference-guided frames; animation review pending",
+        "registration": "computed geometry passes; all 20 figures inside 443px canvas and all walk floors at y435",
+        "installed": false
+      }
+    },
+    {
+      "item": "ellis:outfit-2",
+      "version": 1,
+      "path": "work/town-events/wardrobe-expansion-v1/ellis-outfit-2-character-only-v1/full-sheet.png",
+      "status": "superseded",
+      "review": {
+        "characterOnly": "pass",
+        "poses": "pending-scale-review",
+        "gait": "changes-required",
+        "notes": [
+          "No windows or props. Contact arms exchange, but phase 4/8 knees rise too high and require walking-pose matching.",
+          "Static sheet review only; no runtime installation or native animation acceptance.",
+          "Alpha>32 ink reaches an assumed equal-cell boundary in the sheet audit. Do not auto-slice: inspect whole-body cell bounds and padding first.",
+          "Superseded by separately generated, reviewed and installed twenty-frame runtime package; this old sheet is not runtime art."
+        ],
+        "registration": "changes-required"
+      }
+    },
+    {
+      "item": "corin:outfit-2",
+      "version": 2,
+      "path": "work/town-events/wardrobe-expansion-v1/corin-outfit-2-character-only-v2/full-sheet.png",
+      "status": "superseded",
+      "review": {
+        "characterOnly": "pass",
+        "poses": "pending-scale-review",
+        "gait": "changes-required",
+        "notes": [
+          "No window; canonical third row restored. Walk 4/8 use high knees; half-cycle review still required.",
+          "Static sheet review only; no runtime installation or native animation acceptance.",
+          "Alpha>32 ink reaches an assumed equal-cell boundary in the sheet audit. Do not auto-slice: inspect whole-body cell bounds and padding first.",
+          "Superseded by separately generated, reviewed and installed twenty-frame runtime package; this old sheet is not runtime art."
+        ],
+        "registration": "changes-required"
+      }
+    },
+    {
+      "item": "rhea:outfit-3",
+      "version": 2,
+      "path": "work/town-events/wardrobe-expansion-v1/rhea-outfit-3-character-only-v2/full-sheet.png",
+      "status": "superseded",
+      "review": {
+        "characterOnly": "pass",
+        "poses": "pending-scale-review",
+        "gait": "changes-required",
+        "notes": [
+          "No windows or props; canonical third row restored. Walk 4/8 are high-knee poses; identity/proportion matching still pending.",
+          "Static sheet review only; no runtime installation or native animation acceptance.",
+          "Alpha>32 ink reaches an assumed equal-cell boundary in the sheet audit. Do not auto-slice: inspect whole-body cell bounds and padding first.",
+          "Superseded by new small-group reference-guided Outfit 3 drawings, statically reviewed and installed separately. This old sheet is not runtime art."
+        ],
+        "registration": "changes-required"
+      }
+    },
+    {
+      "item": "solene:outfit-3",
+      "version": 2,
+      "path": "work/town-events/wardrobe-expansion-v1/solene-outfit-3-character-only-v2/full-sheet.png",
+      "status": "superseded",
+      "review": {
+        "characterOnly": "changes-required",
+        "poses": "pending-scale-review",
+        "gait": "changes-required",
+        "notes": [
+          "Window removed; possible pencil-like mark in work hand requires removal/inspection. Walk 4/8 high knees remain.",
+          "Static sheet review only; no runtime installation or native animation acceptance."
+        ]
+      }
+    },
+    {
+      "item": "mallow:outfit-2",
+      "version": 5,
+      "path": "work/town-events/wardrobe-expansion-v1/mallow-outfit-2-character-only-v5/full-sheet.png",
+      "status": "superseded",
+      "review": {
+        "characterOnly": "pass",
+        "poses": "pending-scale-review",
+        "gait": "changes-required",
+        "notes": [
+          "Full-body looking-up pose restored without window. Adult head/body ratio still drifts; walk phases remain incorrect.",
+          "Static sheet review only; no runtime installation or native animation acceptance.",
+          "Alpha>32 ink reaches an assumed equal-cell boundary in the sheet audit. Do not auto-slice: inspect whole-body cell bounds and padding first.",
+          "Superseded by new small-group reference-guided drawings in the separately reviewed and installed runtime package. This old sheet is not installed art."
+        ],
+        "registration": "changes-required"
+      }
+    },
+    {
+      "item": "soren:outfit-2",
+      "version": 6,
+      "path": "work/town-events/wardrobe-expansion-v1/soren-outfit-2-character-only-v6/full-sheet.png",
+      "status": "superseded",
+      "review": {
+        "characterOnly": "pass",
+        "poses": "pending-scale-review",
+        "gait": "changes-required",
+        "notes": [
+          "Window and props removed. Walk repeats contact-like poses at 1/3/5/7 rather than a correct eight-phase cycle.",
+          "Static sheet review only; no runtime installation or native animation acceptance.",
+          "Alpha>32 ink reaches an assumed equal-cell boundary in the sheet audit. Do not auto-slice: inspect whole-body cell bounds and padding first.",
+          "Superseded by new small-group reference-guided drawings in the separately reviewed and installed runtime package. This old sheet is not installed art."
+        ],
+        "registration": "changes-required"
+      }
+    },
+    {
+      "item": "solene:outfit-3",
+      "version": 3,
+      "path": "work/town-events/wardrobe-expansion-v1/solene-outfit-3-character-only-v3/full-sheet.png",
+      "status": "superseded",
+      "review": {
+        "characterOnly": "pass",
+        "poses": "pending-scale-review",
+        "gait": "changes-required",
+        "notes": [
+          "Work hands redrawn clearly empty; no windows or loose objects.",
+          "Walk 4/8 remain high-knee poses; installed-pose matching, proportions, alpha and floor registration remain pending.",
+          "Alpha>32 ink reaches an assumed equal-cell boundary in the sheet audit. Do not auto-slice: inspect whole-body cell bounds and padding first.",
+          "Superseded by new small-group reference-guided Outfit 3 drawings, statically reviewed and installed separately. This old sheet is not runtime art."
+        ],
+        "registration": "changes-required"
+      }
+    }
+  ],
+  "requirements": {
+    "characterOnly": "Only the character and worn clothing/accessories. Empty hands; no windows, scenery, furniture, pillows or loose objects.",
+    "canonicalPoseOrder": [
+      "idle",
+      "blink",
+      "think",
+      "wave",
+      "read",
+      "sketch",
+      "work",
+      "window",
+      "sleep",
+      "drag",
+      "rest",
+      "play"
+    ],
+    "walkOrder": [
+      "contact-a",
+      "down-a",
+      "pass-a",
+      "up-a",
+      "contact-b",
+      "down-b",
+      "pass-b",
+      "up-b"
+    ],
+    "approval": "Each complete set requires identity, proportions, poses, gait, alpha and anchor review before installation.",
+    "walkReferenceRule": "Names describe intended phases; the actual installed resident drawings and their order are authoritative pose references. Preserve near/far limbs and arm swing rather than inventing generic phases."
+  },
+  "installedPackages": [
+    {
+      "item": "tavi:outfit-2",
+      "name": "Route-Card Day",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/tavi-route-card-day/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/tavi-outfit-2-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/tavi-outfit-2-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/tavi-outfit-2-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/tavi-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha runtime render reviewed: character-only, buttonless outfit continuity, eight reference-guided walking frames, transparent uncut figures, shared 512 canvas / y495 floor; walk-height spread 4px. Native live acceptance remains open."
+    },
+    {
+      "item": "fenn:outfit-2",
+      "name": "Mapmaker\u00e2\u20ac\u2122s Green Layers",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/fenn-mapmaker-green-layers/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/fenn-outfit-2-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/fenn-outfit-2-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/fenn-outfit-2-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/fenn-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha runtime render reviewed after replacing undersized-head action drafts and cleaning a visible background haze. Twenty complete character-only frames, consistent buttonless long cardigan, eight source-guided walking frames, 512px canvas/y495 floor and 1px walk-height spread. Native live acceptance remains open."
+    },
+    {
+      "item": "corin:outfit-2",
+      "name": "Clay-Workshop Apron",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/corin-clay-workshop-apron-v2/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/corin-outfit-2-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/corin-outfit-2-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/corin-outfit-2-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/corin-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty character-only frames, consistent clothing, eight source-guided walk poses, transparent uncut figures, 512px canvas/y495 floor; walk-height spread 5px. Native live acceptance remains open."
+    },
+    {
+      "item": "ellis:outfit-2",
+      "name": "Shaded-Route Layers",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/ellis-shaded-route-layers/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/ellis-outfit-2-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/ellis-outfit-2-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/ellis-outfit-2-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/ellis-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty character-only frames, consistent clothing, eight source-guided walk poses, transparent uncut figures, 512px canvas/y495 floor; walk-height spread 3px. Native live acceptance remains open."
+    },
+    {
+      "item": "soren:outfit-2",
+      "name": "Weatherwise Harbor Jacket",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/soren-weatherwise-harbor-jacket-v2/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/soren-outfit-2-runtime-v2/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/soren-outfit-2-runtime-v2/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/soren-outfit-2-runtime-v2/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/soren-continuity-registration-plan-20261218.json",
+      "review": "Corrected source anatomy: original broad head and compact body; twenty character-only poses, empty hands, eight distinct source-guided walk phases, 512/y495 registration, 0px walk-height spread. Static original/old/new comparison and full contact sheet reviewed; native live acceptance remains open."
+    },
+    {
+      "item": "mallow:outfit-2",
+      "name": "Herb-Garden Wrap",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/mallow-herb-garden-wrap/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/mallow-outfit-2-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/mallow-outfit-2-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/mallow-outfit-2-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/mallow-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha raster review: twenty character-only frames, consistent clothing, empty hands, original reference-guided poses and eight walk phases, 512px canvas/y495 land floor, 2px walk-height spread. Native live acceptance remains open."
+    },
+    {
+      "item": "rhea:outfit-2",
+      "name": "Ribbon Workshop",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/rhea-ribbon-workshop/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/rhea-outfit-2-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/rhea-outfit-2-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/rhea-outfit-2-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/rhea-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty character-only frames, empty hands, consistent long sleeves and garment details, eight reference-guided walk phases, 512px/y495 registration and 2px walk-height spread. Native live acceptance remains open."
+    },
+    {
+      "item": "solene:outfit-2",
+      "name": "Pocket-First Set",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/solene-pocket-first-set/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/solene-outfit-2-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/solene-outfit-2-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/solene-outfit-2-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/solene-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty character-only frames, empty hands, consistent long sleeves and garment details, eight reference-guided walk phases, 512px/y495 registration and 2px walk-height spread. Native live acceptance remains open."
+    },
+    {
+      "item": "rhea:outfit-3",
+      "name": "Cardmaker\u00e2\u20ac\u2122s Day",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/rhea-cardmakers-day/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/rhea-outfit-3-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/rhea-outfit-3-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/rhea-outfit-3-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/rhea3-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty complete character-only frames, empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 registration and 4px walk-height spread. Native live acceptance remains open."
+    },
+    {
+      "item": "solene:outfit-3",
+      "name": "Pattern-Sampler",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/solene-pattern-sampler/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/solene-outfit-3-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/solene-outfit-3-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/solene-outfit-3-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/solene3-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty complete character-only frames, empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 registration and 6px walk-height spread. Native live acceptance remains open."
+    },
+    {
+      "item": "tavi:outfit-3",
+      "name": "Quiet-Coast Weekend",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/tavi-quiet-coast-weekend/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/tavi-outfit-3-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/tavi-outfit-3-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/tavi-outfit-3-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/tavi3-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty complete character-only frames, empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 registration and 2px walk-height spread. Native live acceptance remains open."
+    },
+    {
+      "item": "fenn:outfit-3",
+      "name": "Binding-Bench Apron",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/fenn-binding-bench-apron/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/fenn-outfit-3-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/fenn-outfit-3-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/fenn-outfit-3-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/fenn3-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty complete character-only frames, empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 registration and 3px walk-height spread. Native live acceptance remains open."
+    },
+    {
+      "item": "soren:outfit-3",
+      "name": "Model-Boat Afternoon",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/soren-model-boat-afternoon-v2/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/soren-outfit-3-runtime-v2/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/soren-outfit-3-runtime-v2/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/soren-outfit-3-runtime-v2/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/soren3-continuity-registration-plan-20261218.json",
+      "review": "Corrected source anatomy: original broad head and compact body; twenty character-only poses, empty hands, eight distinct source-guided walk phases, 512/y495 registration, 3px walk-height spread. Static original/old/new comparison and full contact sheet reviewed; native live acceptance remains open."
+    },
+    {
+      "item": "mallow:outfit-3",
+      "name": "Orchard Flowers",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/mallow-orchard-flowers/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/mallow-outfit-3-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/mallow-outfit-3-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/mallow-outfit-3-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/mallow3-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty complete character-only frames, empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 registration and 3px walk-height spread. Native live acceptance remains open."
+    },
+    {
+      "item": "corin:outfit-3",
+      "name": "Sea-Glass Walk",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/corin-sea-glass-walk/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/corin-outfit-3-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/corin-outfit-3-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/corin-outfit-3-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/corin3-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty character-only frames, empty hands, consistent clothing, original-guided poses and eight distinct walking frames. 512px/y495 registration; 6px walk-height spread. Side-by-side original/Outfit 2/Outfit 3 anatomy review performed. Native live acceptance remains open."
+    },
+    {
+      "item": "ellis:outfit-3",
+      "name": "Landmark Sketch Day",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/ellis-landmark-sketch-day/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/ellis-outfit-3-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/ellis-outfit-3-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/ellis-outfit-3-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/ellis3-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty character-only frames, empty hands, consistent clothing, original-guided poses and eight distinct walking frames. 512px/y495 registration; 3px walk-height spread. Side-by-side original/Outfit 2/Outfit 3 anatomy review performed. Native live acceptance remains open."
+    },
+    {
+      "item": "tavi:outfit-4",
+      "name": "Study-and-Repair Layers",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/tavi-study-and-repair-layers/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/tavi-outfit-4-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/tavi-outfit-4-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/tavi-outfit-4-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/tavi4-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty complete character-only frames, empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 registration and 2px walk-height spread. Native live acceptance remains open."
+    },
+    {
+      "item": "fenn:outfit-4",
+      "name": "Story Exchange",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/fenn-story-exchange/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/fenn-outfit-4-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/fenn-outfit-4-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/fenn-outfit-4-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/fenn4-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty complete character-only frames, empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 registration and 3px walk-height spread. Native live acceptance remains open. Original/export pose pairs (standing, seated, walk 1/3/5/8) visually reviewed at unchanged world scale; no automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/fenn-outfit-4-runtime-v1/original-pose-comparison.png"
+    },
+    {
+      "item": "rhea:outfit-4",
+      "name": "Color Study",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/rhea-color-study/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/rhea-outfit-4-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/rhea-outfit-4-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/rhea-outfit-4-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/rhea4-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty complete character-only frames, empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 registration and 4px walk-height spread. Native live acceptance remains open. Original/export pose pairs (standing, seated, walk 1/3/5/8) visually reviewed at unchanged world scale; no automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/rhea-outfit-4-runtime-v1/original-pose-comparison.png"
+    },
+    {
+      "item": "solene:outfit-4",
+      "name": "Shop-Floor Ease",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/solene-shop-floor-ease/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/solene-outfit-4-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/solene-outfit-4-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/solene-outfit-4-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/solene4-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty complete character-only frames, empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 registration and 4px walk-height spread. Native live acceptance remains open. Original/export standing, seated and walk comparisons visually reviewed at unchanged world scale; no automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/solene-outfit-4-runtime-v1/original-pose-comparison.png"
+    },
+    {
+      "item": "mallow:outfit-4",
+      "name": "Seasonal Crate",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/mallow-seasonal-crate/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/mallow-outfit-4-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/mallow-outfit-4-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/mallow-outfit-4-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/mallow4-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty complete character-only frames, empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 registration and 0px walk-height spread. Native live acceptance remains open. Original/export standing, seated and walk comparisons visually reviewed at unchanged world scale; no automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/mallow-outfit-4-runtime-v1/original-pose-comparison.png"
+    },
+    {
+      "item": "soren:outfit-4",
+      "name": "Tide-Chart Notes",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/soren-tide-chart-notes/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/soren-outfit-4-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/soren-outfit-4-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/soren-outfit-4-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/soren4-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty complete character-only frames, empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 registration and 4px walk-height spread. Native live acceptance remains open. Original/export standing, seated and walk comparisons visually reviewed at unchanged world scale; no automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/soren-outfit-4-runtime-v1/original-pose-comparison.png"
+    },
+    {
+      "item": "corin:outfit-4",
+      "name": "Careful Repair",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/corin-careful-repair/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/corin-outfit-4-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/corin-outfit-4-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/corin-outfit-4-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/corin4-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty complete character-only frames, empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 registration and 2px walk-height spread. Native live acceptance remains open. Original/export standing, seated and walk comparisons visually reviewed at unchanged world scale; no automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/corin-outfit-4-runtime-v1/original-pose-comparison.png"
+    },
+    {
+      "item": "ellis:outfit-4",
+      "name": "Scenic Detour",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/ellis-scenic-detour/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/ellis-outfit-4-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/ellis-outfit-4-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/ellis-outfit-4-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/ellis4-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty complete character-only frames, empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 registration and 2px walk-height spread. Native live acceptance remains open. Original/export standing, seated and walk pairs visually reviewed at unchanged world scale; no automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/ellis-outfit-4-runtime-v1/original-pose-comparison.png"
+    },
+    {
+      "item": "tavi:outfit-5",
+      "name": "Keyless Afternoon",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/tavi-keyless-afternoon/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/tavi-outfit-5-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/tavi-outfit-5-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/tavi-outfit-5-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/tavi5-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty complete character-only frames, empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 registration and 6px walk-height spread. Native live acceptance remains open. Original/export standing, seated and walk pairs visually reviewed at unchanged world scale; no automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/tavi-outfit-5-runtime-v1/original-pose-comparison.png"
+    },
+    {
+      "item": "fenn:outfit-5",
+      "name": "Lantern-Tale Dress",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/fenn-lantern-tale-dress/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/fenn-outfit-5-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/fenn-outfit-5-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/fenn-outfit-5-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/fenn5-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty complete character-only frames, empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 registration and 1px walk-height spread. Native live acceptance remains open. Original/export standing, seated and walk pairs visually reviewed at unchanged world scale; no automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/fenn-outfit-5-runtime-v1/original-pose-comparison.png"
+    },
+    {
+      "item": "ellis:outfit-5",
+      "name": "Rest-Stop Weekend",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/ellis-rest-stop-weekend/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/ellis-outfit-5-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/ellis-outfit-5-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/ellis-outfit-5-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/ellis5-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty complete character-only frames, empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 registration and 2px walk-height spread. Native live acceptance remains open. Original/export standing, seated and walk pairs visually reviewed at unchanged world scale; no automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/ellis-outfit-5-runtime-v1/original-pose-comparison.png"
+    },
+    {
+      "item": "rhea:outfit-5",
+      "name": "Thoughtful Errands",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/rhea-thoughtful-errands/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/rhea-outfit-5-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/rhea-outfit-5-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/rhea-outfit-5-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/rhea5-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty complete character-only frames, empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 registration and 5px walk-height spread. Native live acceptance remains open. Original/export standing, seated and walk pairs visually reviewed at unchanged world scale; no automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/rhea-outfit-5-runtime-v1/original-pose-comparison.png"
+    },
+    {
+      "item": "solene:outfit-5",
+      "name": "After-Hours Linen",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/solene-after-hours-linen/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/solene-outfit-5-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/solene-outfit-5-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/solene-outfit-5-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/solene5-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty complete character-only frames, empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 registration and 6px walk-height spread. Native live acceptance remains open. Original/export standing, seated and walk pairs visually reviewed at unchanged world scale; no automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/solene-outfit-5-runtime-v1/original-pose-comparison.png"
+    },
+    {
+      "item": "soren:outfit-5",
+      "name": "Quiet Breakwater",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/soren-quiet-breakwater/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/soren-outfit-5-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/soren-outfit-5-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/soren-outfit-5-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/soren5-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty complete character-only frames, empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 registration and 3px walk-height spread. Native live acceptance remains open. Original/export standing, seated and walk pairs visually reviewed at unchanged world scale; no automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/soren-outfit-5-runtime-v1/original-pose-comparison.png"
+    },
+    {
+      "item": "mallow:outfit-5",
+      "name": "Harvest Picnic",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/mallow-harvest-picnic/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/mallow-outfit-5-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/mallow-outfit-5-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/mallow-outfit-5-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/mallow5-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty complete character-only frames, empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 registration and 2px walk-height spread. Native live acceptance remains open. Original/export standing, seated and walk pairs visually reviewed at unchanged world scale; no automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/mallow-outfit-5-runtime-v1/original-pose-comparison.png"
+    },
+    {
+      "item": "corin:outfit-5",
+      "name": "Pottery Gallery",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/corin-pottery-gallery/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/corin-outfit-5-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/corin-outfit-5-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/corin-outfit-5-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/corin5-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty complete character-only frames, empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 registration and 6px walk-height spread. Native live acceptance remains open. Original/export standing, seated and walk pairs visually reviewed at unchanged world scale; no automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/corin-outfit-5-runtime-v1/original-pose-comparison.png"
+    },
+    {
+      "item": "soren:swimsuit-2",
+      "name": "Red Buoy Rashguard",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/soren-red-buoy-rashguard/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/soren-swimsuit-2-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/soren-swimsuit-2-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/soren-swimsuit-2-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/sorenSwim2-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty-eight complete character-only frames (20 land and 8 swimming), empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 land registration plus 640px swim canvas / [440,220] anchor and 4px walk-height spread. Native live acceptance remains open.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/soren-swimsuit-2-runtime-v1/original-pose-comparison.png",
+      "swimComparison": "work/town-events/wardrobe-expansion-v1/soren-swimsuit-2-runtime-v1/original-swim-comparison.png",
+      "swimReviewImage": "work/town-events/wardrobe-expansion-v1/soren-swimsuit-2-runtime-v1/swim-runtime-review.png"
+    },
+    {
+      "item": "mallow:swimsuit-2",
+      "name": "Garden-Leaf Suit",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/mallow-garden-leaf-suit/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/mallow-swimsuit-2-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/mallow-swimsuit-2-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/mallow-swimsuit-2-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/mallowSwim2-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty-eight complete character-only frames (20 land and 8 swimming), empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 land registration plus 640px swim canvas / [440,220] anchor and 4px walk-height spread. Native live acceptance remains open.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/mallow-swimsuit-2-runtime-v1/original-pose-comparison.png",
+      "swimComparison": "work/town-events/wardrobe-expansion-v1/mallow-swimsuit-2-runtime-v1/original-swim-comparison.png",
+      "swimReviewImage": "work/town-events/wardrobe-expansion-v1/mallow-swimsuit-2-runtime-v1/swim-runtime-review.png"
+    },
+    {
+      "item": "fenn:swimsuit-2",
+      "name": "Sea-Route Suit",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/fenn-sea-route-suit/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/fenn-swimsuit-2-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/fenn-swimsuit-2-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/fenn-swimsuit-2-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/fennSwim2-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty-eight complete character-only frames (20 land and 8 swimming), empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 land registration plus 640px swim canvas / [440,220] anchor and 1px walk-height spread. Native live acceptance remains open.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/fenn-swimsuit-2-runtime-v1/original-pose-comparison.png",
+      "swimComparison": "work/town-events/wardrobe-expansion-v1/fenn-swimsuit-2-runtime-v1/original-swim-comparison.png",
+      "swimReviewImage": "work/town-events/wardrobe-expansion-v1/fenn-swimsuit-2-runtime-v1/swim-runtime-review.png"
+    },
+    {
+      "item": "corin:swimsuit-2",
+      "name": "Sea-Glass Panels",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/corin-sea-glass-panels/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/corin-swimsuit-2-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/corin-swimsuit-2-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/corin-swimsuit-2-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/corinSwim2-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty-eight complete character-only frames (20 land and 8 swimming), empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 land registration plus 640px swim canvas / [440,220] anchor and 5px walk-height spread. Native live acceptance remains open. Original/export swimming comparison rejected oversized-head drafts; corrected original-pose-guided groups were reviewed and installed. Seven selected sources and two rejected drafts remain in provenance; no automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/corin-swimsuit-2-runtime-v1/original-pose-comparison.png",
+      "swimComparison": "work/town-events/wardrobe-expansion-v1/corin-swimsuit-2-runtime-v1/original-swim-comparison.png",
+      "swimReviewImage": "work/town-events/wardrobe-expansion-v1/corin-swimsuit-2-runtime-v1/swim-runtime-review.png"
+    },
+    {
+      "item": "rhea:swimsuit-2",
+      "name": "Knotwork Suit",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/rhea-knotwork-suit/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/rhea-swimsuit-2-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/rhea-swimsuit-2-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/rhea-swimsuit-2-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/rheaSwim2-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty-eight complete character-only frames (20 land and 8 swimming), empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 land registration plus 640px swim canvas / [440,220] anchor and 3px walk-height spread. Native live acceptance remains open. Original/export land and swimming pairs were manually reviewed. A pen-bearing gesture and three swim-decoration drafts were superseded; seven selected groups remain character-only with plain hip panels, the chest motif occluded by prone arms. No automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/rhea-swimsuit-2-runtime-v1/original-pose-comparison.png",
+      "swimComparison": "work/town-events/wardrobe-expansion-v1/rhea-swimsuit-2-runtime-v1/original-swim-comparison.png",
+      "swimReviewImage": "work/town-events/wardrobe-expansion-v1/rhea-swimsuit-2-runtime-v1/swim-runtime-review.png"
+    },
+    {
+      "item": "solene:swimsuit-2",
+      "name": "Seamline Suit",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/solene-seamline-suit/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/solene-swimsuit-2-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/solene-swimsuit-2-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/solene-swimsuit-2-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/soleneSwim2-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty-eight complete character-only frames (20 land and 8 swimming), empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 land registration plus 640px swim canvas / [440,220] anchor and 4px walk-height spread. Native live acceptance remains open. Original/export land and swim pairs manually reviewed; faint cream seams and 7px walk-spread drafts were superseded before installation. Seven selected groups remain character-only; no automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/solene-swimsuit-2-runtime-v1/original-pose-comparison.png",
+      "swimComparison": "work/town-events/wardrobe-expansion-v1/solene-swimsuit-2-runtime-v1/original-swim-comparison.png",
+      "swimReviewImage": "work/town-events/wardrobe-expansion-v1/solene-swimsuit-2-runtime-v1/swim-runtime-review.png"
+    },
+    {
+      "item": "tavi:swimsuit-2",
+      "name": "Seafoam Buoy Set",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/tavi-seafoam-buoy-set/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/tavi-swimsuit-2-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/tavi-swimsuit-2-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/tavi-swimsuit-2-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/taviSwim2-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty-eight complete character-only frames (20 land and 8 swimming), empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 land registration plus 640px swim canvas / [440,220] anchor and 5px walk-height spread. Native live acceptance remains open. Original/export land and all eight swim pairs manually reviewed for original proportions, anatomy, gait and long-sleeve continuity. Seven character-only source groups; no automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/tavi-swimsuit-2-runtime-v1/original-pose-comparison.png",
+      "swimComparison": "work/town-events/wardrobe-expansion-v1/tavi-swimsuit-2-runtime-v1/original-swim-comparison.png",
+      "swimReviewImage": "work/town-events/wardrobe-expansion-v1/tavi-swimsuit-2-runtime-v1/swim-runtime-review.png"
+    },
+    {
+      "item": "ellis:swimsuit-2",
+      "name": "Quiet-Cove Rashguard",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/ellis-quiet-cove-rashguard/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/ellis-swimsuit-2-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/ellis-swimsuit-2-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/ellis-swimsuit-2-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/ellisSwim2-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty-eight complete character-only frames (20 land and 8 swimming), empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 land registration plus 640px swim canvas / [440,220] anchor and 5px walk-height spread. Native live acceptance remains open. Original/export land and all eight swim pairs manually reviewed for original proportions, anatomy, gait and long-sleeve continuity. A background-haze walk draft was rejected; seven selected character-only source groups feed runtime. No automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/ellis-swimsuit-2-runtime-v1/original-pose-comparison.png",
+      "swimComparison": "work/town-events/wardrobe-expansion-v1/ellis-swimsuit-2-runtime-v1/original-swim-comparison.png",
+      "swimReviewImage": "work/town-events/wardrobe-expansion-v1/ellis-swimsuit-2-runtime-v1/swim-runtime-review.png"
+    },
+    {
+      "item": "soren:swimsuit-3",
+      "name": "Tiny-Sail Trunks",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/soren-tiny-sail-trunks/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/soren-swimsuit-3-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/soren-swimsuit-3-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/soren-swimsuit-3-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/sorenSwim3-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty-eight complete character-only frames (20 land and 8 swimming), empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 land registration plus 640px swim canvas / [440,220] anchor and 3px walk-height spread. Native live acceptance remains open. Original/export land and all eight swim pairs manually reviewed for original proportions, anatomy, gait and bare-foot and sailboat-print continuity. A shoe-like-sole walk draft was rejected and redrawn; seven selected character-only source groups feed runtime. No automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/soren-swimsuit-3-runtime-v1/original-pose-comparison.png",
+      "swimComparison": "work/town-events/wardrobe-expansion-v1/soren-swimsuit-3-runtime-v1/original-swim-comparison.png",
+      "swimReviewImage": "work/town-events/wardrobe-expansion-v1/soren-swimsuit-3-runtime-v1/swim-runtime-review.png"
+    },
+    {
+      "item": "mallow:swimsuit-3",
+      "name": "Citrus-Blossom Swim Set",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/mallow-citrus-blossom-swim-set/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/mallow-swimsuit-3-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/mallow-swimsuit-3-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/mallow-swimsuit-3-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/mallowSwim3-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty-eight complete character-only frames (20 land and 8 swimming), empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 land registration plus 640px swim canvas / [440,220] anchor and 4px walk-height spread. Native live acceptance remains open. Original/export land and all eight swim pairs manually reviewed for original proportions, anatomy, gait and proportion and coral/green trim continuity. Swimming trim/body-mark drafts and a 7px walk-spread draft were superseded; seven selected character-only source groups feed runtime. No automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/mallow-swimsuit-3-runtime-v1/original-pose-comparison.png",
+      "swimComparison": "work/town-events/wardrobe-expansion-v1/mallow-swimsuit-3-runtime-v1/original-swim-comparison.png",
+      "swimReviewImage": "work/town-events/wardrobe-expansion-v1/mallow-swimsuit-3-runtime-v1/swim-runtime-review.png"
+    },
+    {
+      "item": "corin:swimsuit-3",
+      "name": "Ceramic-Glaze Suit",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/corin-ceramic-glaze-suit/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/corin-swimsuit-3-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/corin-swimsuit-3-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/corin-swimsuit-3-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/corinSwim3-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty-eight complete character-only frames (20 land and 8 swimming), empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 land registration plus 640px swim canvas / [440,220] anchor and 3px walk-height spread. Native live acceptance remains open. Original/export land and all eight swim pairs manually reviewed for proportions, anatomy, gait and matte-panel continuity. Background-glow and inconsistent-swim-panel drafts were superseded. Seven selected character-only groups; no automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/corin-swimsuit-3-runtime-v1/original-pose-comparison.png",
+      "swimComparison": "work/town-events/wardrobe-expansion-v1/corin-swimsuit-3-runtime-v1/original-swim-comparison.png",
+      "swimReviewImage": "work/town-events/wardrobe-expansion-v1/corin-swimsuit-3-runtime-v1/swim-runtime-review.png"
+    },
+    {
+      "item": "rhea:swimsuit-3",
+      "name": "Handmade-Card Swim Set",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/rhea-handmade-card-swim-set/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/rhea-swimsuit-3-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/rhea-swimsuit-3-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/rhea-swimsuit-3-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/rheaSwim3-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty-eight complete character-only frames (20 land and 8 swimming), empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 land registration plus 640px swim canvas / [440,220] anchor and 4px walk-height spread. Native live acceptance remains open. Original/export land and all eight swim pairs manually reviewed for proportions, anatomy, gait and cream/apricot/plum panel continuity. Background/hip-bow and 8px walk-height drafts were superseded. Seven selected character-only groups; no automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/rhea-swimsuit-3-runtime-v1/original-pose-comparison.png",
+      "swimComparison": "work/town-events/wardrobe-expansion-v1/rhea-swimsuit-3-runtime-v1/original-swim-comparison.png",
+      "swimReviewImage": "work/town-events/wardrobe-expansion-v1/rhea-swimsuit-3-runtime-v1/swim-runtime-review.png"
+    },
+    {
+      "item": "solene:swimsuit-3",
+      "name": "Fabric-Pattern Swim Set",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/solene-fabric-pattern-swim-set/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/solene-swimsuit-3-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/solene-swimsuit-3-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/solene-swimsuit-3-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/soleneSwim3-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty-eight complete character-only frames (20 land and 8 swimming), empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 land registration plus 640px swim canvas / [440,220] anchor and 5px walk-height spread. Native live acceptance remains open. Original/export land and all eight swim pairs manually reviewed for proportions, anatomy, gait and teal/plum/gold panel continuity. Two background-glow resting-pose drafts rejected. Seven selected character-only groups; no automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/solene-swimsuit-3-runtime-v1/original-pose-comparison.png",
+      "swimComparison": "work/town-events/wardrobe-expansion-v1/solene-swimsuit-3-runtime-v1/original-swim-comparison.png",
+      "swimReviewImage": "work/town-events/wardrobe-expansion-v1/solene-swimsuit-3-runtime-v1/swim-runtime-review.png"
+    },
+    {
+      "item": "tavi:swimsuit-3",
+      "name": "Route-Card Swim Set",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/tavi-route-card-swim-set/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/tavi-swimsuit-3-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/tavi-swimsuit-3-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/tavi-swimsuit-3-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/taviSwim3-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty-eight complete character-only frames (20 land and 8 swimming), empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 land registration plus 640px swim canvas / [440,220] anchor and 6px walk-height spread. Native live acceptance remains open. Original/export land and all eight swim pairs manually reviewed for proportions, anatomy, gait and butter-yellow/navy rashguard and shorts continuity. One background-glow resting-pose draft rejected. Seven selected character-only groups; no automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/tavi-swimsuit-3-runtime-v1/original-pose-comparison.png",
+      "swimComparison": "work/town-events/wardrobe-expansion-v1/tavi-swimsuit-3-runtime-v1/original-swim-comparison.png",
+      "swimReviewImage": "work/town-events/wardrobe-expansion-v1/tavi-swimsuit-3-runtime-v1/swim-runtime-review.png"
+    },
+    {
+      "item": "ellis:swimsuit-3",
+      "name": "Scenic-Detour Swim Set",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/ellis-scenic-detour-swim-set/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/ellis-swimsuit-3-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/ellis-swimsuit-3-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/ellis-swimsuit-3-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/ellisSwim3-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty-eight complete character-only frames (20 land and 8 swimming), empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 land registration plus 640px swim canvas / [440,220] anchor and 5px walk-height spread. Native live acceptance remains open. Original/export land and all eight swim pairs manually reviewed for proportions, anatomy, gait and mustard/teal panel and chest-motif continuity. Three background-haze resting-pose attempts rejected. Seven selected character-only groups; no automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/ellis-swimsuit-3-runtime-v1/original-pose-comparison.png",
+      "swimComparison": "work/town-events/wardrobe-expansion-v1/ellis-swimsuit-3-runtime-v1/original-swim-comparison.png",
+      "swimReviewImage": "work/town-events/wardrobe-expansion-v1/ellis-swimsuit-3-runtime-v1/swim-runtime-review.png"
+    },
+    {
+      "item": "fenn:swimsuit-3",
+      "name": "Paper-Boat Swim Set",
+      "status": "installed",
+      "path": "public/companion-room/wardrobe-v1/fenn-paper-boat-swim-set/idle.png",
+      "reviewImage": "work/town-events/wardrobe-expansion-v1/fenn-swimsuit-3-runtime-v1/runtime-review.png",
+      "installation": "work/town-events/wardrobe-expansion-v1/fenn-swimsuit-3-runtime-v1/installation.json",
+      "verification": "work/town-events/wardrobe-expansion-v1/fenn-swimsuit-3-runtime-v1/runtime-verification.json",
+      "plan": "work/town-events/wardrobe-expansion-v1/fennSwim3-continuity-registration-plan-20261218.json",
+      "review": "Static normal-alpha review: twenty-eight complete character-only frames (20 land and 8 swimming), empty hands, consistent clothing and eight source-guided walk phases, transparent uncut figures, 512px/y495 land registration plus 640px swim canvas / [440,220] anchor and 2px walk-height spread. Native live acceptance remains open. Original/export land and all eight swim pairs manually compared for proportions, gait, hair flow and coral/ivory panel continuity. Seven selected character-only source groups; one textured-background walk draft rejected. Earlier generation block retained as history; complete new swim sources installed. No automatic anatomy score.",
+      "proportionComparison": "work/town-events/wardrobe-expansion-v1/fenn-swimsuit-3-runtime-v1/original-pose-comparison.png",
+      "swimComparison": "work/town-events/wardrobe-expansion-v1/fenn-swimsuit-3-runtime-v1/original-swim-comparison.png",
+      "swimReviewImage": "work/town-events/wardrobe-expansion-v1/fenn-swimsuit-3-runtime-v1/swim-runtime-review.png"
+    }
+  ]
+}

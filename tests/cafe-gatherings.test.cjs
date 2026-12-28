@@ -44,7 +44,7 @@ test('AI host can select only 2–4 distinct available friends and a real future
  const reply={id:slots[0].id,guests:slots[0].available.slice(0,2),text:'Join me at the café?'};assert.ok(g.readCafeGroupProposal(JSON.stringify(reply),slots));
  for(const bad of [{...reply,id:'invented'},{...reply,guests:['luna','luna']},{...reply,guests:['aishi','luna']},{...reply,guests:['luna']},{...reply,guests:['luna','lyra','orion','nova','atlas']}])assert.equal(g.readCafeGroupProposal(JSON.stringify(bad),slots),undefined);
  assert.equal(g.gatheringWindowAvailable('mana','bram','2026-11-29T03:00:00Z','2026-11-29T03:30:00Z','Asia/Singapore',[]),false,'Bram does not abandon a café shift to attend');
- assert.equal(g.gatheringPlanWindowAvailable(make(),'Asia/Singapore',[]),true);
+  const planSlot=slots.find(slot=>{const guests=slot.available.slice(0,2);if(guests.length<2)return false;const plan={...make(guests),startsAt:slot.startsAt,endsAt:slot.endsAt,createdAt:new Date(Date.parse(slot.startsAt)-3600000).toISOString()};return g.gatheringPlanWindowAvailable(plan,'Asia/Singapore',[]);});assert.ok(planSlot,'the proposed guests must share a genuine future window');
 });
 test('all five café positions and Aishi join spot are distinct and reachable through the shared door',()=>{
  const p=make(),nav=load('src/core/manaverseNavigation.ts'),floor=load('src/core/officeWalk.ts'),entry=load('src/core/manaverseStreet.ts').districtInteriorThresholds.cafe;
@@ -98,7 +98,7 @@ function organizerHarness(decision){
  const api=local('src/components/useCharacterGatherings.ts').useCharacterGatherings(options);effects.forEach(fn=>fn());
  return {room,options,api,run:signal=>tasks[0](signal),due:()=>{now=Date.parse(room.current.characterGatherings[0].startsAt);timers[0]();return started;}};
 }
-const proposal=()=>JSON.stringify({id:g.cafeGroupSlots('mana',['luna','lyra','orion'],'Asia/Singapore',[],new Date(start-3600000))[0].id,guests:['luna','lyra','orion'],text:'Would you like a café afternoon together?'});
+const proposal=()=>{const guests=['luna','lyra','orion'],slot=g.cafeGroupSlots('mana',guests,'Asia/Singapore',[],new Date(start-3600000)).find(candidate=>guests.every(id=>candidate.available.includes(id)));assert.ok(slot,'the scripted invitees must share a real future café window');return JSON.stringify({id:slot.id,guests,text:'Would you like a café afternoon together?'});};
 test('organizer asks each invited guest, stores declines separately, and starts only at the agreed time',async()=>{
  const calls=[];const h=organizerHarness(async(owner,prompt)=>{calls.push(owner);return prompt.includes('organize a small café gathering')?proposal():JSON.stringify({accepted:owner!=='orion',text:owner==='orion'?'I will have a quiet afternoon.':'I would like that.'});});
  await h.run(new AbortController().signal);const plan=h.room.current.characterGatherings[0];assert.equal(plan.status,'planned');assert.equal(plan.group,true);

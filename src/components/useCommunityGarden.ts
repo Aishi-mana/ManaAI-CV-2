@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import {saveRoom,type RoomState} from '../core/companionRoom';
-import {advanceCommunityGarden,availableGardenTasks,completeGardenTask,gardenApproach,gardenTaskLabel,validateCommunityGarden,type CommunityGardenState,type Gardener,type GardenJob,type GardenTask} from '../core/communityGarden';
+import {advanceCommunityGarden,availableGardenTasks,completeGroupGardenTasks,completeGardenTask,gardenApproach,gardenTaskLabel,validateCommunityGarden,type CommunityGardenState,type Gardener,type GardenJob,type GardenTask,type GroupGardenWork} from '../core/communityGarden';
 import {townCharacterIds,townCharacterName,type TownCharacter} from '../core/townCharacters';
 import type {GatheringPresence} from '../core/workforce';
 import type {TownWeatherSettings} from '../core/townWeather';
@@ -28,6 +28,13 @@ export function useCommunityGarden(options:Options){
   const now=Date.now(),people=s.presence();recent.current=recent.current.filter(r=>now-r.at<60_000&&people[r.actor]?.area==='community-garden'&&!people[r.actor]?.walking);
   const participants=[...new Set([actor,...recent.current.map(r=>r.actor)])];recent.current.push({actor,at:now});
   s.onDone(`garden-${s.day}-${actor}-${task.bed}-${task.action}`,`${actor==='aishi'?'Aishi':townCharacterName(actor)} ${result.fact}.`,participants);return true;
+ }
+ function completeGroupWork(work:GroupGardenWork){
+  const s=latest.current,people=s.presence();
+  if(!s.enabled||s.sheltering||document.visibilityState!=='visible'||s.day!==work.day||work.assignments.length!==3)return;
+  if(!work.assignments.every(({actor,task})=>{const p=people[actor],target=gardenApproach(task.bed,task.action);return p?.area==='community-garden'&&!p.walking&&!p.blocked&&Math.hypot(p.point.x-target.x,p.point.y-target.y)<.4;}))return;
+  const old=s.room.current.garden??validateCommunityGarden(undefined),result=completeGroupGardenTasks(old,work,new Date().toISOString());if(!result)return;
+  save(result.state);return result.facts;
  }
  useSceneTask(options.enabled&&!job,options.ready,60_000,options.lease,async signal=>{
   const s=latest.current;if(s.busy||s.sheltering||s.time<'10:00'||s.time>='19:00'||currentJob.current)return;
@@ -58,5 +65,5 @@ export function useCommunityGarden(options:Options){
   };
   const timer=window.setInterval(tick,500);return ()=>window.clearInterval(timer);
  },[job?.id]);
- return {state,job,completeAsAishi:(task:GardenTask)=>complete('aishi',task)};
+ return {state,job,completeAsAishi:(task:GardenTask)=>complete('aishi',task),completeGroupWork};
 }

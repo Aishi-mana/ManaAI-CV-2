@@ -18,7 +18,7 @@ function load(path,dependencies={}){
  },{filename:path});
  return exports;
 }
-const imageGeneration=load('src/core/imageGeneration.ts',{'./townPortraits':load('src/core/townPortraits.ts')});
+const imageGeneration=load('src/core/imageGeneration.ts',{'./townPortraits':load('src/core/townPortraits.ts',{'./townArt':{townArt:path=>path}})});
 const reliability=load('src/core/imageReliability.ts',{'./imageGeneration':imageGeneration});
 const {
  lastSuccessfulSketchbookModel,chooseReadyImageModel,imageProgressStalled,explainImageFailure,
@@ -185,4 +185,10 @@ test('Cancelling a queued GPU lease does not release another image job lease',as
  const thirdRelease=await third;
  assert.equal(pausedCalls,2);
  await thirdRelease();
+});
+test('Solo diary model falls back to Qwen without a usable SDXL engine',()=>{
+ const ill={name:'Illustrious-XL-v2.0.safetensors',kind:'sdxl'},q={name:'qwen',kind:'qwen'};
+ const options={preferredModel:ill.name},d={models:[q,ill],engineReady:true,qwenReady:true,netaReady:false};
+ assert.equal(chooseReadyImageModel(d,options),ill);
+ assert.equal(chooseReadyImageModel({...d,engineReady:false},options),q);
 });

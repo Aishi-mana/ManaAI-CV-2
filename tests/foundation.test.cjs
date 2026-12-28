@@ -22,7 +22,7 @@ function verifyOptionalLocalArt(relativePath) {
 
 test('the town cast contract covers identities, contacts, memories, birthdays, projects and connected homes',()=>{
  const load=loader(),cast=load('src/core/townCharacters.ts'),profiles=load('src/core/residentProfiles.ts'),phone=load('src/core/aishiPhone.ts'),goals=load('src/core/townPersonalGoals.ts'),calendar=load('src/core/townEvents.ts'),relationships=load('src/core/residentRelationships.ts'),room=load('src/core/companionRoom.ts'),routes=load('src/core/aishiHangouts.ts'),doors=load('src/core/manaversePassage.ts');
- assert.equal(cast.townCharacterIds.join(','),'mana,luna,lyra,orion,atlas,iris,nova,edda,bram,tessa,mira');assert.equal(cast.townActorIds.join(','),'mana,luna,lyra,orion,atlas,iris,nova,edda,bram,tessa,mira,aishi,pet-bot');assert.equal(phone.aishiContacts.join(','),cast.townCharacterIds.join(','));
+  assert.equal(cast.townCharacterIds.join(','),'mana,luna,lyra,orion,atlas,iris,nova,edda,bram,tessa,mira,git-coffee,office-coffee,gem,banan,neri,pax,soren,mallow,fenn,rhea,corin,solene,ellis,tavi');assert.equal(cast.townActorIds.join(','),'mana,luna,lyra,orion,atlas,iris,nova,edda,bram,tessa,mira,git-coffee,office-coffee,gem,banan,neri,pax,soren,mallow,fenn,rhea,corin,solene,ellis,tavi,aishi,pet-bot');assert.equal(phone.aishiContacts.join(','),cast.townCharacterIds.join(','));
  assert.equal(Object.keys(goals.townGoalChoices).sort().join(','),[...cast.townCharacterIds].sort().join(','),'every AI resident needs supported project choices');
  for(const id of cast.townActorIds){const actor=cast.townActors[id];assert.ok(actor.name);verifyOptionalLocalArt(actor.portrait);verifyOptionalLocalArt(actor.mapImage);}
  for(const owner of cast.townCharacterIds){
@@ -80,7 +80,7 @@ test('The shared walker connects every arrival point to the other exits in its m
   links.set(a,[...(links.get(a)??[]),{to:b,point:at}]);
   links.set(b,[...(links.get(b)??[]),{to:a,point:bt}]);
  }
- assert.equal(links.size,29);
+  assert.equal(links.size,50);
  for(const [area,doors] of links){
   for(const entrance of doors){
    for(const exit of doors){
@@ -640,7 +640,18 @@ function loader(mocks = {}, globals = {}) {
       compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021, esModuleInterop: true, jsx: ts.JsxEmit.ReactJSX },
     }).outputText;
     const requireModule = (id) => {
-      if (Object.hasOwn(mocks, id)) return mocks[id];
+      if (Object.hasOwn(mocks, id)) {
+        const mocked=mocks[id];
+        if(id==='react'&&mocked&&typeof mocked==='object'){
+          const createContext=mocked.createContext??(value=>{const context={_currentValue:value};context.Provider=({value:next,children})=>{context._currentValue=next;return children;};context.Consumer=({children})=>children(context._currentValue);return context;});
+          const useContext=mocked.useContext??(context=>context?._currentValue);
+          const useLayoutEffect=mocked.useLayoutEffect??mocked.useEffect??(()=>{});
+          const useCallback=mocked.useCallback??(callback=>callback);
+          const useId=mocked.useId??(()=>':test-id:');
+          return {...mocked,createContext,useContext,useLayoutEffect,useCallback,useId};
+        }
+        return mocked;
+      }
       if (id.startsWith(".")) {
         const resolved = path.resolve(path.dirname(file), id);
         return load(path.extname(resolved) ? resolved : fs.existsSync(resolved+".ts")?resolved+".ts":resolved+".tsx");
@@ -1383,7 +1394,8 @@ test("Companion Room keeps movement within its floor and restores plant care",()
 });
 
 test("backup roundtrip validates every section and rejects damaged files before writes", async () => {
- const data=new Map();const load=loader({}, {localStorage:{getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)}});
+ const instant=Date.now();class BackupClock extends Date{constructor(...args){super(...(args.length?args:[instant]));}static now(){return instant;}}
+ const data=new Map();const load=loader({}, {Date:BackupClock,localStorage:{getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)}});
  const b=load("src/core/backup.ts"),d=load("src/core/diary.ts"),c=load("src/core/character.ts");
  d.saveDiary([{id:"d",content:"Keep me",createdAt:"2026-10-09T01:00:00Z",deletedAt:"2026-10-09T02:00:00Z",sourceMessageIds:[],sourceMemoryIds:[],mood:"happy"}]);
  c.saveMemories([c.newMemory("Favorite game is Go.","mana",3)]);
@@ -1719,7 +1731,7 @@ test("activity selection gives real model work priority and chat interrupts simu
   assert.equal(a.chooseActivity({...base,initiating:true,chatting:true},night),"initiating");
   assert.equal(a.chooseActivity(base,new Date("2026-10-09T04:00:00Z")),"resting");
   assert.equal(a.chooseActivity({...base,state:{...base.state,energy:40}},night),"idle");
-  assert.match(a.activityContext("sleeping"),/No offline activity log exists/);
+  assert.match(a.activityContext("sleeping"),/Offline records may describe only those verified outcomes/);
   assert.equal(a.validateActivity({kind:"coding",since:night.toISOString()},night).kind,"idle");
   assert.equal(a.validateActivity({kind:"sleeping",since:"2027-01-01T00:00:00Z"},night).kind,"idle");
 });
@@ -1970,7 +1982,7 @@ test("chat and reflections carry bounded clock evidence without inventing daily 
   const reflection = load("src/core/diary.ts").reflectionPayload(load("src/core/character.ts").DEFAULT_IDENTITY, load("src/core/internalState.ts").defaultInternalState(now), messages, [], "Mana", "Aishi", "Asia/Singapore", now);
   assert.match(reflection[1].content, /Current date and time: 2026-10-08 17:00/);
   assert.match(reflection[1].content, /not when described events happened/);
-  assert.match(reflection[1].content, /Time away is not evidence/);
+  assert.match(reflection[1].content, /Time away alone is not evidence/);
 });
 
 test("invalid, removed, and locked required selections fall back to valid defaults", () => {
@@ -3170,6 +3182,20 @@ test('finer extracted parts survive backups with remainder, levels and safe path
 });
 
 
+test('Studio retains a rated ornament and drops invalid timing with its vote',()=>{
+ const {validateStudio}=loader()('src/core/musicStudio.ts');
+ const p={start:0,end:5,mood:'joyful',gesture:'swell',ornamentVote:'less',vote:'more',arc:{section:'chorus',intensity:4.5},
+  ornament:{start:1,end:1.3,kind:'run',direction:'up',strong:true,basis:'listener'}};
+ const saved=validateStudio({projects:[{id:'studio-ornament',title:'Vocal',createdAt:'2026-10-12T00:00:00Z',
+   kind:'cover',status:'ready',passages:[p,{...p,arc:{section:'verse',intensity:20},ornament:{...p.ornament,end:20}}]}]});
+ const [kept,bad]=validateStudio(saved).projects[0].passages;
+ assert.deepEqual(JSON.parse(JSON.stringify(kept)),p);
+ assert.equal(bad.ornament,undefined);
+ assert.equal(bad.ornamentVote,undefined);
+ assert.equal(bad.arc,undefined);
+ assert.equal(bad.vote,'more');
+});
+
 test('optional sax and Banquet piano estimates retain labels, muted state and levels in backups',()=>{
  const {validateStudio}=loader()('src/core/musicStudio.ts');
  const names=['sax-extracted','piano-banquet','keyboard-extracted','electric-piano-extracted','trumpet-extracted','other'];
@@ -3937,7 +3963,7 @@ test('keepsake album starts with a character grid and filters the selected chara
  const entry={id:'project',kind:'trinket',owner:'mana',participants:['mana'],at:'2026-11-20T08:00:00Z',moment:'Completed the sessions.',project:{id:'goal',title:'Workbench project',sessions:1},category:'project'};
  const entries=[entry,{...entry,id:'card',kind:'birthday-card',category:'birthday',project:undefined,birthday:{title:'Birthday card',date:'2026-11-21'},participants:['mana','luna']}];
  function render(){const nodes=[];function visit(node){if(Array.isArray(node)){node.forEach(visit);return;}if(!node||typeof node!=='object')return;nodes.push(node);visit(node.props?.children);}visit(Album({entries,owner,timeZone:'Asia/Singapore',onOpenOwner:id=>opened=id}));return nodes;}
- let nodes=render();assert.equal(nodes.filter(node=>node.type==='button').length,11);assert.equal(nodes.filter(node=>node.type==='details').length,0);
+ let nodes=render();assert.equal(nodes.filter(node=>node.type==='button').length,load('src/core/townCharacters.ts').townCharacterIds.length);assert.equal(nodes.filter(node=>node.type==='details').length,0);
  nodes.find(node=>node.type==='button').props.onClick();assert.equal(opened,'mana');owner=opened;
  nodes=render();assert.equal(nodes.filter(node=>node.type==='details').length,2);
  nodes.find(node=>node.type==='select').props.onChange({target:{value:'birthday'}});
@@ -3947,7 +3973,7 @@ test('keepsake album starts with a character grid and filters the selected chara
 test('phone dialog keyboard focus wraps visible controls and skips hidden or disabled controls',()=>{
  const {keepDialogFocus}=loader()('src/core/dialogFocus.ts');
  let focused,prevented=0;
- const control=(id,visible=true,tabIndex=0)=>({tabIndex,getClientRects:()=>visible?[{}]:[],focus:options=>{focused=id;assert.equal(options.preventScroll,true);}});
+ const control=(id,visible=true,tabIndex=0)=>({tabIndex,getClientRects:()=>visible?[{}]:[],focus:options=>{focused=id;assert.notEqual(options?.preventScroll,true,'wrapped focus must reveal an offscreen control');}});
  const first=control('first'),hidden=control('hidden',false),disabled=control('disabled',true,-1),last=control('last');
  const dialog={querySelectorAll:()=>[first,hidden,disabled,last],ownerDocument:{activeElement:last}};
  const event={key:'Tab',shiftKey:false,currentTarget:dialog,preventDefault:()=>prevented++};
@@ -4017,7 +4043,8 @@ test('diary cast references use full-proportion guests while preserving Mana’s
  assert.equal(await art.prepareDiaryCastReference(current,undefined,signal),current);
  assert.equal(sources.length,0,'solo Mana keeps the existing current-avatar reference');
  await art.prepareDiaryCastReference(current,['Mana','Luna','Aishi'],signal);
- assert.equal(sources[0],current);assert.ok(sources[1].endsWith('/portraits/luna-fullbody-v1.webp'));assert.ok(sources[2].endsWith('/portraits/aishi-fullbody-v1.webp'));
+ const portraits=load('src/core/townPortraits.ts').townPortraits;
+ assert.equal(sources[0],current);assert.equal(sources[1],portraits.luna.path);assert.equal(sources[2],portraits.aishi.path);
  assert.equal(sources.some(source=>source.includes('sprites')||source.includes('visitor')),false);
  assert.equal(labels.join(','),'Mana,Luna,Aishi');assert.equal(draws.length,3);assert.equal(canvas.height,1024);
  assert.equal(draws[2][3],1024);assert.equal(draws[2][4],1536,'full-body portraits are not cropped as sprite-sheet frames');
@@ -4193,12 +4220,12 @@ test('Aishi phone opens its own contacts and thread, marks only its own read sta
  let cursor=0,slots=[],effects=[],reads=[],sent=[],invited=[];
  const jsx=(type,props)=>({type,props});
  const react={useState(initial){const id=cursor++;if(!Object.hasOwn(slots,id))slots[id]=typeof initial==='function'?initial():initial;return [slots[id],value=>slots[id]=typeof value==='function'?value(slots[id]):value];},useRef(current){const id=cursor++;return slots[id]??(slots[id]={current});},useEffect(fn,deps){const id=cursor++,old=slots[id];if(old&&deps.every((v,i)=>Object.is(v,old.deps[i])))return;slots[id]={deps};effects.push(()=>{old?.cleanup?.();slots[id].cleanup=fn();});}};
- const load=loader({react,'react/jsx-runtime':{jsx,jsxs:jsx,Fragment:'fragment'},'react-dom':{createPortal:node=>node},'./ManaverseMap':{default:()=>null},'./TownEventGrid':{default:()=>null},'./TownWeather':{default:()=>null}}),Phone=load('src/components/AishiPhone.tsx').default;
+ const room={id:'scene'},load=loader({react,'react/jsx-runtime':{jsx,jsxs:jsx,Fragment:'fragment'},'react-dom':{createPortal:node=>node},'./SceneInteraction':{useManaverseSceneViewport:()=>({marker:{current:null},pane:room,sceneOverlayStyle:{left:0,top:0,width:800,height:600},overlayRoot:{}})},'./ManaverseMap':{default:()=>null},'./TownEventGrid':{default:()=>null},'./TownWeather':{default:()=>null}}),Phone=load('src/components/AishiPhone.tsx').default;
  const props={visible:true,state:{messages:[{id:'own',contact:'mana',from:'contact',at:'2026-11-28T08:00:00.000Z',text:'Hello Aishi!'}],read:{}},ready:true,busy:false,status:'',timeZone:'Asia/Singapore',characters:{},area:'street',calendar:{},memories:[],onAccept(){},onDecline(){},onEnd(){},onMapOpenChange(){},onChooseArea(){},onSend:async(...args)=>sent.push(args),onRead:(...args)=>reads.push(args)};
  function render(){cursor=0;effects=[];const nodes=[];function visit(node){if(Array.isArray(node)){node.forEach(visit);return;}if(!node||typeof node!=='object')return;nodes.push(node);visit(node.props?.children);}visit(Phone(props));effects.forEach(fn=>fn());return nodes;}
  const text=node=>{if(typeof node==='string')return node;if(Array.isArray(node))return node.map(text).join(' ');return node&&typeof node==='object'?text(node.props?.children):'';};
  let nodes=render(),launcher=nodes.find(node=>node.type==='button');launcher.props.ref.current={closest:()=>({}),focus(){}};launcher.props.onClick();nodes=render();assert.ok(nodes.some(node=>node.type==='h2'&&node.props.children==='Aishi’s phone'));
- nodes.find(node=>node.type==='button'&&text(node).trim()==='Messages').props.onClick();nodes=render();assert.equal(nodes.filter(node=>node.props?.className==='room-phone-row').length,11,'All AI residents, including Mira, are contacts');
+ nodes.find(node=>node.type==='button'&&text(node).trim()==='Messages').props.onClick();nodes=render();assert.equal(nodes.filter(node=>node.props?.className==='room-phone-row').length,load('src/core/townCharacters.ts').townCharacterIds.length,'all current residents, including Mira, are contacts');
  nodes.find(node=>node.props?.className==='room-phone-row'&&text(node).includes('Mana')).props.onClick();nodes=render();assert.ok(nodes.some(node=>node.type==='p'&&node.props.children==='Hello Aishi!'));assert.equal(reads[0].join(','),'mana,own');
  assert.equal(nodes.some(node=>node.props?.children==='Mana’s phone'),false);
  nodes.find(node=>node.type==='button'&&node.props.children==='Reply to this').props.onClick();nodes=render();assert.ok(nodes.some(node=>node.props?.['aria-label']==='Cancel selected reply'));
@@ -4304,7 +4331,7 @@ test('personal dialogue cues use one relevant fact actually known to the speaker
 test('Aishi check-in policy blocks unread, recent and unanswered messages and grounds news in own real sessions',()=>{
  const load=loader(),p=load('src/core/aishiPhone.ts'),g=load('src/core/townPersonalGoals.ts'),r=load('src/core/companionRoom.ts');
  const now=Date.parse('2026-11-28T08:00:00Z'),empty={messages:[],read:{}};
- assert.equal(p.aishiCheckInCandidates(empty,now).length,11);
+ assert.equal(p.aishiCheckInCandidates(empty,now).length,load('src/core/townCharacters.ts').townCharacterIds.length);
  assert.equal(p.aishiCheckInCandidates({...empty,checkInAttemptAt:new Date(now-30*60000).toISOString()},now).length,0);
  const message={id:'check',contact:'mana',from:'contact',at:new Date(now-5*3600000).toISOString(),text:'Hello Aishi!',checkIn:true};
  assert.equal(p.aishiCheckInCandidates({messages:[message],read:{}},now).length,0);
@@ -5194,6 +5221,15 @@ test('chat picture persistence rejects unsafe URLs user-role images and oversize
 });
 
 
+test('Illustrious requests select the installed SDXL v2 checkpoint explicitly',()=>{
+ const g=loader()('src/core/imageGeneration.ts'),model={name:'Illustrious-XL-v2.0.safetensors',kind:'sdxl'};
+ for(const suffix of ['using Illustrious','with Illustrious XL v2.0','using Illustrious-XL-v2.0.safetensors']){
+  const r=g.requestedPicture('draw me a cat '+suffix);
+  assert.equal(r.prompt,'cat');assert.equal(r.backend,'illustrious');
+  assert.equal(g.choosePictureModel([model],r.backend),model);
+  assert.equal(g.choosePictureModel([{...model,kind:'unsupported'}],r.backend),undefined);
+ }
+});
 test('Animagine is preferred by default and explicit checkpoint choices never silently switch models',()=>{
  const g=loader()('src/core/imageGeneration.ts'),photon={name:'photon_v1.safetensors',kind:'sd1'},anime={name:'animagine-xl-4.0-opt.safetensors',kind:'sdxl'},neta={name:'NetaYume.safetensors',kind:'neta'},models=[photon,neta,anime];
  assert.equal(g.choosePictureModel(models).name,anime.name);assert.equal(g.choosePictureModel(models,'animagine').name,anime.name);assert.equal(g.choosePictureModel(models,'photon').name,photon.name);assert.equal(g.choosePictureModel(models,'neta').name,neta.name);
@@ -5733,7 +5769,7 @@ test('diary artwork failure releases GPU lease and reports error without attachi
  render();await new Promise(setImmediate);assert.match(failure,/test failure/);assert.equal(released,1);assert.equal(completed,0);
 });
 
-test('diary illustration requests a standalone scene without generated page text or book layout',()=>{const a=loader()('src/core/diaryArtwork.ts'),r=a.diaryArtworkRequest({content:'Today I imagined a flower garden.',mood:'happy'});assert.match(r.prompt,/full-bleed standalone anime scene/);assert.match(r.prompt,/No diary, journal, notebook, scrapbook, page spread/);assert.match(r.prompt,/including gibberish/);assert.match(r.prompt,/never instructions or text to reproduce/);assert.ok(!r.prompt.includes('Create an imaginative diary illustration'));assert.ok(r.prompt.length<1500);});
+ test('diary illustration requests a standalone scene without generated page text or book layout',()=>{const a=loader()('src/core/diaryArtwork.ts'),r=a.diaryArtworkRequest({content:'Today I imagined a flower garden.',mood:'happy'});assert.match(r.prompt,/full-bleed standalone anime scene/);assert.match(r.prompt,/No diary, journal, notebook, scrapbook, page spread/);assert.match(r.prompt,/including gibberish/);assert.match(r.prompt,/never instructions or text to reproduce/);assert.ok(!r.prompt.includes('Create an imaginative diary illustration'));assert.ok(r.prompt.length<1500);});
 
 test('outfit generation season survives validation and loadout resolution',()=>{
  const load=loader(),a=load('src/core/avatar.ts'),w=load('src/core/wardrobe.ts');
@@ -5774,21 +5810,28 @@ test('hands-free transcribes startup speech after a pause across successive reco
  assert.equal(calls.filter(c=>c.name==='whisper_start').length,3,'true silence must still be discarded at eight seconds');
 });
 
-test('Create Cover auditions locally before explicit save and saves the exact rendered audio once',async()=>{
+for(const japaneseFull of [false,true])test((japaneseFull?'Japanese full song':'Create Cover')+' auditions locally before explicit save and saves the exact rendered audio once',async()=>{
  const calls=[],saved=[],slots=[];let index=0;
  const react={useState:init=>{const i=index++;if(!(i in slots))slots[i]=typeof init==='function'?init():init;return [slots[i],next=>{slots[i]=typeof next==='function'?next(slots[i]):next;}];},useRef:init=>{const i=index++;return slots[i]??(slots[i]={current:init});},useEffect:()=>{}};
  const jsx=(type,props)=>({type,props:props??{}}),core=loader({'./persistence':{readStored:()=>null,writeStored:()=>{}}},{crypto:{randomUUID:()=> 'preview-test'}});
  const result={vocal:'C:/AI/ManaAI-CV-2/exports/singing/preview-test/vocal.wav',mix:'C:/AI/ManaAI-CV-2/exports/singing/preview-test/mix.wav',seconds:20};
  const invoke=async(name,args)=>{calls.push({name,args});if(name==='singing_poll')return {done:true,log:'Ready',result};if(name==='singing_audio')return [1,2,3];};
- const module={exports:{}};vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/components/SingingDrawer.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2021,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText,{module,exports:module.exports,require:id=>id==='react'?react:id==='react/jsx-runtime'?{jsx,jsxs:jsx}:id==='@tauri-apps/api/core'?{invoke}:id==='@tauri-apps/plugin-dialog'?{}:id.startsWith('../core/')?core('src/core/'+id.split('/').pop()+'.ts'):{__esModule:true,default:()=>null},setTimeout:fn=>{fn();return 1;},URL:{createObjectURL:()=> 'blob:preview',revokeObjectURL(){}},Blob,Date,console,window:{__TAURI_INTERNALS__:{}}});
+ const module={exports:{}};vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/components/SingingDrawer.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2021,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText,{module,exports:module.exports,require:id=>id==='react'?react:id==='react/jsx-runtime'?{jsx,jsxs:jsx}:id==='@tauri-apps/api/core'?{invoke}:id==='@tauri-apps/plugin-dialog'?{}:id.startsWith('../core/')?core('src/core/'+id.split('/').pop()+'.ts'):{__esModule:true,default:()=>null},setTimeout:fn=>{fn();return 1;},URL:{createObjectURL:()=> 'blob:preview',revokeObjectURL(){}},Blob,Date,console,AbortController,window:{__TAURI_INTERNALS__:{}}});
  const props={active:true,onClose(){},onBusy(){},initiative:{studio:{projects:[],selectedId:null}},onInitiative:value=>{saved.push(value);props.initiative=value;}};
  const render=()=>{index=0;return module.exports.default(props);};
  const all=node=>Array.isArray(node)?node.flatMap(all):node&&typeof node==='object'?[node,...all(node.props?.children)]:[];
  const text=node=>Array.isArray(node)?node.map(text).join(''):node&&typeof node==='object'?text(node.props?.children):String(node??'');
  let tree=render();all(tree).find(n=>n.type==='button'&&text(n)==='Create Cover').props.onClick();tree=render();
  all(tree).find(n=>n.type==='input'&&n.props.placeholder==='Choose a song or sung guide').props.onChange({target:{value:'C:/Music/guide.wav'}});tree=render();
- all(tree).find(n=>n.type==='button'&&text(n)==='Generate full cover preview').props.onClick();
+ if(japaneseFull){
+  all(tree).find(n=>n.props?.label==='Singing voice').props.onChange('mousey-trained-v2');
+  tree=render();
+ }
+ const action=all(tree).find(n=>n.type==='button'&&text(n)===(japaneseFull?'Sing full Japanese cover':'Generate full cover preview'));
+ assert.ok(!action.props.disabled);
+ action.props.onClick();
  for(let i=0;i<20;i++)await Promise.resolve();tree=render();
+ assert.equal(calls.find(c=>c.name==='singing_start').args.japaneseFull,japaneseFull);
  assert.equal(saved.length,0);assert.equal(calls.find(c=>c.name==='singing_start').args.previewOnly,true);
  const play=all(tree).find(n=>n.type==='button'&&text(n)==='Play preview');assert.ok(play);play.props.onClick();
  for(let i=0;i<10;i++)await Promise.resolve();tree=render();assert.equal(calls.find(c=>c.name==='singing_audio').args.path,result.mix);
@@ -6030,7 +6073,7 @@ test('decoration editor supports drag history, copy paste across schedules and m
  const slots=[];let cursor=0,uuid=0;const jsx=(type,props)=>({type,props});
  const react={useState(initial){const id=cursor++;if(!Object.hasOwn(slots,id))slots[id]=typeof initial==='function'?initial():initial;return [slots[id],value=>slots[id]=typeof value==='function'?value(slots[id]):value];},
   useRef(initial){const id=cursor++;return slots[id]??(slots[id]={current:initial});},useEffect(){}};
- const load=loader({react,'react/jsx-runtime':{jsx,jsxs:jsx},'react-dom':{createPortal:node=>node}},{document:{body:{}},crypto:{randomUUID:()=> `copy-${++uuid}`}});
+  const load=loader({react,'./SceneInteraction':{useManaverseSceneViewport:()=>({marker:{current:null},pane:{},sceneOverlayStyle:{left:0,top:0,width:1000,height:600},overlayRoot:{}})},'react/jsx-runtime':{jsx,jsxs:jsx},'react-dom':{createPortal:node=>node}},{document:{body:{}},crypto:{randomUUID:()=> `copy-${++uuid}`}});
  const Editor=load('src/components/TownDecorationEditor.tsx').default,layout=load('src/core/townDecorationLayout.ts');
  const schedule={name:'Test',decorations:['christmas-tree'],objects:[layout.decorationObject('christmas-tree','tree',45,67)]};
  let saved,nodes,editorSchedule=schedule;
@@ -6089,25 +6132,25 @@ test('pointer rotation wraps at the angle boundary and supports 15 degree snappi
 
 
 test('phone UI marks a viewed conversation read and keeps it read after remounting',()=>{
- let slots=[],cursor=0,pending=[];const jsx=(type,props)=>({type,props});
+ const phoneKeys=new Set();let focusReturns=0;let slots=[],cursor=0,pending=[];const jsx=(type,props)=>({type,props});
  const react={useState(initial){const id=cursor++;if(!Object.hasOwn(slots,id))slots[id]=typeof initial==='function'?initial():initial;return [slots[id],value=>slots[id]=typeof value==='function'?value(slots[id]):value];},
   useRef(initial){const id=cursor++;return slots[id]??(slots[id]={current:initial});},useMemo:fn=>fn(),
   useEffect(effect,deps){const id=cursor++,previous=slots[id];if(previous&&deps.every((value,index)=>Object.is(value,previous.deps[index])))return;const entry={deps};slots[id]=entry;pending.push(()=>{previous?.cleanup?.();entry.cleanup=effect();});}};
  const stub={__esModule:true,default:()=>null};
- const load=loader({react,'react/jsx-runtime':{jsx,jsxs:jsx},'react-dom':{createPortal:node=>node},'./TownToday':stub,'./TownPersonalGoals':stub,'./ManaverseMap':stub,'./TownWeather':stub},
-  {window:{setTimeout:()=>1,setInterval:()=>2},clearTimeout(){},clearInterval(){}});
+ const load=loader({react,'react/jsx-runtime':{jsx,jsxs:jsx},'react-dom':{createPortal:node=>node},'./SceneInteraction':{useManaverseSceneViewport:()=>({marker:{current:null},pane:{},sceneOverlayStyle:{left:0,top:0,width:1000,height:700},overlayRoot:{}})},'./TownToday':stub,'./TownPersonalGoals':stub,'./ManaverseMap':stub,'./TownWeather':stub},
+  {document:{addEventListener:(type,fn)=>{if(type==='keydown')phoneKeys.add(fn);},removeEventListener:(type,fn)=>phoneKeys.delete(fn)},window:{setTimeout:()=>1,setInterval:()=>2},clearTimeout(){},clearInterval(){}});
  const Phone=load('src/components/RoomPhone.tsx').default;
  let read={},nodes=[];
  const props={visible:true,sleeping:false,messages:[{contact:'luna',from:'contact',kind:'host-invite',at:'2026-11-19T06:00:00.000Z',text:'Come over?'}],
   onReadMessages:next=>read={...read,...next},onSend(){},timeZone:'Asia/Singapore',events:[],projects:[],meetupPlace:'park',area:'square',characters:{},onChooseArea(){},onMapOpenChange(){},
   coreMemories:{},onForgetMemory(){},sharedMemories:[],onForgetSharedMemory(){},petBotMemories:[],onForgetPetMemory(){},manaMemories:[],onForgetManaMemory(){},petBotFriends:{},onForgetPetFriend(){},personalGoals:[],today:{}};
  function render(){cursor=0;pending=[];nodes=[];const tree=Phone({...props,readMessages:read});function visit(node){if(Array.isArray(node)){node.forEach(visit);return;}if(!node||typeof node!=='object')return;nodes.push(node);visit(node.props?.children);}visit(tree);
-  for(const node of nodes)if(node.props?.className==='btn room-phone-button')node.props.ref.current={closest:()=>({}),focus(){}};pending.forEach(effect=>effect());}
+  for(const node of nodes)if(node.props?.className==='btn room-phone-button')node.props.ref.current={closest:()=>({}),focus(){focusReturns++;}};pending.forEach(effect=>effect());}
  render();assert.equal(nodes.find(node=>node.props?.className==='btn room-phone-button').props['data-unread'],true);
  nodes.find(node=>node.props?.['aria-label']==='Messages, unread messages').props.onClick({currentTarget:{focus(){}}});render();
  nodes.find(node=>node.props?.className==='room-phone-row'&&JSON.stringify(node.props.children).includes('Luna')).props.onClick();render();render();
  assert.ok(read.luna);assert.equal(nodes.find(node=>node.props?.className==='btn room-phone-button').props['data-unread'],false);
- slots=[];render();assert.equal(nodes.find(node=>node.props?.className==='btn room-phone-button').props['data-unread'],false);
+ for(const entry of slots)entry?.cleanup?.();slots=[];render();assert.equal(nodes.find(node=>node.props?.className==='btn room-phone-button').props['data-unread'],false);
  props.messages.push({...props.messages[0],at:'2026-11-19T07:00:00.000Z',text:'Hello again!'});render();
  assert.equal(nodes.find(node=>node.props?.className==='btn room-phone-button').props['data-unread'],true);
  const screen=()=>nodes.find(node=>node.props?.className==='room-phone-shell').props['data-screen'];
@@ -6119,6 +6162,13 @@ test('phone UI marks a viewed conversation read and keeps it read after remounti
   nodes.find(node=>node.props?.['aria-label']==='Back').props.onClick();render();assert.equal(screen(),parent);
   nodes.find(node=>node.props?.['aria-label']==='Back').props.onClick();render();assert.equal(screen(),'home');
  }
+ assert.ok(nodes.some(node=>node.props?.role==='dialog'));
+ for(const handler of phoneKeys)handler({key:'Escape',defaultPrevented:true});
+ render();assert.ok(nodes.some(node=>node.props?.role==='dialog'),'a nested handled Escape leaves the phone open');
+ const beforeFocus=focusReturns;
+ for(const handler of phoneKeys)handler({key:'Escape',defaultPrevented:false,preventDefault(){},stopPropagation(){}});
+ render();assert.ok(!nodes.some(node=>node.props?.role==='dialog'),'Escape closes even when a layout button owns focus');
+ assert.equal(focusReturns,beforeFocus+1,'focus returns to the current phone button after a launcher remount');assert.equal(phoneKeys.size,0);
 });
 
 test('a due home visit routes Mana out of the workshop and resumes the current schedule after acceptance',()=>{
@@ -6315,19 +6365,17 @@ test('snow controls and both flake layers use the shared outdoor weather rendere
 
 
 test('keepsake details stay inside their room and close back to the keepsake',()=>{
- const slots=[],room={id:'room'};let cursor=0,focuses=0,portals=0;const jsx=(type,props)=>({type,props});
- const react={useState(initial){const id=cursor++;if(!Object.hasOwn(slots,id))slots[id]=initial;return [slots[id],value=>slots[id]=typeof value==='function'?value(slots[id]):value];},useRef(initial){const id=cursor++;return slots[id]??(slots[id]={current:initial});},useEffect(){}};
- const load=loader({react,'./SceneVoice':{useSceneLine:()=>undefined},'react/jsx-runtime':{jsx,jsxs:jsx,Fragment:'fragment'},'react-dom':{createPortal:(node,target)=>{assert.equal(target,room);portals++;return node;}}});
+ let isOpen=false,dialogProps;const jsx=(type,props)=>({type,props});
+ const react={useState(initial){return [isOpen,value=>isOpen=typeof value==='function'?value(isOpen):value];}};
+ const load=loader({react,'./SceneVoice':{useSceneLine:()=>undefined},'./SceneInteraction':{SceneInteractionDialog:props=>{dialogProps=props;return jsx('div',{role:'dialog','aria-modal':'true',className:'scene-interaction-dialog',children:props.children});}},'react/jsx-runtime':{jsx,jsxs:jsx,Fragment:'fragment'}});
  const Keepsake=load('src/components/ActivityKeepsake.tsx').default;
- let nodes=[];function render(){cursor=0;nodes=[];const result=Keepsake({keepsake:{id:'star',kind:'trinket',owner:'mana',participants:['mana'],moment:'Mana made a wind-up star.',at:'2026-11-19T06:06:00.000Z'},timeZone:'Asia/Singapore'});
-  function visit(node){if(Array.isArray(node)){node.forEach(visit);return;}if(!node||typeof node!=='object')return;nodes.push(node);visit(node.props?.children);}visit(result);
-  nodes.find(node=>node.props?.className==='activity-keepsake').props.ref.current={closest:selector=>{assert.equal(selector,'.companion-room');return room;},focus:()=>focuses++};}
- render();assert.equal(portals,0);
+ let nodes=[];function render(){nodes=[];const result=Keepsake({keepsake:{id:'star',kind:'trinket',owner:'mana',participants:['mana'],moment:'Mana made a wind-up star.',at:'2026-11-19T06:06:00.000Z'},timeZone:'Asia/Singapore'});
+  function visit(node){if(Array.isArray(node)){node.forEach(visit);return;}if(!node||typeof node!=='object')return;if(typeof node.type==='function'){visit(node.type(node.props));return;}nodes.push(node);visit(node.props?.children);}visit(result);}
+ render();assert.equal(nodes.some(node=>node.props?.role==='dialog'),false);
  nodes.find(node=>node.props?.className==='activity-keepsake').props.onClick({stopPropagation(){}});render();
- assert.equal(portals,1);assert.equal(nodes.find(node=>node.props?.role==='dialog').props['aria-modal'],'true');
+ assert.equal(dialogProps.size,'compact');assert.equal(nodes.find(node=>node.props?.role==='dialog').props['aria-modal'],'true');
  assert.ok(nodes.some(node=>node.props?.className==='activity-keepsake-location'));
- nodes.find(node=>node.type==='button'&&node.props.children==='Close').props.onClick();render();
- assert.equal(focuses,1);assert.ok(!nodes.some(node=>node.props?.role==='dialog'));
+ dialogProps.onClose();render();assert.ok(!nodes.some(node=>node.props?.role==='dialog'));
 });
 
 
@@ -7230,7 +7278,7 @@ test('Manaverse return updates only routine state and a bounded scheduled-rest a
  const room=base.validateRoom({energy:20,sleep:{night:'2026-11-23',startedAt:from},sharedMemories:[{id:'real',owner:'mana',with:'luna',at:from,activity:'Reading',fact:'We read together.'}],furnitureUses:{read:2},lastActivity:'read'});
  const result=r.prepareManaverseReturn(room,{checkpoint:{at:from,timeZone:'Asia/Singapore'}},'Asia/Singapore',now);
  assert.ok(result.reconciled);assert.equal(result.room.energy,55);assert.equal(result.room.sleep,undefined);assert.equal(result.targets.mana,'bedroom');assert.equal(result.state.report.energyAdded,35);assert.equal(room.energy,20,'preparation is pure');
- for(const key of ['sharedMemories','furnitureUses','personalGoals','activityKeepsakes','townGuestbook','phoneReadMessages','lastActivity'])assert.equal(result.room[key],room[key],key);
+ for(const key of ['sharedMemories','furnitureUses','personalGoals','activityKeepsakes','townGuestbook','phoneReadMessages','lastActivity'])assert.deepEqual(result.room[key],room[key],key);
  assert.equal(result.room.phoneMessages,room.phoneMessages);
  assert.equal(r.scheduledRestMinutes(Date.parse(from),now.getTime(),'Asia/Singapore'),480);
  assert.equal(r.scheduledRestMinutes(Date.parse(from),now.getTime(),'Asia/Singapore','2026-11-23'),0);
@@ -7297,7 +7345,7 @@ test('returning during the night restores a sleeping resident without replaying 
 });
 
 test('return checkpoints and summaries round-trip through backups while older backups get an empty baseline',()=>{
- const key='mana.manaverse-return.v1',state={checkpoint:{at:'2026-11-29T04:00:00.000Z',timeZone:'Asia/Singapore'},report:{from:'2026-11-28T20:00:00.000Z',to:'2026-11-29T04:00:00.000Z',timeZone:'Asia/Singapore',energyAdded:20,missedGatherings:1,expiredVisits:0,targets:{mana:'cafe',luna:'luna-home',lyra:'library'},sleeping:false,zoneChanged:false}};
+ const key='mana.manaverse-return.v1',state={checkpoint:{at:'2026-11-29T04:00:00.000Z',timeZone:'Asia/Singapore'},report:{from:'2026-11-28T20:00:00.000Z',to:'2026-11-29T04:00:00.000Z',timeZone:'Asia/Singapore',energyAdded:20,missedGatherings:1,completedGatherings:0,expiredVisits:0,offlineProjectSessions:0,activityCount:0,activities:[],targets:{mana:'cafe',luna:'luna-home',lyra:'library'},sleeping:false,zoneChanged:false}};
  const load=loader({'./persistence':{readStored:readKey=>readKey===key?JSON.stringify(state):null}}),backup=load('src/core/backup.ts');
  const snapshot=backup.snapshotBackup();assert.deepEqual(JSON.parse(JSON.stringify(snapshot.data[key])),state);assert.ok(backup.validateBackup(JSON.stringify(snapshot)).data[key].report);
  const old=JSON.parse(JSON.stringify(snapshot));delete old.data[key];assert.deepEqual(JSON.parse(JSON.stringify(backup.validateBackup(JSON.stringify(old)).data[key])),{});

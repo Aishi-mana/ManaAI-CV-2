@@ -11,9 +11,9 @@ import type {Memory} from './character';
 export const preferenceOwners:TownCharacter[]=[...townCharacterIds];
 const manaOptions=[{id:'think',label:'Tinkering and ideas'},{id:'play',label:'Games'},{id:'read',label:'Reading'},{id:'window',label:'Quiet window breaks'},{id:'remember',label:'Revisiting memories'}];
 export function preferenceOptions(owner:TownCharacter){
- return owner==='mana'?manaOptions:residentProfiles[owner].activities.map(activity=>({id:activity.pose,label:({sketch:'Sketching',write:'Writing stories',window:'Window breaks',read:'Reading',bottle:'Sorting bottles',think:'Quiet reflection'} as Record<string,string>)[activity.pose]??activity.pose}));
+ return owner==='mana'?manaOptions:residentProfiles[owner].activities.filter((activity,index,all)=>all.findIndex(other=>other.pose===activity.pose)===index).map(activity=>({id:activity.pose,label:({sketch:'Sketching',write:'Writing stories',window:'Window breaks',read:'Reading',bottle:'Sorting bottles',think:'Quiet reflection'} as Record<string,string>)[activity.pose]??activity.pose}));
 }
-export const defaultActivityLikes:Record<TownCharacter,string[]>={'git-coffee':['think'],'office-coffee':['read'],gem:['window','think'],banan:['think'],mira:['sketch','read'],mana:['think','play'],luna:['sketch'],lyra:['read'],orion:['think'],atlas:['read'],iris:['read'],nova:['sketch'],edda:['read'],bram:['read'],tessa:['think']};
+export const defaultActivityLikes:Record<TownCharacter,string[]>={soren:['work','window'],mallow:['work','window'],fenn:['read','window'],rhea:['work','window'],corin:['work','window'],solene:['work','window'],ellis:['sketch','window'],tavi:['work','think'],neri:['sketch','window'],pax:['read','think'],'git-coffee':['think'],'office-coffee':['read'],gem:['window','think'],banan:['think'],mira:['sketch','read'],mana:['think','play'],luna:['sketch'],lyra:['read'],orion:['think'],atlas:['read'],iris:['read'],nova:['sketch'],edda:['read'],bram:['read'],tessa:['think']};
 export type ActivityPreference={likes:string[];avoid:string[];reason:string;basedOn:string[];updatedAt:string};
 export type ActivityPreferences=Partial<Record<TownCharacter,ActivityPreference>>;
 export type ActivityPreferenceAttempts=Partial<Record<TownCharacter,{at:string;key:string}>>;
@@ -31,7 +31,7 @@ export function validateActivityPreferenceAttempts(raw:unknown,now=Date.now()):A
   result[owner]={at:value.at,key:value.key};
  }return result;
 }
-export const preferenceMemories=(memories:readonly string[])=>[...new Set(memories.map(text=>text.trim().slice(0,400)).filter(Boolean))].slice(0,12);
+export const preferenceMemories=(memories:readonly string[]=[])=>[...new Set(memories.map(text=>text.trim().slice(0,400)).filter(Boolean))].slice(0,12);
 export const manaPreferenceMemories=(memories:readonly Memory[])=>preferenceMemories([...memories].filter(memory=>memory.category==='mana'||memory.category==='shared').sort((a,b)=>Number(b.pinned)-Number(a.pinned)||b.importance-a.importance).map(memory=>memory.content));
 
 export function validateActivityPreferences(value:unknown):ActivityPreferences{
@@ -62,7 +62,7 @@ export function activityPreferenceContext(owner:TownCharacter,preferences:Activi
 }
 export function chooseResidentFreeActivity(owner:AllResidentId,preferences:ActivityPreferences,memories:readonly string[],previous?:string,goal?:string,roll=Math.random(),mode?:FreeTimeMode,lessons?:ResidentLessons,interests?:ResidentAfternoons,timeZone="UTC"){
  const choices:readonly ResidentActivity[]=residentProfiles[owner].activities;
- const weights=choices.map(choice=>interestRoutineWeight(interests,owner,choice.pose,timeZone,Date.now(),mode)*(mode==='rest'||mode==='project'?1:lessonActivityWeight(lessons,owner,choice.pose))*freeTimeActivityWeight(mode,choice.pose,goal,choice.shortPause)*activityPreferenceWeight(owner,choice.pose,preferences,memories)*(choice.pose===previous? .2:1)*(choice.pose===goal?1.8:1)*(choice.shortPause? .65:1));
+ const weights=choices.map(choice=>interestRoutineWeight(interests,owner,choice.pose,timeZone,Date.now(),mode)*(mode==='rest'||mode==='project'?1:lessonActivityWeight(lessons,owner,choice.pose))*freeTimeActivityWeight(mode,choice.pose,goal,choice.shortPause)*activityPreferenceWeight(owner,choice.pose,preferences,memories)*(choice.pose===previous? .2:1)*(choice.pose===goal?1.8:1)*(choice.shortPause? .65:1)/choices.filter(other=>other.pose===choice.pose).length);
  let remaining=Math.max(0,Math.min(.999999,roll))*weights.reduce((a,b)=>a+b,0);
  return choices.find((_,i)=>(remaining-=weights[i])<0)??choices[0];
 }

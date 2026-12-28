@@ -1,3 +1,4 @@
+import {townArt} from '../core/townArt';
 import MapTransferArrow from './MapTransferArrow';
 import SceneViewport from './SceneViewport';
 import CharacterGesture from './CharacterGesture';
@@ -9,6 +10,7 @@ import {homeThresholds,streetDoors,streetTripDuration,type StreetTrip} from '../
 import {outdoorTrip} from '../core/manaverseNavigation';
 import LyraSprite from './ResidentSprite';
 import ManaSprite from './ManaSprite';
+import {manaChairSpritePlacement} from '../core/manaBedSprite';
 import {walkTravelMs} from '../core/manaverseMovement';
 import {plantCareApproach,livingFurnishings,ROOM_ART,ROOM_TIMING,sharedRoomActorDepth,sharedRoomFurnitureDepth,roomPoint,roomDropPosition,roomPosition,roomRoute,type LunaVisitMemory,type RoomPosition} from '../core/companionRoom';
 
@@ -17,9 +19,9 @@ export const livingStreetEntry=roomPosition(homeThresholds.livingToStreet.x*7.99
 const interactions={
  plant:{label:'Water the plant',pose:'water',status:'Mana is watering the living room plant.'},
  bookshelf:{label:'Read at the bookshelf',pose:'read',status:'Mana is reading in the living room.'},
- chair:{label:'Rest by the beanbag',pose:'idle',status:'Mana is taking a quiet break.'},
+ chair:{label:'Rest by the beanbag',pose:'rest',status:'Mana is taking a quiet break.'},
 } as const;
-type Interaction={label:string;pose:'water'|'read'|'idle';status:string};
+type Interaction={label:string;pose:'water'|'read'|'idle'|'rest';status:string};
 const BEANBAG=livingFurnishings.find(piece=>piece.id==='chair')!;
 const CHAT_MANA=roomPosition(BEANBAG.x+75,BEANBAG.footprint!.bottom+23,livingFurnishings);
 const CHAT_LUNA=roomPosition(BEANBAG.x+135,BEANBAG.footprint!.bottom+23,livingFurnishings);
@@ -371,7 +373,8 @@ export default function LivingSpace({managedStatus,managed=false,onPresence,petB
   walk(spot.x,spot.y,VISITOR_CHAT);
  };
 
- const point=roomPoint(feet);
+ const chairSprite=!walking&&activity===interactions.chair?manaChairSpritePlacement(BEANBAG,'rest'):undefined;
+ const point=chairSprite?.point??roomPoint(feet);
  const guestSpeaking=chatLine==='guest'||!chatLine&&visitor.speaking;
  const rememberedVisit=visitor.lastMemory==='beanbag-chat'?'You have chatted by the beanbag before.':
   visitor.lastMemory==='while-mana-slept'?'On a previous visit, Mana was sleeping.':'';
@@ -387,9 +390,9 @@ export default function LivingSpace({managedStatus,managed=false,onPresence,petB
  return <div className="companion-room-body living-space" hidden={!shown}>
   <SceneViewport>
   <div className="companion-room-scene" role="group" aria-label="Living space floor">
-   <img className="companion-room-art" src={ROOM_ART+'roombg.webp'} alt="" draggable={false}/>
-   <img className="companion-room-art companion-room-wall-finish" data-finish="Warm cream" src={ROOM_ART+'roombg.webp'} alt="" draggable={false}/>
-   <img className="companion-room-art companion-room-floor-finish" data-finish="Honey oak" src={ROOM_ART+'roombg.webp'} alt="" draggable={false}/>
+   <img className="companion-room-art" src={townArt(ROOM_ART+'roombg.webp')} alt="" draggable={false}/>
+   <img className="companion-room-art companion-room-wall-finish" data-finish="Warm cream" src={townArt(ROOM_ART+'roombg.webp')} alt="" draggable={false}/>
+   <img className="companion-room-art companion-room-floor-finish" data-finish="Honey oak" src={townArt(ROOM_ART+'roombg.webp')} alt="" draggable={false}/>
    <button className="living-bedroom-door" type="button" aria-label="Return to Mana’s bedroom" onClick={event=>{
     event.stopPropagation();
     onBedroom();
@@ -397,7 +400,7 @@ export default function LivingSpace({managedStatus,managed=false,onPresence,petB
    <MapTransferArrow from="living" to="street" label="Go to Manaverse Street" onClick={onStreet}/>
    {livingFurnishings.map(piece=>{
     const style={left:`${piece.x/799*100}%`,top:`${piece.y/698*100}%`,width:`${piece.width/799*100}%`,zIndex:sharedRoomFurnitureDepth(piece)};
-    return <img key={piece.id} className="companion-room-decoration" src={ROOM_ART+piece.image} alt="" draggable={false} style={style}/>;
+    return <img key={piece.id} className="companion-room-decoration" src={townArt(ROOM_ART+piece.image)} alt="" draggable={false} style={style}/>;
 
    })}
    {petBot}
@@ -414,8 +417,8 @@ export default function LivingSpace({managedStatus,managed=false,onPresence,petB
     current.current=target;
     setFeet(target);
     onPosition(target);
-   }:undefined} className="companion-room-mana" style={{left:`${point.x/799*100}%`,top:`${point.y/698*100}%`,zIndex:sharedRoomActorDepth(point),transform:'translate(-50%, -98%)'}}>
-    <ManaSprite walking={walking} pose={activity?.pose??'idle'} facing={activity===interactions.plant?plantCareApproach(livingFurnishings.find(p=>p.id==='plant')!,livingFurnishings).facing:facing} visible={shown}/>
+   }:undefined} className="companion-room-mana" style={{left:`${point.x/799*100}%`,top:`${point.y/698*100}%`,zIndex:chairSprite?Math.max(sharedRoomActorDepth(point),sharedRoomFurnitureDepth(BEANBAG)+1):sharedRoomActorDepth(point),transform:chairSprite?.transform??'translate(-50%, -98%)'}}>
+    <ManaSprite walking={walking} pose={activity?.pose??'idle'} facing={chairSprite?.facing??(activity===interactions.plant?plantCareApproach(livingFurnishings.find(p=>p.id==='plant')!,livingFurnishings).facing:facing)} visible={shown}/>
    </CharacterGesture>}
    {present&&!managed&&renderSpeech?.(point,activityStatus)}
   </div>

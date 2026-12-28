@@ -1,0 +1,23 @@
+{
+  "frames": 16,
+  "frameMs": 180,
+  "armAngle": 75,
+  "tapDegrees": 1.2,
+  "headAngle": 6,
+  "headSway": 0.2,
+  "nearArmOrder": 14,
+  "nearSleeveOrder": 14.1,
+  "blinkFrame": 11,
+  "laptop": {
+    "image": "./companion-room/modular-v1/mana-work-v1/laptop.png",
+    "order": 13.5,
+    "attachment": {
+      "bone": "root",
+      "x": 225,
+      "y": 285,
+      "width": 103,
+      "height": 73.83980967486123,
+      "angle": 0
+    }
+  }
+}

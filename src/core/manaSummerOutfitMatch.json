@@ -1,0 +1,68 @@
+{
+  "id": "mana-summer-outfit-match-v1",
+  "name": "Summer floral dress outfit \u2014 fit and cleanup",
+  "layers": [
+    {
+      "slot": "dress",
+      "order": 4.3,
+      "attachment": {
+        "bone": "root",
+        "x": 180,
+        "y": 266,
+        "width": 100,
+        "height": 126.35135135135135
+      },
+      "image": "./companion-room/modular-v1/mana-summer-outfit-match-v1/floral-dress.webp"
+    },
+    {
+      "slot": "nearSleeve",
+      "image": "./companion-room/modular-v1/mana-summer-outfit-match-v1/sleeve-near.webp",
+      "order": 4.4,
+      "attachment": {
+        "bone": "nearArm",
+        "x": -42.42588582104879,
+        "y": -12.273675403897721,
+        "width": 55.86699613919181,
+        "height": 76.38956614950716
+      }
+    },
+    {
+      "slot": "farSleeve",
+      "image": "./companion-room/modular-v1/mana-summer-outfit-match-v1/sleeve-far.webp",
+      "order": 0.25,
+      "attachment": {
+        "bone": "farArm",
+        "x": -12.070177350725443,
+        "y": -12.273889995756587,
+        "width": 49.25509967971075,
+        "height": 92.39155343647607
+      }
+    },
+    {
+      "slot": "nearShoe",
+      "image": "./companion-room/modular-v1/mana-summer-outfit-match-v1/sandal-near.webp",
+      "order": 3.1,
+      "attachment": {
+        "bone": "nearLeg",
+        "x": -25,
+        "y": 50.167597765363126,
+        "width": 50,
+        "height": 44.832402234636874,
+        "angle": -3
+      }
+    },
+    {
+      "slot": "farShoe",
+      "image": "./companion-room/modular-v1/mana-summer-outfit-match-v1/sandal-far.webp",
+      "order": 1.25,
+      "attachment": {
+        "bone": "farLeg",
+        "x": -23,
+        "y": 49.28215767634855,
+        "width": 46,
+        "height": 47.71784232365145,
+        "angle": -3
+      }
+    }
+  ]
+}

@@ -26,13 +26,14 @@ function loader(mocks = {}, globals = {}) {
 }
 
 const load=loader(),layout=load('src/core/townMapLayout.ts'),map=load('src/components/ManaverseMap.tsx');
-test('expanded town overview has twenty-one distinct labels and a marker for every navigable area',()=>{
- assert.equal(layout.townMapLandmarks.length,21);const ids=layout.townMapLandmarks.map(pin=>pin.id);assert.equal(new Set(ids).size,ids.length);
+test('expanded town overview has thirty-one distinct labels including Coast Lane and the swimming cove',()=>{
+ assert.equal(layout.townMapLandmarks.length,31);const ids=layout.townMapLandmarks.map(pin=>pin.id);assert.equal(new Set(ids).size,ids.length);
+ assert.equal(layout.townMapLandmark('swimming-cove'),'swimming-cove');
  for(const area of Object.keys(map.manaversePlaces))assert.ok(ids.includes(layout.townMapLandmark(area)),`${area} has no visible landmark`);
  for(const pin of layout.townMapLandmarks){assert.ok(pin.x>0&&pin.x<100&&pin.y>0&&pin.y<100);assert.ok(map.manaversePlaces[pin.id]);}
 });
 test('every resident home gets its own portrait marker while upstairs and office rooms keep their building',()=>{
- const p=load('src/core/residentProfiles.ts');for(const id of p.mobileResidentIds){const home=p.residentProfiles[id].home;assert.equal(layout.townMapLandmark(home),id==='mira'?'luna-home':home);}
+ const p=load('src/core/residentProfiles.ts'),coast=load('src/core/coastResidents.ts').coastResidentIds;for(const id of p.mobileResidentIds){const home=p.residentProfiles[id].home;assert.equal(layout.townMapLandmark(home),coast.includes(id)?'coast-lane':id==='mira'?'luna-home':home);}
  assert.equal(layout.townMapLandmark('bedroom'),'living');assert.equal(layout.townMapLandmark('lyra-room'),'library');assert.equal(layout.townMapLandmark('pantry'),'office');
 });
 test('map labels follow the new left and right neighborhoods and retain fourteen separate buildings',()=>{
@@ -45,6 +46,23 @@ test('map labels follow the new left and right neighborhoods and retain fourteen
 });
 
 const key=(a,b)=>[a,b].sort().join(':');
+test('scene menus never target the full Companion Room when a map viewport is missing',()=>{
+ const source=fs.readFileSync('src/components/SceneInteraction.tsx','utf8');
+ assert.match(source,/const next=\(localVisible\?scene:undefined\)\?\?active;/);
+ assert.doesNotMatch(source,/\?\?activeBody/);
+ assert.match(source,/withhold the overlay until the real map viewport is/);
+});
+test('all major map menus share the measured scene overlay and leave surrounding layout in place',()=>{
+ const scene=fs.readFileSync('src/components/SceneInteraction.tsx','utf8'),css=fs.readFileSync('src/styles.css','utf8');
+ assert.match(scene,/const sceneOverlayStyle=sceneBounds\?\{position:'fixed'/);
+ assert.match(scene,/sceneReady&&pane&&sceneOverlayStyle&&overlayRoot&&createPortal/);
+ assert.match(scene,/if\(event\.key==='Escape'\)/);assert.match(scene,/keepDialogFocus\(event\)/);
+ assert.match(css,/\.scene-interaction-overlay\{position:absolute;inset:auto/);
+ for(const file of ['ManaverseActivityControls.tsx','AishiPhone.tsx','RoomPhone.tsx','BeachActivities.tsx','MarketShops.tsx','ApartmentHouseBoard.tsx','TownNoticeBoard.tsx','CommunityGarden.tsx','CafeSpecials.tsx']){
+  const source=fs.readFileSync(path.join('src/components',file),'utf8');
+  assert.match(source,/SceneInteractionDialog|scene-interaction-overlay/,`${file} uses the active scene boundary`);
+ }
+});
 test('illustrated map connection hints match actual doorways without hidden shortcuts',()=>{
  const expected=new Set(load('src/core/manaversePassage.ts').manaverseDoorways.flatMap(([a,,b])=>{
   const from=layout.townMapLandmark(a),to=layout.townMapLandmark(b);return from===to?[]:[key(from,to)];
@@ -79,16 +97,16 @@ test('Second Street doors and map pins allow dragging without accidentally enter
  const jsx=(type,props)=>({type,props});let pans=0;
  const react={createContext:()=>({}),useContext:()=>()=>{pans++;},useLayoutEffect(){},useRef:current=>({current})};
  const viewport=loader({react,'react/jsx-runtime':{jsx,jsxs:jsx}})('src/components/SceneViewport.tsx').default;
- for(const selector of ['.manaverse-street-door','.manaverse-map-pin','.map-transfer-arrow']){
+ for(const selector of ['.scene-interaction-hotspot','.map-door-highlight','.manaverse-street-door','.manaverse-map-pin','.map-transfer-arrow']){
   const tree=viewport({children:'scene'}),surface={scrollLeft:100,scrollTop:100,scrollWidth:1440,scrollHeight:960,clientWidth:600,clientHeight:460,setPointerCapture(){},hasPointerCapture:()=>true};
-  const control={matches:allowed=>allowed.includes(selector)},down={button:0,target:{closest:()=>control},currentTarget:surface,pointerId:1,clientX:100,clientY:100,preventDefault(){}};
+  const control={matches:allowed=>allowed.includes(selector)},down={button:0,target:{closest:query=>query.includes('scene-interaction-overlay')?null:control},currentTarget:surface,pointerId:1,clientX:100,clientY:100,preventDefault(){}};
   let suppressed=0;
   tree.props.onPointerDown(down);tree.props.onPointerUp();tree.props.onClickCapture({detail:1,preventDefault(){suppressed++;},stopPropagation(){}});assert.equal(suppressed,0,'a normal tap must enter');
   tree.props.onPointerDown(down);tree.props.onPointerMove({...down,clientX:40,clientY:60});tree.props.onPointerUp();
   tree.props.onClickCapture({detail:1,preventDefault(){suppressed++;},stopPropagation(){}});
   assert.equal(surface.scrollLeft,160);assert.equal(surface.scrollTop,140);assert.equal(suppressed,1,'a drag must not enter');
  }
- assert.equal(pans,3,'manual pan turns off follow exactly once per gesture');
+ assert.equal(pans,5,'manual pan turns off follow exactly once per gesture');
  const tree=viewport({children:'scene'});let captures=0;
  const actor={matches:()=>false};tree.props.onPointerDown({button:0,target:{closest:()=>actor},currentTarget:{setPointerCapture(){captures++;}}});assert.equal(captures,0,'character drags keep their own gesture');
 });
@@ -102,7 +120,7 @@ test('manual panning stays put while Aishi walks and the next chosen move resume
   return [states[index],value=>{states[index]=typeof value==='function'?value(states[index]):value;}];
  },useRef:initial=>{const index=ref++;return refs[index]??(refs[index]={current:initial});}};
  const jsx=(type,props)=>({type,props});
- const mod=loader({react,'react/jsx-runtime':{jsx,jsxs:jsx},'react-dom':{createPortal:node=>node},'./SceneVoice':{useSceneLine:()=>undefined}},
+ const mod=loader({react,'./PlayerWardrobeAppearance':{default:()=>null},'react/jsx-runtime':{jsx,jsxs:jsx},'react-dom':{createPortal:node=>node},'./SceneVoice':{useSceneLine:()=>undefined}},
  {window:{matchMedia:()=>({matches:false})},performance:{now:()=>100},requestAnimationFrame:()=>1,cancelAnimationFrame(){},clearTimeout(){}})('src/components/useManaversePlayer.tsx');
  const render=()=>{state=0;ref=0;effects=[];return mod.useManaversePlayer('district',()=>{},{},undefined,()=>{},()=>{});};
  let player=render();refs[0].current={querySelectorAll:()=>[{querySelector:()=>stage}]};effects[2]();assert.notEqual(viewport.scrollTop,0);
@@ -121,11 +139,13 @@ test('every actual doorway has a shared arrow at the same entry and exit used by
  }
  assert.equal(arrows.manaverseTransferArrow('park','square'),undefined,'nonexistent shortcuts cannot produce arrows');
 });
-test('outdoor return arrows reverse one another and match the illustrated roads rather than button positions',()=>{
+test('each outdoor arrow follows its own scene opening, including cameras with non-opposite returns',()=>{
  const arrows=load('src/core/manaverseArrows.ts'),weather=load('src/core/townWeather.ts');
- const opposite={left:'right',right:'left',up:'down',down:'up','up-left':'down-right','down-right':'up-left','up-right':'down-left','down-left':'up-right'};
- const expected=[['park','community-garden','up'],['park','street','up-right'],['street','square','up-right'],['square','district','right'],['square','garden-lane','up-left'],['park','garden-lane','up'],['park','residential-lane','right'],['district','residential-lane','down']];
- for(const [from,to,direction] of expected){assert.equal(arrows.manaverseTransferArrow(from,to).direction,direction);assert.equal(arrows.manaverseTransferArrow(to,from).direction,opposite[direction]);}
+ const expected=[['park','beach','down-left','down'],['beach','swimming-cove','right','down'],['residential-lane','coffee-lane','down','left'],['park','community-garden','up','down'],['park','street','down','down-left'],['street','square','up-right','left'],['square','district','right','left'],['square','garden-lane','up-left','left'],['park','garden-lane','left','right'],['park','residential-lane','right','left'],['district','residential-lane','right','right']];
+ for(const [from,to,direction,back] of expected){assert.equal(arrows.manaverseTransferArrow(from,to).direction,direction);assert.equal(arrows.manaverseTransferArrow(to,from).direction,back);}
+ // A covered market is indoors for weather but still has its own street exits.
+ assert.equal(arrows.manaverseTransferArrow('district','market').direction,'down');assert.equal(arrows.manaverseTransferArrow('market','district').direction,'right');
+ assert.equal(arrows.manaverseTransferArrow('beach','market').direction,'right');assert.equal(arrows.manaverseTransferArrow('market','beach').direction,'left');
  const actual=load('src/core/manaversePassage.ts').manaverseDoorways.filter(([a,,b])=>weather.isOutdoorMap(a)&&weather.isOutdoorMap(b));
  assert.equal(actual.length,expected.length,'new outdoor links need an explicit map direction');
  const css=fs.readFileSync('src/styles.css','utf8');for(const direction of ['up','up-right','left','down','up-left','down-left','down-right'])assert.ok(css.includes(`[data-direction="${direction}"]`),`${direction} must rotate visibly`);
@@ -139,7 +159,7 @@ test('indoor exit arrows follow room perspective, including seven homes and both
 test('rendered transfer button takes its direction and point from its route and preserves activation',()=>{
  const jsx=(type,props)=>({type,props});const arrow=loader({'react/jsx-runtime':{jsx,jsxs:jsx}})('src/components/MapTransferArrow.tsx').default;
  let chosen=0;const tree=arrow({from:'residential-lane',to:'district',label:'Go to Second Street',onClick:()=>chosen++});
- assert.equal(tree.props['data-direction'],'up');assert.equal(tree.props['data-from'],'residential-lane');assert.equal(tree.props['data-to'],'district');
+ assert.equal(tree.props['data-direction'],'right');assert.equal(tree.props['data-from'],'residential-lane');assert.equal(tree.props['data-to'],'district');
  assert.equal(tree.props.style.left,'92%');assert.equal(tree.props.style.top,'85%');tree.props.onClick();assert.equal(chosen,1);
  assert.equal(arrow({from:'park',to:'square',label:'Not a real road'}),null);
 });

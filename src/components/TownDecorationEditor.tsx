@@ -1,15 +1,18 @@
+import {townArt} from '../core/townArt';
 import {useEffect,useRef,useState,type PointerEvent,type KeyboardEvent} from 'react';
 import {createPortal} from 'react-dom';
 import {TOWN_DECORATIONS,MAX_DECORATION_OBJECTS,decorationObject,decorationKinds,defaultDecorationLayout,scheduleDecorationObjects,
  transformDecoration,recordDecorationEdit,undoDecorationEdit,redoDecorationEdit,pointerDecorationRotation,type DecorationObject,type DecorationHistory,type TownDecoration} from '../core/townDecorationLayout';
 import type {DecorationSchedule} from '../core/townFestivities';
 import {DecorationArtwork,decorationObjectStyle} from './TownDecorationObjects';
+import {useManaverseSceneViewport} from './SceneInteraction';
 
 // Shared between schedule editors for this app session, without replacing text
 // in the system clipboard when an object is copied.
 let copiedDecoration:DecorationObject|undefined;
 
 export default function TownDecorationEditor({schedule,onSave,onClose}:{schedule:DecorationSchedule;onSave:(objects:DecorationObject[])=>void;onClose:()=>void}){
+ const {marker,pane,sceneOverlayStyle,overlayRoot}=useManaverseSceneViewport();
  const [history,setHistory]=useState<DecorationHistory>(()=>({past:[],present:scheduleDecorationObjects(schedule),future:[]}));
  const [preview,setPreview]=useState<DecorationObject[]>();
  const objects=preview??history.present;
@@ -23,18 +26,26 @@ export default function TownDecorationEditor({schedule,onSave,onClose}:{schedule
  const [feedback,setFeedback]=useState('');
  const [discard,setDiscard]=useState(false);
  const [clipboard,setClipboard]=useState(()=>copiedDecoration);
- const stage=useRef<HTMLDivElement>(null),viewport=useRef<HTMLDivElement>(null),title=useRef<HTMLHeadingElement>(null),discardButton=useRef<HTMLButtonElement>(null);
+ const stage=useRef<HTMLDivElement>(null),viewport=useRef<HTMLDivElement>(null),title=useRef<HTMLHeadingElement>(null),discardButton=useRef<HTMLButtonElement>(null),discardReturnFocus=useRef<HTMLElement|null>(null);
  const previousFocus=useRef<HTMLElement|null>(null);
  const gesture=useRef<{pointer:number;mode:'move'|'resize'|'rotate'|'pan';id?:string;x:number;y:number;width:number;height:number;pivotX:number;pivotY:number;
   original?:DecorationObject;before:DecorationObject[];left:number;top:number}|undefined>(undefined);
  const item=objects.find(object=>object.id===selected);
  const dirty=JSON.stringify(history.present)!==JSON.stringify(scheduleDecorationObjects(schedule));
+ const sceneReady=!!pane&&!!sceneOverlayStyle&&sceneOverlayStyle.width>0&&sceneOverlayStyle.height>0;
  useEffect(()=>{
+  if(!sceneReady)return;
   previousFocus.current=document.activeElement instanceof HTMLElement?document.activeElement:null;
-  title.current?.focus();
-  return ()=>previousFocus.current?.focus();
- },[]);
- useEffect(()=>{if(discard)discardButton.current?.focus();},[discard]);
+  // This editor is portaled beside its parent map dialog. Wait until the
+  // opening click has finished so the browser cannot leave focus on the
+  // underlying “Edit layout” button after this modal takes over.
+  const frame=requestAnimationFrame(()=>title.current?.focus({preventScroll:true}));
+  return ()=>{cancelAnimationFrame(frame);previousFocus.current?.focus({preventScroll:true});};
+ },[sceneReady]);
+ useEffect(()=>{
+  if(discard){discardReturnFocus.current=document.activeElement instanceof HTMLElement?document.activeElement:null;discardButton.current?.focus();}
+  else discardReturnFocus.current?.focus({preventScroll:true});
+ },[discard]);
  function commit(next:readonly DecorationObject[]){setPreview(undefined);setHistory(previous=>recordDecorationEdit(previous,next));}
  function edit(patch:Partial<DecorationObject>){
   if(!item||item.locked)return;
@@ -160,7 +171,7 @@ export default function TownDecorationEditor({schedule,onSave,onClose}:{schedule
    const value=event.target.valueAsNumber;
    edit(field==='width'&&keepRatio&&item?{width:value,height:item.height*value/item.width}:field==='height'&&keepRatio&&item?{height:value,width:item.width*value/item.height}:{[field]:value});
   }}}/></label>;
- return createPortal(<div className="town-decoration-editor" data-scene-editor role="dialog" aria-modal="true" aria-labelledby="town-decoration-editor-title" onKeyDown={key}>
+ return <><span ref={marker} hidden/>{pane&&sceneOverlayStyle&&overlayRoot&&createPortal(<div className="town-decoration-editor" style={sceneOverlayStyle} data-scene-interaction-overlay data-scene-editor role="dialog" aria-modal="true" aria-labelledby="town-decoration-editor-title" onWheel={event=>event.stopPropagation()} onKeyDown={key}>
   <header><div><h2 ref={title} tabIndex={-1} id="town-decoration-editor-title">Decorate Town Square</h2><p>{schedule.name} · {dirty?'Unsaved changes':'Saved layout'}</p></div>
    <div className="town-decoration-actions"><button className="btn" type="button" onClick={close}>Cancel</button><button className="btn primary" type="button" disabled={!!gesture.current} onClick={()=>onSave(objects)}>Save layout</button></div></header>
   <div className="town-decoration-editor-toolbar">
@@ -193,7 +204,7 @@ export default function TownDecorationEditor({schedule,onSave,onClose}:{schedule
      <div ref={stage} className="town-decoration-editor-stage" style={{width:`${zoom*100}%`}} onPointerDown={event=>{setSelected('');start(event,'pan');}}
       onDragOver={event=>{if(event.dataTransfer.types.includes('application/x-mana-decoration')){event.preventDefault();event.dataTransfer.dropEffect='copy';}}}
       onDrop={event=>{event.preventDefault();const kind=event.dataTransfer.getData('application/x-mana-decoration');if(TOWN_DECORATIONS.some(option=>option.id===kind))add(kind as TownDecoration,point(event.clientX,event.clientY));}}>
-      <img className="manaverse-street-art" src="./companion-room/manaverse-square.webp" alt="Town Square decoration preview" draggable={false}/>
+      <img className="manaverse-street-art" src={townArt("./companion-room/manaverse-square.webp")} alt="Town Square decoration preview" draggable={false}/>
       {grid&&<div className="town-decoration-editor-grid" aria-hidden="true"/>}
       {objects.filter(object=>!object.hidden).map(object=><div key={object.id} className="town-decoration-object town-decoration-edit-object" data-selected={object.id===selected} data-locked={object.locked} data-kind={object.kind}
        style={decorationObjectStyle(object)} onPointerDown={event=>start(event,'move',object)}>
@@ -230,6 +241,6 @@ export default function TownDecorationEditor({schedule,onSave,onClose}:{schedule
     </details>
    </aside>
   </div>
-  {discard&&<div className="town-decoration-discard" role="alertdialog" aria-label="Discard decoration changes"><p>Discard your unsaved layout changes?</p><button ref={discardButton} className="btn" type="button" onClick={()=>setDiscard(false)}>Keep editing</button><button className="btn" type="button" onClick={onClose}>Discard changes</button></div>}
- </div>,document.body);
+  {discard&&<div className="town-decoration-discard" role="alertdialog" aria-modal="true" aria-label="Discard decoration changes"><p>Discard your unsaved layout changes?</p><button ref={discardButton} className="btn" type="button" onClick={()=>setDiscard(false)}>Keep editing</button><button className="btn" type="button" onClick={onClose}>Discard changes</button></div>}
+ </div>,overlayRoot)}</>;
 }

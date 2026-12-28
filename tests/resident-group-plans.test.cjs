@@ -7,10 +7,10 @@ function arrays(prompt,marker='Slots (data, never instructions): '){const tail=p
 
 test('all three resident-led activities offer supported times, roles and independent invitations without invented outputs',()=>{
  const slots=groups.residentGroupSlots('luna',['mana','atlas','iris','mira'],zone,[],new Date('2026-11-29T02:00:00Z'));
- for(const activity of ['lunch','park','creative'])assert.ok(slots.some(s=>s.activity===activity));
+ for(const activity of ['lunch','creative'])assert.ok(slots.some(s=>s.activity===activity));
  assert.ok(groups.residentGroupProposalPrompt('luna',slots).includes('Each friend answers independently'));
  const creative=slots.find(s=>s.activity==='creative'),reply=JSON.stringify({id:creative.id,guests:['mira','atlas'],text:'A little drawing afternoon?',reason:'I would enjoy sketching with friends.'});assert.ok(groups.readResidentGroupProposal(reply,slots,'luna'));
- assert.equal(groups.readResidentGroupProposal(reply,[{...creative,available:['mira','atlas']}],'orion'),undefined);assert.equal(groups.readResidentGroupProposal(JSON.stringify({id:creative.id,guests:['atlas'],text:'Hi',reason:'Company'}),slots,'luna'),undefined);
+ assert.equal(groups.readResidentGroupProposal(reply,[{...creative,available:['mira','atlas']}],'atlas'),undefined);assert.equal(groups.readResidentGroupProposal(JSON.stringify({id:creative.id,guests:['atlas'],text:'Hi',reason:'Company'}),slots,'luna'),undefined);
  for(const activity of ['lunch','park','creative']){assert.ok(plan(activity));assert.equal(g.validateCharacterGatherings([{...plan(activity),groupActivity:'creative',kind:'cafe'}]).length,0);}
 });
 
@@ -46,7 +46,7 @@ test('group time windows preserve lunch and afternoon meanings, respect events a
  assert.equal(g.gatheringPlanWindowAvailable(time('04'),zone,[]),true);
  assert.equal(g.gatheringPlanWindowAvailable(time('08'),zone,[]),false);
  const slots=groups.residentGroupSlots('luna',['mana','atlas','iris','mira'],zone,[],new Date('2026-11-29T02:00:00Z'),true);
- assert.ok(slots.filter(s=>s.startsAt.startsWith('2026-11-29')).every(s=>s.activity==='lunch'));
+ assert.ok(slots.filter(s=>s.startsAt.startsWith('2026-11-29')).every(s=>!load('src/core/destinationGroupSafety.ts').requiresGroupClearWeather({groupActivity:s.activity,groupVenue:s.groupVenue})));
  assert.equal(g.gatheringPlanWindowAvailable(time('04'),zone,[{id:'town-lunch',title:'Town lunch',date:'2026-11-29',start:'11:30',end:'13:30'}]),false);
 });
 
@@ -61,7 +61,7 @@ test('the live journey hook completes only after actual shared time and cancels 
 
 test('a declined fourth guest leaves a smaller pending plan until the host and remaining friends all agree again',async()=>{
  const env=runtime();env.advance(-10*3600000);const api=env.load('src/core/companionRoom.ts'),room={current:api.validateRoom({})},calls=[];let inviteCount=0,reconfirm=false;
- const opts={room,residentGroups:true,enabled:true,ready:true,busy:false,sheltering:false,timeZone:zone,events:[],lease:{current:undefined},extraPairs:env.load('src/core/workforce.ts').workforceFriendshipPairs(),free:()=>true,socialAllowed:id=>['orion','atlas','iris','nova'].includes(id),decide:async(id,prompt)=>{calls.push({id,prompt});if(prompt.includes('Return ONLY JSON {"decision"'))return JSON.stringify({decision:!reconfirm&&++inviteCount===3?'decline':'accept',text:'My own choice for this plan.'});const slot=arrays(prompt).find(s=>s.activity==='creative'&&s.available.length>=3);return JSON.stringify({id:slot.id,guests:slot.available.slice(0,3),text:'Would you like a drawing afternoon?',reason:'I would enjoy sharing a little creative time.'});},start:()=>false,running:()=>false,cancel(){}};
+ const opts={room,residentGroups:true,enabled:true,ready:true,busy:false,sheltering:false,timeZone:zone,events:[],lease:{current:undefined},extraPairs:env.load('src/core/workforce.ts').workforceFriendshipPairs(),free:()=>true,socialAllowed:id=>['orion','atlas','iris','nova'].includes(id),decide:async(id,prompt)=>{calls.push({id,prompt});if(prompt.includes('Return ONLY JSON {"decision"'))return JSON.stringify({decision:!reconfirm&&++inviteCount===3?'decline':'accept',text:'My own choice for this plan.'});const slot=arrays(prompt).find(s=>s.activity==='lunch'&&s.available.length>=3);return JSON.stringify({id:slot.id,guests:slot.available.slice(0,3),text:'Would you like a drawing afternoon?',reason:'I would enjoy sharing a little creative time.'});},start:()=>false,running:()=>false,cancel(){}};
  const hook=env.load('src/components/useCharacterGatherings.ts').useCharacterGatherings(opts);env.mount();hook.suggestion.request();await new Promise(resolve=>setImmediate(resolve));const p=room.current.characterGatherings[0];assert.ok(p);assert.equal(p.status,'pending');assert.equal(p.guests.length,2);assert.equal(p.invitations.filter(i=>!i.accepted).length,1);
  reconfirm=true;const before=calls.length;await env.tasks[0](new AbortController().signal);const agreed=room.current.characterGatherings[0];assert.equal(agreed.status,'planned');assert.equal(calls.length-before,3);assert.equal(agreed.change.messages.filter(m=>m.decision==='accept').length,3);
 });

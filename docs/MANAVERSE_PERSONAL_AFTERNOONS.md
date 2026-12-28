@@ -1,6 +1,6 @@
 # Residents' own free afternoons
 
-When free between 13:00 and 16:40, a resident's own model can choose a supported solo activity, revisit an earlier plan, or choose nothing. Options come from the character's actual home poses, with park reading or sketching where supported. Mira stays in her home for solo plans. Friends are never moved or assumed to accept an invitation through this flow.
+When free between 13:00 and 16:40, a resident's own model can choose a supported solo activity, revisit an earlier plan, or choose nothing. Options come from the character's actual home poses, with park reading or sketching where supported. Mira can choose a brief familiar daytime park reading or sketching break, as described in her profile; this does not extend to the beach, market or unsupervised group plans. Friends are never moved or assumed to accept an invitation through this flow.
 
 The model receives the resident's own interests, recent afternoon records, current free-time direction, budget context and Mana's measured energy when relevant. Low energy narrows Mana's options; existing project intentions keep their own controller. These initial activities use already available things and cost zero. They award no coins, finished objects, project progress or shared attendance.
 

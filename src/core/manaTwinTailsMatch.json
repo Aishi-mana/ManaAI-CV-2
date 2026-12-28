@@ -1,0 +1,30 @@
+{
+  "id": "mana-twin-tails-match-v1",
+  "name": "Twin tails \u2014 fit and cleanup",
+  "layers": [
+    {
+      "slot": "backHair",
+      "image": "./companion-room/modular-v1/mana-twin-tails-match-v1/hair-back.webp",
+      "order": -2,
+      "attachment": {
+        "bone": "head",
+        "x": -84,
+        "y": -126,
+        "width": 170,
+        "height": 241.10154905335628
+      }
+    },
+    {
+      "slot": "frontHair",
+      "image": "./companion-room/modular-v1/mana-twin-tails-match-v1/hair-front.webp",
+      "order": 6,
+      "attachment": {
+        "bone": "head",
+        "x": -69,
+        "y": -130,
+        "width": 143,
+        "height": 175.48789571694599
+      }
+    }
+  ]
+}

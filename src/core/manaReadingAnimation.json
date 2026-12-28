@@ -1,0 +1,22 @@
+{
+  "frames": 16,
+  "frameMs": 160,
+  "book": {
+    "image": "./companion-room/modular-v1/mana-reading-v1/book.png",
+    "order": 12.2,
+    "attachment": {
+      "bone": "root",
+      "x": 246,
+      "y": 287,
+      "width": 74,
+      "height": 57.87054161162484
+    }
+  },
+  "nearArmOrder": 12.3,
+  "nearSleeveOrder": 12.4,
+  "nearArmAngle": -65,
+  "farArmAngle": -55,
+  "armSway": 0.25,
+  "headAngle": 8,
+  "headSway": 0.35
+}

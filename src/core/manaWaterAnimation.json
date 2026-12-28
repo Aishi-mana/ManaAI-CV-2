@@ -1,0 +1,23 @@
+{
+  "frames": 16,
+  "frameMs": 180,
+  "armAngle": 90,
+  "armSway": 1.2,
+  "headAngle": 5,
+  "headSway": 0.2,
+  "nearArmOrder": 14,
+  "nearSleeveOrder": 14.1,
+  "blinkFrame": 11,
+  "can": {
+    "image": "./companion-room/modular-v1/mana-water-v1/watering-can.png",
+    "order": 13.9,
+    "attachment": {
+      "bone": "root",
+      "x": 211,
+      "y": 305,
+      "width": 100,
+      "height": 75.63368765331153,
+      "angle": 30
+    }
+  }
+}

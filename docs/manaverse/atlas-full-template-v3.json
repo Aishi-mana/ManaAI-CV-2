@@ -1,0 +1,308 @@
+{
+  "version": 5,
+  "resident": "atlas",
+  "age": "adult",
+  "status": "Shared adult template full set",
+  "canvas": 443,
+  "floor": 435,
+  "columns": 4,
+  "rows": 5,
+  "slots": [
+    "idle",
+    "blink",
+    "think",
+    "wave",
+    "read",
+    "sketch",
+    "work",
+    "window",
+    "sleep",
+    "drag",
+    "rest",
+    "play",
+    "walk-contact-a",
+    "walk-down-a",
+    "walk-pass-a",
+    "walk-up-a",
+    "walk-contact-b",
+    "walk-down-b",
+    "walk-pass-b",
+    "walk-up-b"
+  ],
+  "assets": {
+    "idle": "./companion-room/atlas-template-v5/atlas-idle.webp",
+    "blink": "./companion-room/atlas-template-v5/atlas-blink.webp",
+    "think": "./companion-room/atlas-template-v5/atlas-think.webp",
+    "wave": "./companion-room/atlas-template-v5/atlas-wave.webp",
+    "read": "./companion-room/atlas-template-v5/atlas-read.webp",
+    "sketch": "./companion-room/atlas-template-v5/atlas-sketch.webp",
+    "work": "./companion-room/atlas-template-v5/atlas-work.webp",
+    "window": "./companion-room/atlas-template-v5/atlas-window.webp",
+    "sleep": "./companion-room/atlas-template-v5/atlas-sleep.webp",
+    "drag": "./companion-room/atlas-template-v5/atlas-drag.webp",
+    "rest": "./companion-room/atlas-template-v5/atlas-rest.webp",
+    "play": "./companion-room/atlas-template-v5/atlas-play.webp",
+    "walk-contact-a": "./companion-room/atlas-walk-v6/atlas-walk-contact-a.webp",
+    "walk-down-a": "./companion-room/atlas-walk-v6/atlas-walk-down-a.webp",
+    "walk-pass-a": "./companion-room/atlas-walk-v6/atlas-walk-pass-a.webp",
+    "walk-up-a": "./companion-room/atlas-walk-v6/atlas-walk-up-a.webp",
+    "walk-contact-b": "./companion-room/atlas-walk-v6/atlas-walk-contact-b.webp",
+    "walk-down-b": "./companion-room/atlas-walk-v6/atlas-walk-down-b.webp",
+    "walk-pass-b": "./companion-room/atlas-walk-v6/atlas-walk-pass-b.webp",
+    "walk-up-b": "./companion-room/atlas-walk-v6/atlas-walk-up-b.webp"
+  },
+  "metrics": {
+    "idle": {
+      "bounds": [
+        104,
+        15,
+        338,
+        435
+      ],
+      "uniformSheetScale": 1.6867469879518073,
+      "sha256": "2001f6b7a92a0970165cab2f8cb2434c761dc204fcb9d071c8fb8059f706df41",
+      "retainedCompletePose": true
+    },
+    "blink": {
+      "bounds": [
+        104,
+        15,
+        338,
+        435
+      ],
+      "uniformSheetScale": 1.6867469879518073,
+      "sha256": "1b0c72b142927dc3e61f3c7af8989f201e72f82fc5c1a217bd258f4ad1322299",
+      "retainedCompletePose": true
+    },
+    "think": {
+      "bounds": [
+        105,
+        15,
+        338,
+        435
+      ],
+      "uniformSheetScale": 1.6867469879518073,
+      "sha256": "bc361b9a9de64b4a7114a2d5deec1e75a440552529c52a778a09b99847387d9d",
+      "retainedCompletePose": true
+    },
+    "wave": {
+      "bounds": [
+        104,
+        13,
+        350,
+        434
+      ],
+      "uniformSheetScale": 1.6867469879518073,
+      "sha256": "d65e1196b169694cb90c2f6aae545e97c6d557fd7623512d4c2e7155d5f12ff6",
+      "retainedCompletePose": true
+    },
+    "read": {
+      "bounds": [
+        105,
+        7,
+        353,
+        435
+      ],
+      "uniformSheetScale": 1.6867469879518073,
+      "sha256": "d38407c6936a030d1bf59a90e422ad73e7604bef58e1c60700a195408e15fde9",
+      "retainedCompletePose": true
+    },
+    "sketch": {
+      "bounds": [
+        105,
+        7,
+        360,
+        435
+      ],
+      "uniformSheetScale": 1.6867469879518073,
+      "sha256": "28d56b491817efdbf6b7eb1a78449639c243de279b1ecd2aab1fb925713aa55d",
+      "retainedCompletePose": true
+    },
+    "work": {
+      "bounds": [
+        104,
+        7,
+        347,
+        435
+      ],
+      "uniformSheetScale": 1.6867469879518073,
+      "sha256": "27b169b5819a4495dc280393381d15763c3f308511849cabf676b5593526b7e6",
+      "retainedCompletePose": true
+    },
+    "window": {
+      "bounds": [
+        106,
+        8,
+        337,
+        435
+      ],
+      "uniformSheetScale": 1.6867469879518073,
+      "sha256": "e97d8d01e91b35786d09de0bb45c3491ec9c3c232307a9924994e6012fd2d197",
+      "retainedCompletePose": true
+    },
+    "sleep": {
+      "bounds": [
+        8,
+        108,
+        435,
+        336
+      ],
+      "uniformSheetScale": 1.6867469879518073,
+      "sha256": "54e051dd2834aacf506fc63e3f836e2c8ac5e23f744ef1e8d3ecb92032094108",
+      "retainedCompletePose": true
+    },
+    "drag": {
+      "bounds": [
+        103,
+        30,
+        364,
+        435
+      ],
+      "uniformSheetScale": 1.6867469879518073,
+      "sha256": "99bea2a6cada0836e0f263521db4aea64b47a92ff34a9abf5b78bf20e273609c",
+      "retainedCompletePose": true
+    },
+    "rest": {
+      "bounds": [
+        106,
+        82,
+        378,
+        435
+      ],
+      "uniformSheetScale": 1.6867469879518073,
+      "sha256": "66c4354a3334c936e55d2ebc6e64dd4554a3cbb0d4e4a8594b6cc76b9df371a5",
+      "retainedCompletePose": true
+    },
+    "play": {
+      "bounds": [
+        106,
+        84,
+        380,
+        435
+      ],
+      "uniformSheetScale": 1.6867469879518073,
+      "sha256": "5fd285409ba1388975219c9160e715946512320881579a01e53ec9afeff75514",
+      "retainedCompletePose": true
+    },
+    "walk-contact-a": {
+      "bounds": [
+        111,
+        15,
+        344,
+        435
+      ],
+      "uniformSheetScale": 1.0396039603960396,
+      "sha256": "5bf0bebe3635e5f463bba04faf629a95e23efc85316d52bc0ac7263118f4999f",
+      "reference": "opposite Atlas contact keys"
+    },
+    "walk-down-a": {
+      "bounds": [
+        112,
+        18,
+        331,
+        435
+      ],
+      "uniformSheetScale": 1.0396039603960396,
+      "sha256": "2220c57de6b26437a147ab74cd3cd648a3e69fab08d14fb63e873916d7e9c94c",
+      "reference": "opposite Atlas contact keys"
+    },
+    "walk-pass-a": {
+      "bounds": [
+        112,
+        16,
+        330,
+        435
+      ],
+      "uniformSheetScale": 1.0396039603960396,
+      "sha256": "1da2a7bb37ec32ceed2236a4fa6146d0b91d60b632ee2ea6fc75b3f9306bbaa3",
+      "reference": "opposite Atlas contact keys"
+    },
+    "walk-up-a": {
+      "bounds": [
+        109,
+        20,
+        330,
+        435
+      ],
+      "uniformSheetScale": 1.0396039603960396,
+      "sha256": "b90de9f3cf7640aa08b694f6641145cfe51c743413317e287142f37db51cbc43",
+      "reference": "opposite Atlas contact keys"
+    },
+    "walk-contact-b": {
+      "bounds": [
+        111,
+        11,
+        336,
+        435
+      ],
+      "uniformSheetScale": 1.0396039603960396,
+      "sha256": "d3732caf38ffc15988992a6dd03ba782e5b6c85f8ada7cadd796c3915f2acbc3",
+      "reference": "opposite Atlas contact keys"
+    },
+    "walk-down-b": {
+      "bounds": [
+        111,
+        11,
+        331,
+        435
+      ],
+      "uniformSheetScale": 1.0396039603960396,
+      "sha256": "637175d505d9a1eba60c0da456532d21e74c978646beda6a62c0c773e4d661be",
+      "reference": "opposite Atlas contact keys"
+    },
+    "walk-pass-b": {
+      "bounds": [
+        112,
+        12,
+        331,
+        435
+      ],
+      "uniformSheetScale": 1.0396039603960396,
+      "sha256": "1d2ce01df96f5d45f6e12d5eb79d25d2b2f5f16931b4efc51a4faa9f63d79e16",
+      "reference": "opposite Atlas contact keys"
+    },
+    "walk-up-b": {
+      "bounds": [
+        109,
+        12,
+        342,
+        435
+      ],
+      "uniformSheetScale": 1.0396039603960396,
+      "sha256": "6e9d7a57a6ac51a8b0bf66cd3fd0d9b4129b7b9e3ac1c9916f25639c0743ba26",
+      "reference": "opposite Atlas contact keys"
+    }
+  },
+  "walk": {
+    "frameMs": 90,
+    "frames": [
+      "./companion-room/atlas-walk-v6/atlas-walk-contact-a.webp",
+      "./companion-room/atlas-walk-v6/atlas-walk-down-a.webp",
+      "./companion-room/atlas-walk-v6/atlas-walk-pass-a.webp",
+      "./companion-room/atlas-walk-v6/atlas-walk-up-a.webp",
+      "./companion-room/atlas-walk-v6/atlas-walk-contact-b.webp",
+      "./companion-room/atlas-walk-v6/atlas-walk-down-b.webp",
+      "./companion-room/atlas-walk-v6/atlas-walk-pass-b.webp",
+      "./companion-room/atlas-walk-v6/atlas-walk-up-b.webp"
+    ],
+    "sourceFrameOrder": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "templateSource": "opposite Atlas contact keys and whole-body inbetween drawings"
+  },
+  "atlas": "./companion-room/atlas-walk-v6/atlas-full-template.webp",
+  "proportions": {
+    "heads": 3.25,
+    "standingHeight": 420,
+    "sharedCanvasWidth": 168.76190476190476,
+    "templateReference": "public/companion-room/luna-template-v1/luna-full-template.webp"
+  },
+  "method": "New whole-body walking drawings, common scale; twelve existing complete action drawings retained after the generated sheet failed sleep and drag. No limb edits."
+}

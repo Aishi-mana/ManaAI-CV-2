@@ -133,3 +133,39 @@ test('UI calls remain separate from any future Japanese-to-English translation',
  assert.match(idea,/NOT an adaptation, translation, cover/);
  assert.match(app,/composeOriginalSong\('manual-'\+uid\(\),'manual','anime-opening-original'\)/);
 });
+
+test('Japanese anime mode filters before novelty and refuses unrelated substitutions',async()=>{
+ const preference='japanese-anime';
+ assert.equal(weekly.validateWeeklyCovers({musicPreference:preference},'Asia/Manila').musicPreference,preference);
+ const selection=load('src/core/coverSelection.ts',{
+  './animeCoverPreference':anime,
+  './llm':{streamChat:async options=>options.onToken('{"index":1,"reason":"I like the atmosphere."}')},
+ });
+ const song=track('アニメ 主題歌 雨.wav');
+ const others=[track('Anime OP Japanese English cover.wav'),track('Japanese pop.wav'),track('JP Anime Karaoke.wav')];
+ const args={preference,tracks:[...others,song],used:[song.path],signal:new AbortController().signal};
+ assert.equal((await selection.chooseLocalCover(args)).track.path,song.path);
+ await assert.rejects(selection.chooseLocalCover({...args,tracks:others}),/no eligible/);
+ assert.equal(await selection.chooseReadyWebCover({...args,ideas:[{title:'Other',id:'1',reason:''},{title:'Anime OP Japanese',id:'2',reason:''}]}),'2');
+ assert.match(anime.coverPreferenceSearchTheme('',preference),/Japanese anime/);
+});
+
+test('Japanese acquisition only imports an approved unused pick and checks revocation',async()=>{
+ const events=[];
+ const selection=load('src/core/coverSelection.ts',{
+  './animeCoverPreference':anime,
+  './llm':{streamChat:async opts=>{events.push('choose');opts.onToken('{"index":1,"reason":"Gentle mood"}');}},
+ });
+ const old=track('JP Anime OP1.wav'),fresh=track('JP Anime OP2.wav');
+ const args={folder:'C:/ManaMusic',approved:true,used:[old.path],stillApproved:()=>true,
+  signal:new AbortController().signal,list:async()=>{events.push('list');return [old,track('English Anime OP.wav'),fresh]},
+  importTrack:async(folder,path)=>{events.push(path);return {path:'working.wav'}}};
+ assert.equal(await selection.acquireJapaneseTrack({...args,approved:false}),undefined);
+ assert.deepEqual(events,[]);
+ assert.equal((await selection.acquireJapaneseTrack(args)).imported.path,'working.wav');
+ assert.deepEqual(events,['list','choose',fresh.path]);
+ assert.equal(await selection.acquireJapaneseTrack({...args,used:[old.path,fresh.path]}),undefined);
+ let checks=0;
+ await assert.rejects(selection.acquireJapaneseTrack({...args,stillApproved:()=>++checks<3}),/approval/);
+ assert.equal(events.filter(e=>e===fresh.path).length,1);
+});

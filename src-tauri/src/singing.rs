@@ -69,7 +69,7 @@ pub fn singing_stop(state: tauri::State<Singing>) -> Result<(), String> {
 /// Only direct, ordinary audio files in the exact user-selected folder may be
 /// used for scheduled local covers. Never recurse or follow symbolic links.
 fn local_cover_files(folder:&Path)->Result<Vec<(PathBuf,String)>,String>{
- if(!folder.is_dir()){return Err("Choose an existing local music folder.".into());}
+ if !folder.is_dir(){return Err("Choose an existing local music folder.".into());}
  let root=folder.canonicalize().map_err(|_|"Could not read the selected music folder.")?;
  let mut matches=Vec::new();
  for candidate in fs::read_dir(&root).map_err(|_|"Unable to list the selected music folder.")?.take(5000){
@@ -97,6 +97,24 @@ pub fn singing_local_cover_files(folder:String)->Result<Vec<serde_json::Value>,S
   serde_json::json!({"path":path.to_string_lossy().to_string(),"name":name})
  ).collect())
 }
+#[cfg(windows)]
+fn check_cover_import_space(source_bytes:u64)->Result<(),String>{
+    #[link(name="kernel32")]
+    extern "system" {
+        fn GetDiskFreeSpaceExW(path:*const u16,available:*mut u64,total:*mut u64,free:*mut u64)->i32;
+    }
+    let root=[67u16,58,92,0]; // C:\ holds both the WAV workspace and Windows reserve.
+    let mut available=0u64;
+    // SAFETY: root is NUL terminated, available is writable, other outputs optional.
+    let ok=unsafe{GetDiskFreeSpaceExW(root.as_ptr(),&mut available,std::ptr::null_mut(),std::ptr::null_mut())};
+    if ok==0{return Err("Could not check available space on C.".into());}
+    // Budget for on-demand sync plus the largest one-hour stereo PCM import.
+    if available < (20u64<<30)+source_bytes+3601*44100*4+(16<<20){
+        return Err("Import paused to preserve 20 GiB on C.".into());
+    }
+    Ok(())
+}
+
 #[tauri::command]
 pub fn singing_import_folder_track(folder:String,source:String)->Result<serde_json::Value,String>{
  let files=local_cover_files(Path::new(&folder))?;
@@ -104,12 +122,17 @@ pub fn singing_import_folder_track(folder:String,source:String)->Result<serde_js
  if !files.iter().any(|(file,_)|file==&source){
   return Err("The selected song is not a permitted direct file in the approved music folder.".into());
  }
+ #[cfg(windows)] check_cover_import_space(source.metadata().map_err(|_|"Could not check recording size.")?.len())?;
  singing_import_track(source.to_string_lossy().to_string())
 }
 
 #[tauri::command]
 
 pub fn singing_import_track(source:String)->Result<serde_json::Value,String>{
+    import_track(source,false)
+}
+
+pub(crate) fn import_track(source:String,opening:bool)->Result<serde_json::Value,String>{
 
     let input=Path::new(&source);
 
@@ -125,7 +148,10 @@ pub fn singing_import_track(source:String)->Result<serde_json::Value,String>{
 
     let path=dir.join("track.wav");let mut cmd=Command::new(ffmpeg);
 
-    cmd.args(["-hide_banner","-loglevel","error","-nostdin","-i",&source,"-t","3601","-ar","44100","-ac","2","-c:a","pcm_s16le"]).arg(&path).stdout(Stdio::null()).stderr(Stdio::piped());
+    // Decode archive opening imports as local MP3s only, with a ten-minute limit.
+
+    if opening {cmd.args(["-protocol_whitelist","file","-f","mp3"]);}
+    cmd.args(["-hide_banner","-loglevel","error","-nostdin","-i",&source,"-t",if opening {"601"} else {"3601"},"-ar","44100","-ac","2","-c:a","pcm_s16le"]).arg(&path).stdout(Stdio::null()).stderr(Stdio::piped());
 
     #[cfg(windows)] {use std::os::windows::process::CommandExt;cmd.creation_flags(0x08000000);}
 
@@ -135,6 +161,7 @@ pub fn singing_import_track(source:String)->Result<serde_json::Value,String>{
 
     let seconds=wav_seconds(&path).ok_or("Cannot read imported WAV duration.")?;
 
+    if opening&&!(60.0..=600.0).contains(&seconds){let _=fs::remove_file(&path);return Err("Expected a one to ten minute opening.".into());}
     if !(0.1..=3600.0).contains(&seconds){let _=fs::remove_file(&path);return Err("Choose a track between 0.1 seconds and one hour.".into());}
 
     Ok(serde_json::json!({"path":path,"seconds":seconds,"name":input.file_stem().and_then(|s|s.to_str()).unwrap_or("Track")}))
@@ -298,7 +325,7 @@ fn validate_original(prompt:&str,lyrics:&str,style:&str,duration:f64,seed:i64)->
 
 #[tauri::command]
 
-pub fn original_song_start(app:tauri::AppHandle,state:tauri::State<Singing>,title:String,prompt:String,lyrics:String,style:String,duration:f64,seed:i64,instrumental:bool,preview_only:bool)->Result<(),String>{
+pub fn original_song_start(app:tauri::AppHandle,state:tauri::State<Singing>,title:String,prompt:String,lyrics:String,style:String,duration:f64,seed:i64,instrumental:bool,preview_only:bool,chat_port:Option<u16>,artistic_feedback:Option<serde_json::Value>)->Result<(),String>{
 
     validate_original(&prompt,&lyrics,&style,duration,seed)?;
 
@@ -329,7 +356,7 @@ pub fn original_song_start(app:tauri::AppHandle,state:tauri::State<Singing>,titl
 
     let mut child=cmd.spawn().map_err(|e|e.to_string())?;
 
-    let data=serde_json::to_vec(&serde_json::json!({"kind":"original","title":title.chars().take(120).collect::<String>(),"prompt":prompt,"lyrics":lyrics,"style":style,"duration":duration,"seed":seed,"instrumental":instrumental,"previewOnly":preview_only,"output":dir,"result":dir.join("result.json")})).map_err(|e|e.to_string())?;
+    let data=serde_json::to_vec(&serde_json::json!({"kind":"original","chatPort":chat_port,"artisticFeedback":artistic_feedback,"title":title.chars().take(120).collect::<String>(),"prompt":prompt,"lyrics":lyrics,"style":style,"duration":duration,"seed":seed,"instrumental":instrumental,"previewOnly":preview_only,"output":dir,"result":dir.join("result.json")})).map_err(|e|e.to_string())?;
 
     let result=fs::write(dir.join("request.json"),&data).map_err(|e|e.to_string()).and_then(|_|child.stdin.take().ok_or("Job input unavailable".into()).and_then(|mut f|f.write_all(&data).map_err(|e|e.to_string())));
 
@@ -376,7 +403,11 @@ pub fn singing_start(
     band_source: Option<String>,
     follow_bass: Option<bool>,
     percussion: Option<bool>,
+    delivery: Option<Vec<serde_json::Value>>,
+    saved_takes: Option<Vec<serde_json::Value>>,
+    artistic_feedback: Option<serde_json::Value>,
     preview_only: Option<bool>,
+    japanese_full: Option<bool>,
 
 ) -> Result<(), String> {
 
@@ -461,6 +492,12 @@ pub fn singing_start(
         if selected!=trained_voice || (selected && voice_profile.as_deref()!=inferred_profile) {return Err("The selected singing voice does not match its installed voice file.".into());}
     }
 
+    let japanese_full = japanese_full.unwrap_or(false);
+    if japanese_full && (!whole_song || !separate || genre!="original" || extractor!="mega-lead"
+        || !trained_voice || inferred_profile!=Some("mousey-trained-v2")) {
+        return Err("Japanese covers require whole-song lead separation, original backing and Mousey v2.".into());
+    }
+
     if !trained_voice && !Path::new(&repo).join("inference.py").is_file() {
 
         return Err("Seed-VC source folder is missing.".into());
@@ -539,7 +576,7 @@ pub fn singing_start(
 
     let mut child = cmd.spawn().map_err(|e| e.to_string())?;
 
-    let data=serde_json::to_vec(&serde_json::json!({"previewOnly":preview_only.unwrap_or(false),"percussion":percussion.unwrap_or(false),"genre":genre,"follow_bass":band_style(&genre)&&follow_bass.unwrap_or(false),"band_source":band_source,"genre_lead":genre_lead,"voice_profile":if trained_voice {inferred_profile}else{None},"trained_voice":trained_voice,"harmony_key":harmony_key,"harmony_direction":harmony_direction,"data_root":root,"repo":repo,"source":source,"reference":reference,"start":if whole_song {0.0}else{start},"seconds":seconds,"whole_song":whole_song,"separate":separate,"extractor":extractor,"diffusion_steps":50,"pitch_smoothing":true,"seed":42,"backing_gain":backing_gain,"output":dir,"result":dir.join("result.json")})).map_err(|e|e.to_string())?;
+    let data=serde_json::to_vec(&serde_json::json!({"japaneseFull":japanese_full,"artisticFeedback":artistic_feedback,"delivery":delivery,"savedTakes":saved_takes.unwrap_or_default(),"previewOnly":preview_only.unwrap_or(false),"percussion":percussion.unwrap_or(false),"genre":genre,"follow_bass":band_style(&genre)&&follow_bass.unwrap_or(false),"band_source":band_source,"genre_lead":genre_lead,"voice_profile":if trained_voice {inferred_profile}else{None},"trained_voice":trained_voice,"harmony_key":harmony_key,"harmony_direction":harmony_direction,"data_root":root,"repo":repo,"source":source,"reference":reference,"start":if whole_song {0.0}else{start},"seconds":seconds,"whole_song":whole_song,"separate":separate,"extractor":extractor,"diffusion_steps":50,"pitch_smoothing":true,"seed":42,"backing_gain":backing_gain,"output":dir,"result":dir.join("result.json")})).map_err(|e|e.to_string())?;
 
     if let Err(error)=fs::write(dir.join("request.json"),&data){let _=child.kill();let _=child.wait();return Err(error.to_string());}
 
@@ -870,14 +907,14 @@ pub async fn singing_band_mix(app:tauri::AppHandle,paths:Vec<String>,gains:Vec<f
     }).await.map_err(|e|e.to_string())?
 }
 
-/// Only the generated trained Mana vocal and a separately imported backing WAV
+/// Only the generated trained vocal and a separately imported backing WAV
 /// may be mixed. Both files must live under the app's own singing exports.
 fn english_mix_input_shapes(vocal:&Path,backing:&Path)->bool{
  let voice_name=vocal.file_name().and_then(|s|s.to_str());
  let backing_name=backing.file_name().and_then(|s|s.to_str());
  let voice_dir=vocal.parent().and_then(Path::file_name).and_then(|s|s.to_str()).unwrap_or("");
  let backing_dir=backing.parent().and_then(Path::file_name).and_then(|s|s.to_str()).unwrap_or("");
- voice_name==Some("vc_mana-trained-v1.wav") &&
+ matches!(voice_name,Some("vc_mana-trained-v1.wav"|"vc_mousey-trained-v2.wav")) &&
  !voice_dir.is_empty()&&voice_dir.chars().all(|c|c.is_ascii_digit()) &&
  backing_name==Some("track.wav")&&backing_dir.starts_with("import-")&&
  backing_dir.len()>7&&backing_dir[7..].chars().all(|c|c.is_ascii_digit())
@@ -893,7 +930,7 @@ pub async fn songbook_mix_translation_backing(vocal:String,backing:String)
   let b=Path::new(&backing).canonicalize().map_err(|_|"Approved imported backing is missing.")?;
   if v==b||!v.starts_with(&root)||!b.starts_with(&root)||
      !v.is_file()||!b.is_file()||!english_mix_input_shapes(&v,&b){
-   return Err("Choose a generated trained Mana vocal and an imported instrumental backing.".to_string());
+   return Err("Choose a generated trained vocal and an imported instrumental backing.".to_string());
   }
   let length=wav_seconds(&v).ok_or("Could not read Mana vocal duration.")?;
   let backing_length=wav_seconds(&b).ok_or("Could not read imported backing duration.")?;
@@ -947,8 +984,11 @@ mod english_guide_mix_tests{
   assert!(!english_mix_input_shapes(
    Path::new("/exports/singing/import-123/track.wav"),
    Path::new("/exports/singing/import-987654/track.wav")));
-  assert!(!english_mix_input_shapes(
+  assert!(english_mix_input_shapes(
    Path::new("/exports/singing/123456/vc_mousey-trained-v2.wav"),
+   Path::new("/exports/singing/import-987654/track.wav")));
+  assert!(!english_mix_input_shapes(
+   Path::new("/exports/singing/123456/vc_unknown.wav"),
    Path::new("/exports/singing/import-987654/track.wav")));
   assert!(!english_mix_input_shapes(
    Path::new("/exports/singing/123456/vc_mana-trained-v1.wav"),
@@ -1143,4 +1183,23 @@ mod local_cover_folder_tests{
    dir.join("ignore.txt").to_string_lossy().to_string()).is_err());
   fs::remove_dir_all(dir).unwrap();
  }
+}
+
+#[tauri::command]
+pub async fn japanese_library(app:tauri::AppHandle,pick:Option<String>)->Result<serde_json::Value,String>{
+    let root=Path::new("C:/AI/ManaAI-CV-2");
+    let script=app.path().resolve("scripts/remote_anime_library.py",tauri::path::BaseDirectory::Resource)
+        .ok().filter(|p|p.is_file()).unwrap_or_else(||root.join("scripts/remote_anime_library.py"));
+    tauri::async_runtime::spawn_blocking(move ||{
+        let mut cmd=Command::new(root.join("data/music-tools/Scripts/python.exe"));
+        cmd.args(["-I","-B"]).arg(script);
+        if let Some(key)=pick {
+            if key.len()!=64||!key.bytes().all(|b|b.is_ascii_hexdigit()){return Err("Invalid library selection.".to_string());}
+            cmd.arg(key);
+        }
+        #[cfg(windows)] {use std::os::windows::process::CommandExt;cmd.creation_flags(0x08000000);}
+        let result=cmd.output().map_err(|_|"Cannot start library reader.".to_string())?;
+        if !result.status.success(){return Err("Library import failed. Check account, playlist, recording size and disk reserve.".to_string());}
+        serde_json::from_slice(&result.stdout).map_err(|_|"Invalid library response.".to_string())
+    }).await.map_err(|e|e.to_string())?
 }

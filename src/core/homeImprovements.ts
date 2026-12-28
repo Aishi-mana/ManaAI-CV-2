@@ -13,7 +13,7 @@ export type HomeImprovementItem=keyof typeof homeImprovementCatalog;
 export type HomeImprovementGoal={id:string;owner:TownCharacter;item:HomeImprovementItem;spot:'left'|'middle'|'right';reason:string;createdAt:string;purchasedAt?:string;installedAt?:string;cancelledAt?:string};
 export type HomeImprovementState={goals:HomeImprovementGoal[];checked:Partial<Record<TownCharacter,string>>};
 export const homePurchaseKey=(g:HomeImprovementGoal)=>`home-purchase:${g.id}`;
-export const improvementHome=(owner:TownCharacter):ManaverseArea=>owner==='mana'?'bedroom':residentProfiles[owner].home;
+export const improvementHome=(owner:TownCharacter):ManaverseArea=>owner==='mana'?'bedroom':owner==='git-coffee'||owner==='office-coffee'?residentProfiles[owner].upstairs!:residentProfiles[owner].home;
 export function homeImprovementAnchor(owner:TownCharacter,spot:HomeImprovementGoal['spot'],desk?:{x:number;y:number;width:number;mirrored?:boolean}){
  const index=['left','middle','right'].indexOf(spot);
  if(owner==='mana'){if(!desk)return;const part=[.3,.48,.64][index];return {x:(desk.x+desk.width*(desk.mirrored?1-part:part))/799*100,y:(desk.y+desk.width*.49)/698*100,width:desk.width*.13/799*100};}

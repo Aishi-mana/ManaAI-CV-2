@@ -12,6 +12,7 @@ function runAudit(){
  const env=runtime(),load=env.load,roomApi=load('src/core/companionRoom.ts'),wallet=load('src/core/townEconomy.ts'),nav=load('src/core/manaverseNavigation.ts'),workforce=load('src/core/workforce.ts'),recovery=load('src/core/returnActivitySpot.ts'),timeline=[];
  const iso=offset=>new Date(env.now+offset).toISOString();
  const room={current:roomApi.validateRoom({sharedMemories:[{id:'existing',owner:'mana',with:'aishi',at:iso(-3600000),activity:'Reading',fact:'An earlier recorded reading session.'}],economy:wallet.validateTownEconomy(undefined)})};
+ room.current=wallet.observeWeeklyChildAllowance(room.current,'2026-11-29',iso(0));
  const balances=JSON.stringify(room.current.economy.balances),proofs=JSON.stringify(room.current.economy.processed);
  function checkpoint(label){roomApi.saveRoom(room.current);room.current=roomApi.loadRoom();timeline.push({label,at:iso(0),newSharedMemories:(room.current.sharedMemories??[]).length-1,earnedCoins:JSON.stringify(room.current.economy.balances)!==balances,completedLessons:(room.current.residentLessons?.lessons??[]).filter(l=>l.result==='completed').length});}
  checkpoint('Initial save and reopen');
@@ -36,7 +37,7 @@ function runAudit(){
  env.advance(2*3600000);const returned=load('src/core/manaverseReturn.ts').prepareManaverseReturn(room.current,{checkpoint:{at:new Date(created).toISOString(),timeZone:ZONE}},ZONE,new env.Clock());room.current=returned.room;checkpoint('Reopen after the gathering window passed');
  const cancelled=room.current.characterGatherings[0].status;
  checkpoint('Repeat save and reopen: no resurrection or duplicate rewards');
- return {method:'Isolated actual route planners, movement, recovery hooks and in-memory save/load. No live saves or model calls.',timeline,expiredGathering:cancelled,balancesPreserved:JSON.stringify(room.current.economy.balances)===balances,paymentProofsPreserved:JSON.stringify(room.current.economy.processed)===proofs,oldMemoryPreserved:room.current.sharedMemories.some(m=>m.id==='existing')};
+ return {method:'Isolated actual route planners, movement, recovery hooks and in-memory save/load. No live saves or model calls.',timeline,expiredGathering:cancelled,economyChanges:room.current.economy.receipts.map(r=>({id:r.id,amount:r.amount,from:r.from,to:r.to})),balancesPreserved:JSON.stringify(room.current.economy.balances)===balances,paymentProofsPreserved:JSON.stringify(room.current.economy.processed)===proofs,oldMemoryPreserved:room.current.sharedMemories.some(m=>m.id==='existing')};
 }
 module.exports={runtime,runAudit};
 if(require.main===module){const report=runAudit(),dir=path.resolve(__dirname,'../work/town-events');fs.writeFileSync(path.join(dir,'setback-recovery-report.json'),JSON.stringify(report,null,2));fs.writeFileSync(path.join(dir,'setback-recovery-report.txt'),[

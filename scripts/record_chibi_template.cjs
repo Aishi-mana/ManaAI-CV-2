@@ -1,0 +1,10 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{loader}=require('./manaverse-balance-audit.cjs');
+const root=path.resolve(__dirname,'..'),read=file=>JSON.parse(fs.readFileSync(path.join(root,file),'utf8')),load=loader();
+const {townActorIds,townActors}=load('src/core/townCharacters.ts'),{avatarProportions}=load('src/core/characterProportions.ts'),{townArt}=load('src/core/townArt.ts'),{CHIBI_SPRITE_TEMPLATE}=load('src/core/spriteTemplate.ts');
+const jobs=read('work/town-events/chibi-template/results.json'),aliases=read('src/core/chibiArtManifest.json'),actions=read('src/core/chibiActionsManifest.json'),metrics=read('src/core/chibiArtMetrics.json'),templates=read('work/town-events/chibi-template/review.json');
+if(jobs.length!==16||Object.keys(metrics).length!==16)throw Error('Cannot record a partial cast.');
+const files=new Set([...Object.values(aliases),...templates.map(a=>a.template),...Object.values(actions).flatMap(a=>Object.values(a).flat())]);
+const assets=[...files].sort().map(target=>({path:target,sha256:crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'public',target))).digest('hex')}));
+const actors=townActorIds.filter(id=>id!=='pet-bot').map(id=>({id,name:townActors[id].name,...avatarProportions(id),idleArt:townArt(townActors[id].mapImage),metrics:metrics[id]}));
+fs.writeFileSync(path.join(root,'docs/manaverse/chibi-template-manifest.json'),JSON.stringify({version:1,method:'Built-in ImageGen for individual action drawings; existing approved chibi base art retained. Only crop, common-scale resize, registration, padding and lossless WebP encoding during packaging.',template:CHIBI_SPRITE_TEMPLATE,actors,jobs,templates,assets},null,2)+'\n');
+console.log(`Recorded ${actors.length} chibi avatars, ${jobs.length} action sheets and ${assets.length} assets.`);

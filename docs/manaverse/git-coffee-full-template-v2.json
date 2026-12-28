@@ -1,0 +1,278 @@
+{
+  "version": 2,
+  "resident": "git-coffee",
+  "age": "9\u201310",
+  "status": "Rightmost older-child reference",
+  "canvas": 443,
+  "floor": 435,
+  "columns": 4,
+  "rows": 5,
+  "slots": [
+    "idle",
+    "blink",
+    "think",
+    "wave",
+    "read",
+    "sketch",
+    "work",
+    "window",
+    "sleep",
+    "drag",
+    "rest",
+    "play",
+    "walk-contact-a",
+    "walk-down-a",
+    "walk-pass-a",
+    "walk-up-a",
+    "walk-contact-b",
+    "walk-down-b",
+    "walk-pass-b",
+    "walk-up-b"
+  ],
+  "assets": {
+    "idle": "./companion-room/git-coffee-template-v2/git-coffee-idle.webp",
+    "blink": "./companion-room/git-coffee-template-v2/git-coffee-blink.webp",
+    "think": "./companion-room/git-coffee-template-v2/git-coffee-think.webp",
+    "wave": "./companion-room/git-coffee-template-v2/git-coffee-wave.webp",
+    "read": "./companion-room/git-coffee-template-v2/git-coffee-read.webp",
+    "sketch": "./companion-room/git-coffee-template-v2/git-coffee-sketch.webp",
+    "work": "./companion-room/git-coffee-template-v2/git-coffee-work.webp",
+    "window": "./companion-room/git-coffee-template-v2/git-coffee-window.webp",
+    "sleep": "./companion-room/git-coffee-template-v2/git-coffee-sleep.webp",
+    "drag": "./companion-room/git-coffee-template-v2/git-coffee-drag.webp",
+    "rest": "./companion-room/git-coffee-template-v2/git-coffee-rest.webp",
+    "play": "./companion-room/git-coffee-template-v2/git-coffee-play.webp",
+    "walk-contact-a": "./companion-room/git-coffee-template-v2/git-coffee-walk-contact-a.webp",
+    "walk-down-a": "./companion-room/git-coffee-template-v2/git-coffee-walk-down-a.webp",
+    "walk-pass-a": "./companion-room/git-coffee-template-v2/git-coffee-walk-pass-a.webp",
+    "walk-up-a": "./companion-room/git-coffee-template-v2/git-coffee-walk-up-a.webp",
+    "walk-contact-b": "./companion-room/git-coffee-template-v2/git-coffee-walk-contact-b.webp",
+    "walk-down-b": "./companion-room/git-coffee-template-v2/git-coffee-walk-down-b.webp",
+    "walk-pass-b": "./companion-room/git-coffee-template-v2/git-coffee-walk-pass-b.webp",
+    "walk-up-b": "./companion-room/git-coffee-template-v2/git-coffee-walk-up-b.webp"
+  },
+  "metrics": {
+    "idle": {
+      "bounds": [
+        132,
+        85,
+        312,
+        435
+      ],
+      "scale": 1.09717868338558,
+      "sha256": "6baf8d94832094743eb9e4515d0664f43c8a1c61264a340e27cee8ed5b1c2b45"
+    },
+    "blink": {
+      "bounds": [
+        132,
+        85,
+        312,
+        435
+      ],
+      "scale": 1.09717868338558,
+      "sha256": "4d5bb8b79f29e1f4f238d557b26c5dd064a2baa23227668e674a0a4bfd2c52a4"
+    },
+    "think": {
+      "bounds": [
+        132,
+        85,
+        312,
+        435
+      ],
+      "scale": 1.09717868338558,
+      "sha256": "8ac15720a69a290260abc6cb53576c1741d400d4906c885752ed5a96edc5d92b"
+    },
+    "wave": {
+      "bounds": [
+        130,
+        85,
+        315,
+        435
+      ],
+      "scale": 1.09717868338558,
+      "sha256": "a4ed79c208fe2929872ef4b86834399c9615ead6c55d75be0631053d3634463e"
+    },
+    "read": {
+      "bounds": [
+        132,
+        84,
+        325,
+        435
+      ],
+      "scale": 1.09717868338558,
+      "sha256": "dbfe9c50497c63d5f87bbb34f99dc1e2e02f6796075141df9ad744c4e569391c"
+    },
+    "sketch": {
+      "bounds": [
+        132,
+        84,
+        331,
+        435
+      ],
+      "scale": 1.09717868338558,
+      "sha256": "bc66ad3de1e2d20f08949b45833116be1db6463045d9ec9ce5d48e6e72d9bf8d"
+    },
+    "work": {
+      "bounds": [
+        132,
+        84,
+        335,
+        435
+      ],
+      "scale": 1.09717868338558,
+      "sha256": "06cc5a197cd20da3f196c5d00fb5a2f63e2d3aaec476262cbc7715745c5ea2a4"
+    },
+    "window": {
+      "bounds": [
+        133,
+        86,
+        310,
+        435
+      ],
+      "scale": 1.09717868338558,
+      "sha256": "b1461864b8c4f811cf6711460084c2018d8b1ae16651e7d84255abef852bcf24"
+    },
+    "sleep": {
+      "bounds": [
+        46,
+        138,
+        396,
+        304
+      ],
+      "scale": 1.0385756676557865,
+      "sha256": "898b0a0c6a5f3e800e3b51acf19adabc8ac5da45952acd197d1242febe8137da"
+    },
+    "drag": {
+      "bounds": [
+        132,
+        83,
+        313,
+        435
+      ],
+      "scale": 1.09717868338558,
+      "sha256": "349c57956a8c89ab8229f5eeed71b9389c0ca9991be3e28389e4d66c935a89cb"
+    },
+    "rest": {
+      "bounds": [
+        130,
+        101,
+        313,
+        435
+      ],
+      "scale": 1.09717868338558,
+      "sha256": "143eaaf049d824647b3edca73b8426fd96d6aa807895fa74eb5972e1151bf720"
+    },
+    "play": {
+      "bounds": [
+        123,
+        155,
+        330,
+        435
+      ],
+      "scale": 1.09717868338558,
+      "sha256": "935c3492f445dbd68efabdc2ccca05241bbf88a036e26bed343b580746c6378f"
+    },
+    "walk-contact-a": {
+      "bounds": [
+        133,
+        87,
+        309,
+        435
+      ],
+      "scale": 0.8433734939759037,
+      "sha256": "3af72d64ebbf85b2256f839208d2b180f512cea1fff445abc5fc591f2b770c13"
+    },
+    "walk-down-a": {
+      "bounds": [
+        136,
+        88,
+        306,
+        435
+      ],
+      "scale": 0.8433734939759037,
+      "sha256": "fa0e6f1762055e2a03e12eedd92fc3440aa74e7278237471c8d1205d045f67e8"
+    },
+    "walk-pass-a": {
+      "bounds": [
+        137,
+        88,
+        307,
+        435
+      ],
+      "scale": 0.8433734939759037,
+      "sha256": "d03efdf2e90e88fcc0688fabdaa4853a9350a79474fb994f8e5b6683c2fb2121"
+    },
+    "walk-up-a": {
+      "bounds": [
+        137,
+        90,
+        307,
+        435
+      ],
+      "scale": 0.8433734939759037,
+      "sha256": "056ef5e4e1d376c6c8feec073be3922a86f5a5de62688125ef0a9e3f22654ebd"
+    },
+    "walk-contact-b": {
+      "bounds": [
+        137,
+        85,
+        307,
+        435
+      ],
+      "scale": 0.8433734939759037,
+      "sha256": "daebd8741ba8db3312edffb1871feff23531b01804f43a46f3d27db077b17637"
+    },
+    "walk-down-b": {
+      "bounds": [
+        137,
+        89,
+        307,
+        435
+      ],
+      "scale": 0.8433734939759037,
+      "sha256": "82e1223f12a09d840792f1e4ced2c3b0cb53f9878dfaf1905f6d8e2dc01e3b7e"
+    },
+    "walk-pass-b": {
+      "bounds": [
+        137,
+        88,
+        307,
+        435
+      ],
+      "scale": 0.8433734939759037,
+      "sha256": "77cd9db6d8baa5aff619ddf551560f5559a609945115c734f652dfe7ad82b567"
+    },
+    "walk-up-b": {
+      "bounds": [
+        137,
+        91,
+        307,
+        435
+      ],
+      "scale": 0.8433734939759037,
+      "sha256": "0d117138c38384272115cf91b17f36a69b582de6f996406cf26e0e9c4f92e40d"
+    }
+  },
+  "walk": {
+    "frameMs": 90,
+    "frames": [
+      "./companion-room/git-coffee-template-v2/git-coffee-walk-contact-a.webp",
+      "./companion-room/git-coffee-template-v2/git-coffee-walk-down-a.webp",
+      "./companion-room/git-coffee-template-v2/git-coffee-walk-pass-a.webp",
+      "./companion-room/git-coffee-template-v2/git-coffee-walk-up-a.webp",
+      "./companion-room/git-coffee-template-v2/git-coffee-walk-contact-b.webp",
+      "./companion-room/git-coffee-template-v2/git-coffee-walk-down-b.webp",
+      "./companion-room/git-coffee-template-v2/git-coffee-walk-pass-b.webp",
+      "./companion-room/git-coffee-template-v2/git-coffee-walk-up-b.webp"
+    ]
+  },
+  "atlas": "./companion-room/git-coffee-template-v2/git-coffee-full-template.webp",
+  "proportions": {
+    "heads": 2.5,
+    "standingHeight": 350,
+    "adultStandingHeight": 420,
+    "sharedCanvasWidth": 168.76190476190476,
+    "bakedRelativeHeight": true
+  },
+  "method": "Built-in ImageGen full-body cutouts; crop, uniform registration and lossless encoding only."
+}

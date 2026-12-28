@@ -1,0 +1,19 @@
+{
+  "mana-movement": {
+    "reference": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-ff84afac-732c-4523-9186-2d28ce0b8fbd.png",
+    "references": [
+      "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-ff84afac-732c-4523-9186-2d28ce0b8fbd.png",
+      "C:/AI/ManaAI-CV-2/public/companion-room/mana_walk_3.webp"
+    ],
+    "prompt": "Edit ONLY the BOTTOM ROW, THIRD CELL of the FIRST reference sheet. The other ELEVEN cells must remain unchanged. In bottom row third cell, make Mana's BLACK SOCK leg extend FORWARD toward screen RIGHT, and her WHITE SOCK leg trail BEHIND toward screen LEFT. The second reference shows exactly this opposite-foot contact and is POSE ONLY; retain the first sheet's style, head size, child body scale, outfit and face. This must be the opposite contact to bottom row cell1, where the white sock is forward. Do not repeat the white-leading contact. Gentle low-foot walking, no high knee. Keep 4 columns by 3 rows, exact same cell spacing and baseline. No new props, activities, text, icons or ground. True transparent background.",
+    "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-2bb98f2b-08ed-4451-ad76-13ff3b41e652.png",
+    "preparation": {
+      "prompt": "Create ONLY Mana's IDLE and WALK animation sheet. Use FIRST reference for her exact identity and child body proportions, SECOND for the clean cel-shaded anime game style. Seven-to-eight-year-old girl, silver-white long hair, blue eyes, black cat-ear cyan headphones, white/black tech hoodie, black shorts, white socks/sneakers. EXACT 4 columns by 3 rows, equal cells, full uncropped figure in each cell. ROW 1: four almost identical relaxed STANDING IDLE poses, hands down, slight eye/blink changes only. ROW 2: four more almost identical STANDING IDLE poses with tiny breathing/blink changes. ROW 3: cell1 WALK left-foot contact, cell2 WALK passing feet close, cell3 WALK opposite right-foot contact, cell4 same standing idle as first cell. Gentle low feet, not marching. SAME head size, body scale and floor baseline in every standing/walking frame. CRITICAL: NO watering can, book, console, phone, drawing, window, sleeping, lying down, dragged pose, lifted arms, text, symbols or icons anywhere. All TWELVE cells must show her upright on her feet, only the three specified walk cells have leg motion. True transparent background, no ground or shadow. Do not add other actions.",
+      "references": [
+        "C:/AI/ManaAI-CV-2/public/companion-room/mana_idle_1.webp",
+        "C:/AI/ManaAI-CV-2/public/companion-room/workforce/gem-idle-cel-v3.webp"
+      ],
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-ff84afac-732c-4523-9186-2d28ce0b8fbd.png"
+    }
+  }
+}

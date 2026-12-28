@@ -5,18 +5,53 @@ import type {SharedMemory,TownCharacter} from './residentRelationships';
 import {journalClock} from './clock';
 
 export const townGoalChoices={
- 'git-coffee':[{id:'wind-up-collection',title:'Explore three workshop ideas',target:3,activity:'tinker'}],
- 'office-coffee':[{id:'reading-notes',title:'Keep three useful reading notes',target:3,activity:'read'}],
- gem:[{id:'reading-notes',title:'Collect three ideas worth my attention',target:3,activity:'read'}],
- banan:[{id:'reading-notes',title:'Keep three curious observations',target:3,activity:'read'}],
- mira:[{id:'sketch-collection',title:'Draw three little discoveries',target:3,activity:'sketch'}],
- edda:[{id:'reading-notes',title:'Collect three town reading notes',target:3,activity:'read'}],
- bram:[{id:'reading-notes',title:'Collect three recipe-reading notes',target:3,activity:'read'}],
- tessa:[{id:'wind-up-collection',title:'Design three workshop trinkets',target:3,activity:'tinker'}],
- orion:[{id:'wind-up-collection',title:'Make three workshop trinkets',target:3,activity:'tinker'}],
- atlas:[{id:'reading-notes',title:'Collect three review notes',target:3,activity:'read'}],
- iris:[{id:'reading-notes',title:'Collect three reading notes',target:3,activity:'read'}],
- nova:[{id:'sketch-collection',title:'Collect three sketches',target:3,activity:'sketch'}],
+ soren:[{id:'reading-notes',title:'Keep three personal swimming notes',target:3,activity:'read'},
+  {id:'sketch-collection',title:'Sketch three tide patterns from the safe shore',target:3,activity:'sketch'}],
+ mallow:[{id:'reading-notes',title:'Keep three personal seasonal fruit notes',target:3,activity:'read'},
+  {id:'sketch-collection',title:'Sketch three seasonal fruit basket ideas',target:3,activity:'sketch'}],
+ fenn:[{id:'reading-notes',title:'Keep three personal maps notes',target:3,activity:'read'},
+  {id:'sketch-collection',title:'Sketch three routes around town',target:3,activity:'sketch'}],
+ rhea:[{id:'reading-notes',title:'Keep three personal ribbon crafts notes',target:3,activity:'read'},
+  {id:'sketch-collection',title:'Sketch three ribbon and bow shapes',target:3,activity:'sketch'}],
+ corin:[{id:'reading-notes',title:'Keep three personal ceramics notes',target:3,activity:'read'},
+  {id:'sketch-collection',title:'Sketch three ceramic shapes',target:3,activity:'sketch'}],
+ solene:[{id:'reading-notes',title:'Keep three personal sewing notes',target:3,activity:'read'},
+  {id:'sketch-collection',title:'Sketch three simple stitch patterns',target:3,activity:'sketch'}],
+ ellis:[{id:'sketch-collection',title:'Sketch three quiet routes through town',target:3,activity:'sketch'},
+  {id:'reading-notes',title:'Keep three notes about quiet places in town',target:3,activity:'read'}],
+ tavi:[{id:'reading-notes',title:'Keep three practical notes about caring for the building',target:3,activity:'read'},
+  {id:'sketch-collection',title:'Sketch three details around the lobby and garden',target:3,activity:'sketch'}],
+
+ neri:[{id:'sketch-collection',title:'Sketch three little shore discoveries',target:3,activity:'sketch'},
+  {id:'reading-notes',title:'Keep three notes about small shore discoveries',target:3,activity:'read'}],
+ pax:[{id:'reading-notes',title:'Keep three useful market reading notes',target:3,activity:'read'},
+  {id:'sketch-collection',title:'Sketch three stall displays that catch your eye',target:3,activity:'sketch'}],
+ 'git-coffee':[{id:'reading-notes',title:'Collect three ideas from engineering reading',target:3,activity:'read'},
+  {id:'sketch-collection',title:'Sketch three small mechanisms or machine ideas',target:3,activity:'sketch'}],
+ 'office-coffee':[{id:'reading-notes',title:'Keep three useful reading notes',target:3,activity:'read'},
+  {id:'sketch-collection',title:'Sketch three favorite coffee-shop details',target:3,activity:'sketch'}],
+ gem:[{id:'reading-notes',title:'Collect three ideas worth my attention',target:3,activity:'read'},
+  {id:'sketch-collection',title:'Sketch three quiet corners worth returning to',target:3,activity:'sketch'}],
+ banan:[{id:'reading-notes',title:'Keep three curious observations',target:3,activity:'read'},
+  {id:'sketch-collection',title:'Sketch three tiny things that make you curious',target:3,activity:'sketch'}],
+ mira:[{id:'sketch-collection',title:'Draw three little discoveries',target:3,activity:'sketch'},
+  {id:'reading-notes',title:'Keep three notes about things you noticed',target:3,activity:'read'}],
+ edda:[{id:'reading-notes',title:'Collect three town reading notes',target:3,activity:'read'},
+  {id:'sketch-collection',title:'Sketch three cozy reading places around town',target:3,activity:'sketch'}],
+ bram:[{id:'reading-notes',title:'Collect three recipe-reading notes',target:3,activity:'read'},
+  {id:'sketch-collection',title:'Sketch three pastry shapes for the café menu',target:3,activity:'sketch'}],
+ tessa:[{id:'wind-up-collection',title:'Design three workshop trinkets',target:3,activity:'tinker'},
+  {id:'workshop-puzzle',title:'Make a little puzzle from a workbench idea',target:1,activity:'tinker'},
+  {id:'reading-notes',title:'Keep three notes about useful mechanisms',target:3,activity:'read'}],
+ orion:[{id:'wind-up-collection',title:'Make three workshop trinkets',target:3,activity:'tinker'},
+  {id:'workshop-puzzle',title:'Turn a clever mechanism idea into a puzzle',target:1,activity:'tinker'},
+  {id:'reading-notes',title:'Collect three notes about clever mechanisms',target:3,activity:'read'}],
+ atlas:[{id:'reading-notes',title:'Collect three review notes',target:3,activity:'read'},
+  {id:'sketch-collection',title:'Sketch three small scenes worth remembering',target:3,activity:'sketch'}],
+ iris:[{id:'reading-notes',title:'Collect three reading notes',target:3,activity:'read'},
+  {id:'sketch-collection',title:'Sketch three details from a story or place',target:3,activity:'sketch'}],
+ nova:[{id:'sketch-collection',title:'Collect three sketches',target:3,activity:'sketch'},
+  {id:'reading-notes',title:'Keep three notes about the night sky',target:3,activity:'read'}],
  luna:[{id:'sketch-collection',title:'Collect three sketches',target:3,activity:'sketch'},
   {id:'sketch-with-friends',title:'Share two sketching afternoons',target:2,activity:'shared-sketch'}],
  lyra:[{id:'reading-notes',title:'Make notes from three reading sessions',target:3,activity:'read'},
@@ -26,15 +61,18 @@ export const townGoalChoices={
   {id:'shared-workbench',title:'Build something together at the workshop',target:1,activity:'shared-tinker'}],
 } as const;
 type Choice=(typeof townGoalChoices)[TownCharacter][number];
-export type TownGoalId=Choice['id'];
+const sharedWalkNoteChoice={id:'shared-walk-note',title:'Make one short note from a shared park walk',target:1,activity:'shared-walk-note'} as const;
+type TownGoalChoice=Choice|typeof sharedWalkNoteChoice;
+export type TownGoalId=TownGoalChoice['id'];
 export type TownProjectSession={eventId:string;at:string;action:string};
+export type TownCreationDisplayEvent={at:string;action:'displayed'|'removed'};
 export interface TownPersonalGoal {
- id:string;owner:TownCharacter;credits?:TownCharacter[];choice:Choice['id'];reason:string;createdAt:string;
- evidence:string[];completedAt?:string;
+ id:string;owner:TownCharacter;credits?:TownCharacter[];choice:TownGoalId;reason:string;createdAt:string;
+ evidence:string[];completedAt?:string;publicDisplayAt?:string;publicDisplayHistory?:TownCreationDisplayEvent[];
  sessions?:TownProjectSession[];startedBy?:'aishi';creationPending?:true;creation?:ProjectCreation;
 }
 export function townGoalChoice(goal:TownPersonalGoal){
- return townGoalChoices[goal.owner].find(choice=>choice.id===goal.choice)!;
+ return townGoalChoices[goal.owner].find(choice=>choice.id===goal.choice)??(goal.choice==='shared-walk-note'?sharedWalkNoteChoice:undefined)!;
 }
 export function validateTownPersonalGoals(value:unknown):TownPersonalGoal[]{
  if(!Array.isArray(value))return [];
@@ -45,7 +83,7 @@ export function validateTownPersonalGoals(value:unknown):TownPersonalGoal[]{
    !Object.prototype.hasOwnProperty.call(townGoalChoices,String(item.owner))||typeof item.createdAt!=='string'||
    !Number.isFinite(Date.parse(item.createdAt))||typeof item.reason!=='string'||!item.reason.trim())continue;
   const owner=item.owner as TownCharacter;
-  const choice=townGoalChoices[owner].find(choice=>choice.id===item.choice);
+  const choice=townGoalChoices[owner].find(choice=>choice.id===item.choice)??(item.choice==='shared-walk-note'?sharedWalkNoteChoice:undefined);
   if(!choice)continue;
   const evidence=Array.isArray(item.evidence)?[...new Set(item.evidence.filter((id):id is string=>typeof id==='string'&&!!id&&id.length<=220))].slice(0,choice.target):[];
   const completedAt=evidence.length===choice.target&&typeof item.completedAt==='string'&&
@@ -60,11 +98,32 @@ export function validateTownPersonalGoals(value:unknown):TownPersonalGoal[]{
   ids.add(item.id);
   const goal:TownPersonalGoal={id:item.id.slice(0,220),owner,choice:choice.id,reason:item.reason.trim().slice(0,180),createdAt:item.createdAt,evidence,...(completedAt?{completedAt}:{}),...(sessions.length?{sessions}:{}),...(item.startedBy==='aishi'?{startedBy:'aishi' as const}:{})};
   const creation=validateProjectCreation(item.creation,goal);
-  if(creation)goal.creation=creation;
+  if(creation){goal.creation=creation;
+   const publicDisplayAt=typeof item.publicDisplayAt==='string'&&Number.isFinite(Date.parse(item.publicDisplayAt))&&Date.parse(item.publicDisplayAt)<=Date.now()&&Date.parse(item.publicDisplayAt)>=Date.parse(completedAt!)?item.publicDisplayAt:undefined;
+   if(publicDisplayAt)goal.publicDisplayAt=publicDisplayAt;
+   const history=Array.isArray(item.publicDisplayHistory)?item.publicDisplayHistory.flatMap(event=>isRecord(event)&&typeof event.at==='string'&&Number.isFinite(Date.parse(event.at))&&Date.parse(event.at)>=Date.parse(completedAt!)&&Date.parse(event.at)<=Date.now()&&(event.action==='displayed'||event.action==='removed')?[{at:event.at,action:event.action} as TownCreationDisplayEvent]:[]).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at)).slice(-64):[];
+   if(history.length)goal.publicDisplayHistory=history;
+   else if(publicDisplayAt)goal.publicDisplayHistory=[{at:publicDisplayAt,action:'displayed'}];
+  }
   else if(completedAt&&sessions.length===evidence.length&&item.creationPending===true)goal.creationPending=true;
   goals.push(goal);
  }
  return [...goals.filter(goal=>!goal.completedAt),...goals.filter(goal=>goal.completedAt)];
+}
+export const TOWN_PUBLIC_CREATION_CAPACITY=8;
+export function townPublicCreations(goals:readonly TownPersonalGoal[],now=Date.now()){
+ return goals.filter(goal=>!!goal.completedAt&&!!goal.creation&&!!goal.publicDisplayAt&&Date.parse(goal.publicDisplayAt)<=now)
+  .slice().sort((a,b)=>Date.parse(b.publicDisplayAt!)-Date.parse(a.publicDisplayAt!));
+}
+/** Aishi can pin only a validated, completed creation; the saved creator credit stays attached. */
+export function setTownCreationPublicDisplay(goals:TownPersonalGoal[],id:string,display:boolean,now=new Date()):TownPersonalGoal[]|undefined{
+ const goal=goals.find(item=>item.id===id);
+ if(!goal?.completedAt||!goal.creation||Date.parse(goal.completedAt)>now.getTime())return;
+ const already=!!goal.publicDisplayAt;
+ if(display&&!already&&townPublicCreations(goals,now.getTime()).length>=TOWN_PUBLIC_CREATION_CAPACITY)return;
+ if(display===already)return goals;
+ const history=[...(goal.publicDisplayHistory??[]),{at:now.toISOString(),action:display?'displayed' as const:'removed' as const}].slice(-64);
+ return validateTownPersonalGoals(goals.map(item=>item.id===id?{...item,publicDisplayHistory:history,...(display?{publicDisplayAt:now.toISOString()}:{publicDisplayAt:undefined})}:item));
 }
 export function canChooseTownGoal(goals:TownPersonalGoal[],owner:TownCharacter,now=Date.now()){
  const previous=goals.filter(goal=>goal.owner===owner);
@@ -85,15 +144,15 @@ export function readTownGoal(raw:string,owner:TownCharacter,now=new Date()):Town
  }catch{return;}
 }
 export function progressTownGoals(goals:TownPersonalGoal[],eventId:string,action:string,outcome:string,participants:readonly SharedMemory['with'][],now=new Date(),timeZone='Asia/Singapore'):TownPersonalGoal[]{
- const sketch=action==='home-sketch'||action==='aishi-sketch'||action==='aishi-group-sketch'||/^(?:resident-)?park-meetup$/.test(action)&&outcome.includes('sketched');
- const read=action==='home-read'||action==='aishi-read'||action==='aishi-group-read'||/^aishi-hangout-read-(?:mana|luna|lyra)-/.test(action)||/^(?:resident-)?park-meetup$/.test(action)&&outcome.includes('read together');
- const tinker=action==='workshop-tinkering'||action==='aishi-tinker';
+ const sketch=action==='offline-sketch'||action==='home-sketch'||action==='aishi-sketch'||action==='aishi-group-sketch'||/^(?:resident-)?park-meetup$/.test(action)&&outcome.includes('sketched');
+ const read=action==='offline-read'||action==='home-read'||action==='aishi-read'||action==='aishi-group-read'||/^aishi-hangout-read-(?:mana|luna|lyra)-/.test(action)||/^(?:resident-)?park-meetup$/.test(action)&&outcome.includes('read together');
+ const tinker=action==='offline-tinker'||action==='workshop-tinkering'||action==='aishi-tinker';
  let changed=false;
  const next=goals.map(goal=>{
   if(goal.completedAt||!participants.includes(goal.owner)||goal.evidence.includes(eventId)||now.getTime()<Date.parse(goal.createdAt))return goal;
   const choice=townGoalChoice(goal);
   const activity=choice.activity.replace('shared-','');
-  if(choice.activity.startsWith('shared-')&&participants.length<2||!(activity==='sketch'&&sketch||activity==='read'&&read||activity==='tinker'&&tinker||activity==='bottle'&&action==='home-bottle'))return goal;
+  if(choice.activity.startsWith('shared-')&&participants.length<2||!(activity==='sketch'&&sketch||activity==='read'&&read||activity==='tinker'&&tinker||activity==='bottle'&&(action==='offline-bottle'||action==='home-bottle')))return goal;
   const day=journalClock(now,timeZone).date;
   if(goal.sessions?.some(session=>journalClock(new Date(session.at),timeZone).date===day))return goal;
   changed=true;
@@ -141,5 +200,6 @@ export function townProjectMilestone(goal:TownPersonalGoal,sourceAction:string){
 
 export function townProjectCompletionPrompt(goal:TownPersonalGoal){
  if(!goal.completedAt)return;
- return `You have just finished the planned sessions for your little project: ${townGoalChoice(goal).title}. Recorded progress: ${goal.evidence.length} completed sessions. Aishi is here. Tell Aishi in one warm, short sentence how you feel about finishing. Speak directly as yourself, without narration or stage directions. Only refer to the recorded work; do not invent an illustration, physical gift, working machine, game, or other artifact to show or give. You are taking a break before another project; do not promise a new activity or change your schedule. Completion record: ${goal.id}, ${goal.completedAt}.`;
+ const game=goal.choice==='workshop-puzzle';
+ return `You have just finished the planned sessions for your little project: ${townGoalChoice(goal).title}. Recorded progress: ${goal.evidence.length} completed sessions. Aishi is here. Tell Aishi in one warm, short sentence how you feel about finishing. Speak directly as yourself, without narration or stage directions. ${game?'The app has not saved the digital puzzle yet, so do not claim it exists or has been played; only refer to the work sessions.':'Only refer to the recorded work; do not invent an illustration, physical gift, working machine, game, or other artifact to show or give.'} You are taking a break before another project; do not promise a new activity or change your schedule. Completion record: ${goal.id}, ${goal.completedAt}.`;
 }

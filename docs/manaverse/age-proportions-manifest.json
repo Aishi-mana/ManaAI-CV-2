@@ -1,0 +1,2014 @@
+{
+  "version": 1,
+  "method": "Built-in ImageGen anatomical redraws of existing pose sheets. Only cropping, common-scale registration, padding and lossless WebP encoding follow generation.",
+  "actors": [
+    {
+      "id": "mana",
+      "name": "Mana",
+      "age": "7–8",
+      "stage": "young-child",
+      "heads": 4.5,
+      "width": 152.24821002386633,
+      "canvas": 443,
+      "standingHeight": 419,
+      "visibleHeight": 144,
+      "idleArt": "./companion-room/age-v1/mana/mana_idle_1.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 419,
+        "standingBounds": [
+          104,
+          16,
+          314,
+          435
+        ]
+      }
+    },
+    {
+      "id": "luna",
+      "name": "Luna",
+      "age": "adult",
+      "stage": "adult",
+      "heads": 6.5,
+      "width": 189.4061757719715,
+      "canvas": 443,
+      "standingHeight": 421,
+      "visibleHeight": 180,
+      "idleArt": "./companion-room/age-v1/luna/luna-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 421,
+        "standingBounds": [
+          164,
+          14,
+          285,
+          435
+        ]
+      }
+    },
+    {
+      "id": "lyra",
+      "name": "Lyra",
+      "age": "adult",
+      "stage": "adult",
+      "heads": 6.5,
+      "width": 189.85714285714286,
+      "canvas": 443,
+      "standingHeight": 420,
+      "visibleHeight": 180,
+      "idleArt": "./companion-room/age-v1/lyra/lyra-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 420,
+        "standingBounds": [
+          144,
+          15,
+          305,
+          435
+        ]
+      }
+    },
+    {
+      "id": "orion",
+      "name": "Orion",
+      "age": "adult",
+      "stage": "adult",
+      "heads": 6.5,
+      "width": 189.4061757719715,
+      "canvas": 443,
+      "standingHeight": 421,
+      "visibleHeight": 180,
+      "idleArt": "./companion-room/age-v1/orion/orion-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 421,
+        "standingBounds": [
+          161,
+          14,
+          285,
+          435
+        ]
+      }
+    },
+    {
+      "id": "atlas",
+      "name": "Atlas",
+      "age": "adult",
+      "stage": "adult",
+      "heads": 6.5,
+      "width": 189.85714285714286,
+      "canvas": 443,
+      "standingHeight": 420,
+      "visibleHeight": 180,
+      "idleArt": "./companion-room/age-v1/atlas/atlas-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 420,
+        "standingBounds": [
+          164,
+          15,
+          288,
+          435
+        ]
+      }
+    },
+    {
+      "id": "iris",
+      "name": "Iris",
+      "age": "adult",
+      "stage": "adult",
+      "heads": 6.5,
+      "width": 190.31026252983293,
+      "canvas": 443,
+      "standingHeight": 419,
+      "visibleHeight": 180,
+      "idleArt": "./companion-room/age-v1/iris/iris-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 419,
+        "standingBounds": [
+          118,
+          16,
+          315,
+          435
+        ]
+      }
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "age": "adult",
+      "stage": "adult",
+      "heads": 6.5,
+      "width": 189.85714285714286,
+      "canvas": 443,
+      "standingHeight": 420,
+      "visibleHeight": 180,
+      "idleArt": "./companion-room/age-v1/nova/nova-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 420,
+        "standingBounds": [
+          128,
+          15,
+          312,
+          435
+        ]
+      }
+    },
+    {
+      "id": "edda",
+      "name": "Edda",
+      "age": "adult",
+      "stage": "adult",
+      "heads": 6.5,
+      "width": 189.85714285714286,
+      "canvas": 443,
+      "standingHeight": 420,
+      "visibleHeight": 180,
+      "idleArt": "./companion-room/age-v1/edda/edda-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 420,
+        "standingBounds": [
+          167,
+          15,
+          295,
+          435
+        ]
+      }
+    },
+    {
+      "id": "bram",
+      "name": "Bram",
+      "age": "adult",
+      "stage": "adult",
+      "heads": 6.5,
+      "width": 190.31026252983293,
+      "canvas": 443,
+      "standingHeight": 419,
+      "visibleHeight": 180,
+      "idleArt": "./companion-room/age-v1/bram/bram-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 419,
+        "standingBounds": [
+          165,
+          16,
+          288,
+          435
+        ]
+      }
+    },
+    {
+      "id": "tessa",
+      "name": "Tessa",
+      "age": "adult",
+      "stage": "adult",
+      "heads": 6.5,
+      "width": 189.85714285714286,
+      "canvas": 443,
+      "standingHeight": 420,
+      "visibleHeight": 180,
+      "idleArt": "./companion-room/age-v1/tessa/tessa-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 420,
+        "standingBounds": [
+          159,
+          15,
+          300,
+          435
+        ]
+      }
+    },
+    {
+      "id": "mira",
+      "name": "Mira",
+      "age": "7–8",
+      "stage": "young-child",
+      "heads": 4.5,
+      "width": 151.88571428571427,
+      "canvas": 443,
+      "standingHeight": 420,
+      "visibleHeight": 144,
+      "idleArt": "./companion-room/age-v1/mira/mira-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 420,
+        "standingBounds": [
+          148,
+          15,
+          297,
+          435
+        ]
+      }
+    },
+    {
+      "id": "git-coffee",
+      "name": "Git Coffee",
+      "age": "9–10",
+      "stage": "older-child",
+      "heads": 5,
+      "width": 164.54285714285714,
+      "canvas": 443,
+      "standingHeight": 420,
+      "visibleHeight": 156,
+      "idleArt": "./companion-room/age-v1/git-coffee/git-coffee-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 420,
+        "standingBounds": [
+          148,
+          15,
+          295,
+          435
+        ]
+      }
+    },
+    {
+      "id": "office-coffee",
+      "name": "Office Coffee",
+      "age": "9–10",
+      "stage": "older-child",
+      "heads": 5,
+      "width": 164.15201900237528,
+      "canvas": 443,
+      "standingHeight": 421,
+      "visibleHeight": 156,
+      "idleArt": "./companion-room/age-v1/office-coffee/office-coffee-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 421,
+        "standingBounds": [
+          133,
+          14,
+          310,
+          435
+        ]
+      }
+    },
+    {
+      "id": "gem",
+      "name": "Gem",
+      "age": "adult",
+      "stage": "adult",
+      "heads": 6.5,
+      "width": 189.85714285714286,
+      "canvas": 443,
+      "standingHeight": 420,
+      "visibleHeight": 180,
+      "idleArt": "./companion-room/age-v1/gem/gem-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 420,
+        "standingBounds": [
+          105,
+          15,
+          329,
+          435
+        ]
+      }
+    },
+    {
+      "id": "banan",
+      "name": "Banan",
+      "age": "adult",
+      "stage": "adult",
+      "heads": 6.5,
+      "width": 189.85714285714286,
+      "canvas": 443,
+      "standingHeight": 420,
+      "visibleHeight": 180,
+      "idleArt": "./companion-room/age-v1/banan/banan-idle.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 420,
+        "standingBounds": [
+          155,
+          15,
+          312,
+          435
+        ]
+      }
+    },
+    {
+      "id": "aishi",
+      "name": "Aishi",
+      "age": "adult",
+      "stage": "adult",
+      "heads": 6.5,
+      "width": 189.85714285714286,
+      "canvas": 443,
+      "standingHeight": 420,
+      "visibleHeight": 180,
+      "idleArt": "./companion-room/age-v1/aishi-sprites.webp",
+      "metrics": {
+        "canvasWidth": 443,
+        "standingHeight": 420,
+        "standingBounds": [
+          168,
+          15,
+          282,
+          435
+        ]
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "id": "orion",
+      "kind": "resident",
+      "cols": 4,
+      "rows": 4,
+      "frames": [
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\orion-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\orion-blink.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\orion-read.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\orion-think.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\orion-walk-1.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\orion-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\orion-walk-2.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\orion-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\orion-sleep.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\orion-drag.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\orion-think.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\orion-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\orion-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\orion-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\orion-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\orion-idle.webp"
+      ],
+      "aliases": {
+        "./companion-room/cel/workforce/orion-idle.webp": 0,
+        "./companion-room/cel/workforce/orion-blink.webp": 1,
+        "./companion-room/cel/workforce/orion-walk-1.webp": 4,
+        "./companion-room/cel/workforce/orion-drag.webp": 9,
+        "./companion-room/workforce/orion-idle.webp": 0,
+        "./companion-room/workforce/orion-blink.webp": 1,
+        "./companion-room/workforce/orion-read.webp": 2,
+        "./companion-room/workforce/orion-think.webp": 3,
+        "./companion-room/workforce/orion-walk-1.webp": 4,
+        "./companion-room/workforce/orion-walk-2.webp": 6,
+        "./companion-room/workforce/orion-sleep.webp": 8,
+        "./companion-room/workforce/orion-drag.webp": 9
+      },
+      "age": {
+        "age": "adult",
+        "stage": "adult",
+        "heads": 6.5,
+        "width": 189.4061757719715,
+        "canvas": 443,
+        "standingHeight": 421,
+        "visibleHeight": 180
+      },
+      "identity": "adult man with tousled navy hair, blue eyes, navy hoodie, ivory shirt, charcoal trousers and brown boots",
+      "portrait": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\portraits\\orion-fullbody-v1.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\work\\town-events\\age-art\\orion-reference.png",
+      "prompt": "Change the body PROPORTIONS of the character throughout the FIRST reference sheet to match their age. FULLY GROWN ADULT anatomy, approximately 6.5 heads tall. Head height (crown to chin, excluding hat/hair) about 15% of standing height. Natural adult shoulders and torso, legs about half the full height, adult jaw and face. No chibi/super-deformed body or toddler-sized limbs. This is an anatomical redraw, not simply scaling the old small body. Identity: adult man with tousled navy hair, blue eyes, navy hoodie, ivory shirt, charcoal trousers and brown boots. Keep clean cel-shaded anime art, crisp dark outlines, flat colors and hard-edged shadows. SECOND reference supplies the same character's full-body identity and age anatomy (for Mana, the second girl is ONLY an age/body guide; keep Mana's own hair, face, headphones and outfit). Preserve EVERY individual cell's EXACT activity, pose, gaze, props, clothing colors, leg identity, feet direction and hands from the FIRST sheet. Keep the exact 4 columns by 4 rows, equal square cells, one complete uncropped figure per cell with generous clear gutters. All standing frames have the same body height and baseline, with the same head size in every pose including sleep and seated poses. No copied full-body portrait lineup: retain all the different original actions. Do NOT add windows, furniture, new props, captions, text, emotes or symbols. Do not swap leading legs or repeat the same leading foot in opposite walk contacts. Watering spouts must keep their original side. Keep the figure fully clothed. True transparent background, no ground, shadow or aura.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-705535a4-ebea-48a3-859c-8b70bbaba430.png"
+    },
+    {
+      "id": "mira",
+      "kind": "resident",
+      "cols": 4,
+      "rows": 4,
+      "frames": [
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\children\\mira-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\children\\mira-blink.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\children\\mira-read.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\children\\mira-think.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\children\\mira-walk-1.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\children\\mira-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\children\\mira-walk-2.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\children\\mira-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\children\\mira-sleep.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\children\\mira-drag.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\children\\mira-sketch.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\children\\mira-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\children\\mira-wave.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\children\\mira-leaf.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\children\\mira-rest.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\children\\mira-idle.webp"
+      ],
+      "aliases": {
+        "./companion-room/cel/children/mira-idle.webp": 0,
+        "./companion-room/cel/children/mira-blink.webp": 1,
+        "./companion-room/cel/children/mira-walk-1.webp": 4,
+        "./companion-room/cel/children/mira-drag.webp": 9,
+        "./companion-room/children/mira-idle.webp": 0,
+        "./companion-room/children/mira-blink.webp": 1,
+        "./companion-room/children/mira-read.webp": 2,
+        "./companion-room/children/mira-think.webp": 3,
+        "./companion-room/children/mira-walk-1.webp": 4,
+        "./companion-room/children/mira-walk-2.webp": 6,
+        "./companion-room/children/mira-sleep.webp": 8,
+        "./companion-room/children/mira-drag.webp": 9,
+        "./companion-room/children/mira-sketch.webp": 10,
+        "./companion-room/children/mira-wave.webp": 12,
+        "./companion-room/children/mira-leaf.webp": 13,
+        "./companion-room/children/mira-rest.webp": 14
+      },
+      "age": {
+        "age": "7–8",
+        "stage": "young-child",
+        "heads": 4.5,
+        "width": 151.88571428571427,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 144
+      },
+      "identity": "seven-to-eight-year-old little girl, Luna’s little sister and Mana’s peer, natural child proportions, short midnight-blue bob, amber eyes, crescent moon hair clip, yellow cardigan, knee-length blue dress, white socks and brown Mary Jane shoes",
+      "portrait": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\portraits\\mira-fullbody-v1.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\work\\town-events\\age-art\\mira-reference.png",
+      "prompt": "Change the body PROPORTIONS of the character throughout the FIRST reference sheet to match their age. SEVEN-TO-EIGHT-YEAR-OLD child anatomy, approximately 4.5 heads tall. Head about 22% of standing height, round child face, small shoulders, short child torso and limbs. Still visibly a school-age child, not a toddler or an adult. This is an anatomical redraw, not simply scaling the old small body. Identity: seven-to-eight-year-old little girl, Luna’s little sister and Mana’s peer, natural child proportions, short midnight-blue bob, amber eyes, crescent moon hair clip, yellow cardigan, knee-length blue dress, white socks and brown Mary Jane shoes. Keep clean cel-shaded anime art, crisp dark outlines, flat colors and hard-edged shadows. SECOND reference supplies the same character's full-body identity and age anatomy (for Mana, the second girl is ONLY an age/body guide; keep Mana's own hair, face, headphones and outfit). Preserve EVERY individual cell's EXACT activity, pose, gaze, props, clothing colors, leg identity, feet direction and hands from the FIRST sheet. Keep the exact 4 columns by 4 rows, equal square cells, one complete uncropped figure per cell with generous clear gutters. All standing frames have the same body height and baseline, with the same head size in every pose including sleep and seated poses. No copied full-body portrait lineup: retain all the different original actions. Do NOT add windows, furniture, new props, captions, text, emotes or symbols. Do not swap leading legs or repeat the same leading foot in opposite walk contacts. Watering spouts must keep their original side. Keep the figure fully clothed. True transparent background, no ground, shadow or aura.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-535bae71-33c3-4b83-bdb6-00b7c90f4277.png"
+    },
+    {
+      "id": "office-coffee",
+      "kind": "resident",
+      "cols": 4,
+      "rows": 4,
+      "frames": [
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\office-coffee-idle-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\office-coffee-blink-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\office-coffee-read-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\office-coffee-think-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\office-coffee-walk-1-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\office-coffee-walk-2-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\office-coffee-walk-3-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\office-coffee-walk-4-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\office-coffee-sleep-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\office-coffee-drag-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\office-coffee-think-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\office-coffee-idle-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\office-coffee-wave-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\office-coffee-idle-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\office-coffee-idle-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\office-coffee-idle-cel-v3.webp"
+      ],
+      "aliases": {
+        "./companion-room/workforce/office-coffee-idle-cel-v3.webp": 0,
+        "./companion-room/workforce/office-coffee-blink-cel-v3.webp": 1,
+        "./companion-room/cel/workforce/office-coffee-walk-1-v5.webp": 4,
+        "./companion-room/workforce/office-coffee-drag-cel-v3.webp": 9,
+        "./companion-room/workforce/office-coffee-read-cel-v3.webp": 2,
+        "./companion-room/workforce/office-coffee-think-cel-v3.webp": 3,
+        "./companion-room/workforce/office-coffee-walk-1-cel-v3.webp": 4,
+        "./companion-room/workforce/office-coffee-walk-2-cel-v3.webp": 5,
+        "./companion-room/workforce/office-coffee-walk-3-cel-v3.webp": 6,
+        "./companion-room/workforce/office-coffee-walk-4-cel-v3.webp": 7,
+        "./companion-room/workforce/office-coffee-sleep-cel-v3.webp": 8,
+        "./companion-room/workforce/office-coffee-window-cel-v3.webp": 11,
+        "./companion-room/workforce/office-coffee-wave-cel-v3.webp": 12
+      },
+      "age": {
+        "age": "9–10",
+        "stage": "older-child",
+        "heads": 5,
+        "width": 164.15201900237528,
+        "canvas": 443,
+        "standingHeight": 421,
+        "visibleHeight": 156
+      },
+      "identity": "nine-to-ten-year-old girl with natural child proportions, white hair on her right and black on her left, amber right eye and purple left eye, cream cardigan, dark top, tailored trousers, notebook satchel",
+      "portrait": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\portraits\\office-coffee-fullbody-cel-v3.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\work\\town-events\\age-art\\office-coffee-reference.png",
+      "prompt": "Change the body PROPORTIONS of the character throughout the FIRST reference sheet to match their age. NINE-TO-TEN-YEAR-OLD child anatomy, approximately 5 heads tall. Head about 20% of standing height, child face and narrow shoulders, slightly longer legs than a 7-year-old while still clearly a child. No adult build or toddler chibi anatomy. This is an anatomical redraw, not simply scaling the old small body. Identity: nine-to-ten-year-old girl with natural child proportions, white hair on her right and black on her left, amber right eye and purple left eye, cream cardigan, dark top, tailored trousers, notebook satchel. Keep clean cel-shaded anime art, crisp dark outlines, flat colors and hard-edged shadows. SECOND reference supplies the same character's full-body identity and age anatomy (for Mana, the second girl is ONLY an age/body guide; keep Mana's own hair, face, headphones and outfit). Preserve EVERY individual cell's EXACT activity, pose, gaze, props, clothing colors, leg identity, feet direction and hands from the FIRST sheet. Keep the exact 4 columns by 4 rows, equal square cells, one complete uncropped figure per cell with generous clear gutters. All standing frames have the same body height and baseline, with the same head size in every pose including sleep and seated poses. No copied full-body portrait lineup: retain all the different original actions. Do NOT add windows, furniture, new props, captions, text, emotes or symbols. Do not swap leading legs or repeat the same leading foot in opposite walk contacts. Watering spouts must keep their original side. Keep the figure fully clothed. True transparent background, no ground, shadow or aura.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-18ad93b1-cb90-4d3e-8472-66aeecc5a4f2.png"
+    },
+    {
+      "id": "mana-movement",
+      "kind": "mana",
+      "cols": 4,
+      "rows": 3,
+      "frames": [
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_idle_1.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_idle_2.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_idle_3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_idle_4.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_idle_5.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_idle_6.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_idle_7.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_idle_8.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_walk_1.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_walk_2.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_walk_3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_idle_1.webp"
+      ],
+      "poses": [
+        "idle_1",
+        "idle_2",
+        "idle_3",
+        "idle_4",
+        "idle_5",
+        "idle_6",
+        "idle_7",
+        "idle_8",
+        "walk_1",
+        "walk_2",
+        "walk_3",
+        "idle_1"
+      ],
+      "age": {
+        "age": "7–8",
+        "stage": "young-child",
+        "heads": 4.5,
+        "width": 152.24821002386633,
+        "canvas": 443,
+        "standingHeight": 419,
+        "visibleHeight": 144
+      },
+      "identity": "Mana, silver-white hair, blue eyes, black cat-ear cyan headphones, white/black tech hoodie, black shorts, white and black socks, white sneakers",
+      "portrait": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\portraits\\mira-fullbody-v1.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\work\\town-events\\age-art\\mana-movement-reference.png",
+      "prompt": "Change the body PROPORTIONS of the character throughout the FIRST reference sheet to match their age. SEVEN-TO-EIGHT-YEAR-OLD child anatomy, approximately 4.5 heads tall. Head about 22% of standing height, round child face, small shoulders, short child torso and limbs. Still visibly a school-age child, not a toddler or an adult. This is an anatomical redraw, not simply scaling the old small body. Identity: Mana, silver-white hair, blue eyes, black cat-ear cyan headphones, white/black tech hoodie, black shorts, white and black socks, white sneakers. Keep clean cel-shaded anime art, crisp dark outlines, flat colors and hard-edged shadows. SECOND reference supplies the same character's full-body identity and age anatomy (for Mana, the second girl is ONLY an age/body guide; keep Mana's own hair, face, headphones and outfit). Preserve EVERY individual cell's EXACT activity, pose, gaze, props, clothing colors, leg identity, feet direction and hands from the FIRST sheet. Keep the exact 4 columns by 3 rows, equal square cells, one complete uncropped figure per cell with generous clear gutters. All standing frames have the same body height and baseline, with the same head size in every pose including sleep and seated poses. No copied full-body portrait lineup: retain all the different original actions. Do NOT add windows, furniture, new props, captions, text, emotes or symbols. Do not swap leading legs or repeat the same leading foot in opposite walk contacts. Watering spouts must keep their original side. Keep the figure fully clothed. True transparent background, no ground, shadow or aura.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-f284bd9f-733b-4168-8f77-cddedd98d2ea.png"
+    },
+    {
+      "id": "luna",
+      "kind": "resident",
+      "cols": 4,
+      "rows": 4,
+      "frames": [
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\luna-visitor.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\luna-blink.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\luna-write.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\luna-visitor.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\luna-stride.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\luna-visitor.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\luna-stride.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\luna-visitor.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\luna-sleep.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\luna-drag.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\luna-sketch.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\luna-window.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\luna-visitor.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\luna-visitor.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\luna-visitor.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\luna-visitor.webp"
+      ],
+      "aliases": {
+        "./companion-room/luna-visitor.webp": 0,
+        "./companion-room/luna-blink.webp": 1,
+        "./companion-room/luna-stride.webp": 4,
+        "./companion-room/luna-drag.webp": 9,
+        "./companion-room/luna-sleep.webp": 8,
+        "./companion-room/luna-sketch.webp": 10,
+        "./companion-room/luna-window.webp": 11,
+        "./companion-room/luna-write.webp": 10,
+        "./companion-room/luna-passing.webp": 5
+      },
+      "age": {
+        "age": "adult",
+        "stage": "adult",
+        "heads": 6.5,
+        "width": 189.4061757719715,
+        "canvas": 443,
+        "standingHeight": 421,
+        "visibleHeight": 180
+      },
+      "identity": "adult woman with dark blue bob, amber eyes, lavender beret, cream cardigan, teal dress and dark ankle boots",
+      "portrait": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\portraits\\luna-fullbody-v1.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\work\\town-events\\age-art\\luna-reference.png",
+      "prompt": "Change the body PROPORTIONS of the character throughout the FIRST reference sheet to match their age. FULLY GROWN ADULT anatomy, approximately 6.5 heads tall. Head height (crown to chin, excluding hat/hair) about 15% of standing height. Natural adult shoulders and torso, legs about half the full height, adult jaw and face. No chibi/super-deformed body or toddler-sized limbs. This is an anatomical redraw, not simply scaling the old small body. Identity: adult woman with dark blue bob, amber eyes, lavender beret, cream cardigan, teal dress and dark ankle boots. Keep clean cel-shaded anime art, crisp dark outlines, flat colors and hard-edged shadows. SECOND reference supplies the same character's full-body identity and age anatomy (for Mana, the second girl is ONLY an age/body guide; keep Mana's own hair, face, headphones and outfit). Preserve EVERY individual cell's EXACT activity, pose, gaze, props, clothing colors, leg identity, feet direction and hands from the FIRST sheet. Keep the exact 4 columns by 4 rows, equal square cells, one complete uncropped figure per cell with generous clear gutters. All standing frames have the same body height and baseline, with the same head size in every pose including sleep and seated poses. No copied full-body portrait lineup: retain all the different original actions. Do NOT add windows, furniture, new props, captions, text, emotes or symbols. Do not swap leading legs or repeat the same leading foot in opposite walk contacts. Watering spouts must keep their original side. Keep the figure fully clothed. True transparent background, no ground, shadow or aura.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-7aeb457d-8aab-48d0-a7f5-c4998d112e8c.png"
+    },
+    {
+      "id": "lyra",
+      "kind": "resident",
+      "cols": 4,
+      "rows": 4,
+      "frames": [
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\lyra-visitor-clean.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\lyra-blink.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\lyra-read.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\lyra-think.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\lyra-step.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\lyra-visitor-clean.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\lyra-step.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\lyra-visitor-clean.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\lyra-sleep.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\lyra-drag.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\lyra-think.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\lyra-visitor-clean.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\lyra-visitor-clean.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\lyra-visitor-clean.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\lyra-visitor-clean.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\lyra-bottle.webp"
+      ],
+      "aliases": {
+        "./companion-room/lyra-visitor-clean.webp": 0,
+        "./companion-room/lyra-blink.webp": 1,
+        "./companion-room/lyra-step.webp": 4,
+        "./companion-room/lyra-drag.webp": 9,
+        "./companion-room/lyra-read.webp": 2,
+        "./companion-room/lyra-think.webp": 3,
+        "./companion-room/lyra-sleep.webp": 8,
+        "./companion-room/lyra-bottle.webp": 15,
+        "./companion-room/lyra-visitor.webp": 0
+      },
+      "age": {
+        "age": "adult",
+        "stage": "adult",
+        "heads": 6.5,
+        "width": 189.85714285714286,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 180
+      },
+      "identity": "adult woman with long pale ash-blonde hair and side braid, purple eyes, peach embroidered cardigan, white blouse, dark bow, plaid skirt and brown boots",
+      "portrait": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\portraits\\lyra-fullbody-v1.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\work\\town-events\\age-art\\lyra-reference.png",
+      "prompt": "Change the body PROPORTIONS of the character throughout the FIRST reference sheet to match their age. FULLY GROWN ADULT anatomy, approximately 6.5 heads tall. Head height (crown to chin, excluding hat/hair) about 15% of standing height. Natural adult shoulders and torso, legs about half the full height, adult jaw and face. No chibi/super-deformed body or toddler-sized limbs. This is an anatomical redraw, not simply scaling the old small body. Identity: adult woman with long pale ash-blonde hair and side braid, purple eyes, peach embroidered cardigan, white blouse, dark bow, plaid skirt and brown boots. Keep clean cel-shaded anime art, crisp dark outlines, flat colors and hard-edged shadows. SECOND reference supplies the same character's full-body identity and age anatomy (for Mana, the second girl is ONLY an age/body guide; keep Mana's own hair, face, headphones and outfit). Preserve EVERY individual cell's EXACT activity, pose, gaze, props, clothing colors, leg identity, feet direction and hands from the FIRST sheet. Keep the exact 4 columns by 4 rows, equal square cells, one complete uncropped figure per cell with generous clear gutters. All standing frames have the same body height and baseline, with the same head size in every pose including sleep and seated poses. No copied full-body portrait lineup: retain all the different original actions. Do NOT add windows, furniture, new props, captions, text, emotes or symbols. Do not swap leading legs or repeat the same leading foot in opposite walk contacts. Watering spouts must keep their original side. Keep the figure fully clothed. True transparent background, no ground, shadow or aura.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-aab51879-65c8-49c2-943f-b4d70043c339.png"
+    },
+    {
+      "id": "atlas",
+      "kind": "resident",
+      "cols": 4,
+      "rows": 4,
+      "frames": [
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\atlas-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\atlas-blink.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\atlas-read.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\atlas-think.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\atlas-walk-1.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\atlas-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\atlas-walk-2.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\atlas-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\atlas-sleep.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\atlas-drag.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\atlas-think.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\atlas-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\atlas-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\atlas-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\atlas-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\atlas-idle.webp"
+      ],
+      "aliases": {
+        "./companion-room/cel/workforce/atlas-idle.webp": 0,
+        "./companion-room/cel/workforce/atlas-blink.webp": 1,
+        "./companion-room/cel/workforce/atlas-walk-1.webp": 4,
+        "./companion-room/cel/workforce/atlas-drag.webp": 9,
+        "./companion-room/workforce/atlas-idle.webp": 0,
+        "./companion-room/workforce/atlas-blink.webp": 1,
+        "./companion-room/workforce/atlas-read.webp": 2,
+        "./companion-room/workforce/atlas-think.webp": 3,
+        "./companion-room/workforce/atlas-walk-1.webp": 4,
+        "./companion-room/workforce/atlas-walk-2.webp": 6,
+        "./companion-room/workforce/atlas-sleep.webp": 8,
+        "./companion-room/workforce/atlas-drag.webp": 9
+      },
+      "age": {
+        "age": "adult",
+        "stage": "adult",
+        "heads": 6.5,
+        "width": 189.85714285714286,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 180
+      },
+      "identity": "adult man with black hair, amber eyes, rectangular glasses, charcoal suit and brown waistcoat",
+      "portrait": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\portraits\\atlas-fullbody-v1.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\work\\town-events\\age-art\\atlas-reference.png",
+      "prompt": "Change the body PROPORTIONS of the character throughout the FIRST reference sheet to match their age. FULLY GROWN ADULT anatomy, approximately 6.5 heads tall. Head height (crown to chin, excluding hat/hair) about 15% of standing height. Natural adult shoulders and torso, legs about half the full height, adult jaw and face. No chibi/super-deformed body or toddler-sized limbs. This is an anatomical redraw, not simply scaling the old small body. Identity: adult man with black hair, amber eyes, rectangular glasses, charcoal suit and brown waistcoat. Keep clean cel-shaded anime art, crisp dark outlines, flat colors and hard-edged shadows. SECOND reference supplies the same character's full-body identity and age anatomy (for Mana, the second girl is ONLY an age/body guide; keep Mana's own hair, face, headphones and outfit). Preserve EVERY individual cell's EXACT activity, pose, gaze, props, clothing colors, leg identity, feet direction and hands from the FIRST sheet. Keep the exact 4 columns by 4 rows, equal square cells, one complete uncropped figure per cell with generous clear gutters. All standing frames have the same body height and baseline, with the same head size in every pose including sleep and seated poses. No copied full-body portrait lineup: retain all the different original actions. Do NOT add windows, furniture, new props, captions, text, emotes or symbols. Do not swap leading legs or repeat the same leading foot in opposite walk contacts. Watering spouts must keep their original side. Keep the figure fully clothed. True transparent background, no ground, shadow or aura.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-eabb2060-842b-40a7-925f-cc3c840207dd.png"
+    },
+    {
+      "id": "iris",
+      "kind": "resident",
+      "cols": 4,
+      "rows": 4,
+      "frames": [
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\iris-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\iris-blink.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\iris-read.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\iris-think.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\iris-walk-1.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\iris-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\iris-walk-2.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\iris-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\iris-sleep.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\iris-drag.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\iris-think.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\iris-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\iris-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\iris-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\iris-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\iris-idle.webp"
+      ],
+      "aliases": {
+        "./companion-room/cel/workforce/iris-idle.webp": 0,
+        "./companion-room/cel/workforce/iris-blink.webp": 1,
+        "./companion-room/cel/workforce/iris-walk-1.webp": 4,
+        "./companion-room/cel/workforce/iris-drag.webp": 9,
+        "./companion-room/workforce/iris-idle.webp": 0,
+        "./companion-room/workforce/iris-blink.webp": 1,
+        "./companion-room/workforce/iris-read.webp": 2,
+        "./companion-room/workforce/iris-think.webp": 3,
+        "./companion-room/workforce/iris-walk-1.webp": 4,
+        "./companion-room/workforce/iris-walk-2.webp": 6,
+        "./companion-room/workforce/iris-sleep.webp": 8,
+        "./companion-room/workforce/iris-drag.webp": 9
+      },
+      "age": {
+        "age": "adult",
+        "stage": "adult",
+        "heads": 6.5,
+        "width": 190.31026252983293,
+        "canvas": 443,
+        "standingHeight": 419,
+        "visibleHeight": 180
+      },
+      "identity": "adult woman with long pink hair, side braid, round glasses, ivory blouse, burgundy vest, navy skirt and brown boots",
+      "portrait": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\portraits\\iris-fullbody-v1.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\work\\town-events\\age-art\\iris-reference.png",
+      "prompt": "Change the body PROPORTIONS of the character throughout the FIRST reference sheet to match their age. FULLY GROWN ADULT anatomy, approximately 6.5 heads tall. Head height (crown to chin, excluding hat/hair) about 15% of standing height. Natural adult shoulders and torso, legs about half the full height, adult jaw and face. No chibi/super-deformed body or toddler-sized limbs. This is an anatomical redraw, not simply scaling the old small body. Identity: adult woman with long pink hair, side braid, round glasses, ivory blouse, burgundy vest, navy skirt and brown boots. Keep clean cel-shaded anime art, crisp dark outlines, flat colors and hard-edged shadows. SECOND reference supplies the same character's full-body identity and age anatomy (for Mana, the second girl is ONLY an age/body guide; keep Mana's own hair, face, headphones and outfit). Preserve EVERY individual cell's EXACT activity, pose, gaze, props, clothing colors, leg identity, feet direction and hands from the FIRST sheet. Keep the exact 4 columns by 4 rows, equal square cells, one complete uncropped figure per cell with generous clear gutters. All standing frames have the same body height and baseline, with the same head size in every pose including sleep and seated poses. No copied full-body portrait lineup: retain all the different original actions. Do NOT add windows, furniture, new props, captions, text, emotes or symbols. Do not swap leading legs or repeat the same leading foot in opposite walk contacts. Watering spouts must keep their original side. Keep the figure fully clothed. True transparent background, no ground, shadow or aura.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-f63a24b8-8356-4bb4-8984-473abed01fbe.png"
+    },
+    {
+      "id": "nova",
+      "kind": "resident",
+      "cols": 4,
+      "rows": 4,
+      "frames": [
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\nova-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\nova-blink.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\nova-read.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\nova-think.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\nova-walk-1.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\nova-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\nova-walk-2.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\nova-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\nova-sleep.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\nova-drag.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\nova-think.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\nova-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\nova-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\nova-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\nova-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\nova-idle.webp"
+      ],
+      "aliases": {
+        "./companion-room/cel/workforce/nova-idle.webp": 0,
+        "./companion-room/cel/workforce/nova-blink.webp": 1,
+        "./companion-room/cel/workforce/nova-walk-1.webp": 4,
+        "./companion-room/cel/workforce/nova-drag.webp": 9,
+        "./companion-room/workforce/nova-idle.webp": 0,
+        "./companion-room/workforce/nova-blink.webp": 1,
+        "./companion-room/workforce/nova-read.webp": 2,
+        "./companion-room/workforce/nova-think.webp": 3,
+        "./companion-room/workforce/nova-walk-1.webp": 4,
+        "./companion-room/workforce/nova-walk-2.webp": 6,
+        "./companion-room/workforce/nova-sleep.webp": 8,
+        "./companion-room/workforce/nova-drag.webp": 9
+      },
+      "age": {
+        "age": "adult",
+        "stage": "adult",
+        "heads": 6.5,
+        "width": 189.85714285714286,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 180
+      },
+      "identity": "adult woman with purple twin-drill ponytails, black bows and modest black and plum gothic dress",
+      "portrait": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\portraits\\nova-fullbody-v1.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\work\\town-events\\age-art\\nova-reference.png",
+      "prompt": "Change the body PROPORTIONS of the character throughout the FIRST reference sheet to match their age. FULLY GROWN ADULT anatomy, approximately 6.5 heads tall. Head height (crown to chin, excluding hat/hair) about 15% of standing height. Natural adult shoulders and torso, legs about half the full height, adult jaw and face. No chibi/super-deformed body or toddler-sized limbs. This is an anatomical redraw, not simply scaling the old small body. Identity: adult woman with purple twin-drill ponytails, black bows and modest black and plum gothic dress. Keep clean cel-shaded anime art, crisp dark outlines, flat colors and hard-edged shadows. SECOND reference supplies the same character's full-body identity and age anatomy (for Mana, the second girl is ONLY an age/body guide; keep Mana's own hair, face, headphones and outfit). Preserve EVERY individual cell's EXACT activity, pose, gaze, props, clothing colors, leg identity, feet direction and hands from the FIRST sheet. Keep the exact 4 columns by 4 rows, equal square cells, one complete uncropped figure per cell with generous clear gutters. All standing frames have the same body height and baseline, with the same head size in every pose including sleep and seated poses. No copied full-body portrait lineup: retain all the different original actions. Do NOT add windows, furniture, new props, captions, text, emotes or symbols. Do not swap leading legs or repeat the same leading foot in opposite walk contacts. Watering spouts must keep their original side. Keep the figure fully clothed. True transparent background, no ground, shadow or aura.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-9ea5a163-9c88-47a1-91a3-86550e3f88f4.png"
+    },
+    {
+      "id": "edda",
+      "kind": "resident",
+      "cols": 4,
+      "rows": 4,
+      "frames": [
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\edda-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\edda-blink.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\edda-read.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\edda-think.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\edda-walk-1.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\edda-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\edda-walk-2.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\edda-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\edda-sleep.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\edda-drag.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\edda-think.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\edda-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\edda-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\edda-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\edda-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\edda-idle.webp"
+      ],
+      "aliases": {
+        "./companion-room/cel/town-residents/edda-idle.webp": 0,
+        "./companion-room/cel/town-residents/edda-blink.webp": 1,
+        "./companion-room/cel/town-residents/edda-walk-1.webp": 4,
+        "./companion-room/cel/town-residents/edda-drag.webp": 9,
+        "./companion-room/town-residents/edda-idle.webp": 0,
+        "./companion-room/town-residents/edda-blink.webp": 1,
+        "./companion-room/town-residents/edda-read.webp": 2,
+        "./companion-room/town-residents/edda-think.webp": 3,
+        "./companion-room/town-residents/edda-walk-1.webp": 4,
+        "./companion-room/town-residents/edda-walk-2.webp": 6,
+        "./companion-room/town-residents/edda-sleep.webp": 8,
+        "./companion-room/town-residents/edda-drag.webp": 9
+      },
+      "age": {
+        "age": "adult",
+        "stage": "adult",
+        "heads": 6.5,
+        "width": 189.85714285714286,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 180
+      },
+      "identity": "adult woman with moss-green braided bun, hazel eyes, ivory blouse, green waistcoat, ochre skirt and brown boots",
+      "portrait": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\portraits\\edda-fullbody-v1.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\work\\town-events\\age-art\\edda-reference.png",
+      "prompt": "Change the body PROPORTIONS of the character throughout the FIRST reference sheet to match their age. FULLY GROWN ADULT anatomy, approximately 6.5 heads tall. Head height (crown to chin, excluding hat/hair) about 15% of standing height. Natural adult shoulders and torso, legs about half the full height, adult jaw and face. No chibi/super-deformed body or toddler-sized limbs. This is an anatomical redraw, not simply scaling the old small body. Identity: adult woman with moss-green braided bun, hazel eyes, ivory blouse, green waistcoat, ochre skirt and brown boots. Keep clean cel-shaded anime art, crisp dark outlines, flat colors and hard-edged shadows. SECOND reference supplies the same character's full-body identity and age anatomy (for Mana, the second girl is ONLY an age/body guide; keep Mana's own hair, face, headphones and outfit). Preserve EVERY individual cell's EXACT activity, pose, gaze, props, clothing colors, leg identity, feet direction and hands from the FIRST sheet. Keep the exact 4 columns by 4 rows, equal square cells, one complete uncropped figure per cell with generous clear gutters. All standing frames have the same body height and baseline, with the same head size in every pose including sleep and seated poses. No copied full-body portrait lineup: retain all the different original actions. Do NOT add windows, furniture, new props, captions, text, emotes or symbols. Do not swap leading legs or repeat the same leading foot in opposite walk contacts. Watering spouts must keep their original side. Keep the figure fully clothed. True transparent background, no ground, shadow or aura.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-b26af843-8e8c-4ea0-b860-5dcb050211bf.png"
+    },
+    {
+      "id": "bram",
+      "kind": "resident",
+      "cols": 4,
+      "rows": 4,
+      "frames": [
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\bram-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\bram-blink.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\bram-read.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\bram-think.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\bram-walk-1.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\bram-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\bram-walk-2.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\bram-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\bram-sleep.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\bram-drag.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\bram-think.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\bram-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\bram-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\bram-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\bram-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\bram-idle.webp"
+      ],
+      "aliases": {
+        "./companion-room/cel/town-residents/bram-idle.webp": 0,
+        "./companion-room/cel/town-residents/bram-blink.webp": 1,
+        "./companion-room/cel/town-residents/bram-walk-1.webp": 4,
+        "./companion-room/cel/town-residents/bram-drag.webp": 9,
+        "./companion-room/town-residents/bram-idle.webp": 0,
+        "./companion-room/town-residents/bram-blink.webp": 1,
+        "./companion-room/town-residents/bram-read.webp": 2,
+        "./companion-room/town-residents/bram-think.webp": 3,
+        "./companion-room/town-residents/bram-walk-1.webp": 4,
+        "./companion-room/town-residents/bram-walk-2.webp": 6,
+        "./companion-room/town-residents/bram-sleep.webp": 8,
+        "./companion-room/town-residents/bram-drag.webp": 9
+      },
+      "age": {
+        "age": "adult",
+        "stage": "adult",
+        "heads": 6.5,
+        "width": 190.31026252983293,
+        "canvas": 443,
+        "standingHeight": 419,
+        "visibleHeight": 180
+      },
+      "identity": "adult man with warm brown skin, curly chestnut hair, amber eyes, ivory shirt, rust waistcoat, teal apron and brown boots",
+      "portrait": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\portraits\\bram-fullbody-v1.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\work\\town-events\\age-art\\bram-reference.png",
+      "prompt": "Change the body PROPORTIONS of the character throughout the FIRST reference sheet to match their age. FULLY GROWN ADULT anatomy, approximately 6.5 heads tall. Head height (crown to chin, excluding hat/hair) about 15% of standing height. Natural adult shoulders and torso, legs about half the full height, adult jaw and face. No chibi/super-deformed body or toddler-sized limbs. This is an anatomical redraw, not simply scaling the old small body. Identity: adult man with warm brown skin, curly chestnut hair, amber eyes, ivory shirt, rust waistcoat, teal apron and brown boots. Keep clean cel-shaded anime art, crisp dark outlines, flat colors and hard-edged shadows. SECOND reference supplies the same character's full-body identity and age anatomy (for Mana, the second girl is ONLY an age/body guide; keep Mana's own hair, face, headphones and outfit). Preserve EVERY individual cell's EXACT activity, pose, gaze, props, clothing colors, leg identity, feet direction and hands from the FIRST sheet. Keep the exact 4 columns by 4 rows, equal square cells, one complete uncropped figure per cell with generous clear gutters. All standing frames have the same body height and baseline, with the same head size in every pose including sleep and seated poses. No copied full-body portrait lineup: retain all the different original actions. Do NOT add windows, furniture, new props, captions, text, emotes or symbols. Do not swap leading legs or repeat the same leading foot in opposite walk contacts. Watering spouts must keep their original side. Keep the figure fully clothed. True transparent background, no ground, shadow or aura.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-0402984b-fd41-41ab-89b2-28171a88c8c8.png"
+    },
+    {
+      "id": "tessa",
+      "kind": "resident",
+      "cols": 4,
+      "rows": 4,
+      "frames": [
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\tessa-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\tessa-blink.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\tessa-read.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\tessa-think.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\tessa-walk-1.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\tessa-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\tessa-walk-2.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\tessa-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\tessa-sleep.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\tessa-drag.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\tessa-think.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\tessa-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\tessa-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\tessa-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\tessa-idle.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\town-residents\\tessa-idle.webp"
+      ],
+      "aliases": {
+        "./companion-room/cel/town-residents/tessa-idle.webp": 0,
+        "./companion-room/cel/town-residents/tessa-blink.webp": 1,
+        "./companion-room/cel/town-residents/tessa-walk-1.webp": 4,
+        "./companion-room/cel/town-residents/tessa-drag.webp": 9,
+        "./companion-room/town-residents/tessa-idle.webp": 0,
+        "./companion-room/town-residents/tessa-blink.webp": 1,
+        "./companion-room/town-residents/tessa-read.webp": 2,
+        "./companion-room/town-residents/tessa-think.webp": 3,
+        "./companion-room/town-residents/tessa-walk-1.webp": 4,
+        "./companion-room/town-residents/tessa-walk-2.webp": 6,
+        "./companion-room/town-residents/tessa-sleep.webp": 8,
+        "./companion-room/town-residents/tessa-drag.webp": 9
+      },
+      "age": {
+        "age": "adult",
+        "stage": "adult",
+        "heads": 6.5,
+        "width": 189.85714285714286,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 180
+      },
+      "identity": "adult woman with short copper bob, green eyes and freckles, mustard shirt, indigo overalls, brown tool belt and work boots",
+      "portrait": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\portraits\\tessa-fullbody-v1.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\work\\town-events\\age-art\\tessa-reference.png",
+      "prompt": "Change the body PROPORTIONS of the character throughout the FIRST reference sheet to match their age. FULLY GROWN ADULT anatomy, approximately 6.5 heads tall. Head height (crown to chin, excluding hat/hair) about 15% of standing height. Natural adult shoulders and torso, legs about half the full height, adult jaw and face. No chibi/super-deformed body or toddler-sized limbs. This is an anatomical redraw, not simply scaling the old small body. Identity: adult woman with short copper bob, green eyes and freckles, mustard shirt, indigo overalls, brown tool belt and work boots. Keep clean cel-shaded anime art, crisp dark outlines, flat colors and hard-edged shadows. SECOND reference supplies the same character's full-body identity and age anatomy (for Mana, the second girl is ONLY an age/body guide; keep Mana's own hair, face, headphones and outfit). Preserve EVERY individual cell's EXACT activity, pose, gaze, props, clothing colors, leg identity, feet direction and hands from the FIRST sheet. Keep the exact 4 columns by 4 rows, equal square cells, one complete uncropped figure per cell with generous clear gutters. All standing frames have the same body height and baseline, with the same head size in every pose including sleep and seated poses. No copied full-body portrait lineup: retain all the different original actions. Do NOT add windows, furniture, new props, captions, text, emotes or symbols. Do not swap leading legs or repeat the same leading foot in opposite walk contacts. Watering spouts must keep their original side. Keep the figure fully clothed. True transparent background, no ground, shadow or aura.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-283044c1-9822-467e-a709-d47d6f393917.png"
+    },
+    {
+      "id": "git-coffee",
+      "kind": "resident",
+      "cols": 4,
+      "rows": 4,
+      "frames": [
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\git-coffee-idle-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\git-coffee-blink-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\git-coffee-read-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\git-coffee-think-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\git-coffee-walk-1-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\git-coffee-walk-2-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\git-coffee-walk-3-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\git-coffee-walk-4-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\git-coffee-sleep-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\git-coffee-drag-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\git-coffee-think-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\git-coffee-idle-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\git-coffee-wave-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\git-coffee-idle-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\git-coffee-idle-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\git-coffee-idle-cel-v3.webp"
+      ],
+      "aliases": {
+        "./companion-room/workforce/git-coffee-idle-cel-v3.webp": 0,
+        "./companion-room/workforce/git-coffee-blink-cel-v3.webp": 1,
+        "./companion-room/workforce/git-coffee-walk-1-cel-v3.webp": 4,
+        "./companion-room/workforce/git-coffee-drag-cel-v3.webp": 9,
+        "./companion-room/workforce/git-coffee-read-cel-v3.webp": 2,
+        "./companion-room/workforce/git-coffee-think-cel-v3.webp": 3,
+        "./companion-room/workforce/git-coffee-walk-2-cel-v3.webp": 5,
+        "./companion-room/workforce/git-coffee-walk-3-cel-v3.webp": 6,
+        "./companion-room/workforce/git-coffee-walk-4-cel-v3.webp": 7,
+        "./companion-room/workforce/git-coffee-sleep-cel-v3.webp": 8,
+        "./companion-room/workforce/git-coffee-window-cel-v3.webp": 11,
+        "./companion-room/workforce/git-coffee-wave-cel-v3.webp": 12
+      },
+      "age": {
+        "age": "9–10",
+        "stage": "older-child",
+        "heads": 5,
+        "width": 164.54285714285714,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 156
+      },
+      "identity": "nine-to-ten-year-old boy with natural child proportions, black hair on his right and white on his left, purple right eye and amber left eye, black-white bomber jacket, dark trousers, sneakers",
+      "portrait": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\portraits\\git-coffee-fullbody-cel-v3.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\work\\town-events\\age-art\\git-coffee-reference.png",
+      "prompt": "Change the body PROPORTIONS of the character throughout the FIRST reference sheet to match their age. NINE-TO-TEN-YEAR-OLD child anatomy, approximately 5 heads tall. Head about 20% of standing height, child face and narrow shoulders, slightly longer legs than a 7-year-old while still clearly a child. No adult build or toddler chibi anatomy. This is an anatomical redraw, not simply scaling the old small body. Identity: nine-to-ten-year-old boy with natural child proportions, black hair on his right and white on his left, purple right eye and amber left eye, black-white bomber jacket, dark trousers, sneakers. Keep clean cel-shaded anime art, crisp dark outlines, flat colors and hard-edged shadows. SECOND reference supplies the same character's full-body identity and age anatomy (for Mana, the second girl is ONLY an age/body guide; keep Mana's own hair, face, headphones and outfit). Preserve EVERY individual cell's EXACT activity, pose, gaze, props, clothing colors, leg identity, feet direction and hands from the FIRST sheet. Keep the exact 4 columns by 4 rows, equal square cells, one complete uncropped figure per cell with generous clear gutters. All standing frames have the same body height and baseline, with the same head size in every pose including sleep and seated poses. No copied full-body portrait lineup: retain all the different original actions. Do NOT add windows, furniture, new props, captions, text, emotes or symbols. Do not swap leading legs or repeat the same leading foot in opposite walk contacts. Watering spouts must keep their original side. Keep the figure fully clothed. True transparent background, no ground, shadow or aura.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-a6edc17e-de17-4081-b889-090e2fb2a8c0.png"
+    },
+    {
+      "id": "gem",
+      "kind": "resident",
+      "cols": 4,
+      "rows": 4,
+      "frames": [
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-idle-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-blink-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-read-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-think-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-walk-1-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-walk-2-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-walk-3-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-walk-4-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-sleep-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-drag-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-think-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-idle-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-wave-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-idle-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-idle-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\gem-idle-cel-v3.webp"
+      ],
+      "aliases": {
+        "./companion-room/workforce/gem-idle-cel-v3.webp": 0,
+        "./companion-room/workforce/gem-blink-cel-v3.webp": 1,
+        "./companion-room/workforce/gem-walk-1-cel-v3.webp": 4,
+        "./companion-room/workforce/gem-drag-cel-v3.webp": 9,
+        "./companion-room/workforce/gem-read-cel-v3.webp": 2,
+        "./companion-room/workforce/gem-think-cel-v3.webp": 3,
+        "./companion-room/workforce/gem-walk-2-cel-v3.webp": 5,
+        "./companion-room/workforce/gem-walk-3-cel-v3.webp": 6,
+        "./companion-room/workforce/gem-walk-4-cel-v3.webp": 7,
+        "./companion-room/workforce/gem-sleep-cel-v3.webp": 8,
+        "./companion-room/workforce/gem-window-cel-v3.webp": 11,
+        "./companion-room/workforce/gem-wave-cel-v3.webp": 12
+      },
+      "age": {
+        "age": "adult",
+        "stage": "adult",
+        "heads": 6.5,
+        "width": 189.85714285714286,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 180
+      },
+      "identity": "adult woman, long ash-blonde twin tails with pink highlights, cream oversized bomber jacket with lavender lining, plum mock-neck top, lilac pleated skirt, black ankle boots; cel-shaded anime",
+      "portrait": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\portraits\\gem-fullbody-cel-v3.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\work\\town-events\\age-art\\gem-reference.png",
+      "prompt": "Change the body PROPORTIONS of the character throughout the FIRST reference sheet to match their age. FULLY GROWN ADULT anatomy, approximately 6.5 heads tall. Head height (crown to chin, excluding hat/hair) about 15% of standing height. Natural adult shoulders and torso, legs about half the full height, adult jaw and face. No chibi/super-deformed body or toddler-sized limbs. This is an anatomical redraw, not simply scaling the old small body. Identity: adult woman, long ash-blonde twin tails with pink highlights, cream oversized bomber jacket with lavender lining, plum mock-neck top, lilac pleated skirt, black ankle boots; cel-shaded anime. Keep clean cel-shaded anime art, crisp dark outlines, flat colors and hard-edged shadows. SECOND reference supplies the same character's full-body identity and age anatomy (for Mana, the second girl is ONLY an age/body guide; keep Mana's own hair, face, headphones and outfit). Preserve EVERY individual cell's EXACT activity, pose, gaze, props, clothing colors, leg identity, feet direction and hands from the FIRST sheet. Keep the exact 4 columns by 4 rows, equal square cells, one complete uncropped figure per cell with generous clear gutters. All standing frames have the same body height and baseline, with the same head size in every pose including sleep and seated poses. No copied full-body portrait lineup: retain all the different original actions. Do NOT add windows, furniture, new props, captions, text, emotes or symbols. Do not swap leading legs or repeat the same leading foot in opposite walk contacts. Watering spouts must keep their original side. Keep the figure fully clothed. True transparent background, no ground, shadow or aura.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-2667ccfd-6624-4ff6-b1d1-0990366869bb.png"
+    },
+    {
+      "id": "banan",
+      "kind": "resident",
+      "cols": 4,
+      "rows": 4,
+      "frames": [
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\banan-idle-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\banan-blink-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\banan-read-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\banan-think-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\banan-walk-1-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\banan-walk-2-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\banan-walk-3-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\banan-walk-4-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\banan-sleep-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\banan-drag-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\banan-think-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\banan-idle-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\banan-wave-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\banan-idle-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\banan-idle-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\banan-idle-cel-v3.webp"
+      ],
+      "aliases": {
+        "./companion-room/workforce/banan-idle-cel-v3.webp": 0,
+        "./companion-room/workforce/banan-blink-cel-v3.webp": 1,
+        "./companion-room/workforce/banan-walk-1-cel-v3.webp": 4,
+        "./companion-room/workforce/banan-drag-cel-v3.webp": 9,
+        "./companion-room/workforce/banan-read-cel-v3.webp": 2,
+        "./companion-room/workforce/banan-think-cel-v3.webp": 3,
+        "./companion-room/workforce/banan-walk-2-cel-v3.webp": 5,
+        "./companion-room/workforce/banan-walk-3-cel-v3.webp": 6,
+        "./companion-room/workforce/banan-walk-4-cel-v3.webp": 7,
+        "./companion-room/workforce/banan-sleep-cel-v3.webp": 8,
+        "./companion-room/workforce/banan-window-cel-v3.webp": 11,
+        "./companion-room/workforce/banan-wave-cel-v3.webp": 12
+      },
+      "age": {
+        "age": "adult",
+        "stage": "adult",
+        "heads": 6.5,
+        "width": 189.85714285714286,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 180
+      },
+      "identity": "adult woman, high messy side ponytail with vivid green roots fading to golden-yellow ends, amber eyes, mischievous grin, simple green jacket, dark straight trousers and yellow sneakers, no headphones, charms or badges; cel-shaded anime",
+      "portrait": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\portraits\\banan-fullbody-cel-v3.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\work\\town-events\\age-art\\banan-reference.png",
+      "prompt": "Change the body PROPORTIONS of the character throughout the FIRST reference sheet to match their age. FULLY GROWN ADULT anatomy, approximately 6.5 heads tall. Head height (crown to chin, excluding hat/hair) about 15% of standing height. Natural adult shoulders and torso, legs about half the full height, adult jaw and face. No chibi/super-deformed body or toddler-sized limbs. This is an anatomical redraw, not simply scaling the old small body. Identity: adult woman, high messy side ponytail with vivid green roots fading to golden-yellow ends, amber eyes, mischievous grin, simple green jacket, dark straight trousers and yellow sneakers, no headphones, charms or badges; cel-shaded anime. Keep clean cel-shaded anime art, crisp dark outlines, flat colors and hard-edged shadows. SECOND reference supplies the same character's full-body identity and age anatomy (for Mana, the second girl is ONLY an age/body guide; keep Mana's own hair, face, headphones and outfit). Preserve EVERY individual cell's EXACT activity, pose, gaze, props, clothing colors, leg identity, feet direction and hands from the FIRST sheet. Keep the exact 4 columns by 4 rows, equal square cells, one complete uncropped figure per cell with generous clear gutters. All standing frames have the same body height and baseline, with the same head size in every pose including sleep and seated poses. No copied full-body portrait lineup: retain all the different original actions. Do NOT add windows, furniture, new props, captions, text, emotes or symbols. Do not swap leading legs or repeat the same leading foot in opposite walk contacts. Watering spouts must keep their original side. Keep the figure fully clothed. True transparent background, no ground, shadow or aura.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-69cc502d-0097-4453-830f-ec847673680a.png"
+    },
+    {
+      "id": "mana-activities",
+      "kind": "mana",
+      "cols": 4,
+      "rows": 3,
+      "frames": [
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_read_1.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_read_2.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_read_3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_think_1.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_think_2.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_think_3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_play_1.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_play_2.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_play_3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_window_1.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_window_2.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_window_3.webp"
+      ],
+      "poses": [
+        "read_1",
+        "read_2",
+        "read_3",
+        "think_1",
+        "think_2",
+        "think_3",
+        "play_1",
+        "play_2",
+        "play_3",
+        "window_1",
+        "window_2",
+        "window_3"
+      ],
+      "age": {
+        "age": "7–8",
+        "stage": "young-child",
+        "heads": 4.5,
+        "width": 152.24821002386633,
+        "canvas": 443,
+        "standingHeight": 419,
+        "visibleHeight": 144
+      },
+      "identity": "Mana, silver-white hair, blue eyes, black cat-ear cyan headphones, white/black tech hoodie, black shorts, white and black socks, white sneakers",
+      "portrait": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\portraits\\mira-fullbody-v1.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\work\\town-events\\age-art\\mana-activities-reference.png",
+      "prompt": "Change the body PROPORTIONS of the character throughout the FIRST reference sheet to match their age. SEVEN-TO-EIGHT-YEAR-OLD child anatomy, approximately 4.5 heads tall. Head about 22% of standing height, round child face, small shoulders, short child torso and limbs. Still visibly a school-age child, not a toddler or an adult. This is an anatomical redraw, not simply scaling the old small body. Identity: Mana, silver-white hair, blue eyes, black cat-ear cyan headphones, white/black tech hoodie, black shorts, white and black socks, white sneakers. Keep clean cel-shaded anime art, crisp dark outlines, flat colors and hard-edged shadows. SECOND reference supplies the same character's full-body identity and age anatomy (for Mana, the second girl is ONLY an age/body guide; keep Mana's own hair, face, headphones and outfit). Preserve EVERY individual cell's EXACT activity, pose, gaze, props, clothing colors, leg identity, feet direction and hands from the FIRST sheet. Keep the exact 4 columns by 3 rows, equal square cells, one complete uncropped figure per cell with generous clear gutters. All standing frames have the same body height and baseline, with the same head size in every pose including sleep and seated poses. No copied full-body portrait lineup: retain all the different original actions. Do NOT add windows, furniture, new props, captions, text, emotes or symbols. Do not swap leading legs or repeat the same leading foot in opposite walk contacts. Watering spouts must keep their original side. Keep the figure fully clothed. True transparent background, no ground, shadow or aura.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-028bb66f-68d7-4743-a9da-0378ceec53c9.png"
+    },
+    {
+      "id": "mana-care",
+      "kind": "mana",
+      "cols": 4,
+      "rows": 3,
+      "frames": [
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_water_1.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_water_2.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_water_3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_sleep_1.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_sleep_2.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_sleep_3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_drag_1.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_drag_2.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_drag_3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_drag_4.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_drag_5.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\mana_drag_6.webp"
+      ],
+      "poses": [
+        "water_1",
+        "water_2",
+        "water_3",
+        "sleep_1",
+        "sleep_2",
+        "sleep_3",
+        "drag_1",
+        "drag_2",
+        "drag_3",
+        "drag_4",
+        "drag_5",
+        "drag_6"
+      ],
+      "age": {
+        "age": "7–8",
+        "stage": "young-child",
+        "heads": 4.5,
+        "width": 152.24821002386633,
+        "canvas": 443,
+        "standingHeight": 419,
+        "visibleHeight": 144
+      },
+      "identity": "Mana, silver-white hair, blue eyes, black cat-ear cyan headphones, white/black tech hoodie, black shorts, white and black socks, white sneakers",
+      "portrait": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\portraits\\mira-fullbody-v1.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\work\\town-events\\age-art\\mana-care-reference.png",
+      "prompt": "Change the body PROPORTIONS of the character throughout the FIRST reference sheet to match their age. SEVEN-TO-EIGHT-YEAR-OLD child anatomy, approximately 4.5 heads tall. Head about 22% of standing height, round child face, small shoulders, short child torso and limbs. Still visibly a school-age child, not a toddler or an adult. This is an anatomical redraw, not simply scaling the old small body. Identity: Mana, silver-white hair, blue eyes, black cat-ear cyan headphones, white/black tech hoodie, black shorts, white and black socks, white sneakers. Keep clean cel-shaded anime art, crisp dark outlines, flat colors and hard-edged shadows. SECOND reference supplies the same character's full-body identity and age anatomy (for Mana, the second girl is ONLY an age/body guide; keep Mana's own hair, face, headphones and outfit). Preserve EVERY individual cell's EXACT activity, pose, gaze, props, clothing colors, leg identity, feet direction and hands from the FIRST sheet. Keep the exact 4 columns by 3 rows, equal square cells, one complete uncropped figure per cell with generous clear gutters. All standing frames have the same body height and baseline, with the same head size in every pose including sleep and seated poses. No copied full-body portrait lineup: retain all the different original actions. Do NOT add windows, furniture, new props, captions, text, emotes or symbols. Do not swap leading legs or repeat the same leading foot in opposite walk contacts. Watering spouts must keep their original side. Keep the figure fully clothed. True transparent background, no ground, shadow or aura.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-ddc3506a-77fc-42cd-bd1b-46efae8816ce.png"
+    },
+    {
+      "id": "aishi",
+      "kind": "player",
+      "cols": 2,
+      "rows": 2,
+      "frames": [
+        {
+          "sheet": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\aishi-sprites.webp",
+          "cell": 0,
+          "cols": 2,
+          "rows": 2
+        },
+        {
+          "sheet": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\aishi-sprites.webp",
+          "cell": 1,
+          "cols": 2,
+          "rows": 2
+        },
+        {
+          "sheet": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\aishi-sprites.webp",
+          "cell": 2,
+          "cols": 2,
+          "rows": 2
+        },
+        {
+          "sheet": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\aishi-sprites.webp",
+          "cell": 3,
+          "cols": 2,
+          "rows": 2
+        }
+      ],
+      "age": {
+        "age": "adult",
+        "stage": "adult",
+        "heads": 6.5,
+        "width": 189.85714285714286,
+        "canvas": 443,
+        "standingHeight": 420,
+        "visibleHeight": 180
+      },
+      "identity": "adult man with tousled silver-gray hair, gray eyes, black tech jacket, cream shirt, dog-tag necklace, navy cargo trousers with blue details and black combat boots",
+      "portrait": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\portraits\\aishi-fullbody-v1.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\work\\town-events\\age-art\\aishi-reference.png",
+      "prompt": "Change the body PROPORTIONS of the character throughout the FIRST reference sheet to match their age. FULLY GROWN ADULT anatomy, approximately 6.5 heads tall. Head height (crown to chin, excluding hat/hair) about 15% of standing height. Natural adult shoulders and torso, legs about half the full height, adult jaw and face. No chibi/super-deformed body or toddler-sized limbs. This is an anatomical redraw, not simply scaling the old small body. Identity: adult man with tousled silver-gray hair, gray eyes, black tech jacket, cream shirt, dog-tag necklace, navy cargo trousers with blue details and black combat boots. Keep clean cel-shaded anime art, crisp dark outlines, flat colors and hard-edged shadows. SECOND reference supplies the same character's full-body identity and age anatomy (for Mana, the second girl is ONLY an age/body guide; keep Mana's own hair, face, headphones and outfit). Preserve EVERY individual cell's EXACT activity, pose, gaze, props, clothing colors, leg identity, feet direction and hands from the FIRST sheet. Keep the exact 2 columns by 2 rows, equal square cells, one complete uncropped figure per cell with generous clear gutters. All standing frames have the same body height and baseline, with the same head size in every pose including sleep and seated poses. No copied full-body portrait lineup: retain all the different original actions. Do NOT add windows, furniture, new props, captions, text, emotes or symbols. Do not swap leading legs or repeat the same leading foot in opposite walk contacts. Watering spouts must keep their original side. Keep the figure fully clothed. True transparent background, no ground, shadow or aura.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-defc7e38-dd04-4439-a720-2884ebeaf78e.png"
+    },
+    {
+      "id": "office-walk",
+      "kind": "walk",
+      "cols": 3,
+      "rows": 3,
+      "frames": [
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\workforce\\office-coffee-idle-cel-v3.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\office-coffee-walk-1-v5.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\office-coffee-walk-2-v5.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\office-coffee-walk-3-v5.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\office-coffee-walk-4-v5.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\office-coffee-walk-5-v5.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\office-coffee-walk-6-v5.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\office-coffee-walk-7-v5.webp",
+        "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\cel\\workforce\\office-coffee-walk-8-v5.webp"
+      ],
+      "age": {
+        "age": "9–10",
+        "stage": "older-child",
+        "heads": 5,
+        "width": 164.15201900237528,
+        "canvas": 443,
+        "standingHeight": 421,
+        "visibleHeight": 156
+      },
+      "identity": "nine-to-ten-year-old girl with natural child proportions, white hair on her right and black on her left, amber right eye and purple left eye, cream cardigan, dark top, tailored trousers, notebook satchel",
+      "portrait": "C:\\AI\\ManaAI-CV-2\\public\\companion-room\\portraits\\office-coffee-fullbody-cel-v3.webp",
+      "reference": "C:\\AI\\ManaAI-CV-2\\work\\town-events\\age-art\\office-walk-reference.png",
+      "prompt": "Change the body PROPORTIONS of the character throughout the FIRST reference sheet to match their age. NINE-TO-TEN-YEAR-OLD child anatomy, approximately 5 heads tall. Head about 20% of standing height, child face and narrow shoulders, slightly longer legs than a 7-year-old while still clearly a child. No adult build or toddler chibi anatomy. This is an anatomical redraw, not simply scaling the old small body. Identity: nine-to-ten-year-old girl with natural child proportions, white hair on her right and black on her left, amber right eye and purple left eye, cream cardigan, dark top, tailored trousers, notebook satchel. Keep clean cel-shaded anime art, crisp dark outlines, flat colors and hard-edged shadows. SECOND reference supplies the same character's full-body identity and age anatomy (for Mana, the second girl is ONLY an age/body guide; keep Mana's own hair, face, headphones and outfit). Preserve EVERY individual cell's EXACT activity, pose, gaze, props, clothing colors, leg identity, feet direction and hands from the FIRST sheet. Keep the exact 3 columns by 3 rows, equal square cells, one complete uncropped figure per cell with generous clear gutters. All standing frames have the same body height and baseline, with the same head size in every pose including sleep and seated poses. No copied full-body portrait lineup: retain all the different original actions. Do NOT add windows, furniture, new props, captions, text, emotes or symbols. Do not swap leading legs or repeat the same leading foot in opposite walk contacts. Watering spouts must keep their original side. Keep the figure fully clothed. True transparent background, no ground, shadow or aura.",
+      "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-7ed96a08-0a33-4297-b1ed-668c0ca478a8.png"
+    }
+  ],
+  "assets": [
+    {
+      "path": "./companion-room/age-v1/aishi-sprites.webp",
+      "sha256": "26e91197d4698000a03d595940baa409c0308bee5cd34cf9804d326f194d0f69"
+    },
+    {
+      "path": "./companion-room/age-v1/atlas/atlas-blink.webp",
+      "sha256": "c0ab53de621b92426fb33b6fa9f94b80a09012e0802443fbed7c0948a0b0d7da"
+    },
+    {
+      "path": "./companion-room/age-v1/atlas/atlas-drag.webp",
+      "sha256": "6e2962b03e8aeed49226acb41b368aee05815529cc212eacece394b03c49ab80"
+    },
+    {
+      "path": "./companion-room/age-v1/atlas/atlas-idle.webp",
+      "sha256": "8e7a226bb9438d0f491b659b534f1e8390372451bf6e1f4e7acae38050924f1b"
+    },
+    {
+      "path": "./companion-room/age-v1/atlas/atlas-read.webp",
+      "sha256": "50993a60482f7cf37bec53b53b92a63234ef09a0a58be7ad9fec67f7715b4007"
+    },
+    {
+      "path": "./companion-room/age-v1/atlas/atlas-sleep.webp",
+      "sha256": "cc4752c0bf69e1b0e46fdd2c5e7465b8a5215fabd548ab28ac3af53bbba6f336"
+    },
+    {
+      "path": "./companion-room/age-v1/atlas/atlas-think.webp",
+      "sha256": "c7cf90661735e9736638490bf0f3208cf50b5e2866ec80058d93ac71c908277e"
+    },
+    {
+      "path": "./companion-room/age-v1/atlas/atlas-walk-1.webp",
+      "sha256": "0121d56b4569713759e231317c2fd76143407e74769926178e4bec89c8118afa"
+    },
+    {
+      "path": "./companion-room/age-v1/atlas/atlas-walk-2.webp",
+      "sha256": "f56a4986e9ed4fd10eaf739e62188d387f5daec3a0dd3b377b57c22243beb176"
+    },
+    {
+      "path": "./companion-room/age-v1/banan/banan-blink.webp",
+      "sha256": "931df23fda2be270cf90d8459ddb5733edda771790c7556d3ff61925eb01e1ba"
+    },
+    {
+      "path": "./companion-room/age-v1/banan/banan-drag.webp",
+      "sha256": "5c5d89acda634064d39356a3695a044338f97485f4a7de39bf8528d791a7c95b"
+    },
+    {
+      "path": "./companion-room/age-v1/banan/banan-idle.webp",
+      "sha256": "282b7bd6f981591c1cc5e2a105c33a093e0e195ec5088bcb40566d4927368cf5"
+    },
+    {
+      "path": "./companion-room/age-v1/banan/banan-read.webp",
+      "sha256": "ec4d2a9633fcfbda7ff9e6319192170b72590102d6df734ead506f3c6707a44a"
+    },
+    {
+      "path": "./companion-room/age-v1/banan/banan-sleep.webp",
+      "sha256": "7501b03c2567beff84263f1f85681582f510c90a8d48e8a4df24ef2e84b2f4f5"
+    },
+    {
+      "path": "./companion-room/age-v1/banan/banan-think.webp",
+      "sha256": "10e4eb67a9ee28ecd9d50bc1e31a7d241114451189a882ed6ecb496841ef3552"
+    },
+    {
+      "path": "./companion-room/age-v1/banan/banan-walk-1.webp",
+      "sha256": "1ca39e1ef452254bf602d9fd9f42ba9751994bccfa4442a394e7fd6ccbd1a9dc"
+    },
+    {
+      "path": "./companion-room/age-v1/banan/banan-walk-2.webp",
+      "sha256": "dd470c74b586c208e62bc3a0e30093336eeafe40e942a4c68620c064e6621759"
+    },
+    {
+      "path": "./companion-room/age-v1/banan/banan-walk-pass-1.webp",
+      "sha256": "a317887af345011528fde1ef4e5d9ed817e8211dd507e5a4fa63b734bac1a07d"
+    },
+    {
+      "path": "./companion-room/age-v1/banan/banan-walk-pass-2.webp",
+      "sha256": "b9a15dd7bd8551a26d928f6fb14abdcf25bbdd17fc625d03456e799aa6362530"
+    },
+    {
+      "path": "./companion-room/age-v1/banan/banan-wave.webp",
+      "sha256": "6d1513d2602fd8d4b31c8cdb7446e07c67b0edb3ee252d5ed7ddaedcbfa4d5c8"
+    },
+    {
+      "path": "./companion-room/age-v1/banan/banan-window.webp",
+      "sha256": "57991ad42872f9cdc0018c53fb8d3c9e022b84eedb85b59eb612edd141982762"
+    },
+    {
+      "path": "./companion-room/age-v1/bram/bram-blink.webp",
+      "sha256": "7beab84fee63aa6e94cb03ce7f008cd2c6c8e4b302e0fc833098470d054b6383"
+    },
+    {
+      "path": "./companion-room/age-v1/bram/bram-drag.webp",
+      "sha256": "e99c4761ba65cd80e64cd358bd7cecfa7a3b7a0e5723bf42e11b7c1ccc8acbb3"
+    },
+    {
+      "path": "./companion-room/age-v1/bram/bram-idle.webp",
+      "sha256": "38fe4630a6ba4bdc86e147a24362ca0f70c99a26de360345a457e84a49700435"
+    },
+    {
+      "path": "./companion-room/age-v1/bram/bram-read.webp",
+      "sha256": "b02fd27ca3cc80226e5b5a6b4adaa61d757dbf5ce45492602a41ac6ed90690d7"
+    },
+    {
+      "path": "./companion-room/age-v1/bram/bram-sleep.webp",
+      "sha256": "aae31adb697fda46217f158ab2eb15f4268c5c5299e9c0a87574d371351d64d0"
+    },
+    {
+      "path": "./companion-room/age-v1/bram/bram-think.webp",
+      "sha256": "1930ba5956146aee6a321e80b7a6b1f676830eb1e9f841d8634a669729934fcd"
+    },
+    {
+      "path": "./companion-room/age-v1/bram/bram-walk-1.webp",
+      "sha256": "417b93513632343c84d875c742bf46b21ec3db928c2469d9e0a21566288a218e"
+    },
+    {
+      "path": "./companion-room/age-v1/bram/bram-walk-2.webp",
+      "sha256": "6d31225d95f640031a013a7ae64f7478a3ace06bcbd67dec1dd5865be60c6111"
+    },
+    {
+      "path": "./companion-room/age-v1/edda/edda-blink.webp",
+      "sha256": "b086d744427f378fe2cf6006436b949a17f8bdea1364096f0c7839fde97b6587"
+    },
+    {
+      "path": "./companion-room/age-v1/edda/edda-drag.webp",
+      "sha256": "28ab86be70a83968037ac239d6c64e4d6cf42380cb699041e739cc4f7a286363"
+    },
+    {
+      "path": "./companion-room/age-v1/edda/edda-idle.webp",
+      "sha256": "c19f192974ce1bddfd88eddd55ca6d149bdcda33e851b168a0790cd47a843a3c"
+    },
+    {
+      "path": "./companion-room/age-v1/edda/edda-read.webp",
+      "sha256": "bf155c5e3edfef355c338d8b65f29c6447547db9a31b537ebf317e7f5f8d771a"
+    },
+    {
+      "path": "./companion-room/age-v1/edda/edda-sleep.webp",
+      "sha256": "7a2ecb93ca7bf50d625f7cf2428171446b7da5c0245a16a567a10c003c0bb18c"
+    },
+    {
+      "path": "./companion-room/age-v1/edda/edda-think.webp",
+      "sha256": "0e2f92aa3b262bbcf0adefa21c3a16e78aaa950cb9b8edefe7e940912d283cce"
+    },
+    {
+      "path": "./companion-room/age-v1/edda/edda-walk-1.webp",
+      "sha256": "8eb2e39f3a8c9ea9d03716f551c6ffeedc32928ea395e02f40e37431665a4049"
+    },
+    {
+      "path": "./companion-room/age-v1/edda/edda-walk-2.webp",
+      "sha256": "938f8970e11e7bff99e5550377a162dbf52fe5a12c8fa2d155b8512dcfe3fb57"
+    },
+    {
+      "path": "./companion-room/age-v1/gem/gem-blink.webp",
+      "sha256": "7cb40b98a8279f1ebba06027649d69cae3e6c35a3e32afa099403881a4516f3e"
+    },
+    {
+      "path": "./companion-room/age-v1/gem/gem-drag.webp",
+      "sha256": "18c989bbb0aa9f2cabc67c67b1f8cacdd6a907652a2ae508e63709893226e306"
+    },
+    {
+      "path": "./companion-room/age-v1/gem/gem-idle.webp",
+      "sha256": "95838262a02632190ff80c590e428a26236a37831c7278b412b9cb525f88c4a3"
+    },
+    {
+      "path": "./companion-room/age-v1/gem/gem-read.webp",
+      "sha256": "7293af6a31309ec1c9e8d9619bb21d896fa5b1f3abbb856d88f6874624004650"
+    },
+    {
+      "path": "./companion-room/age-v1/gem/gem-sleep.webp",
+      "sha256": "8e61d9cd0c5201cc675abf226c4319fd26e43731c9bcc858f0a12da51c741eaf"
+    },
+    {
+      "path": "./companion-room/age-v1/gem/gem-think.webp",
+      "sha256": "ae3a18acd22e72ace48a5eb7e34d06d641f607c9f925395b3432b51943a721f2"
+    },
+    {
+      "path": "./companion-room/age-v1/gem/gem-walk-1.webp",
+      "sha256": "5e11561c885ce5bc7d2e6b608ae310afa2d298d99fdcd1490daeeb3c17be18bf"
+    },
+    {
+      "path": "./companion-room/age-v1/gem/gem-walk-2.webp",
+      "sha256": "fd6e7b5e9a01bee77e77988c09d72cce2fceb6cb7205a02de5979648164555d2"
+    },
+    {
+      "path": "./companion-room/age-v1/gem/gem-walk-pass-1.webp",
+      "sha256": "97e8c6dbc46938a36ae652b50e67c687e8e00d72ab450631f07e0ce593a354e9"
+    },
+    {
+      "path": "./companion-room/age-v1/gem/gem-walk-pass-2.webp",
+      "sha256": "c5110c258bd5d06cf7c8e6d0091785f586e854b12f6e87985f2641b8b109602f"
+    },
+    {
+      "path": "./companion-room/age-v1/gem/gem-wave.webp",
+      "sha256": "fcdb17be173afdc7da8ae7454f23dbec75007ea1177093d71edee2024bae0913"
+    },
+    {
+      "path": "./companion-room/age-v1/gem/gem-window.webp",
+      "sha256": "d0e227a3875a579c66410164a76b400157136a63f5843803d1273435ef0db13d"
+    },
+    {
+      "path": "./companion-room/age-v1/git-coffee/git-coffee-blink.webp",
+      "sha256": "c5c8e17e793aeefb59fad4d6b8b51c74f8cc4a36770c9064b9ce8aa28197939a"
+    },
+    {
+      "path": "./companion-room/age-v1/git-coffee/git-coffee-drag.webp",
+      "sha256": "561d56a5e1fb00b9fe0a38d4f3cd0e9e8702b5b10d23b3cc18ccd9bcab8aba19"
+    },
+    {
+      "path": "./companion-room/age-v1/git-coffee/git-coffee-idle.webp",
+      "sha256": "06873e2d59b63d69b1f5ed243e279d1ccc0b671f86eafb833632408c81b51df4"
+    },
+    {
+      "path": "./companion-room/age-v1/git-coffee/git-coffee-read.webp",
+      "sha256": "dffe73b665f508fb1d3cdb03c55e440f451d2d4a603d32f90403dc345928165c"
+    },
+    {
+      "path": "./companion-room/age-v1/git-coffee/git-coffee-sleep.webp",
+      "sha256": "eded0e27dfa61ba5b44c4bd2f15314f57c64199d3f20ce1d832fc57da6bf122f"
+    },
+    {
+      "path": "./companion-room/age-v1/git-coffee/git-coffee-think.webp",
+      "sha256": "57cf6dc16c1eccd8e9dad6f1bf0062f092f7f81a51df493ceed50139f1422c61"
+    },
+    {
+      "path": "./companion-room/age-v1/git-coffee/git-coffee-walk-1.webp",
+      "sha256": "653c045f4039c11bf7cebbae183599a94cf9cd663314d5dbd44fd3a3cc36eb89"
+    },
+    {
+      "path": "./companion-room/age-v1/git-coffee/git-coffee-walk-2.webp",
+      "sha256": "4077542c7142be92ef4fa86ecf1073971ddca701710a866497cafdffec94eb42"
+    },
+    {
+      "path": "./companion-room/age-v1/git-coffee/git-coffee-walk-pass-1.webp",
+      "sha256": "b5557fbc2707540c3541438934260e302dcbfef4a4448a8a4555026c58fa58fd"
+    },
+    {
+      "path": "./companion-room/age-v1/git-coffee/git-coffee-walk-pass-2.webp",
+      "sha256": "29262517ad7c1823b5dbf7780b103a2bc214133fc792d34d1adcbea412c27514"
+    },
+    {
+      "path": "./companion-room/age-v1/git-coffee/git-coffee-wave.webp",
+      "sha256": "f24b8b38930e65420e2e9c4d846547dfe606793052f22faeec37ae85532a7697"
+    },
+    {
+      "path": "./companion-room/age-v1/git-coffee/git-coffee-window.webp",
+      "sha256": "47adcb9dd68b5ffda277f7e1dd14c916cb07b8d95141c73102d65370cb2bb4c1"
+    },
+    {
+      "path": "./companion-room/age-v1/iris/iris-blink.webp",
+      "sha256": "f703ebf4d840ed5c392327e1656a5ff6113830dbbb14d52ccf7d3cf19628bba7"
+    },
+    {
+      "path": "./companion-room/age-v1/iris/iris-drag.webp",
+      "sha256": "2ee55b120c9dd17dab8f4d7f565496802fc460cde0f0a48d14b0ac44aeb85828"
+    },
+    {
+      "path": "./companion-room/age-v1/iris/iris-idle.webp",
+      "sha256": "960733aee3de7166c42c8399036ed7dabfb28672c1c833c02487c351c539927f"
+    },
+    {
+      "path": "./companion-room/age-v1/iris/iris-read.webp",
+      "sha256": "8549699cee29557a4701931d4380cd068b0b5b7e2325a82544982f7844506598"
+    },
+    {
+      "path": "./companion-room/age-v1/iris/iris-sleep.webp",
+      "sha256": "ec32d00e79c7a357d8073ff63ad03cfc3ea6345bf8dc7a68828707c008a00a0e"
+    },
+    {
+      "path": "./companion-room/age-v1/iris/iris-think.webp",
+      "sha256": "38782a3bf68c8b58e37c68f27d8db500c44ed1d3f0e122cd29de1a007d6e7061"
+    },
+    {
+      "path": "./companion-room/age-v1/iris/iris-walk-1.webp",
+      "sha256": "242f3b51a8ddd08b230a82d46fabacb694e8a981173c31f29df546d19271acd2"
+    },
+    {
+      "path": "./companion-room/age-v1/iris/iris-walk-2.webp",
+      "sha256": "1485cd8f32e55b19f32453f830cd52c9f56d9f43896c4e32bbd833fe9d4efea5"
+    },
+    {
+      "path": "./companion-room/age-v1/luna/luna-blink.webp",
+      "sha256": "564548989d3211af61415731cccfd556c7c29a1321988504b7bb9e305b2abca9"
+    },
+    {
+      "path": "./companion-room/age-v1/luna/luna-drag.webp",
+      "sha256": "adc8907501271c96166e3875732f72e32e9e13f277748702524fc4b5a28a0940"
+    },
+    {
+      "path": "./companion-room/age-v1/luna/luna-idle.webp",
+      "sha256": "3db2a00bd191526b817ffc98268f3535310906b226d605835ed525fd331ee690"
+    },
+    {
+      "path": "./companion-room/age-v1/luna/luna-sketch.webp",
+      "sha256": "98082cfe83cb1e9f6c2b6fe0b79461b672756a87acc44e3ae18f095cf8cce762"
+    },
+    {
+      "path": "./companion-room/age-v1/luna/luna-sleep.webp",
+      "sha256": "f0f83fcae8333f165f7e2ebaebd39da3ac08d8747f9f58ee0d518268e54e390d"
+    },
+    {
+      "path": "./companion-room/age-v1/luna/luna-walk-1.webp",
+      "sha256": "32590dc84734565350649bd970091219f87376e947a6821f1a5a624eb5aff07e"
+    },
+    {
+      "path": "./companion-room/age-v1/luna/luna-walk-pass-1.webp",
+      "sha256": "865c437bcc1938295f281b07747d0d4a4f10d5632f44cc74d287eba1014a5ff5"
+    },
+    {
+      "path": "./companion-room/age-v1/luna/luna-window.webp",
+      "sha256": "ce7faf3a7af0c4c204e0ae3dc2d3857ac93b17adf9816f04f9354cb4ac5414e3"
+    },
+    {
+      "path": "./companion-room/age-v1/lyra/lyra-blink.webp",
+      "sha256": "efb55b6d9e2b574f36eebcfddec42b85eea8ca02212d28492493c8b65095658f"
+    },
+    {
+      "path": "./companion-room/age-v1/lyra/lyra-bottle.webp",
+      "sha256": "6955f7405ae5ee8c90e4ba933603a98265b5b348460cce864943c663115bd994"
+    },
+    {
+      "path": "./companion-room/age-v1/lyra/lyra-drag.webp",
+      "sha256": "53a96e2db5d914ae8ae7ac4a30efa15243b93d6c30e5b17515b4b7aee171deac"
+    },
+    {
+      "path": "./companion-room/age-v1/lyra/lyra-idle.webp",
+      "sha256": "12ea855b8ca616bbd74471b7d0264467200f08f9e062fde7afa0877a3f66e1ae"
+    },
+    {
+      "path": "./companion-room/age-v1/lyra/lyra-read.webp",
+      "sha256": "823050a506360db7020e5ff198b5f4f55deba4f8cccec223a57b47ef4405ce2b"
+    },
+    {
+      "path": "./companion-room/age-v1/lyra/lyra-sleep.webp",
+      "sha256": "5f67db28b825cb1f0fe433242ff8949141ce7ec79a71b28879a15d105234168d"
+    },
+    {
+      "path": "./companion-room/age-v1/lyra/lyra-think.webp",
+      "sha256": "492542a234deadca59aa2b9db35a220e87ca837efb7c9f660c4b908338196909"
+    },
+    {
+      "path": "./companion-room/age-v1/lyra/lyra-walk-1.webp",
+      "sha256": "698be2ac091236ecae40bcb30abb806d844d48260bdd8126d0f14b27b4034331"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_drag_1.webp",
+      "sha256": "89c9ffc80ff847de436e75e19eb4d1229bea07e9cf6ebef913c39079a55b7917"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_drag_2.webp",
+      "sha256": "884a50df99fd7f7166b2f77872cf3312ad9e77e876e28568c81bfa1d150d7da0"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_drag_3.webp",
+      "sha256": "f1d0346400b51f75fcd7490fb7b80e42e12d2601166d6ae00f84270439a4722f"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_drag_4.webp",
+      "sha256": "6285eec555ea249546833997987dd78d23a12d81bc195f553889f6aaede9df35"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_drag_5.webp",
+      "sha256": "705f041bad0dbf87e1da14b6f88b9ea0efddf7e8305d97839b722fbf8e9c1278"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_drag_6.webp",
+      "sha256": "342f5183d311e685baee05fe0efacb527589794d1f1bc1098d17f7abeb5a3698"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_idle_1.webp",
+      "sha256": "d461e92ec55bf131645c11077a4bf6ead666d49abdaa4b9180bb8deffd53f6eb"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_idle_2.webp",
+      "sha256": "9e83899b310b802e787bb21291aef9505a93d1d952eb2e0ffac80077ad129b11"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_idle_3.webp",
+      "sha256": "d17622b8c0c9e70dab0a147fb80561d392d9e6cf0e7d32148228cab8dcc91cf5"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_idle_4.webp",
+      "sha256": "8a87f7bdebeca8991c428b97b49964f3c4585806fc73bb91c815040402473b1b"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_idle_5.webp",
+      "sha256": "5e6cc32bef8ab55b4fa167f0a06d7080dbc26f5da5e7725bbe5ed71a42c547c0"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_idle_6.webp",
+      "sha256": "a90cd40fc247bc98af542848eb9dc4584ba56fa744ec3129cd4598d2878b1674"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_idle_7.webp",
+      "sha256": "4657eac1b114d4a43f8cce2d5d2fce5343df95c407d197ccc341afd44b60ccc7"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_idle_8.webp",
+      "sha256": "c37fb4f80c1a2a6efa4732fe3788ab1f9573be894ccdf98bcd2cab6989e15998"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_play_1.webp",
+      "sha256": "3e6d21ad7a6cabd94defeac03b57c54fab84cc405b016fd2a137f5c1d66aef94"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_play_2.webp",
+      "sha256": "90f5a87e1361f8e3fc2719cfe33dfd56e80f2bb5ee1a52028d1988a862fa32ba"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_play_3.webp",
+      "sha256": "4ffbfd39bcaa049e667138525301bd73efc30d9b5c07a46ec1036860095ab9a3"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_read_1.webp",
+      "sha256": "135061a218a6f83948bd3aab2759a77b54942262843f38607fce4139e30f1068"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_read_2.webp",
+      "sha256": "994748003f6e75f71ca12bd7521ccbe8cd5ff32bc9289373b374c227882bf5c5"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_read_3.webp",
+      "sha256": "648933156b26c74200afe0b3aa893515241dab1b2090ee099286e658bceeed38"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_sleep_1.webp",
+      "sha256": "23e9dc83bab1956054d0d43e32c2d2d32258837c3c0b8cedf040894f969a0a23"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_sleep_2.webp",
+      "sha256": "a1438243cc77232516432c6a7fcc2262be2cc658b647cae0305116ca60b1bf87"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_sleep_3.webp",
+      "sha256": "dde7618c13e022da9cd9e7293398553cfd056eb8fbe1d9027e65fac204f981b9"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_think_1.webp",
+      "sha256": "0c6165cf6c2771dc8c7b677786697665efd29e00ae7ca824628dd7b06b775d7d"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_think_2.webp",
+      "sha256": "369ecd25ffdee3db16a72925b52706cd3e8be2fa17408b05dd1d6ab5860586a4"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_think_3.webp",
+      "sha256": "477c36fe7a2bac63636fab987003341d4a0ce292b6888288f654ad1dd241eae4"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_walk_1.webp",
+      "sha256": "1651654a147174ce944a2b66a8e734b8e6d7a83222645ee708d39a27a4d2bbb7"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_walk_2.webp",
+      "sha256": "9c27ef20269fdb896c3b32ee83179156b6d84bf24d74321f98cfce8cff446500"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_walk_3.webp",
+      "sha256": "1cd6f1da97c076c3ac7a2c5c304aaaae5cb174a9d97cbea3c215caa4b563e5e6"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_water_1.webp",
+      "sha256": "8c2634c386f53f4733a45cbc96d25d1092494995d283b6713ee299c25da11e18"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_water_2.webp",
+      "sha256": "1046fffaa34515e61dc1fcf47bce03f73d22ad0868ab3b0885e789b66391037e"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_water_3.webp",
+      "sha256": "f132c4ed44e183c00f939f14bd256adc0aadbd5088b65951157e6d4ad4bd1ca0"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_window_1.webp",
+      "sha256": "af9cdb3b1ea1cb35d2092f567cef86dac28bd90a4d209a8d7ffdbfc9696c3741"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_window_2.webp",
+      "sha256": "82553a33fbc22dd55e83ae2a2e596977fb6140bd6e44872fbb9bc6f6c8b8c9b8"
+    },
+    {
+      "path": "./companion-room/age-v1/mana/mana_window_3.webp",
+      "sha256": "f703d5dd09b6f6c1354b5b7b85832700a3691675789ac00a9113a46399d55de5"
+    },
+    {
+      "path": "./companion-room/age-v1/mira/mira-blink.webp",
+      "sha256": "e95cf626d602040fe5dcfd17a91164f1147158b251f3d64bccb225acb82c42dc"
+    },
+    {
+      "path": "./companion-room/age-v1/mira/mira-drag.webp",
+      "sha256": "61eb6169dbbf2f1e3aa3805c23df255e7d0ee03f5f2b32c0b449da5e0ce1a45a"
+    },
+    {
+      "path": "./companion-room/age-v1/mira/mira-idle.webp",
+      "sha256": "a153ef313a039de9205c0ba109934cceb4c725b13d50ce5a78d606d98633b294"
+    },
+    {
+      "path": "./companion-room/age-v1/mira/mira-leaf.webp",
+      "sha256": "bfd30740ff51662fefddc4dd2a7881ac723e3af85b5567178e1b1bb30a6b1cb9"
+    },
+    {
+      "path": "./companion-room/age-v1/mira/mira-read.webp",
+      "sha256": "60a26b4ca07431eb16c82646b71eedb4a25cc4c303a00c0249d1a870bcc15cb4"
+    },
+    {
+      "path": "./companion-room/age-v1/mira/mira-rest.webp",
+      "sha256": "dd836787c9f581976790c5eb313ecd879c1ea4ee8b9082dc304fb5063b18abac"
+    },
+    {
+      "path": "./companion-room/age-v1/mira/mira-sketch.webp",
+      "sha256": "d59e31a8da9ebe40522699f204282ca0c34cb69815817f1df80ae93cf5cdf762"
+    },
+    {
+      "path": "./companion-room/age-v1/mira/mira-sleep.webp",
+      "sha256": "c61e80a33859491cac8ed1021df4322f8692d444f3230f3d897dd830dddedc7c"
+    },
+    {
+      "path": "./companion-room/age-v1/mira/mira-think.webp",
+      "sha256": "f4a3b1c2cd47596d994e04a46e3c1e993ee135d0ff7538c8fa6e185e3b05daf6"
+    },
+    {
+      "path": "./companion-room/age-v1/mira/mira-walk-1.webp",
+      "sha256": "0d155bc06db035b69754d3be22b4e83cdc18e95f34b0738b8fad844eeaaf6782"
+    },
+    {
+      "path": "./companion-room/age-v1/mira/mira-walk-2.webp",
+      "sha256": "6d2077ee232b2bdf1fb6083bb2ec3232ab01eb4c6303ffba0ef9c54284014fb9"
+    },
+    {
+      "path": "./companion-room/age-v1/mira/mira-wave.webp",
+      "sha256": "22ad9202214c85e697c3d9ac9c1793d79f148f031fb78ef015668305abc44ef1"
+    },
+    {
+      "path": "./companion-room/age-v1/nova/nova-blink.webp",
+      "sha256": "f4125eae701012508f2c91acc8cb039ac89bfca6fc56c83452116a96fcded0c1"
+    },
+    {
+      "path": "./companion-room/age-v1/nova/nova-drag.webp",
+      "sha256": "2208a07198406c477ad7a3748f8881d05718390fa7d57239c30339989a981fdc"
+    },
+    {
+      "path": "./companion-room/age-v1/nova/nova-idle.webp",
+      "sha256": "8c4cc6ba44557e1ebeab9edc6a4299f1df09558eef02e7c5c83585deee6617d9"
+    },
+    {
+      "path": "./companion-room/age-v1/nova/nova-read.webp",
+      "sha256": "33e235fe7c39c1f8e6d24ce0859736c58137eded607bd186485c421ce152f4e5"
+    },
+    {
+      "path": "./companion-room/age-v1/nova/nova-sleep.webp",
+      "sha256": "1ae8ffa60475540c7e714d724e0270878b1c5bc20c9e370e25e5b14591590e4b"
+    },
+    {
+      "path": "./companion-room/age-v1/nova/nova-think.webp",
+      "sha256": "20cdd4cbfb719eb0386f6853035cd89fb086af325129d50adbe730997f2c9b77"
+    },
+    {
+      "path": "./companion-room/age-v1/nova/nova-walk-1.webp",
+      "sha256": "38a49f14c68b90bba801c2ba0e2801bbae905053c882b62d748f74fa96cf7c82"
+    },
+    {
+      "path": "./companion-room/age-v1/nova/nova-walk-2.webp",
+      "sha256": "79c75aff65425197da5da78094f1cb877de07604a55368463eca0dfc7906bed5"
+    },
+    {
+      "path": "./companion-room/age-v1/office-coffee/office-coffee-blink.webp",
+      "sha256": "5ec7cd3bb7aca872bdc1e63c133629f9534201b066dcb270bceaa16a7b50046a"
+    },
+    {
+      "path": "./companion-room/age-v1/office-coffee/office-coffee-drag.webp",
+      "sha256": "d8252c258aab27ac9b1702a99ce1ccf9d034fee4ec81591b18b9684feb23c21f"
+    },
+    {
+      "path": "./companion-room/age-v1/office-coffee/office-coffee-idle.webp",
+      "sha256": "cb39b85225a688e8e7c180e655656fd8174e3fd53bd2b560b75f987fe0155b4c"
+    },
+    {
+      "path": "./companion-room/age-v1/office-coffee/office-coffee-read.webp",
+      "sha256": "d21afed8d521c8e945de8e7df81cadc60fdbd4848a3ce4225bda5655918ffcd5"
+    },
+    {
+      "path": "./companion-room/age-v1/office-coffee/office-coffee-sleep.webp",
+      "sha256": "35439d32434d4dcc70d792c92fabb64e8e1429935ca3f0a6a230f4ec0b66bae2"
+    },
+    {
+      "path": "./companion-room/age-v1/office-coffee/office-coffee-think.webp",
+      "sha256": "91138a8d0479843b67326b4680e58e385a0467023dae18140eba6116aedb5fa3"
+    },
+    {
+      "path": "./companion-room/age-v1/office-coffee/office-coffee-walk-1.webp",
+      "sha256": "2989835b9ec55c4e8c10f90c202b0e93a96fcdcd4b4f749cdb7ccdebfb87646e"
+    },
+    {
+      "path": "./companion-room/age-v1/office-coffee/office-coffee-walk-2.webp",
+      "sha256": "3a14b8532d076e507ae1e1ad1ffa4b4ac1bd6629c377a59884a96ca71904aca0"
+    },
+    {
+      "path": "./companion-room/age-v1/office-coffee/office-coffee-walk-cycle-1.webp",
+      "sha256": "603a88406e3e7fc1aaec2c24df319e24631b4d9c867475141506ba894cd68fa1"
+    },
+    {
+      "path": "./companion-room/age-v1/office-coffee/office-coffee-walk-cycle-2.webp",
+      "sha256": "1eb6327b3dd591a361134c96ab0cf2208dfb8af388a2d3234b04aa1d667bee76"
+    },
+    {
+      "path": "./companion-room/age-v1/office-coffee/office-coffee-walk-cycle-3.webp",
+      "sha256": "47dc297ea55070085326a552df599165d2668bcfe146cbb5c78184e19b2a52e3"
+    },
+    {
+      "path": "./companion-room/age-v1/office-coffee/office-coffee-walk-cycle-4.webp",
+      "sha256": "91c9c2dfabbb3b72a5dfc23eb9a0faf8c2db018218ba93546d5ac896761512c4"
+    },
+    {
+      "path": "./companion-room/age-v1/office-coffee/office-coffee-walk-cycle-5.webp",
+      "sha256": "2ad6cb81bac81c14134fa997166e194ee6c98e739b9ba4776415401111798a30"
+    },
+    {
+      "path": "./companion-room/age-v1/office-coffee/office-coffee-walk-cycle-6.webp",
+      "sha256": "329a58e8a2e9a819b85641bad803436a533fd1c7bef74d38f0d5887938bca15a"
+    },
+    {
+      "path": "./companion-room/age-v1/office-coffee/office-coffee-walk-cycle-7.webp",
+      "sha256": "222c12d2067404701173a5a6badbb444c8599f7b1d84a565fa12870a9cf4fa7f"
+    },
+    {
+      "path": "./companion-room/age-v1/office-coffee/office-coffee-walk-cycle-8.webp",
+      "sha256": "738690c601b3ec70fbcc233273e1df1e39ea5825ade411df82a7f5ccbe648ec0"
+    },
+    {
+      "path": "./companion-room/age-v1/office-coffee/office-coffee-walk-pass-1.webp",
+      "sha256": "5e1f7950bd276bf9c6db65b5558e5f47e95fb29b9a0e5b286131198b2605e584"
+    },
+    {
+      "path": "./companion-room/age-v1/office-coffee/office-coffee-walk-pass-2.webp",
+      "sha256": "301b46a80d7d1596225b0b98b683aef3797ab553dacbb305d6073fef28147193"
+    },
+    {
+      "path": "./companion-room/age-v1/office-coffee/office-coffee-wave.webp",
+      "sha256": "bf102b621b5b01924d866997431245da3ca7af4abb4e851b09cabcccf2209605"
+    },
+    {
+      "path": "./companion-room/age-v1/office-coffee/office-coffee-window.webp",
+      "sha256": "f420c64ad6b0220b4e61cd28a57ac56eb795a58d584e86910361d6c01b140add"
+    },
+    {
+      "path": "./companion-room/age-v1/orion/orion-blink.webp",
+      "sha256": "3970695f2cbe6c05b36daa83de083d13b1721e72dd27992c3fdcef750a30fccd"
+    },
+    {
+      "path": "./companion-room/age-v1/orion/orion-drag.webp",
+      "sha256": "66c1a2e2b2e4fb4a8a3bb7eba74375293167298ec2683f270f4eb08730da17d2"
+    },
+    {
+      "path": "./companion-room/age-v1/orion/orion-idle.webp",
+      "sha256": "1eeb2a1ba2dae2348f8751fec106dc71a71fefbc2061c89aab988a91879471a2"
+    },
+    {
+      "path": "./companion-room/age-v1/orion/orion-read.webp",
+      "sha256": "7062541627e2a7ac13bdc8f191c48c909e6589b40a4ef9acde266eacbe034352"
+    },
+    {
+      "path": "./companion-room/age-v1/orion/orion-sleep.webp",
+      "sha256": "2db6a4525a1bf4ab8ddee16ef5b4f4f5ff483ec29fe9bcdf77fcaffc19f2ba25"
+    },
+    {
+      "path": "./companion-room/age-v1/orion/orion-think.webp",
+      "sha256": "74ad39211f952acca7741ed65930567468f1c4c1899f25c74e494cf05a4067b2"
+    },
+    {
+      "path": "./companion-room/age-v1/orion/orion-walk-1.webp",
+      "sha256": "258cd130e8fc5d5460f929f12e1d65e86fb5a2194d3719820eb9318d69049bc3"
+    },
+    {
+      "path": "./companion-room/age-v1/orion/orion-walk-2.webp",
+      "sha256": "abdd174f2e9cd3abe28aeae05df9c9f99f6c1d7e0113533221d05c751c749049"
+    },
+    {
+      "path": "./companion-room/age-v1/tessa/tessa-blink.webp",
+      "sha256": "50fff8b385aa873c1b8fce979b32d7e00b64e6addf445c23bbb15ba72c7c38c0"
+    },
+    {
+      "path": "./companion-room/age-v1/tessa/tessa-drag.webp",
+      "sha256": "07f4f9662009c148b75b7a85676d836e8a7bf199026236ee601b22de3b2db584"
+    },
+    {
+      "path": "./companion-room/age-v1/tessa/tessa-idle.webp",
+      "sha256": "b568a75e0469fb86eb025ec9b7f0d4978a34e5fabcc64693a20f6721e8afde35"
+    },
+    {
+      "path": "./companion-room/age-v1/tessa/tessa-read.webp",
+      "sha256": "16e37409a0bc7a68a82dd45724e86d6027cfbde0fc511dae1c7dc9c73da75088"
+    },
+    {
+      "path": "./companion-room/age-v1/tessa/tessa-sleep.webp",
+      "sha256": "7aeab79f53dede2899c822c5a43abb925d831159035eb0c90138f1a2ce8c2cd0"
+    },
+    {
+      "path": "./companion-room/age-v1/tessa/tessa-think.webp",
+      "sha256": "e2004c175633061c9689b61cea1770af79eb5b067510598d3cccbda202976430"
+    },
+    {
+      "path": "./companion-room/age-v1/tessa/tessa-walk-1.webp",
+      "sha256": "d9760a19f6f14e72fa5dd735e5e947acfcdbe4da65c3df09fd1fcc089e689f94"
+    },
+    {
+      "path": "./companion-room/age-v1/tessa/tessa-walk-2.webp",
+      "sha256": "0ad23d9670bee9b19935b0b1958a7538921a1975ce14e1c6f2fb6ed2e70b384f"
+    }
+  ]
+}

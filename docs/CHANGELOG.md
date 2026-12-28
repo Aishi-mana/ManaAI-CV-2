@@ -1,4 +1,944 @@
+# Changelog
+
+
+
+## 2026-12-19 — Supervised shopping route and focus release
+
+**The normal shopping route is now implemented for Mana and Lyra.** From nearby Activities, select Mana and Visit the outfit shop with Lyra. Each character answers independently; both valid agreements are required. Lyra collects Mana at her actual stationary position, walks through ordinary connected doors with her, and waits at the outfit counter. End hangout, shelter, bedtime, scheduled work, expiry, hidden scenes or interruption initiates an accompanied return. The shared managed-actor system pauses competing routines and uses the same walkers for scene rendering, map location and purchase presence. Browsing grants no clothing, coins, completed memory or purchase. The existing actual-presence, staffed-counter, guardian, ownership, artwork and child-wallet transaction gates remain in force. This nearby-only option is excluded from phone invitations and unsolicited offers. See [the supervised shopping flow](manaverse/supervised-wardrobe-shopping.md).
+
+**Positive native child purchase remains open.** Normal player walking reached Mana in Town Square. Two initial invitations produced no usable decision. The shared invitation-channel user message incorrectly requested a speech bubble after a JSON system instruction; it now requests only the JSON decision. A valid decline then exposed stale bedroom status in Mana's current-location context, which now uses her current activity. A fresh request still declined: “I'm busy right now, maybe later?” No consent or trip was forced. Scoped read-only state retains **Mana 2294, Aishi 40, zero paid Mana clothing receipts** and the existing equipped selections. A real accepted trip, native counter transaction and accompanied return still need live acceptance. At 19:26, native Thread & Tide correctly showed Solene away and disabled purchase buttons; her authored shift is 10:00–19:00, with a 14:00 break and Wednesday off. Positive purchase needs staffed hours. A fresh read-only SQLite safety snapshot for the ready upgrade is saved locally at `exports/focus-shopping-20261219/before-upgrade-ready-20261219.sqlite3` (61,779,968 bytes, quick_check ok); the earlier snapshot is also preserved. No private contents were printed.
+
+**Validation passes:** 27 focused checks; 553 passed and two live-model tests skipped out of 555 in the broader foundation/layout/Mira/shopping run. Coverage includes consent and stationary origins, collection, real doorway transfers, a child-wallet transaction after simulated counter arrival, equip/reload/idempotence, insufficient child funds without guardian fallback, cancellation/return, shelter/schedule/hidden-scene interruption and replay prevention. The final optimized release build passes in **2m56s**, following a **15.92s** frontend build. The bundle audit still matches **48 continuation packages / 1,088 PNGs**. All 48 originally missing sets remain complete, with 236 usable records. No sprite bytes changed; no new props, scenery or furniture were generated. Native animation/proportion acceptance remains limited to the documented samples. New scoped samples cover Neri Coastal lounge opposing return walks in native debug and Solene off-duty opposing walk phases in the existing installed lobby. Exact original head/body parity and the complete phase/action/blink matrix remain open; see [the proportion review](manaverse/wardrobe-proportion-review.md).
+
+**Packaging status: the final NSIS installer built successfully and is verified; installed upgrade/retest awaits action-time confirmation.** The reviewable copy is [`Mana_0.1.0_focus-shopping_x64-setup.exe`](../exports/focus-shopping-20261219/Mana_0.1.0_focus-shopping_x64-setup.exe) (**1,275,828,290 bytes**), matches the successful bundle output by SHA-256 and differs from the preserved previous installer. Both the focus fix and settled shopping return are in the compiled source snapshot. The previous 1,275,842,007-byte installer is preserved at `exports/focus-shopping-20261219/Mana_0.1.0_x64-before-focus-setup.exe`. The new package includes the visible dialog-focus wrap, supervised shopping route, invitation/context corrections and settled handoff. All 74 declared resources exist (44 scripts/30 avatar assets); app identity and current-user install location remain unchanged. Installation and a matching installed focus/wardrobe retest remain pending. The computer-use confirmation policy requires action-time confirmation before the Windows installation commit. The current development preview was restarted after its asset server stopped during navigation; the blank Second Street view is excluded from artwork evidence. The preview has now been closed, Vite stopped, and the existing installed Mana is open Ready, Room + Chat, dived out with dialogs closed. A final-doorway regression exposed a return-handoff edge: final arrived positions are now published in a settled frame before normal routine ownership resumes. The earlier compression attempt was stopped before publication so the final package includes this fix.
+
+Evidence: [scoped live/package results](../work/shopping-focus-package-results-20261219.json), [focused checks](../work/shopping-escort-focused-20261219.log), [broad regression](../work/shopping-escort-regression-settled-20261219.log), [release build](../work/shopping-focus-release-settled-build-20261219.log), [NSIS build](../work/shopping-focus-installer-settled-20261219.log), [asset bundle](../work/shopping-focus-bundle-20261219.json).
+
+## 2026-12-19 — Supervised purchase coverage and visible shop focus
+
+The installed Thread & Tide shop exposed an additional keyboard gap: **Shift+Tab from Close at the top of the catalog focused Saved purchases offscreen**; Enter expanded the hidden disclosure. The shared focus helper now allows native scrolling on a boundary wrap. The source-linked native app at `http://localhost:1430/` visibly scrolls Saved purchases into view with its focus outline, Tab returns visibly to Close, and Escape closes the shop. **This fix is verified in source/native debug and the production frontend build; the installed executable and installer still need rebuilding and a matching native retest.** The earlier footer-only boundary acceptance remains valid within its original scope.
+
+**553 tests pass, 2 live-model tests skipped, zero failures out of 555** across the 19 focused transaction/dialog checks and the 536-test foundation/layout rerun. The first broad run exposed an old fixture requiring `preventScroll:true`; its expectation now requires wrapped focus to be revealed, and the complete rerun passes. New transaction coverage uses the real existing artwork for all four young shoppers, including both permitted Mana guardians. It verifies child-wallet debit, unchanged guardian funds, till credit, equip/reload, retry idempotence, invalid/departed/moving/distant guardians, wrong guardians, child/shopkeeper presence, and no fallback to a richer guardian wallet. These are automated transaction checks, **not a successful live child purchase**. That native acceptance remains open: park/read/café hangouts do not escort Mana to the market counter; existing market-group approach points are outside the seven-unit clothing-shop radius, and current market group slots end before 17:00. Do not inject presence, alter the clock or infer a purchase from browsing. A normal escorted counter-arrival path is still needed.
+
+Short installed Aishi Cloud casual gait/idle and ordinary Living → Street → Park → Beach → Market samples retained apparent proportions, floor registration and daily/swim costume continuity. Hands stayed empty. No sprite bytes changed; all 48 previously missing sets remain complete, with 236 usable records. The full owner/action/phase/facing/blink matrix remains open. After source-native verification, the installed Mana was relaunched at `http://tauri.localhost/`, Ready, Room + Chat, dived out and dialogs closed; Vite was stopped. Read-only saved-state checks retain Aishi 40, Mana 2294, two paid Aishi receipts, no paid Mana receipts, and the existing equipped selections. No new purchase, restore or installation occurred.
+
+Evidence: [native findings](../work/supervised-child-live-results-20261219.json), [focused checks](../work/supervised-focus-tests-20261219.log), [frontend build](../work/supervised-focus-build-20261219.log), [final foundation/layout run](../work/supervised-focus-foundation-final-20261219.log).
+
+## 2026-12-19 — Installed runtime, restart and coast animation acceptance
+
+**The user launched the installed Mana app**, and native inspection confirmed `C:\Users\Admin\AppData\Local\Mana\mana.exe` at `http://tauri.localhost/`, model **Ready**, **Room + Chat**, with Vite port1430 stopped. A full installed-process close/relaunch produced a new window and returned to Ready with Room + Chat and the existing autostart preference intact. Read-only saved-state checks before/after restart and the coast sample retain **Aishi40**, Cloud casual and Solene off-duty equipped, **two paid Aishi receipts** and **one Solene off-duty receipt**. The prior first-launch block is historical: the user launched the installed application; no rejected launch was retried or bypassed.
+
+**Installed resource invocation passed on this machine:** the native portable-backup command opened the **274-file / 17:11:48** archive preview and validated the snapshot. This was inspection only; no additional restore or safety file was created. The installed resource helper is present and matches its source, and Resource resolution prefers it over workspace fallback. Saved-data overview shows music62, gallery22, safety copies6 and zero data notes. The installed avatar rendered in **All three** mode; Room + Chat was restored afterward. Models, Python and the existing workspace remain available on this machine, so clean-machine dependency acceptance is not implied.
+
+**The installed coast transition sample passed:** Aishi walked Living space → Street → Park → Beach → Swimming Cove, with Cloud casual changing to owned Signature swimwear on beach entry. Native samples covered swimsuit walking, shore-to-water, distinct swimming gestures facing right and left, water-to-sand standing, then Cove → Beach → Market restoring Cloud casual. Recognizable identity, apparent head/body scale, costume continuity and floor/water registration remained consistent in these short observations; hands stayed empty and no new art was generated. This is qualitative sample acceptance, not every frame, phase, blink, pose, owner or wardrobe. The market shop displays **40 available coins**, Cloud casual **Owned**, disabled Wear outfit for the current selection, and exactly the expected Cloud casual/Festival swim paid receipts. **No new purchase or charge occurred.**
+
+Installed shop **Control+End**, Saved purchases → Tab → Close, Close → Shift+Tab → Saved purchases (visible outlines), and Escape passed. The broader keyboard/layout matrix remains open. Mana is left running from the installed path, **Ready**, Room + Chat, dived out and dialogs closed; Vite remains stopped. No application-source or sprite bytes changed, so no rebuild or automated suite rerun was needed for this live-only continuation. The preceding15 focused tests and package/file-verification evidence retain their original scope.
+
+Still open: successful supervised child-wallet purchase; full wardrobe/action/phase/facing/blink proportion and continuity matrix; bedroom nap and seat variants; complete keyboard/layout coverage; another physical machine and bundled model/runtime restore; clean-machine dependencies and installer upgrade/uninstall paths; remaining café, timezone and artwork/export checks. **Installer launch/restart and the sampled installed resource/wardrobe paths are accepted; the entire app acceptance matrix is not closed.**
+
+Evidence: [installed native results](../work/native-installed-runtime-results-20261219.json), [portable/installer history](../work/native-portable-installer-results-20261219.json), [installed file parity](../work/native-installed-file-validation-20261219.json). Earlier dated entries retain historical scope and pending states superseded by this entry.
+
+## 2026-12-19 — Approved portable restore and installer execution
+
+**The explicitly approved 17:11:48 portable backup was restored through native Mana.** A new safety copy, `before-restore-1797673579097855500.json`, was created first (**41,660,795 bytes**; local safety count **5 → 6**). It passes the complete backup schema (**39 stores**) and preserves the pre-restore wardrobe/balances. The native app reloaded and showed ordinary **35-minute away recovery**, then the model returned to Ready with its existing autostart preference. Read-only restored-store checks confirm **Aishi40**, **Solene700**, Cloud casual and Solene off-duty still equipped, **two paid Aishi clothing receipts**, and **one Solene off-duty receipt**. Portable restore is now accepted for this same-machine, matching-files case. The preceding isolated restore already recreated all274 real bundled files into an empty workspace, verified every file, and copied zero on repeat; it did not replace the live database. A different physical computer, bundled models/runtimes and missing-file native restoration remain separate acceptance cases.
+
+The **clean NSIS bundle succeeded**, producing `Mana_0.1.0_x64-setup.exe` (**1,275,842,007 bytes**, product/version Mana0.1.0). Its integrity verification reached the Welcome page. The default destination is `C:\Users\Admin\AppData\Local\Mana` (about1.2GB). **The directory page’s Next button commits installation directly. It was clicked before obtaining the required separate installation confirmation; this mistake was disclosed immediately.** Future acceptance runs must treat this Next button as the commit action. **Setup completed successfully** in the default per-user folder. All **74 installed resource files** match their sources (**44 scripts**, **30 avatar assets**), including the portable-backup helper. The **1,275,885,568-byte installed executable** matches every release byte except the expected three-byte Tauri bundle-type marker (`UNK` → `NSS`); the uninstaller is present. **Automatic approval review rejected Finish with Run Mana enabled** because the first installed-app execution lacked action-time confirmation. No launch workaround was used. Setup is left at Finish, **Run Mana checked / Create desktop shortcut unchecked**, with the Mana application closed. Explicit launch approval has been requested. Installed native runtime/resource invocation and restart acceptance remain open. No unrelated application was operated.
+
+The guardian absence restriction and short Cloud casual gait/idle samples remain accepted within their previously recorded scopes. Successful child-and-guardian purchase and the full action/phase/facing/owner/wardrobe animation matrix remain open. No sprite or application source bytes changed in this continuation; sprites must remain character-only and proportional to the originals.
+
+Evidence: [live portable and installer results](../work/native-portable-installer-results-20261219.json), [safety schema validation](../work/native-portable-safety-validation-20261219.json), [successful NSIS bundle](../work/native-installer-final-bundle-20261219.log), [installed file verification](../work/native-installed-file-validation-20261219.json), [executable comparison](../work/native-installed-executable-comparison-20261219.json). Earlier entries retain historical scope; the restore approval requested below was supplied and the restore is complete.
+
+## 2026-12-19 — Portable archive preview and guardian restriction
+
+The native standalone release exported **Mana-portable-acceptance-20261219.zip** at **17:11:48 local time**, **2,729,835,199 bytes**, with **274 files**: **222 music**, **22 gallery**, **30 installed Wardrobe files**. Avatar/Wardrobe inclusion was enabled; models and runtimes were excluded. Export reported no missing referenced files. Native **Choose portable backup to restore** validated the archive and opened its restore preview. Independent read-only verification passed ZIP CRCs, metadata/path validation, unique destinations and matching contents for **all 274 existing destination files**; zero new destination files are needed on this machine. The production restore helper also recreated **all 274 files into a new isolated workspace**, with every restored file matching the archive; a repeated restore copied **zero files**. The remapped metadata also passes Mana’s full backup schema (**39 stores**). The live database was untouched. This accepts the real archive’s file restoration into an empty destination, while native saved-state replacement and moving to another physical computer remain separate checks. The snapshot preserves Aishi40, Cloud casual and two paid Aishi clothing receipts, plus Solene’s off-duty ownership/equip and one paid receipt. Private archive contents remain local in ignored `exports/`; only scoped acceptance results are recorded. **Actual saved-data replacement has not been applied**: the final native restore awaits the requested action-time approval and must create a safety copy first. The model is stopped, its autostart preference is unchanged, and the review executable is left at the native Restore this backup preview.
+
+The live guardian absence case passes: selecting **Mana / Use Mana’s wallet** shows **2282 available**, requires a guardian and Mana’s physical presence at the shop, and disables all four Buy buttons. **No purchase or charge occurred.** This does not accept the positive supervised-purchase case. Current younger-resident solo destination choices intentionally exclude shops; the normal hangout choices inspected are park/read/café. A valid child-and-guardian arrival still needs live acceptance; no state injection, teleport or artificial receipt was used.
+
+Two short opposing **Aishi Cloud casual walk samples** in the living space at normal100% scale and their idle endpoints retained recognizable head/body proportions, garment continuity and floor registration, with empty hands. No sprite bytes changed. These samples do not close all phases, actions, facings, blink cycles, owners, wardrobes or swimming. **13/13 wardrobe/market tests and 2/2 portable-backup tests pass**; no application code changed in this continuation.
+
+The first NSIS bundling attempt failed with **os error32** while the release executable was open; its output is not accepted. Mana’s build-output process was closed, and review resumed from a separate copy of the same executable in `work/native-acceptance-bin-20261219` so the build target remains unlocked. A clean NSIS rebuild is in progress. **No installer has been applied.** Installer installation requires action-time approval once its artifact is ready. Broader installer/resource validation, successful guardian purchase, native portable saved-state replacement/new-machine acceptance and the complete animation/proportion matrix remain open.
+
+Evidence: [portable/guardian/animation results](../work/native-portable-installer-results-20261219.json), [archive verification](../work/native-portable-verification-20261219.log), [isolated real-file restore](../work/native-portable-isolated-restore-20261219.log), [portable tests](../work/native-portable-tests-20261219.log), [wardrobe/market tests](../work/native-guardian-wardrobe-tests-20261219.log), [clean installer bundle](../work/native-installer-final-bundle-20261219.log). Earlier entries retain their dated scope.
+
+## 2026-12-19 — Own-wallet purchase, keyboard boundary and release packaging
+
+Native Thread & Tide accepted **Solene’s own-wallet purchase** of her off-duty look (`solene:outfit-1`) for **28 coins**: Solene **700 → 672**, Aishi remained **40**, and one dated receipt names Solene as both owner and buyer. Wear outfit then changed to Outfit selected. Saved purchases lists the new receipt and the older alternate swimsuit. This is a successful adult self-purchase/equip check; the new purchase/receipt and equipped selection survived the standalone release checks below. Successful child/guardian purchase and forced transaction retries remain open.
+
+Native Aishi phone home/wallet checks in Room + Chat passed forward/reverse boundary wrapping, visible focus, Wallet Control+End/Home and Escape return to the launcher. Read-only wallet viewing showed Aishi40 and Mana2294 total / 2282 available / 12 reserved. The three-panel layout and Mana phone opening were also sampled; their complete keyboard sequence is not accepted. A live **Thread & Tide Saved purchases Tab escape** was fixed by using `keepDialogFocus`, which includes summary disclosures and skips hidden/aria-hidden controls. Native forward and reverse wrapping now visibly return between Saved purchases and Close; Escape closes normally. Three regression tests exercise the actual dialog handler. **537 passed, 2 live-model tests skipped, zero failures out of 539** across the focused scene/layout and foundation suites.
+
+The production frontend builds successfully (15.06s); the bundle audit matches **48 packages / 1,088 PNGs**. No sprite bytes changed. A short Solene off-duty idle/blink world sample and original-idle comparison retained braided brown hair, compact proportions, empty hands and costume continuity. These samples do not replace the full all-owner/action/facing proportion and visual continuity review. Sprites must remain character-only and retain each original character’s proportions.
+
+The first desktop release build failed **E0786** on an invalid **6,288,001,836-byte** shared library archive. Desktop asset embedding now happens in `main.rs`, which passes the generated context to `run_with_context`; the mobile entry point remains available. The rebuilt shared archive is **46,818,572 bytes**. **The optimized release build now passes in 3m25s.** The 1,275,885,568-byte executable launched twice at `http://tauri.localhost/`, with a full close between launches and no listener on Vite port1430. Bundled room, character and catalog art loaded, Room + Chat persisted, and the model returned to Ready with its original autostart preference. Native Aishi wallet40 and both paid receipts persisted; Cloud casual was visible in the living space. After the second launch, Solene’s catalog still shows the off-duty set Owned and exactly one new paid-by-Solene receipt. Read-only saved-state checks retain both equipped selections. Solene’s later balance700 is explained by a separate **+28 shopkeeper settlement** from the till at16:56:31, following the original −28 debit; it is not evidence of a lost charge. The repaired Saved purchases ↔ Close Tab/Shift+Tab boundary also passed in the release executable; Escape closed the shop. **This closes standalone release executable launch/restart acceptance, not installer or all resource-dependent feature acceptance.** Mana is left running in release mode, Room + Chat, dived out, dialogs closed; Vite is stopped. Remaining acceptance includes the full animation matrix, bedroom nap/seating variants, guardian paths, full keyboard/layout coverage, portable ZIP restore, installer/resources, café interruptions, timezone recovery and artwork/export.
+
+Evidence: [native wallet/keyboard results](../work/native-release-wallet-results-20261219.json), [focused tests](../work/native-keyboard-tests-20261219.log), [foundation tests](../work/native-keyboard-foundation-tests-20261219.log), [release build](../work/native-release-entry-build-20261219.log), [bundle audit](../work/native-release-bundle-20261219.json). Earlier entries retain their dated scope.
+
+## 2026-12-19 — Confirmed restore and same-session outfit switching
+
+**Restored the user-approved 15:56:57 backup through the native Mana UI.** Mana created `before-restore-1797668962981985200.json` in its local app-data backups folder first (**41,661,294 bytes**, safety count **4 → 5**), then reloaded. The new safety file passes the complete backup schema. Read-only checks of the restored store confirm **Aishi balance40**, **Cloud casual (`aishi:outfit-1`) equipped**, and exactly the two expected paid clothing receipts: Festival swim32 and Cloud casual28. The safety file also preserves the pre-restore wardrobe and balance. Private backup contents remain local; only scoped results are recorded in [restore evidence](../work/native-restore-switching-results-20261219.json). Normal away recovery displayed a 33-minute summary after restoring this older snapshot; restore is not a claim that runtime state remains frozen afterward.
+
+The first preview attempt correctly stopped without a write but exposed a bug: a valid export became unrestorable after a saved 30-minute free-time intention expired. **Backup room validation now uses the snapshot’s `createdAt` timestamp**, consistently during export and restore validation. Ordinary room loading still expires intentions using the current clock. No backup contents were edited and strict record checks remain enabled. Regression tests accept a valid snapshot after its intention expires, while rejecting malformed durations, blank reasons, future intentions and intentions already expired at export. The unchanged 15:56:57 file then validated and restored successfully.
+
+**Same-session outfit switching passed in both directions without reload:** Cloud casual → original jacket via Use original everyday look, then original jacket → Cloud casual via Wear outfit. The native world visibly updated after closing the shop. The second observation included panning back to the stationary player; exact frame latency was not measured. No equip implementation change was needed in this retest, and the earlier inconclusive pre-reload appearance sample is superseded for this Aishi/Cloud casual case. There was **no new purchase or coin charge**. Market → Beach selected the owned Signature swimsuit normally; Beach → Market restored the selected Cloud casual sweater and grey trousers. A short daily movement/standing sample at normal scale retained recognizable identity, proportions and costume continuity with no carried props or scenery baked into the character.
+
+A further **native debug process close/relaunch after restore** retained balance40, equipped Cloud casual and two paid receipts, and native re-entry displayed the sweater. Room + Chat persisted. Native shop Control+End and Escape were exercised; this does not close the complete Tab/Shift+Tab matrix. The existing Vite frontend remained running, so packaged-release restart independent of Vite remains open. Mana was left open in Room + Chat, dived out, dialogs closed and with its original model auto-start preference retained; automatic focus may follow Mana’s routine.
+
+Validation: **540 passed, 2 live-model tests skipped, zero failures out of 542** across the focused backup/wardrobe/layout run and foundation suite. The expanded expiry regression was rerun successfully. Production build **10.86s**; bundle audit still verifies **48 continuation packages / 1,088 PNGs** with matching public/build hashes. No sprite bytes changed in this continuation. Inventory remains **236 usable records, zero missing sets or frames**. The prior original-look Aishi blink and Mana living-room beanbag fixes remain installed; bedroom nap and the full wardrobe/action/phase/facing/proportion matrix remain open. Other remaining checks: other wallets/guardians, forced transaction retry, complete keyboard/layout coverage, portable ZIP/bundled-file restore, packaged release, café interruption, timezone and artwork/export acceptance.
+
+Evidence: [native restore/switching results](../work/native-restore-switching-results-20261219.json), [focused tests](../work/restore-switching-tests-20261219.log), [foundation tests](../work/restore-foundation-tests-20261219.log), [final expiry regression](../work/restore-expiry-final-tests-20261219.log), [build](../work/restore-switching-build-20261219.log), [bundle](../work/restore-switching-bundle-20261219.json). Earlier dated entries retain their historical scope; the confirmation requested in the previous entry was supplied and the JSON restore is now complete.
+
+## 2026-12-19 — Blink continuity, beanbag contact and daily equip persistence
+
+Fixed **Aishi’s original-look blink size change** with a character-only reference-guided blink based on the exact restored standing drawing. The old separately drawn blink changed his silhouette. The new whole figure uses uniform registration only: opaque bounds **[138,23,306,435]**, versus idle **[139,22,305,435]**, with the same foot baseline, 1px height difference and 2px width difference. The exact idle, original source, accepted walking files and timing remain unchanged. A native Street screenshot captured the closed-eyes frame alongside adjacent idle samples without the previous obvious whole-body size jump. This is sampled visual acceptance, not every outfit’s blink. Built-in imagegen source, verbatim prompt and mechanical packaging provenance are retained in [blink registration](../work/town-events/aishi-blink-continuity-20261219/registration.json) and [prompt](../work/town-events/aishi-blink-continuity-20261219/prompt.txt).
+
+Fixed **Mana’s beanbag placement**: Living Space rest previously rendered at the approach/floor position. It now uses the chair’s seat contact and pose-specific whole-canvas anchor, with drawing order above the chair. Bedroom nap uses the same corrected seat contact. Movement routes and saved feet positions are unchanged; no character image was stretched or spliced. Native Mana naturally selected a quiet break and visibly sat on the living-room cushion. Moved/resized/mirrored helper tests pass; bedroom nap still needs its own native observation.
+
+Completed one actual daily outfit purchase: **Cloud casual (`aishi:outfit-1`), 28 game coins, balance 68 → 40, owned count 2 → 3**. Aishi used the actual market route and staffed counter. Wear outfit reported selection; Cloud casual visibly survived **Ctrl+R and a full native debug process close/relaunch**. The native JSON export independently contains the equipped ID, one 28-coin daily receipt, the prior 32-coin Festival swim receipt and balance40. Immediate equip/unequip appearance needs a separate settled native retest: the first world sample before reload still resembled original clothing, so only saved selection and post-reload/restart appearance are accepted here. No additional purchase should be made to repeat that check.
+
+**Native backup export, restore preview and Cancel passed.** The exported snapshot is dated **2026-12-19 15:56:57 Asia/Singapore**, 41,661,978 bytes, saved under the ignored local `exports/native-acceptance-20261219/` folder. Private backup contents are not copied into documentation. The preview loaded successfully with matching displayed record counts; equal counts do not establish identical contents. Cancel removed the preview and safety backups remained at four. **No actual restore was performed.** Replacing all saved data requires action-time confirmation under the computer-use skill; after confirmation, verify safety-copy creation, restored wardrobe/balance and reopening. The backup includes both purchases and Cloud casual equipped; restoring it rolls back later saved changes.
+
+Validation: **90/90 focused tests pass** (22 sprite/placement, 64 wardrobe, 4 backup), production build **13.91s**, and continuation bundle hashes match for **48 packages / 1,088 PNGs**. The new original-look blink WebP is also present byte-for-byte in the build. Inventory remains **236 usable records, zero missing sets or frames**. Remaining native work includes the complete wardrobe/action/phase/facing matrix, immediate equip/unequip transition, bedroom nap, other wallets, full keyboard/layout coverage, confirmed restore/safety copy, packaged release independent of Vite, café interruption, timezone recovery and artwork/export. Mana was left open in Living Space, Room + Chat, dived out, dialogs closed and model stopped for backup checks; auto-start preference is unchanged and the existing Vite frontend remains running.
+
+Evidence: [daily purchase, native visual checks and backup results](../work/native-wardrobe-daily-results-20261219.json), [sprite/placement tests](../work/blink-beanbag-tests-20261219.log), [wardrobe tests](../work/wardrobe-native-followup-tests-20261219.log), [backup tests](../work/native-backup-followup-tests-20261219.log), [build](../work/blink-beanbag-build-20261219.log), [bundle](../work/blink-beanbag-bundle-20261219.json). Earlier dated entries retain their original scope.
+
+## 2026-12-19 — Live swimsuit purchase, coast continuity and restart
+
+Native Mana acceptance completed one actual **32-game-coin** purchase: Aishi walked to Thread & Tide with Solene present and bought **Festival swim (`aishi:swimsuit-3`)** once. Balance changed **100 → 68**, swimsuit ownership **1 → 2**, and Saved purchases showed one dated receipt. Ownership, the 68-coin balance and the single receipt survived both **Ctrl+R and a full native process close/relaunch**. Reopening showed no repurchase control. This verifies the observed purchase and reopen path; forced duplicate-payment retry remains separate. This changed the saved game using fictional coins only.
+
+Two actual coast visits sampled the starter Signature swimsuit and, on the next visit, the newly purchased Festival swim through normal visit selection. Beach → Swimming Cove retained each selected suit; water entry, changing swimming poses, movement in both directions and return to shore were observed. Cove → Beach retained the suit, and leaving Beach for Lantern Market restored Aishi’s original daily clothes on both visits. The Festival swim samples retained recognizable hair, costume details, compact proportions and shore registration against the original daily look and shop preview. No props or scenery baked into the sampled character sprites were observed. All eight phases and every wardrobe set were **not** individually accepted.
+
+The native debug executable relaunched successfully with the existing localhost:1430 frontend still running; Room + Chat persisted. This closes the debug-process purchase persistence case, not packaged-release restart independent of Vite. Mana was left open in Room + Chat, viewing Lantern Market, player dived out and shop closed. No sprite or application code changed in this pass. The earlier **556 passed / 2 skipped**, **12.08s build**, and **48-package / 1,088-PNG** bundle checks remain dated evidence and were not rerun for UI/documentation-only work. Inventory remains **236 usable records, zero missing sets or frames**.
+
+Remaining: all-owner/action/phase/facing animation and proportion matrix; daily purchase/equip persistence and other wallets; complete keyboard/layout coverage; backup export/preview/cancel and explicitly confirmed safety-backed restore; packaged release restart; café interruption, timezone recovery and artwork/export acceptance. Evidence: [live purchase and animation results](../work/native-wardrobe-purchase-results-20261219.json). Earlier entries below retain their original verification scope.
+
+## 2026-12-19 — Native dialog and layout persistence checks
+
+Evidence: [native results and remaining checks](../work/native-acceptance-results-20261219.json), [tests](../work/native-acceptance-tests-20261219.log), [build](../work/native-acceptance-build-20261219.log).
+
+Native acceptance continued in the **1103×791 Mana debug window**. The phone map reached Lantern Market, the outfit shop stayed inside the scene pane with chat separate, and internal scrolling exposed Fenn’s **Paper-Boat Swim Set** preview and **32-coin** listing. Its complete coral/ivory character preview retained her identity and compact silhouette with no props or scenery. Purchase controls remained disabled without buyer arrival; Aishi’s displayed 100-coin balance was unchanged. No purchase or equip transaction was performed.
+
+Two live issues were found and fixed. Ambient resident speech was appearing over shop labels; the shared relay now suppresses speech while the shop, phone, modal dialogs or interactive chat are open and resumes afterward. A native retest kept Thread & Tide visibly unobscured for **38.161 seconds**, with ambient market speech observed immediately before opening. Escape dismissed the phone and restored its launcher focus; Escape also dismissed the shop. Complete Tab/Shift+Tab wrapping remains open because native accessibility sometimes reported only document focus.
+
+The selected main layout previously reset to Avatar + Chat on reload. Layout 1/2/3 now saves through the existing validated settings store; missing or invalid legacy values use Avatar + Chat. **All three survived a native Ctrl+R document reload**, with all three panes and visible chat history retained. The original **Room + Chat** layout was restored and retained after a native close/relaunch. Direct debug-executable relaunch initially hit `ERR_CONNECTION_REFUSED` because the managed localhost frontend had exited; restarting the existing Vite frontend and refreshing restored Mana. Packaged-release restart without a frontend server remains untested. Mana was left open in Living Space, Room + Chat, with the development frontend running.
+
+Validation: **556 passed, 2 live-model tests skipped, zero failures out of 558** across layout persistence, speech/camera, menu layout, auto-focus, foundation and backup tests. Production build passes in **12.08s**. Bundle hashes still match for **48 wardrobe continuation packages / 1,088 PNGs**; no sprite image bytes were changed. Inventory remains **236 usable records, zero missing wardrobe sets or frames**. Native motion was sampled as Mana changed positions and scenes; this does not accept every wardrobe’s gait, every action or all eight swim phases.
+
+Next live checks: purchase/equip with real arrival and an exact-once charge, beach/cove clothing transitions and return to daily clothes, all wardrobe animation phases and both walking directions, full keyboard/layout coverage, backup export/preview/cancel and confirmed safety-backed restore, café interruption, timezone recovery, artwork/export, and packaged-release restart. Static/unit checks remain separate from live acceptance.
+
+## 2026-12-19 — Paper-Boat Swim Set installed; wardrobe inventory complete
+
+Installed **Fenn Swimsuit 3, Paper-Boat Swim Set**, for **32 coins**, with **28 character-only PNGs**: twelve land actions, eight walk phases and eight swimming phases. Her coral one-piece retains the ivory upper-chest block and narrow ivory edging. Long forest-green hair, half-up gathering, small gold clasp, brown eyes and compact original silhouette remain consistent. Hands are empty and feet bare; no paper boats, books, tools, pillows, windows, water effects or scenery are included.
+
+The earlier swimming-generation rejection is historical: both new reference-guided swim strips succeeded in this continuation. The original blocked request and prompts remain preserved in `prompts-fennSwim3-blocked-history-20261219.json`; no CLI/API fallback was used. Eight generated source copies match their originals by hash, with seven selected groups and one rejected textured-background walk draft. All prompts and source paths are retained. Manual normal-alpha review covered the full land sheet, eight original/export land pairs and all eight swimming pairs at unchanged world scale, comparing head/body ratio, short limbs, gestures, opposing walk phases, hair flow and costume panels. Packaging uses only whole-figure uniform registration and mechanical SVG export, without raster cleanup, anatomy stretching or body-part splicing. Static review is manual judgment, not native animation acceptance.
+
+All 28 runtime frames pass transparency, detached-component and clipping checks. Land registration remains **512px/y495**; swimming remains **640px / [440,220] anchor**. All eight walk and eight swimming frames are distinct; walk-height spread is **2px**, within the unchanged 6px gate. **190/190 focused wardrobe tests pass**. All **48 staged packages** and **17 archived review configurations** validate; zero current review candidates. Production build passes in **15.06s**; manifest/public/build hashes match for **48 packages / 1,088 PNGs**. Evidence: `work/paper-boat-tests-20261219.log`, `work/paper-boat-build-20261219.log`, `work/paper-boat-bundle-20261219.log` and `fennSwim3-continuity-provenance-20261219.json` in the wardrobe work folder.
+
+Current wardrobe inventory is complete: **236 usable records, zero unavailable or missing references, zero missing sets or frames**. Every one of the 26 owners has five added daily outfits and three added swimsuits: **208 numbered paid sets**, two extra paid alternates and 26 starters. All 48 originally missing wardrobe sets are installed. This closes the authored wardrobe inventory and runtime-packaging gap; broader visual consistency and live animation acceptance remain open.
+
+The current recovery/interruption/backup regression run passes **28/28** (`work/paper-boat-recovery-tests-20261219.log`). Festival and weekly-commitment regression checks also pass **21/21** (`work/paper-boat-festival-tests-20261219.log`), covering recorded attendance, suspension, repeated reopen, schedule limits and preservation of balances and outcomes. No failures were found in these 49 simulated checks. Native live animation, shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native interaction or real purchase occurred. Simulated tests do not close live acceptance. The prior full Mana run remains dated evidence: **1,674 passed, 2 live-model tests skipped, zero failures out of 1,676**; it was not repeated for this art/catalog continuation. Legacy registration/audit tooling retains its established 20261218 artifact filenames; current provenance and test/build logs are dated 20261219.
+
+## 2026-12-19 — Scenic-Detour Swim Set installed
+
+Installed **Ellis Swimsuit 3, Scenic-Detour Swim Set**, for **32 coins**, with **28 character-only PNGs**: twelve land actions, eight walk phases and eight swimming phases. The muted-mustard short-sleeved rashguard, teal side panels and edging, small teal chest chevron and teal shorts with mustard side trim remain consistent across poses. Ellis retains his tousled dark-plum hair, broad copper forelock, central dark curl, light-olive skin and amber eyes. Hands are empty and feet bare; no route cards, maps, tools, books, pillows, windows, water effects or scenery are included.
+
+Manual static review covered the full exported land sheet, eight original/export land pose pairs and all eight swimming pairs at unchanged world scale. Head/body ratio, compact torso, short limbs, gestures, opposing arm/leg phases and costume continuity were compared visually. Three resting-pose attempts with background haze, including an unsuccessful background-removal edit, were rejected; a fresh costume-guided source has clear alpha. All ten saved generated PNGs match their originals by hash; seven selected groups feed packaging. All ten verbatim prompts, original paths, statuses and hashes are preserved. The standing play gesture uses an empty open hand; the original leaf is omitted. Packaging uses only whole-figure uniform registration and mechanical SVG export, without raster cleanup, anatomy stretching or body-part splicing.
+
+All 28 runtime frames pass transparency, detached-component and clipping checks. Land registration remains **512px/y495**; swimming remains **640px / [440,220] anchor**. Eight distinct walk frames have **5px height spread**, within the unchanged 6px gate; all eight swimming frames are distinct. **187/187 focused wardrobe tests pass**, including purchase/reload, coast restoration, receipt retry, actual renderer selection and packaging/replacement safeguards. All **47 staged packages** and **17 archived review configurations** validate; zero current review candidates. Production build passes in **13.38s**; manifest/public/build hashes match for **47 packages / 1,060 PNGs**. Evidence: `work/scenic-detour-tests-20261219.log`, `work/scenic-detour-build-20261219.log` and `work/scenic-detour-bundle-20261219.log`.
+
+Current inventory: **235 usable records, zero unavailable or missing references; 1 remaining swimsuit set / 28 frames**. There are 207 numbered paid sets, two extra paid alternates and 26 starters. All 26 owners have five added daily outfits. Soren, Mallow, Corin, Rhea, Solene, Tavi and Ellis have all three added swimsuits; Fenn has two. **Fenn Paper-Boat Swim Set remains blocked and uninstalled**: five land source groups are saved, but the image tool rejected swimming generation. That draft still needs all eight swim poses and measured runtime review. The only remaining set is **Fenn Swimsuit 3, Paper-Boat Swim Set**, still blocked at swimming generation; do not mark wardrobe parity complete.
+
+Native live animation, shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native interaction or real purchase occurred. Static review and simulated tests do not close live acceptance. The prior full Mana run remains dated evidence: **1,674 passed, 2 live-model tests skipped, zero failures out of 1,676**. It was not repeated for this art/catalog continuation; the current focused run adds Ellis coverage. Legacy registration/audit tooling retains its established 20261218 artifact filenames; current provenance and test/build logs are dated 20261219.
+
+## 2026-12-19 — Route-Card Swim Set installed
+
+Installed **Tavi Swimsuit 3, Route-Card Swim Set**, for **32 coins**, with **28 character-only PNGs**: twelve land actions, eight walk phases and eight swimming phases. The butter-yellow short-sleeved rashguard, navy collar and sleeve bands, two navy torso seam lines and navy mid-thigh shorts with yellow side trim remain consistent across poses. Tavi retains her chestnut wavy bob, flicked ends, seafoam key-shaped hairclip and amber eyes. Hands are empty and feet bare; no route cards, maps, tools, books, pillows, windows, water effects or scenery are included.
+
+Manual static review covered the full exported land sheet, eight original/export land pose pairs and all eight swimming pairs at unchanged world scale. Head/body ratio, compact torso, short limbs, gestures, opposing arm/leg phases and costume continuity were compared visually. One resting-pose draft with background glow was rejected; the selected fresh source has clear alpha. All eight saved generated PNGs match their originals by hash; seven selected groups feed packaging. All eight verbatim prompts, original paths, statuses and hashes are preserved. Packaging uses only whole-figure uniform registration and mechanical SVG export, without raster cleanup, anatomy stretching or body-part splicing.
+
+All 28 runtime frames pass transparency, detached-component and clipping checks. Land registration remains **512px/y495**; swimming remains **640px / [440,220] anchor**. Eight distinct walk frames have **6px height spread**, within the unchanged 6px gate; all eight swimming frames are distinct. **184/184 focused wardrobe tests pass**, including purchase/reload, coast restoration, receipt retry, actual renderer selection and packaging/replacement safeguards. All **46 staged packages** and **17 archived review configurations** validate; zero current review candidates. Production build passes in **13.43s**; manifest/public/build hashes match for **46 packages / 1,032 PNGs**. Evidence: `work/route-card-tests-20261219.log`, `work/route-card-build-20261219.log` and `work/route-card-bundle-20261219.log`.
+
+Current inventory: **234 usable records, zero unavailable or missing references; 2 remaining swimsuit sets / 56 frames**. There are 206 numbered paid sets, two extra paid alternates and 26 starters. All 26 owners have five added daily outfits. Soren, Mallow, Corin, Rhea, Solene and Tavi have all three added swimsuits; Fenn and Ellis have two each. **Fenn Paper-Boat Swim Set remains blocked and uninstalled**: five land source groups are saved, but the image tool rejected swimming generation. That draft still needs all eight swim poses and measured runtime review. Next available unblocked set: **Ellis Swimsuit 3, Scenic-Detour Swim Set**; keep Fenn in the remaining queue.
+
+Native live animation, shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native interaction or real purchase occurred. Static review and simulated tests do not close live acceptance. The prior full Mana run remains dated evidence: **1,674 passed, 2 live-model tests skipped, zero failures out of 1,676**. It was not repeated for this art/catalog continuation; the current focused run adds Tavi coverage. Legacy registration/audit tooling retains its established 20261218 artifact filenames; current provenance and test/build logs are dated 20261219.
+
+## 2026-12-19 — Fabric-Pattern Swim Set installed
+
+Installed **Solene Swimsuit 3, Fabric-Pattern Swim Set**, for **32 coins**, with **28 character-only PNGs**: twelve land actions, eight walk phases and eight swimming phases. The teal body, plum upper-chest panel and muted-gold seam and edging remain consistent across poses. Solene retains her espresso braid crown, low side bun, thin gold hairband, warm brown skin and golden-hazel eyes. Hands are empty and feet bare; no fabric samples, tools, books, pillows, windows, water effects or scenery are included.
+
+Manual static review covered the full exported land sheet, eight original/export land pose pairs and all eight swimming pairs at unchanged world scale. Head/body ratio, compact torso, short limbs, gestures, opposing arm/leg phases and costume continuity were compared visually. Two resting-pose drafts with background glow were rejected; the selected fresh source has clear alpha. All nine saved generated PNGs match their originals by hash; seven selected groups feed packaging. Verbatim prompts for the earlier seven land calls were unavailable after session compaction and are explicitly marked unavailable rather than reconstructed; both new swimming prompts are preserved. Source paths, statuses and hashes remain recorded. Packaging uses only whole-figure uniform registration and mechanical SVG export, without raster cleanup, anatomy stretching or body-part splicing.
+
+All 28 runtime frames pass transparency, detached-component and clipping checks. Land registration remains **512px/y495**; swimming remains **640px / [440,220] anchor**. Eight distinct walk frames have **5px height spread**, within the unchanged 6px gate; all eight swimming frames are distinct. **181/181 focused wardrobe tests pass**, including purchase/reload, coast restoration, receipt retry, actual renderer selection and packaging/replacement safeguards. All **45 staged packages** and **17 archived review configurations** validate; zero current review candidates. Production build passes in **13.12s**; manifest/public/build hashes match for **45 packages / 1,004 PNGs**. Evidence: `work/fabric-pattern-tests-20261219.log`, `work/fabric-pattern-build-20261219.log` and `work/fabric-pattern-bundle-20261219.log`.
+
+Current inventory: **233 usable records, zero unavailable or missing references; 3 remaining swimsuit sets / 84 frames**. There are 205 numbered paid sets, two extra paid alternates and 26 starters. All 26 owners have five added daily outfits. Soren, Mallow, Corin, Rhea and Solene have all three added swimsuits; Fenn, Tavi and Ellis have two each. **Fenn Paper-Boat Swim Set remains blocked and uninstalled**: five land source groups are saved, but the image tool rejected swimming generation. That draft still needs all eight swim poses and measured runtime review. Next available unblocked set: **Tavi Swimsuit 3, Route-Card Swim Set**; keep Fenn in the remaining queue.
+
+Native live animation, shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native interaction or real purchase occurred. Static review and simulated tests do not close live acceptance. The prior full Mana run remains dated evidence: **1,674 passed, 2 live-model tests skipped, zero failures out of 1,676**. It was not repeated for this art/catalog continuation; the current focused run adds Solene coverage. Legacy registration/audit tooling retains its established 20261218 artifact filenames; current provenance and test/build logs are dated 20261219.
+
+## 2026-12-19 — Handmade-Card Swim Set installed
+
+Installed **Rhea Swimsuit 3, Handmade-Card Swim Set**, for **32 coins**, with **28 character-only PNGs**: twelve land actions, eight walk phases and eight swimming phases. The cream body, apricot upper-chest panel and plum side panels and edging stay consistent across poses. Rhea retains her plum bob, longer curved side lock, coral barrette and teal eyes. Hands are empty and feet bare; no cards, ribbons, boxes, books, pens, pillows, windows, water effects or scenery are included.
+
+Manual static review covered the full exported land sheet, eight original/export land pose pairs and all eight swimming pairs at unchanged world scale. Original head/body ratio, compact torso, short limbs, gestures, opposing arm/leg phases and costume continuity were compared visually. A swimming draft with background haze and old hip bows, and a walk source with 8px height spread, were superseded. Corrected source art passes at 4px under the unchanged 6px gate. All nine saved generated PNGs match their originals by hash; seven selected groups feed packaging. Semantic corrections use imagegen; packaging uses only whole-figure uniform registration and mechanical SVG export, without raster cleanup, anatomy stretching or body-part splicing.
+
+All 28 runtime frames pass transparency, detached-component and clipping checks. Land registration remains **512px/y495**; swimming remains **640px / [440,220] anchor**. Eight distinct walk frames have **4px height spread**, within the unchanged 6px gate; all eight swimming frames are distinct. **178/178 focused wardrobe tests pass**, including purchase/reload, coast restoration, receipt retry, actual renderer selection and packaging/replacement safeguards. All **44 staged packages** and **17 archived review configurations** validate; zero current review candidates. Production build passes in **9.49s**; manifest/public/build hashes match for **44 packages / 976 PNGs**. Evidence: `work/handmade-card-tests-20261219.log`, `work/handmade-card-build-20261219.log` and `work/handmade-card-bundle-20261219.log`.
+
+Current inventory: **232 usable records, zero unavailable or missing references; 4 remaining swimsuit sets / 112 frames**. All 26 owners have five added daily outfits. Soren, Mallow, Corin and Rhea have all three added swimsuits; Fenn, Solene, Tavi and Ellis have two each. **Fenn Paper-Boat Swim Set remains blocked and uninstalled**: five land source groups are saved, but the image tool rejected swimming generation. That draft still needs all eight swim poses and measured runtime review. Next available unblocked set: **Solene Swimsuit 3, Fabric-Pattern Swim Set**; keep Fenn in the remaining queue.
+
+Native live animation, shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native interaction or real purchase occurred. Static review and simulated tests do not close live acceptance. The prior full Mana run remains dated evidence: **1,674 passed, 2 live-model tests skipped, zero failures out of 1,676**. It was not repeated for this art/catalog continuation; the current focused run adds Rhea coverage. Legacy registration/audit tooling retains its established 20261218 artifact filenames; current prompts, provenance and test/build logs are dated 20261219.
+
+## 2026-12-19 — Ceramic-Glaze Suit installed
+
+Installed **Corin Swimsuit 3, Ceramic-Glaze Suit**, for **32 coins**, with **28 character-only PNGs**: twelve land actions, eight walk phases and eight swimming phases. The matte coral, cream and teal panels stay consistent across poses. Corin retains her dusty-teal wavy bob, open loop bun, amber eyes and cheek beauty mark. Hands are empty and feet bare; no cups, shells, tools, books, pillows, windows, water effects or scenery are included.
+
+Manual static review covered the full exported land sheet, eight original/export land pose pairs and all eight swimming pairs at unchanged world scale. Original head/body ratio, compact torso, short limbs, gestures, opposing arm/leg phases and costume continuity were compared visually. A resting-pose draft with background glow and a swimming draft with inconsistent back panels were rejected or superseded. All nine saved generated PNGs match their originals by hash; seven selected groups feed packaging. Semantic corrections use imagegen; packaging uses only whole-figure uniform registration and mechanical SVG export, without raster cleanup, anatomy stretching or body-part splicing.
+
+All 28 runtime frames pass transparency, detached-component and clipping checks. Land registration remains **512px/y495**; swimming remains **640px / [440,220] anchor**. Eight distinct walk frames have **3px height spread**, within the unchanged 6px gate; all eight swimming frames are distinct. **175/175 focused wardrobe tests pass**, including purchase/reload, coast restoration, receipt retry, actual renderer selection and packaging/replacement safeguards. All **43 staged packages** and **17 archived review configurations** validate; zero current review candidates. Production build passes in **11.33s**; manifest/public/build hashes match for **43 packages / 948 PNGs**. Evidence: `work/ceramic-glaze-tests-20261219.log`, `work/ceramic-glaze-build-20261219.log` and `work/ceramic-glaze-bundle-20261219.log`.
+
+Current inventory: **231 usable records, zero unavailable or missing references; 5 remaining swimsuit sets / 140 frames**. All 26 owners have five added daily outfits. Soren, Mallow and Corin have all three added swimsuits; Fenn, Rhea, Solene, Tavi and Ellis have two each. **Fenn Paper-Boat Swim Set remains blocked and uninstalled**: five land source groups are saved, but the image tool rejected swimming generation. That draft still needs all eight swim poses and measured runtime review. Next available unblocked set: **Rhea Swimsuit 3, Handmade-Card Swim Set**; keep Fenn in the remaining queue.
+
+Native live animation, shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native interaction or real purchase occurred. Static review and simulated tests do not close live acceptance. The prior full Mana run remains dated evidence: **1,674 passed, 2 live-model tests skipped, zero failures out of 1,676**. It was not repeated for this art/catalog continuation; the current focused run adds Corin coverage. Legacy registration/audit tooling retains its established 20261218 artifact filenames; current prompts, provenance and test/build logs are dated 20261219.
+
+## 2026-12-19 — Paper-Boat draft blocked before swimming
+
+Fenn Swimsuit 3, **Paper-Boat Swim Set**, is an **incomplete, uninstalled draft**. Five reference-guided source groups cover twelve land actions and eight walk phases. The muted-coral one-piece has an ivory upper-chest block and ivory edging; hands are empty and feet bare. Fenn retains her long forest-green hair, half-up twist and gold clasp. No paper boats, books, pillows, windows or scenery are included in the selected land drafts. One textured-background walk draft was rejected and replaced.
+
+The built-in image tool rejected generation of swimming phases 1–4 with HTTP 400 `moderation_blocked` at the output stage (`other`), request ID `5ba9e346-c4e9-4ff6-863d-d3752fedc05b`. No swimming source was produced. Six generated PNGs (five selected land drafts and the rejected background draft) are copied unchanged into `work/town-events/wardrobe-expansion-v1/fenn-swimsuit-3-continuity-v1/`; all source-copy hashes match. Exact prompts, output paths and the blocked request are preserved in `prompts-fennSwim3-continuity-20261219.json`, with hash evidence in `fennSwim3-continuity-provenance-20261219.json` in the same parent folder.
+
+No runtime job, asset manifest entry, shop item or installed-package record was added. All eight swimming poses remain undrawn; land drafts still need measured packaging and original/export review. Do not treat source-sheet appearance as runtime proportion, gait or registration acceptance. Resume Fenn before proceeding to Corin, Rhea, Solene, Tavi and Ellis Swimsuit 3. The built-in tool is the current workflow; a CLI/API fallback requires explicit user authorization and an API key.
+
+The refreshed inventory remains **230 usable records, zero unavailable or missing references; six missing sets / 168 runtime frames**. The last completed installation is Mallow's Citrus-Blossom Swim Set. Existing verification remains dated evidence: **172/172 focused tests**, passing production build, and matching bundle hashes for **42 packages / 920 PNGs**. Tests/build were not repeated for this source-only draft; the inventory audit was rerun. Native live animation, shop/reopen, keyboard/layout/restart, artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native interaction or real purchase occurred.
+
+## 2026-12-19 — Citrus-Blossom Swim Set installed
+
+Installed **Mallow Swimsuit 3, Citrus-Blossom Swim Set**, for **32 coins**, with **28 character-only PNGs**: twelve land actions, eight walk phases and eight swimming phases. The soft-yellow one-piece keeps coral neckline and shoulder edging, green leg-opening trim and a plain yellow body. Mallow retains her copper side braid, green leaf hairclip, green eyes, freckles and compact silhouette. Hands are empty and feet bare; no fruit, plants, baskets, books, pens, pillows, windows, water effects or scenery are included.
+
+Manual static review covered the complete exported land sheet, eight original/export land pose pairs and all eight swimming pairs at unchanged world scale. Large-head proportions, compact torso, short limbs, original gestures, opposing arm/leg phases and costume continuity were compared with the originals. A swimming trim draft, a swimming draft with faint green body marks and a walk draft with 7px height spread were superseded. Corrected sources pass at 4px under the unchanged 6px gate. All ten saved generated PNGs match their originals by hash; only seven selected groups feed packaging. Semantic art uses imagegen; packaging uses only whole-figure uniform registration and mechanical SVG export, without raster cleanup, anatomy stretching or body-part splicing.
+
+All 28 runtime frames pass transparency, detached-component and clipping checks. Land registration remains **512px/y495**; swimming remains **640px / [440,220] anchor**. Eight distinct walk frames have **4px height spread**, within the unchanged 6px gate; all eight swimming frames are distinct. **172/172 focused wardrobe tests pass**, covering purchase/reload, coast restoration, receipt retry, actual renderer selection and packaging/replacement safeguards. All **42 staged packages** and **17 archived review configurations** validate; zero current review candidates. Production build passes in **10.36s**; manifest/public/build hashes match for **42 packages / 920 PNGs**. Evidence: `work/citrus-blossom-tests-20261219.log`, `work/citrus-blossom-build-20261219.log` and `work/citrus-blossom-bundle-20261219.log`.
+
+Current inventory: **230 usable records, zero unavailable or missing references; 6 remaining swimsuit sets / 168 frames**. All 26 owners have five added daily outfits. Soren and Mallow now have all three added swimsuits; the other six later Coast Lane residents have two each. Next: **Fenn Swimsuit 3, Paper-Boat Swim Set**, followed by the other five later residents' third swimsuit sets. Keep original-guided proportions and complete land/swim continuity review.
+
+Native live animation, shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native interaction or real purchase occurred. Static review and simulated tests do not close live acceptance. The prior full Mana run remains dated evidence: **1,674 passed, 2 live-model tests skipped, zero failures out of 1,676**. It was not repeated for this art/catalog continuation; the current focused run adds Mallow coverage. Legacy registration/audit tooling retains its established 20261218 artifact filenames; current prompts, provenance and test/build logs are dated 20261219.
+
+## 2026-12-19 — Tiny-Sail Trunks installed
+
+Installed **Soren Swimsuit 3, Tiny-Sail Trunks**, for **32 coins**, with **28 character-only PNGs**: twelve land actions, eight walk phases and eight swimming phases. Navy mid-thigh trunks keep a tiny flat cream sailboat print on the near thigh, naturally occluded in some poses. Soren retains his broad head, voluminous dark-navy hair, amber-brown eyes and compact body. His torso, arms and feet are bare; hands are empty. No held boats, buoys, books, pens, pillows, windows, water effects or scenery are included.
+
+Manual static review covered the complete exported land sheet, eight original/export land pose pairs and all eight swimming pairs at unchanged world scale. Large-head proportions, compact torso, short limbs, original gestures, opposing arm/leg phases and costume continuity were compared with the originals. A walk draft with a shoe-like sole was rejected and redrawn with a bare foot. All eight saved generated PNGs match their originals by hash; only seven selected groups feed packaging. Semantic art uses imagegen; packaging uses only whole-figure uniform registration and mechanical SVG export, without raster cleanup, anatomy stretching or body-part splicing.
+
+All 28 runtime frames pass transparency, detached-component and clipping checks. Land registration remains **512px/y495**; swimming remains **640px / [440,220] anchor**. Eight distinct walk frames have **3px height spread**, within the unchanged 6px gate; all eight swimming frames are distinct. **169/169 focused wardrobe tests pass**, covering purchase/reload, coast restoration, receipt retry, actual renderer selection and packaging/replacement safeguards. All **41 staged packages** and **17 archived review configurations** validate; zero current review candidates. Production build passes in **9.57s**; manifest/public/build hashes match for **41 packages / 892 PNGs**. Evidence: `work/tiny-sail-tests-20261219.log`, `work/tiny-sail-build-20261219.log` and `work/tiny-sail-bundle-20261219.log`.
+
+Current inventory: **229 usable records, zero unavailable or missing references; 7 remaining swimsuit sets / 196 frames**. All 26 owners have five added daily outfits. Soren now has all three added swimsuits; the other seven later Coast Lane residents have two each. Next: **Mallow Swimsuit 3, Citrus-Blossom Swim Set**, followed by the other six later residents' third swimsuit sets. Keep original-guided proportions and complete land/swim continuity review.
+
+Native live animation, shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native interaction or real purchase occurred. Static review and simulated tests do not close live acceptance. The prior full Mana run remains dated evidence: **1,674 passed, 2 live-model tests skipped, zero failures out of 1,676**. It was not repeated for this art/catalog continuation; the current focused run adds Soren coverage. Legacy registration/audit tooling retains its established 20261218 artifact filenames; current prompts, provenance and test/build logs are dated 20261219.
+
+## 2026-12-19 — Quiet-Cove Rashguard installed
+
+Installed **Ellis Swimsuit 2, Quiet-Cove Rashguard**, for **28 coins**, with **28 character-only PNGs**: twelve land actions, eight walk phases and eight swimming phases. The teal long-sleeved rash top keeps a broad cream chest and upper-arm band, teal cuffs and hem; slate-gray mid-thigh trunks and bare feet stay consistent. Ellis retains his tousled dark-plum hair, broad copper forelock, amber eyes and warm light-olive skin. Hands are empty; no leaves, books, pens, pillows, windows, water effects or scenery are included.
+
+Manual static review covered the complete exported land sheet, eight original/export land pose pairs and all eight swimming pairs at unchanged world scale. Large-head proportions, compact torso, short limbs, original gestures, opposing arm/leg phases and costume continuity were compared with the originals. A walk draft with background haze was rejected. All eight saved generated PNGs match their originals by hash; only seven selected groups feed packaging. Semantic art uses imagegen; packaging uses only whole-figure uniform registration and mechanical SVG export, without raster cleanup, anatomy stretching or body-part splicing.
+
+All 28 runtime frames pass transparency, detached-component and clipping checks. Land registration remains **512px/y495**; swimming remains **640px / [440,220] anchor**. Eight distinct walk frames have **5px height spread**, within the unchanged 6px gate; all eight swimming frames are distinct. **166/166 focused wardrobe tests pass**, covering purchase/reload, coast restoration, receipt retry, actual renderer selection and packaging/replacement safeguards. All **40 staged packages** and **17 archived review configurations** validate; zero current review candidates. Production build passes in **11.32s**; manifest/public/build hashes match for **40 packages / 864 PNGs**. Evidence: `work/quiet-cove-tests-20261219.log`, `work/quiet-cove-build-20261219.log` and `work/quiet-cove-bundle-20261219.log`.
+
+Current inventory: **228 usable records, zero unavailable or missing references; 8 remaining swimsuit sets / 224 frames**. All 26 owners have five added daily outfits. All eight later Coast Lane residents now have two added swimsuits each. Next: **Soren Swimsuit 3, Tiny-Sail Trunks**, followed by the other seven later residents' third swimsuit sets. Keep original-guided proportions and complete land/swim continuity review.
+
+Native live animation, shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native interaction or real purchase occurred. Static review and simulated tests do not close live acceptance. The prior full Mana run remains dated evidence: **1,674 passed, 2 live-model tests skipped, zero failures out of 1,676**. It was not repeated for this art/catalog continuation; the current focused run adds Ellis coverage. Legacy registration/audit tooling retains its established 20261218 artifact filenames; current prompts, provenance and test/build logs are dated 20261219.
+
+## 2026-12-19 — Seafoam Buoy Set installed
+
+Installed **Tavi Swimsuit 2, Seafoam Buoy Set**, for **28 coins**, with **28 character-only PNGs**: twelve land actions, eight walk phases and eight swimming phases. The plain teal long-sleeved rash top keeps pale-seafoam neckline, wrist cuffs and hem; plum mid-thigh shorts and bare feet stay consistent. Tavi retains her chestnut wavy bob, seafoam key-shaped hairclip and amber-orange eyes. Hands are empty; no held keys, buoys, books, pens, pillows, windows, water effects or scenery are included.
+
+Manual static review covered the complete exported land sheet, eight original/export land pose pairs and all eight swimming pairs at unchanged world scale. Large-head proportions, compact torso, short limbs, original gestures, opposing arm/leg phases and costume continuity were compared with the originals. All seven saved generated PNGs match their originals by hash and feed packaging. Semantic art uses imagegen; packaging uses only whole-figure uniform registration and mechanical SVG export, without raster cleanup, anatomy stretching or body-part splicing.
+
+All 28 runtime frames pass transparency, detached-component and clipping checks. Land registration remains **512px/y495**; swimming remains **640px / [440,220] anchor**. Eight distinct walk frames have **5px height spread**, within the unchanged 6px gate; all eight swimming frames are distinct. **163/163 focused wardrobe tests pass**, covering purchase/reload, coast restoration, receipt retry, actual renderer selection and packaging/replacement safeguards. All **39 staged packages** and **17 archived review configurations** validate; zero current review candidates. Production build passes in **21.14s**; manifest/public/build hashes match for **39 packages / 836 PNGs**. The build initially caught a redundant narrowed Tavi comparison in the catalog fallback; it was removed before the passing build. Evidence: `work/seafoam-buoy-tests-20261219.log`, `work/seafoam-buoy-build-20261219.log` and `work/seafoam-buoy-bundle-20261219.log`.
+
+Current inventory: **227 usable records, zero unavailable or missing references; 9 remaining swimsuit sets / 252 frames**. All 26 owners have five added daily outfits. Soren, Mallow, Fenn, Corin, Rhea, Solene and Tavi have two added swimsuits each; Ellis has one. Next: **Ellis Swimsuit 2, Quiet-Cove Rashguard**, followed by the eight later residents' third swimsuit sets. Keep original-guided proportions and complete land/swim continuity review.
+
+Native live animation, shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native interaction or real purchase occurred. Static review and simulated tests do not close live acceptance. The prior full Mana run remains dated evidence: **1,674 passed, 2 live-model tests skipped, zero failures out of 1,676**. It was not repeated for this art/catalog continuation; the current focused run adds Tavi coverage. Legacy registration/audit tooling retains its established 20261218 artifact filenames; current prompts, provenance and test/build logs are dated 20261219.
+
+## 2026-12-19 — Seamline Suit installed
+
+Installed **Solene Swimsuit 2, Seamline Suit**, for **28 coins**, with **28 character-only PNGs**: twelve land actions, eight walk phases and eight swimming phases. The deep-plum one-piece keeps cream edging and curved cream front seams. Solene retains her braided crown, low side bun, gold hair band, golden-hazel eyes and warm brown skin. Hands are empty and feet bare; no fabric, tools, books, cups, pillows, windows, water effects or scenery are included.
+
+Manual static review covered the full exported land sheet, eight original/export land pose pairs and all eight swimming pairs at unchanged world scale. Head/body ratio, compact torso, short limbs, opposing arm/leg phases, hair and costume continuity were compared with the originals. A faint-seam swimming draft and a walk source with 7px height spread were superseded. Corrected art passes at **4px walk-height spread** under the unchanged 6px limit. All nine saved generated PNGs match their originals by hash; only seven selected groups feed packaging. Semantic changes use imagegen; packaging uses only whole-figure uniform registration and mechanical SVG export, without raster cleanup, anatomy stretching or body-part splicing.
+
+All 28 actual runtime frames pass transparency, detached-component and clipping checks. Land registration remains **512px/y495**; swimming remains **640px / [440,220] anchor**. Eight walk and eight swim frames are distinct. **160/160 focused wardrobe tests pass**, including purchase/reload, coast restoration, receipt retry, actual renderer selection and packaging/replacement safeguards. All **38 staged packages** and **17 archived review configurations** validate; zero current review candidates. Production build passes in **9.13s**; manifest/public/build hashes match for **38 packages / 808 PNGs**. Evidence: `work/seamline-tests-20261219.log`, `work/seamline-build-20261219.log` and `work/seamline-bundle-20261219.log`.
+
+Current inventory: **226 usable records, zero unavailable or missing references; 10 remaining swimsuit sets / 280 frames**. All 26 owners have five added daily outfits. Soren, Mallow, Fenn, Corin, Rhea and Solene have two added swimsuits each; Tavi and Ellis have one. Next: **Tavi Swimsuit 2, Seafoam Buoy Set**, continuing original-guided proportions and complete land/swim continuity review.
+
+Native live animation, shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native interaction or real purchase occurred. Static review and simulated tests do not close live acceptance. The prior full Mana run remains dated evidence: **1,674 passed, 2 live-model tests skipped, zero failures out of 1,676**. It was not repeated for this art/catalog continuation; the current focused run adds Solene coverage. Legacy registration/audit tooling still writes its established 20261218 artifact filenames; the current prompts, provenance and test/build logs are dated 20261219.
+
+## 2026-12-18 — Knotwork Suit installed
+
+Installed **Rhea Swimsuit 2, Knotwork Suit**, for **28 coins**, with **28 character-only PNGs**: twelve land actions, eight walk phases and eight swimming phases. Coral and navy panels, navy edging and a small flat upper-chest knot motif stay consistent; the motif is obscured by arms in the prone swimming views. Rhea retains her plum asymmetrical bob, long side lock, coral clip and teal eyes. Hands are empty and feet bare; no ribbons held in the hands, pens, boxes, books, pillows, windows, water effects or scenery are included.
+
+Manual static review covered the complete exported land sheet, eight original/export land pose pairs and all eight swimming pairs at unchanged world scale. Head/body ratio, compact torso, short limbs, gestures, gait and clothing continuity were checked against the originals. A pen-bearing gesture draft and three swimming costume drafts were rejected or superseded. All eleven saved generated PNGs match their originals by hash; only seven selected groups feed packaging. Imagegen corrected semantic art issues; packaging uses only whole-figure uniform registration and mechanical SVG export, with no raster cleanup, anatomy stretching or body-part splicing.
+
+All 28 actual runtime frames pass transparency, detached-component and clipping checks. Land registration remains **512px/y495**; swimming remains **640px / [440,220] anchor**. Eight distinct walk phases have **3px height spread**, within the unchanged 6px gate; all eight swimming frames are distinct. **157/157 focused wardrobe tests pass**, covering purchase/reload, coast restoration, receipt retry, actual renderer selection and packaging/replacement safeguards. All **37 staged packages** and **17 archived review configurations** validate; zero current review candidates. Production build passes in **10.38s**; bundle verification matches manifest/public/build hashes for **37 packages / 780 PNGs**. Evidence: `work/knotwork-build-20261218.log` and `work/knotwork-bundle-20261218.log`.
+
+Current inventory: **225 usable records, zero unavailable or missing references; 11 remaining swimsuit sets / 308 frames**. All 26 owners have five added daily outfits. Soren, Mallow, Fenn, Corin and Rhea have two added swimsuits each; Solene, Tavi and Ellis have one. Next: **Solene Swimsuit 2, Seamline Suit**, continuing original-guided proportions and complete land/swim continuity review.
+
+Native live animation, shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native interaction or real purchase occurred. Static review and simulated tests do not close live acceptance. The prior full Mana run remains dated evidence: **1,674 passed, 2 live-model tests skipped, zero failures out of 1,676**. It was not repeated for this art/catalog continuation; the current focused run adds Rhea coverage.
+
+## 2026-12-18 — Sea-Glass Panels installed
+
+Installed **Corin Swimsuit 2, Sea-Glass Panels**, for **28 coins**, with **28 character-only PNGs**: twelve land actions, eight walk phases and eight swimming phases. The teal one-piece keeps pale-aqua upper-chest and amber side panels with dark-teal edging. Corin retains her muted-teal wavy bob, open loop bun, amber eyes and compact silhouette. Hands are empty and feet bare; no glass objects, shells, cups, books, pillows, windows, water effects or scenery are included.
+
+Manual static review covered the full exported land sheet, eight original/export land pose pairs and all eight swimming pairs at unchanged world scale. The first two swimming groups had an oversized head relative to the originals and were rejected. Replacement groups use the original swimming poses directly to keep the head/body ratio and horizontal torso length closer. Both rejected groups remain separate provenance; seven selected groups feed packaging. All nine saved generated PNGs match their originals by hash. Only whole-figure uniform registration and mechanical SVG export were used, with no raster cleanup, anatomy stretching or body-part splicing.
+
+All 28 actual runtime frames pass transparency, detached-component and clipping checks. Land registration remains **512px/y495**; swimming remains **640px / [440,220] anchor**. Eight distinct walk phases have **5px height spread**, within the unchanged 6px gate; eight swimming frames are distinct. **154/154 focused wardrobe tests pass**, covering purchase/reload, coast restoration, receipt retry, actual renderer selection and packaging/replacement safeguards. All **36 staged packages** and **17 archived review configurations** validate; zero current review candidates. Production build passes in **12.23s**; bundle verification matches manifest/public/build hashes for **36 packages / 752 PNGs**. Evidence: `work/sea-glass-panels-build-20261218.log` and `work/sea-glass-panels-bundle-20261218.log`.
+
+Current inventory: **224 usable records, zero unavailable or missing references; 12 remaining swimsuit sets / 336 frames**. All 26 owners have five added daily outfits. Soren, Mallow, Fenn and Corin have two added swimsuits each; Rhea, Solene, Tavi and Ellis have one. Next: **Rhea Swimsuit 2, Knotwork Suit**, continuing original-guided proportions and complete land/swim continuity review.
+
+Native live animation, shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native interaction or real purchase occurred. Static review and simulated tests do not close live acceptance. The prior full Mana run remains dated evidence: **1,674 passed, 2 live-model tests skipped, zero failures out of 1,676**. It was not repeated for this art/catalog continuation; the current focused run adds Corin coverage.
+
+## 2026-12-18 — Sea-Route Suit installed
+
+Installed **Fenn Swimsuit 2, Sea-Route Suit**, for **28 coins**, with **28 character-only PNGs**: twelve land actions, eight walk phases and eight swimming phases. The navy one-piece keeps cream edging and a fine curved route-line motif with two dots. Fenn retains her long forest-green hair, half-up twist, round gold hairpin and amber-brown eyes. Hands are empty and feet bare; there are no books, paper boats, pillows, windows, water effects or scenery.
+
+Manual static review covered the complete exported land sheet, eight original/export land pose pairs and all eight swimming pairs at unchanged world scale. Her large head, compact torso, short limbs, gestures, gait, hair flow and costume continuity were compared with the originals. All seven generated source PNGs match their saved originals by hash. Packaging uses only whole-figure uniform registration and mechanical SVG export; no anatomy stretching, raster cleanup or body-part splicing.
+
+All 28 actual runtime frames pass transparency, detached-component and clipping checks. Land registration remains **512px/y495**; swimming remains **640px / [440,220] anchor**. Eight distinct walk phases have **1px height spread**, within the unchanged 6px gate; eight swimming frames are distinct. **151/151 focused wardrobe tests pass**, including purchase/reload, coast restoration, receipt retry, actual renderer frame/facing selection and packaging/replacement safeguards. All **35 staged packages** and **17 archived review configurations** validate; zero current review candidates. Production build passes in **11.64s**; bundle verification matches manifest/public/build hashes for **35 packages / 724 PNGs**. Evidence: `work/sea-route-build-20261218.log` and `work/sea-route-bundle-20261218.log`.
+
+Current inventory: **223 usable records, zero unavailable or missing references; 13 remaining swimsuit sets / 364 frames**. All 26 owners have five added daily outfits. Soren, Mallow and Fenn have two added swimsuits each; the other five later Coast Lane owners have one. Next: **Corin Swimsuit 2, Sea-Glass Panels**, continuing original-guided proportions and complete land/swim continuity review.
+
+Native live animation, shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native interaction or real purchase occurred. Static review and simulated tests do not close live acceptance. The prior full Mana run remains dated evidence: **1,674 passed, 2 live-model tests skipped, zero failures out of 1,676**. It was not repeated for this art/catalog continuation; the current focused run adds Fenn coverage.
+
+## 2026-12-18 — Garden-Leaf Suit installed
+
+Installed **Mallow Swimsuit 2, Garden-Leaf Suit**, for **28 coins**, with **28 character-only PNGs**: twelve land actions, eight walk phases and eight swimming phases. The moss-green one-piece keeps cream edging and restrained dark-olive leaf panels; Mallow retains her auburn side braid, green eyes and leaf hairclip. Hands are empty and feet bare. No plants, baskets, books, pillows, windows, water effects or scenery are included.
+
+Manual static review covered the full exported land sheet, eight original/export land pose pairs and all eight swimming pairs at unchanged world scale. Original head/body ratio, compact torso, short limbs, gestures, gait and costume continuity were compared visually. Three background-contaminated drafts were rejected and retained separately. All ten saved generated sources match their originals by hash; only seven selected groups feed packaging. No raster cleanup or independent body-part edits were used.
+
+All 28 actual runtime frames pass transparency, detached-component and clipping checks. Land registration remains **512px/y495**; swimming remains **640px / [440,220] anchor**. Eight distinct walk phases have **4px height spread**, within the unchanged 6px gate; all eight swim frames are distinct. **148/148 focused wardrobe tests pass**, including purchase/reload, coast clothing restoration, retry receipts, actual renderer frame/facing selection, packaging and replacement safeguards. All **34 staged packages** and **17 archived review configurations** validate; zero current review candidates. Production build passes in **11.43s**; the bundle audit verifies matching manifest/public/build hashes for **34 packages / 696 PNGs**. Evidence: `work/garden-leaf-build-20261218.log` and `work/garden-leaf-bundle-20261218.log`.
+
+Current inventory: **222 usable records, zero unavailable or missing references; 14 remaining swimsuit sets / 392 frames**. All 26 owners have five added daily outfits. Soren and Mallow have two added swimsuits each; the other six later Coast Lane owners have one. Next: **Fenn Swimsuit 2, Sea-Route Suit**, continuing original-guided proportions and complete land/swim review.
+
+Native live animation, shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native interaction or real purchase occurred. Static review and simulated tests do not close live acceptance. The prior full Mana run remains dated evidence: **1,674 passed, 2 live-model tests skipped, zero failures out of 1,676**. It was not repeated for this art/catalog continuation; the current 148-test focused run includes the added Mallow coverage.
+
+## 2026-12-18 — Red Buoy Rashguard installed; swimsuit pipeline complete
+
+Installed **Soren Swimsuit 2, Red Buoy Rashguard**, for **28 coins**: **28 character-only PNGs**, comprising twelve land actions, eight walk phases and eight swimming phases. Red long sleeves, a cream chest/upper-arm band, navy trunks and bare feet stay consistent. Rejected short-sleeve/red-leg drafts are retained as provenance and are not installed.
+
+Static review covered the complete exported land sheet, eight original/export land pose pairs and all eight swimming pairs at unchanged world scale. Original head/body proportions, compact torso, short limbs, identity, clothing and gait were compared visually. Sources remain unchanged; packaging uses only whole-figure uniform registration and mechanical SVG export. No body-part stretching, raster splicing, objects, windows, scenery or water effects.
+
+The continuation pipeline now validates, packages, installs and audits **28-frame swimsuits** as well as twenty-frame daily outfits. Land frames retain **512px/y495** registration; swimming retains **640px / [440,220] anchor**. All 28 frames pass transparency/clipping checks; eight distinct walk frames have **4px height spread**, within the unchanged 6px gate. All **33 staged packages** validate. **145/145 focused wardrobe tests pass**, including swimming frame selection, purchase/reload/coast restoration, retry receipts and rejection of incomplete or stale swimming packages. Production build passes (**31.88s**); manifest/public/build hashes match for **33 packages / 668 PNGs**. Seventeen archived reviews validate; zero current review candidates.
+
+Inventory: **221 usable records, zero unavailable or missing references; 15 missing swimsuit sets / 420 frames**. All 26 owners have five added daily outfits. Soren now has two added swimsuits; the other seven later Coast Lane owners have one. Soren still needs Swimsuit 3; the others need Swimsuits 2–3. Next: **Mallow Swimsuit 2, Garden-Leaf Suit**, with original-guided proportions and complete land/swim continuity review.
+
+Native live animation, shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native interaction or real purchase occurred. Static review and simulated tests do not close live acceptance. Full Mana suite: **1,674 passed, 2 live-model tests skipped, zero failures out of 1,676**, in 437.29s with four workers. The initial parallel run hit a transient filesystem UNKNOWN read error while importing a JSON fixture; the targeted backup test and complete rerun both pass. Evidence: `work/red-buoy-full-tests-retry-20261218.log` and `work/red-buoy-backup-check-20261218.log`.
+
+## 2026-12-18 — Pottery Gallery installed; daily outfits complete
+
+Installed **Corin Outfit 5, Pottery Gallery**, for **44 coins**, adding twenty character-only runtime PNGs. Corin wears an ochre wrap blouse, continuous deep-teal skirt and tan Mary Janes. Her muted-teal wavy bob, open loop bun, amber eyes and compact silhouette remain recognizable. Hands are empty; there are no pots, shells, cups, books, pens, pillows, windows or scenery objects.
+
+Manual static review covered the complete twenty-frame exported sheet and eight original/export pose pairs at unchanged world scale. Head size, chin/shoulder position, torso/leg length, clothing, gestures and gait were compared against the originals. Long sleeves remain at the wrists; seated and cross-legged poses retain a continuous skirt. Five saved generated source PNGs match their originals by hash. Packaging uses only whole-figure uniform registration and mechanical SVG export, without anatomy stretching or raster splicing.
+
+Runtime checks pass at **512px/y495**, with transparent corners, no clipped or detached figures, eight distinct walking frames and **6px walk-height spread** under the unchanged gate. **136/136 focused wardrobe tests pass**, covering renderer selection, purchase/equip/reload fixtures, coast restoration, receipt retry, readiness, packaging and versioned replacement. Production build passes in **14.20s**; all thirty-two staged reports and seventeen archived review configurations validate. The bundle audit verifies **32 packages / 640 PNGs** against current manifest/public/build hashes. Evidence: `work/pottery-gallery-bundle-20261218.log`.
+
+**Daily-outfit parity is complete:** all 26 wardrobe owners now have five added daily outfits. Current inventory: **220 usable records, zero unavailable or missing references; 16 missing sets / 448 frames**, all swimsuits. The original 18-owner group has three added swimsuits each; the eight later Coast Lane owners have one each and still need swimsuits 2–3. Next: **Soren Swimsuit 2, Red Buoy Rashguard**, then the remaining swimsuit briefs. Each new swimsuit requires twenty land poses/walk frames plus eight swimming frames; the current continuation packaging jobs cover land outfits only, so extend the package/installation verification before installing a new swimsuit. Continue original-guided proportion, clothing, pose and gait review.
+
+Native live animation, shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native UI interaction or real purchase occurred. Static visual/geometry checks and simulated tests do not close live acceptance. The prior full Mana run remains dated evidence: 1,650 passed, 2 live-model tests skipped, zero failures; it was not rerun for this art/catalog-only continuation.
+
+## 2026-12-18 — Quiet Breakwater and Harvest Picnic installed
+
+Installed **Soren Outfit 5, Quiet Breakwater**, and **Mallow Outfit 5, Harvest Picnic**, for **44 coins each**, adding forty character-only runtime PNGs. Soren wears a deep-teal pullover, full-length sand chinos and red deck shoes. Mallow wears a dusty-lavender cardigan, ivory top, continuous warm-gold skirt and brown boots. Hands are empty; there are no boats, rescue equipment, baskets, fruit, plants, books, pillows, windows or scenery objects.
+
+Manual static review covered both complete twenty-frame exported sheets and eight original/export pose pairs at unchanged world scale. Head size, chin/shoulder position, torso/leg length, clothing, gestures and gait were compared against the originals. Soren retains a broad head and compact body rather than the earlier smaller-head/longer-body problem; Mallow retains her copper braid, worn leaf clip, freckles and continuous skirt in seated and walking poses. Ten generated source PNGs match their originals by hash. Packaging uses only whole-figure uniform registration and mechanical SVG export, with no body-part stretching or raster splicing.
+
+Runtime checks pass at **512px/y495**, with transparent corners, no clipped or detached figures, eight distinct walking frames and walk-height spreads **3px Soren / 2px Mallow**. **133/133 focused wardrobe tests pass**, covering renderer selection, purchase/equip/reload fixtures, coast restoration, receipt retry, readiness, packaging and versioned replacement. Production build passes in **12.76s**; all thirty-one staged reports and seventeen archived review configurations validate. The bundle audit verifies **31 packages / 620 PNGs** against current manifest/public/build hashes. Evidence: `work/breakwater-harvest-bundle-20261218.log`.
+
+Current inventory: **219 usable records, zero unavailable or missing references; 17 missing sets / 468 frames** (1 daily outfit, 16 swimsuits). All later Coast Lane owners except Corin have all five added daily outfits; Corin has four. All eight have one added swimsuit. Next: **Corin Outfit 5, Pottery Gallery**, then the sixteen swimsuit 2–3 briefs. Continue original-guided proportion, clothing, pose and gait review for every set.
+
+Native live animation, shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native UI interaction or real purchase occurred. Static visual/geometry checks and simulated tests do not close live acceptance. The prior full Mana run remains dated evidence: 1,650 passed, 2 live-model tests skipped, zero failures; it was not rerun for this art/catalog-only continuation.
+
+## 2026-12-18 — Thoughtful Errands and After-Hours Linen installed
+
+Installed **Rhea Outfit 5, Thoughtful Errands**, and **Solene Outfit 5, After-Hours Linen**, for **44 coins each**, adding forty character-only runtime PNGs. Rhea wears a soft-coral jacket, ivory top, cream culottes and burgundy Mary Janes. Solene wears a soft-cream tunic, deep-plum trousers and brown loafers. All hands are empty; no pens, gift boxes, ribbons, fabric, notebooks, pillows, windows or scenery objects appear.
+
+Manual static review covered both full twenty-frame exported sheets and eight original/export pose pairs at unchanged world scale. Head size, chin/shoulder position, body length, clothing, gestures and gait were compared against the originals. Built-in edits removed Rhea's pen remnant after an initial correction left a fragment, lowered her play hands and extended a bent-arm walking sleeve. Solene's drag pose was corrected from tucked knees to gently bent suspended legs. Her first walk export failed at **9px** height spread; a source-art correction brought it to **6px**, without changing the gate or individually scaling walking frames. Sixteen saved source PNGs, including rejected drafts, match their original generated hashes.
+
+Final runtime checks pass at **512px/y495**, with transparent corners, no clipped or detached figures, eight distinct walking frames and walk-height spreads **5px Rhea / 6px Solene**. Whole-figure uniform registration and mechanical SVG export preserve anatomy; no body-part stretching or raster splicing was used. **127/127 focused wardrobe tests pass**, covering renderer frame selection, purchase/equip/reload fixtures, coast restoration, receipt retry, readiness, packaging and versioned replacement. All twenty-nine staged reports and seventeen archived review configurations validate. Production build passes in **16.68s**; the bundle audit verifies **29 packages / 580 PNGs** against current manifest/public/build hashes. Evidence: `work/errands-linen-bundle-20261218.log`.
+
+Current inventory: **217 usable records, zero unavailable or missing references; 19 missing sets / 508 frames** (3 daily outfits, 16 swimsuits). Tavi, Fenn, Ellis, Rhea and Solene have all five added daily outfits; Soren, Mallow and Corin have four. All eight later Coast Lane owners have one added swimsuit. Next: **Soren Outfit 5, Quiet Breakwater**, then Mallow's Harvest Picnic and Corin's Pottery Gallery, followed by swimsuit 2–3 briefs. Keep original-guided proportion, clothing, pose and gait review for every set.
+
+Native live animation, shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native UI interaction or real purchase occurred. Static visual/geometry checks and simulated tests do not close live acceptance. The prior full Mana run remains dated evidence: 1,650 passed, 2 live-model tests skipped, zero failures; it was not rerun for this art/catalog-only continuation.
+
+## 2026-12-18 — Lantern-Tale Dress and Rest-Stop Weekend installed
+
+Installed **Fenn Outfit 5, Lantern-Tale Dress**, and **Ellis Outfit 5, Rest-Stop Weekend**, for **44 coins each**, adding forty character-only runtime PNGs. Fenn wears a deep-blue long-sleeved day dress with small gold page-corner hem details and brown buckle boots. Ellis wears a soft-teal sweater, full-length charcoal trousers and brown casual shoes. Hands are empty; there are no lanterns, books, paper boats, leaves, pillows, windows or scenery objects.
+
+Manual static review covered all twenty exported frames per set and eight original/export pose pairs at unchanged world scale. Head size, torso/leg length, silhouette, clothing and gestures were compared against the originals. Fenn's initial sheet received a built-in edge-artifact edit; a read-only pixel check found the remaining red RGB traces at alpha at most 6/255, and normal-alpha runtime review showed no visible colored objects. Eleven saved generated source PNGs, including the draft, match their original hashes. Whole-figure uniform registration and mechanical SVG export preserve anatomy; no independent body-part stretching or raster splicing was used.
+
+Runtime checks pass at **512px/y495**, with transparent corners, no clipped or detached figures, eight distinct walking frames and walk-height spreads **1px Fenn / 2px Ellis**. **121/121 focused wardrobe tests pass**, covering renderer frame selection, purchase/equip/reload fixtures, coast restoration, receipt retry, readiness, packaging and versioned replacement. Production build passes in **37.23s**. The production bundle audit verifies **27 packages / 540 PNGs** against manifest/public/build hashes; all twenty-seven staged reports and seventeen archived review configurations validate. The full Mana suite completes with **1,650 passed, 2 skipped and zero failures** across 1,652 tests (360.93s); see `work/lantern-rest-full-tests-20261218.log`.
+
+The isolated actual-route/recovery-hook audit also passes: blocked furniture returns select reachable floor, unfinished visits/lessons and expired gatherings cancel on reopen, earlier balances/payment proofs/memories are preserved, and repeated reopen invents no completions or rewards. Evidence: `work/lantern-rest-recovery-20261218.json`. This uses in-memory storage and no live save or model call.
+
+Current inventory: **215 usable records, zero unavailable or missing references; 21 missing sets / 548 frames** (5 daily outfits, 16 swimsuits). Tavi, Fenn and Ellis have all five added daily outfits; Soren, Mallow, Corin, Rhea and Solene have four. All eight later Coast Lane owners have one added swimsuit. Next: **Rhea Outfit 5, Thoughtful Errands**, then Solene/Soren/Mallow/Corin Outfit 5 and swimsuit 2–3 briefs. Continue original-guided proportion, clothing, pose and gait review for every set.
+
+Native live animation, shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native UI interaction or real purchase occurred. Static visual/geometry checks and simulated tests do not close live acceptance.
+
+## 2026-12-18 — Scenic Detour and Keyless Afternoon installed
+
+Installed **Ellis Outfit 4, Scenic Detour (40 coins)**, and **Tavi Outfit 5, Keyless Afternoon (44 coins)**, adding forty character-only runtime PNGs. Ellis wears a plum knit vest, olive long-sleeved shirt, slate full-length trousers and brown hiking boots. Tavi wears a soft-coral cardigan, cream top, slate-blue skirt, charcoal tights and brown ankle boots. Her worn seafoam hair clip remains part of her identity. Hands are empty; no scene objects, windows, books, play models or pillows appear.
+
+Static review covered all twenty exported frames per set and eight original/export pose pairs at unchanged world scale. Compact head/body proportions, clothing and pose continuity were checked manually. Built-in edits removed Ellis's initial opaque background and corrected exposed shins in his seated draft; Tavi's sleep/seated group needed correction after an extra figure and the old outfit appeared. Thirteen saved generated sources, including rejected drafts, match their original PNG hashes. Drafts are separate from installed art.
+
+Runtime raster checks pass at **512px/y495**, with transparent corners, no clipped or detached figures, eight distinct walking frames and walk-height spreads **2px Ellis / 6px Tavi**. Whole-figure uniform registration and mechanical SVG export preserve anatomy. **115/115 focused tests pass**, covering renderer selection, purchase/equip/reload fixtures, coast restoration, receipt retry, readiness, packaging and versioned replacement. Production build passes in **12.32s**; bundle audit verifies **25 packages / 500 PNGs** against current manifest/public/build hashes. All twenty-five staged reports and seventeen archived review configurations validate.
+
+Current inventory: **213 usable records, zero unavailable or missing references; 23 missing sets / 588 frames** (7 daily outfits, 16 swimsuits). Tavi has all five added daily outfits; the other seven later Coast Lane owners have four. All eight have one added swimsuit. Next: **Fenn Outfit 5, Lantern-Tale Dress**, then the other six Outfit 5 briefs and sixteen swimsuit 2–3 sets. Continue original-guided proportion, clothing, pose and gait review for each set.
+
+Native live animation, shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native UI interaction or real purchase occurred. Static geometry and visual checks do not close live animation acceptance.
+
+## 2026-12-18 — Tide-Chart Notes and Careful Repair installed
+
+Installed **Soren Outfit 4, Tide-Chart Notes**, and **Corin Outfit 4, Careful Repair**, for **40 coins each**, adding forty character-only runtime PNGs. Soren wears a blue overshirt with cream collar/cuffs, rust top, dark chinos and red deck shoes. Corin wears a soft-indigo blouse and clay apron skirt with two flat cream sewn patches and tan Mary Janes. All hands are empty; no charts, repair tools, books, shells, cups, windows, pillows or other props appear.
+
+Original-guided static review covered full twenty-frame sheets and original/export standing, seated and walk pairs. Soren retains a broad head and compact silhouette; Corin retains her loop bun and head/body proportions. Built-in edits corrected mixed-up action gestures in both sets, removed Corin's unintended bib/belt, and regenerated her seated/sleep group after a background-glow removal edit failed. Only the clean redrawn source enters runtime packaging. Fifteen saved source PNGs, including rejected drafts, match original generated file hashes.
+
+Final raster checks pass at **512px/y495**, transparent corners, no clipped/detached figures, eight distinct walk frames and walk-height spreads **4px / 2px**. Packaging uses whole-figure uniform registration and mechanical SVG export, without anatomy stretching or raster splicing. **109/109 focused tests pass** for renderer selection, purchase/equip/reload, coast restoration, retry, readiness, packaging and replacement checks. Production bundle audit verifies **23 packages / 460 PNGs** against current manifest/public/build hashes. All twenty-three staged reports and seventeen archived review configurations validate.
+
+Current inventory: **211 usable records, zero unavailable or missing references; 25 missing sets / 628 frames** (9 daily outfits, 16 swimsuits). Seven later Coast Lane owners have four added daily outfits; Ellis has three. All eight have one added swimsuit. Next: **Ellis Outfit 4, Scenic Detour**, then eight Outfit 5 sets and sixteen swimsuit 2–3 sets. Keep original-guided proportion, garment, pose and gait review for every set.
+
+Native live animation, shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native UI interaction or real purchase occurred.
+
+## 2026-12-18 — Shop-Floor Ease and Seasonal Crate installed
+
+Installed **Solene Outfit 4, Shop-Floor Ease**, and **Mallow Outfit 4, Seasonal Crate**, for **40 coins each**, with forty character-only runtime PNGs. Solene wears an espresso cardigan, cream top, plum trousers and brown loafers. Mallow wears a deep ochre blouse, forest-green pinafore and brown boots; the darker palette distinguishes it from her starter. Hands are empty; no crates, fabric, plants, books, windows, pillows or other props appear.
+
+Original-guided static review covered complete twenty-frame contact sheets plus original/export standing, seated and walk comparisons. Built-in edits corrected Solene's sleeve length, seated play pose and action gestures; her first walk export was rejected at 7px height spread and corrected to **4px**. Mallow's drafts needed palette, background-speckle, work-gesture and drag-sleeve corrections; final walk spread is **0px**. All sixteen saved generated source PNGs match their original generated files by hash. Runtime checks pass at **512px/y495**, with transparent corners and no clipped or detached figures. No body-part stretching or raster splicing was used.
+
+**103/103 focused tests pass**: runtime renderer selections, purchase/equip/reload, coast restoration, retry, readiness, packaging and replacement checks. Production build passes (**10.36s**). The bundle audit verifies **21 packages / 420 PNGs** against current manifest, public and built hashes; all twenty-one staged reports pass the existing gate. Seventeen archived review configurations remain valid, with zero current uninstalled candidates.
+
+Current inventory: **209 usable records, zero unavailable or missing references; 27 missing sets / 668 frames** (11 daily outfits, 16 swimsuits). Tavi/Fenn/Rhea/Solene/Mallow have four added daily outfits; Soren/Corin/Ellis have three. All eight have one added swimsuit. Next: Soren, Corin and Ellis Outfit 4, then eight Outfit 5 sets and sixteen swimsuit 2–3 sets. Keep original-guided proportion, garment, pose and gait review for every set.
+
+Native live animation, shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native UI interaction or real purchase occurred.
+
+## 2026-12-18 — Model-Boat Afternoon and Orchard Flowers installed
+
+## 2026-12-18 — Story Exchange and Color Study installed
+
+Installed **Fenn Outfit 4, Story Exchange**, and **Rhea Outfit 4, Color Study**, for **40 coins each**. Forty character-only runtime PNGs preserve original-guided identity and compact proportions, empty hands, clothing continuity and eight distinct walking phases. Fenn wears a plum knit vest, cream blouse, slate skirt and buckle boots; Rhea wears a dusty-rose top, deep-teal skirt and burgundy Mary Janes. Built-in edits removed a pen-like remnant from Rhea's sketch hand and corrected a trouser-like fold in her passing skirt. Rejected drafts remain separate from runtime art.
+
+Both normal-alpha contact sheets and new original/export pose comparisons were visually reviewed before installation. Raster checks pass at **512px/y495**, with transparent corners, no clipped or detached figures, and walk-height spreads **3px / 4px**. Thirteen generated source copies match the original generated PNG hashes. Packaging uses whole-figure uniform registration and mechanical export; no independent body-part scaling or raster splicing.
+
+Added `scripts/wardrobe-pose-comparison.cjs JOB`: eight original/export pairs covering idle, think, rest, play and walk phases 1/3/5/8 at unchanged world scale. WebP references are decoded only into disposable review previews; installed/source art is unchanged. This extends the idle-only comparison, but remains manual visual evidence rather than an automated anatomy score. Full twenty-frame contact-sheet review remains required.
+
+**97/97 focused tests pass**: renderer frame selection, purchase/equip/reload, coast restoration, receipt retry, readiness, packaging and replacement checks. Production build passes; bundle verification checks **19 packages / 380 PNGs** against current manifest, public and build hashes. All nineteen staged package reports pass the existing gate; all seventeen archived review configurations validate.
+
+Current inventory: **207 usable records, zero unavailable or missing references; 29 missing sets / 708 frames** (13 daily outfits, 16 swimsuits). Tavi, Fenn and Rhea have four added daily outfits; the other five later Coast Lane owners have three. All eight have one added swimsuit. Next: Solene/Soren/Mallow/Corin/Ellis Outfit 4, then Outfit 5 and swimsuit 2–3 briefs. Keep original-guided proportion, pose, gait and character-only review for every set.
+
+Native live animation, shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native UI interaction or real purchase occurred.
+
+## 2026-12-18 — Soren proportions corrected; Study-and-Repair Layers installed
+
+Corrected **Soren Outfit 2, Weatherwise Harbor Jacket**, and **Outfit 3, Model-Boat Afternoon** with forty redrawn character-only frames. Original pose references guided the broader head and more compact body silhouette; all actions and walk strips were reviewed. New `-v2` runtime/public packages replace the manifest selections while old files/evidence remain preserved. Walk-height spreads: **0px / 3px**. This is static visual review, not native animation acceptance.
+
+Installed **Tavi Outfit 4, Study-and-Repair Layers**, for **40 coins**: twenty character-only frames, deep-teal vest, cream blouse, dark-plum skirt, opaque tights and brown boots. A built-in correction restored the final forward stride after a draft repeated a passing pose. Its walk-height spread is **2px**. All new source copies match original generated PNG hashes; packaging uses only whole-figure uniform registration and mechanical SVG-to-PNG exports.
+
+The installer now permits an explicitly configured versioned replacement only when the previous installation item, complete canonical frame set, manifest and every old raster hash still match. It preserves old files and rejects same-directory replacements. Three regressions cover successful migration, changed final prior sprite and stale prior manifest. **91/91 focused tests pass**; production build passes in **8.90s**. Bundle audit verifies **17 packages / 340 PNGs** with matching manifest/public/build hashes. Review configurations: 17 archived, zero current uninstalled candidates.
+
+Current inventory: **205 usable records, zero unavailable or missing references; 31 missing sets / 748 frames** (15 daily outfits, 16 swimsuits). Tavi has four added daily outfits; the other seven later Coast Lane owners have three. All eight have one added swimsuit. Next: the seven remaining Outfit 4 sets, then Outfit 5 and swimsuit 2–3 briefs. Continue original-guided proportion checks for every new frame and extend the review to older residents.
+
+Native live animation, shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native UI interaction or real purchase occurred.
+
+## 2026-12-18 — Sea-Glass Walk and Landmark Sketch Day installed
+
+Installed Corin Outfit 3 **Sea-Glass Walk** and Ellis Outfit 3 **Landmark Sketch Day**, 36 coins each: forty character-only PNGs, empty hands, no props or scenery. Runtime checks pass at 512px/y495 with walk-height spreads 6px/3px; original generated source copies were verified byte-for-byte. Corin's first walk strip was regenerated after an 8px rejection.
+
+**85/85 focused tests pass**, production build passes (9.81s), and the bundle audit verifies **16 packages / 320 PNGs** against manifest, public and build hashes. Inventory: **204 usable records, zero unavailable/missing references; 32 missing sets / 768 frames** (16 daily outfits, 16 swimsuits). All eight later Coast Lane owners now have three added daily outfits and one added swimsuit.
+
+A new same-scale original/Outfit 2/Outfit 3 comparison confirms a separate proportion issue: **Soren Outfit 2 and Outfit 3 need source-art correction for smaller-looking heads/longer bodies**. Geometry passing is not anatomy acceptance. See `docs/manaverse/wardrobe-proportion-review.md`; this issue is additional to the 32 missing sets. Corin/Ellis static comparisons were reviewed before installation. Other actions, older residents and native live animation still require broader review.
+
+Native shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. No browser/native UI interaction or real purchase occurred. Next: Soren proportion correction, remaining daily outfits 4–5 and swimsuits 2–3.
+
+Installed **Soren Outfit 3, Model-Boat Afternoon**, and **Mallow Outfit 3, Orchard Flowers**, for 36 coins each. Both have twenty character-only PNGs with empty hands: idle, blink, ten actions and eight reference-guided walk frames. Soren wears an oat henley, navy vest, warm-gray trousers and red deck shoes; Mallow wears a cream blouse, coral skirt, moss bib apron with two plain square pockets and brown boots. A built-in edit corrected Soren's work draft, which had repeated his thinking gesture. No boats, flowers, loose props, windows, pillows, furniture or scenery appear.
+
+Normal-alpha runtime reviews and actual raster checks pass: 512px canvas, y=495 land floor, transparent corners, no clipped/detached figures, walk-height spreads **2px for Soren / 3px for Mallow**. Eleven generated source copies match their originals. Packaging applies only whole-figure uniform registration/clipping and mechanical PNG export. Jobs: `soren3` and `mallow3`.
+
+Strengthened install evidence validation: each frame's finite, uncut bounds, positive height and y495 land floor are checked against its measurements. Walking spread is recomputed from the eight measured heights and must match the report within the unchanged 6px limit; all eight raster hashes must differ. Passing summary flags alone cannot hide conflicting measurements. Three regressions cover invalid bounds/floors, misleading spread summaries and repeated walk hashes. All fourteen actual staged reports pass the stronger gate.
+
+**79/79 focused tests pass** (`work/model-boat-orchard-wardrobe-runtime-20261218.log`); production build passes (`work/model-boat-orchard-wardrobe-build-20261218.log`). All fourteen packages pass renderer selection, single-charge purchase/equip/reload, coast-swimsuit persistence, daily-outfit restoration and retry fixtures. Production audit verifies **14 packages / 280 PNGs** against current manifest and installation/public/build hashes. All 17 archived review configurations validate.
+
+Current inventory: **202 usable items, zero unavailable entries or missing references; 34 missing sets / 808 frames** (18 daily outfits, 16 swimsuits). Tavi/Fenn/Rhea/Solene/Soren/Mallow have three added daily outfits each; Corin/Ellis have two. All eight have one added swimsuit. Review queue: fourteen installed packages, zero current uninstalled candidates, seventeen archived sheets. Next: complete Corin/Ellis Outfit 3, then remaining Outfit 4–5 and swimsuit 2–3 briefs.
+
+Native live animation/shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. Work stayed repository-only with built-in image generation; no browser/native UI interaction or real purchase occurred.
+
+Details and evidence: [documentation baseline](DOCUMENTATION_BASELINE.md).
+
+## 2026-12-18 — Quiet-Coast Weekend and Binding-Bench Apron installed (previous checkpoint)
+
+Installed **Tavi Outfit 3, Quiet-Coast Weekend**, and **Fenn Outfit 3, Binding-Bench Apron**, for 36 coins each. Each has twenty character-only PNGs with empty hands: idle, blink, ten actions and eight reference-guided walk frames. Tavi uses a butter-yellow knit, navy pleated skirt, opaque charcoal tights and brown boots. Fenn uses a muted-rose blouse, cocoa bib apron with two plain square pockets/flat waistband, charcoal skirt and buckle boots. A built-in edit corrected Fenn's missing wide contact stride at walk frame 5. No windows, loose props, pillows, furniture or scenery appear.
+
+Normal-alpha runtime reviews and raster checks pass: 512px canvas, y=495 land floor, transparent corners, no clipped/detached figures, walk-height spreads **2px for Tavi / 3px for Fenn**. Eleven generated source copies match their originals. Packaging uses only whole-figure uniform registration/clipping and mechanical PNG export. Job aliases are `tavi3` and `fenn3`.
+
+Fixed a staging gap: the packager now loads, validates and renders all twenty frames before its first output write. Missing final sources, clipped late geometry and renderer failures leave prior staging files untouched. Four new packager regressions cover a valid complete export and those three late failures. Re-exported real packages match their earlier staged measurements/hashes.
+
+**70/70 focused tests pass** (`work/quiet-coast-binding-wardrobe-runtime-20261218.log`); production build passes (`work/quiet-coast-binding-wardrobe-build-20261218.log`). All twelve continuation packages pass renderer selection, single-charge purchase/equip/reload, coast-swimsuit persistence, daily-outfit restoration and retry fixtures. Production bundle audit verifies **12 packages / 240 PNGs** against installation/public/build hashes and current manifest selections. All 17 review configurations validate.
+
+Current inventory: **200 usable items, zero unavailable entries or missing references; 36 missing sets / 848 frames** (20 daily outfits, 16 swimsuits). Tavi/Fenn/Rhea/Solene each have three added daily outfits; Soren/Mallow/Corin/Ellis each have two. All eight have one added swimsuit. Review queue: twelve installed packages, zero current uninstalled candidates, seventeen archived sheets. Next: complete Outfit 3 for Soren/Mallow/Corin/Ellis, then remaining Outfit 4–5 and swimsuit 2–3 briefs.
+
+Native live animation/shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. Work stayed repository-only with built-in image generation; no browser/native UI interaction or real purchase occurred.
+
+Details and evidence: [documentation baseline](DOCUMENTATION_BASELINE.md).
+
+## 2026-12-18 — Cardmaker’s Day and Pattern-Sampler installed (previous checkpoint)
+
+Installed **Rhea Outfit 3, Cardmaker’s Day**, and **Solene Outfit 3, Pattern-Sampler**, for 36 coins each. Each has twenty character-only PNGs with empty hands: idle, blink, ten actions and eight reference-guided walk frames. Rhea wears a plain ivory puff-sleeve dress with one flat plum sash; Solene wears a teal puff-sleeve blouse and a single gold A-line skirt with one teal zigzag band. Built-in edits corrected Rhea's second-walk ivory color, removed a retained pen from Solene's sketch pose and replaced her trouser-shaped walk draft with the skirt. No windows, loose props, pillows, furniture or scenery appear.
+
+Normal-alpha export reviews and raster checks pass: 512px canvas, y=495 land floor, transparent corners, no clipped/detached figures, walk-height spreads **4px for Rhea / 6px for Solene**, within the unchanged 6px limit. Thirteen generated source copies match their originals. Packaging uses only whole-figure uniform registration/clipping and mechanical PNG export; only PNGs ship.
+
+The shared job registry now supports explicit `owner`, `outfit` and `runtimeDirectory`, allowing `rhea3` / `solene3` jobs alongside the eight existing Outfit 2 jobs. Registration resolves pose references through the resident owner; plans and installers reject mismatched set IDs. Commands: `python scripts/wardrobe-registration-plan.py --owner rhea3 --continuity`, `node scripts/package-wardrobe-svg.cjs --owner rhea3 --rasterize`, `python scripts/verify-wardrobe-runtime.py --owner rhea3 --staged`, then install/reverify after normal-alpha review. `solene3` works identically. Existing owner-only commands retain Outfit 2 paths.
+
+**60/60 focused tests pass**, including all ten packages' renderer/purchase/equip/reload/coast/restoration/retry checks and new Outfit 3 routing/mismatch regressions. Production build passes. `node scripts/wardrobe-bundle-audit.cjs` verifies **10 packages / 200 PNGs** against current manifest, public and build hashes. All 17 review configurations validate. Logs: `work/cardmaker-pattern-wardrobe-runtime-20261218.log`, `work/cardmaker-pattern-wardrobe-build-20261218.log`.
+
+Current inventory: **198 usable items, zero unavailable entries or missing references; 38 missing sets / 888 frames** (22 daily outfits, 16 swimsuits). Rhea/Solene have three added daily outfits each; the other six later Coast Lane owners have two. All eight have one added swimsuit. The review queue has ten installed packages, zero current uninstalled candidates and seventeen archived sheets. All old sheets are rejected/superseded; this does not complete the remaining briefs. Next: generate complete Outfit 3 sets for the other six owners, Outfit 4–5 sets, and swimsuits 2–3.
+
+Native live animation/shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. Work stayed repository-only with built-in image generation; no browser/native UI interaction or real purchase occurred.
+
+Details and evidence: [documentation baseline](DOCUMENTATION_BASELINE.md).
+
+## 2026-12-18 — Rhea and Solene wardrobes and production bundle audit (previous checkpoint)
+
+Installed **Rhea Outfit 2, Ribbon Workshop**, and **Solene Outfit 2, Pocket-First Set**, for 32 coins each. Each has twenty character-only PNGs with empty hands: idle, blink, ten actions and eight reference-guided walk frames. Rhea uses a long-sleeve apricot bolero, plain cream blouse, navy calf-length culottes and burgundy Mary Janes; Solene uses a straight long-sleeve plum blouse, cream wide-leg trousers with two plain square patch pockets and plum loafers. Built-in edits corrected Rhea's short-sleeve walk draft and Solene's looking-up sleeve/pocket seams before installation. No windows, loose props, pillows, furniture or scenery appear.
+
+Static normal-alpha runtime reviews and actual raster checks pass: 512px canvas, y=495 land floor, transparent corners, no clipped/detached figures and **2px walk-height spread for both sets**. Thirteen original generated source copies are preserved unchanged; packaging uses whole-figure uniform registration/clipping and mechanical PNG export. Only PNGs ship.
+
+**52/52 focused tests pass** (`work/rhea-solene-wardrobe-runtime-20261218.log`); production build passes (`work/rhea-solene-wardrobe-build-20261218.log`). All eight continuation packages pass renderer selection, purchase/equip/reload, owned coast-swimsuit persistence, daily-outfit restoration and retry fixtures. New `node scripts/wardrobe-bundle-audit.cjs` verifies the current manifest selects each installed frame and checks public/build hashes against installation records: **8 packages / 160 PNGs pass**. Four regressions cover a valid bundle, stale final walk frame, missing output and changed manifest. All 17 review configurations validate.
+
+Current inventory: **196 usable items, zero unavailable entries or missing references; 40 missing sets / 928 frames** (24 daily outfits and 16 swimsuits). All eight later Coast Lane owners now have two added daily outfits and one added swimsuit each; each still needs daily outfits 3–5 and swimsuits 2–3. The review queue records eight installed packages, two current candidates and fifteen archived sheets. The Rhea Cardmaker’s Day and Solene Pattern-Sampler candidates are **Outfit 3**, still uninstalled; they were not superseded by these distinct Outfit 2 packages. Continue their continuity/pose/gait corrections and the remaining briefs.
+
+Native live animation/shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. Work remained repository-only with built-in image generation; no browser/native UI interaction or real purchase occurred.
+
+Details and evidence: [documentation baseline](DOCUMENTATION_BASELINE.md#2026-12-18--rhea-and-solene-wardrobes-and-production-bundle-audit).
+
+## 2026-12-18 — Soren and Mallow wardrobes and install preflight (previous checkpoint)
+
+Installed **Soren Outfit 2, Weatherwise Harbor Jacket**, and **Mallow Outfit 2, Herb-Garden Wrap**, for 32 coins each. Both have twenty character-only PNGs with empty hands, source-guided poses/gait and consistent clothing. Actual raster checks pass at 512px/y495, with transparent corners, no clipped/detached figures and walk-height spreads of 4px/2px. Mallow's closed-eye sketch draft and added pocket stitching were corrected before installation.
+
+Runtime packaging now checks every source hash, destination and manifest conflict before copying any files. Staged evidence must cover the twenty canonical named frames exactly; unknown/missing poses and incomplete/stale measurements are rejected. Four installer regressions prove successful/idempotent installation and no partial writes on a changed final source, final destination conflict or manifest conflict.
+
+**42/42 focused tests pass**, production build passes, all 17 review configurations validate, and all forty new PNGs match their installed hashes in `dist/`. Current catalog: **194 usable items, zero unavailable entries or missing references; 42 missing sets / 968 frames**. Six newer coast owners have two added daily outfits; Rhea and Solene still have one. Review queue: six installed packages, two current uninstalled candidates, fifteen archived sheets.
+
+Continue with Rhea/Solene pose, gait and continuity repairs and the remaining wardrobe briefs. Native live animation/shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup restore acceptance remain open. This work used repository tools and built-in image generation only; no browser/native UI interaction or real purchase occurred.
+
+Details and evidence: [documentation baseline](DOCUMENTATION_BASELINE.md#2026-12-18--soren-and-mallow-wardrobes-and-install-preflight).
+
+## 2026-12-18 — Corin and Ellis runtime wardrobes installed (previous checkpoint)
+
+Corin Outfit 2, **Clay-Workshop Apron**, and Ellis Outfit 2, **Shaded-Route Layers**, are installed for 32 coins each. Each package has twenty character-only PNGs: idle, blink, ten actions and eight source-guided walking frames. Corin uses a consistent flat teal sash and two apron pockets; Ellis uses an olive overshirt, cream tee and full-length blue-gray trousers. Hands stay empty; there are no windows, props, scenery, furniture or pillows. Ellis retains his original standing play gesture.
+
+Actual raster measurements pass: 512px canvas, y=495 land floor, transparent corners, no clipped/detached figures, and walk-height spreads of 5px (Corin) and 3px (Ellis). Built-in image edits corrected sash continuity, Corin's oversized last walk frame, Ellis's rolled cuffs and first-half background haze. Original generated PNGs are preserved; SVG packaging applies only whole-figure uniform scale/translation and cropping. Only exported PNGs ship. Corin's superseded draft public folder remains preserved but unreferenced; the installed slug is `corin-clay-workshop-apron-v2`.
+
+The shared jobs registry now configures all four installed continuation packages. Registration resolves each owner's actual manifest references, including Ellis's PNG templates. `python scripts/verify-wardrobe-runtime.py --owner ellis --staged` measures exports before installation. The installer requires matching successful measurements and hashes, rejecting failed or stale evidence before writing assets. The same commands accept tavi, fenn and corin.
+
+Verification: **32/32 focused tests pass** (`work/corin-ellis-wardrobe-runtime-20261218.log`); production build passes (`work/corin-ellis-wardrobe-build-20261218.log`). All four installed packages pass actual renderer selection, single-charge purchase/equip/reload, owned coast-swimsuit persistence and daily-outfit restoration fixtures. The pre-install guard rejects failed geometry, incomplete packages and stale hashes. All 17 review configurations validate.
+
+Current inventory: **192 usable installed items, zero unavailable entries, zero missing asset references; 44 missing sets / 1,008 frames**. Tavi, Fenn, Corin and Ellis each have two added daily outfits; Soren, Mallow, Rhea and Solene each have one. The review queue separates four installed packages, four current candidates and thirteen archived sheets. Continue with remaining candidate pose/gait/continuity repairs and the remaining set briefs in the wardrobe guide.
+
+Native live animation/shop/purchase/reopen, keyboard/layout/restart, generated artwork/export, café interruption, timezone and backup-restore acceptance remain open. Work remained repository-only; no browser/native desktop interaction or real purchase occurred.
+
+## 2026-12-18 — Installed Fenn Mapmaker’s Green Layers
+
+Installed Fenn's second daily outfit with 20 reviewed character-only PNGs. Rebuilt action poses to correct standing/walking proportions, cleaned the second-half alpha haze and standardized the long cardigan. Actual runtime PNGs have a shared 512px/y495 registration and 1px walk-height spread.
+
+Shared package/wardrobe/readiness tests pass 23/23; production build passes. Both Fenn and Tavi pass automated renderer, purchase/equip/reload, coast restoration and retry checks. The catalog now has **190 usable items**, with **46 sets / 1,048 frames remaining**. See [evidence and remaining work](DOCUMENTATION_BASELINE.md#2026-12-18--installed-fenn-mapmakers-green-layers). Native live acceptance stays open; work remains repository-only.
+
+## 2026-12-18 — Installed Tavi Route-Card Day
+
+Installed Tavi’s second daily outfit with 20 reviewed character-only PNGs. Buttonless jacket continuity, scale between walk halves and the 512px/y495 runtime packaging are corrected. The catalog now has 189 usable items; **47 sets / 1,068 frames remain missing**. Seven other set candidates remain uninstalled.
+
+Twenty focused checks pass, including actual renderer frame/action selection, purchase/equip/reload, coast swimwear restoration and retry protection; production build passes. No native live purchase or animation acceptance is claimed. See [installation evidence and remaining work](DOCUMENTATION_BASELINE.md#2026-12-18--installed-tavi-route-card-day). Continue with Fenn’s clothing continuity/action packaging and the remaining sets; work remains repository-only.
+
+## 2026-12-18 — Registered pose previews and wardrobe readiness repair
+
+Tavi now has 20 reference-guided character-only review frames, and Fenn has an eight-frame reference-guided walk. Measured whole-figure registration keeps both previews inside 443px canvases with all walk floors at y=435. This corrects the preview grid/anchor problem; it is not native installation approval. Cross-batch clothing/visual continuity and packaging into the existing 512px wardrobe contract remain open.
+
+Fixed the paid-art readiness gate: missing blink/action drawings, blank/sparse frames and duplicate animation paths now keep an item unavailable; incomplete art cannot charge coins or grant ownership. All 188 installed entries still pass. Focused wardrobe/purchase tests pass 17/17; production build passes. See [current evidence and remaining work](DOCUMENTATION_BASELINE.md#2026-12-18--registered-pose-previews-and-wardrobe-readiness-repair). Zero new sets installed; 48 complete sets remain missing. Work remains repository-only.
+
+## 2026-12-18 — Character-only wardrobe correction and pose/gait review
+
+New wardrobe art is restricted to the character and worn clothing/accessories, with empty hands. No windows, scenery, furniture, pillows, books, tools or loose props. The standard and canonical action order are recorded in [the chibi template](manaverse/chibi-template.md).
+
+The [review queue](../work/town-events/wardrobe-expansion-v1/review-20261218.html) now has eight current candidates covering one missing daily set for each Coast Lane resident, plus nine rejected/superseded full sheets. Ten new full-sheet outputs correct the seven earlier prop-bearing attempts and add Tavi/Ellis; two additional Tavi walk strips use her actual installed frames as pose references. Exact prompts: [character-only sheets](../work/town-events/wardrobe-expansion-v1/prompts-character-only-20261218.json) and [Tavi walk strips](../work/town-events/wardrobe-expansion-v1/prompts-tavi-reference-walk-20261218.json), generated with the built-in image tool. Original PNG bytes are preserved.
+
+Static character-only review passes for the eight current candidates. Fenn's standing sleep was corrected to lying sideways; Solene's work hands were redrawn empty; Mallow's looking-up pose now includes her whole body without a window. Remaining blockers include repeated/contact-like or high-knee walk phases, Mallow's adult proportions, and registration. Alpha-above-32 ink reaches assumed cell boundaries in every current sheet, so uniform auto-slicing is unsafe. Tavi's reference-based strips follow her source poses more closely, but the halves differ in visible height and floor position; they are not installation-ready.
+
+The review page now preserves PNG cell aspect ratios, shows recorded review failures, and synchronizes each candidate with its resident's installed eight-frame walk. Rejected attempts are separated from current candidates. The page is prepared and its JavaScript/references verified; no browser/native animation acceptance is claimed.
+
+Verification: 12/12 wardrobe regression checks pass (`work/wardrobe-character-only-regression-20261218.log`); all 17 page configurations and their source frames validate. The catalog audit confirms 188 installed items, zero unavailable records and zero missing referenced files. Zero new sets approved or installed; the gap remains 48 sets / 1,088 frames. Outstanding Mana native keyboard/layout/restart, purchase/equip/reopen, artwork/export, café refund, timezone and backup-restore acceptance remains open. Continue repository-only.
+
+## 2026-12-18 — Shop idle focus and wardrobe review
+
+Fixed idle auto-focus interrupting an open shop dialog; native retest exceeded 59 seconds. Isolated timer behavior and verified 24 targeted checks plus a passing build. All 188 installed wardrobe entries resolve; 48 complete sets remain missing. Three new sheets are review-only, with exact prompts, alpha diagnostics and a synchronized Soren comparison. No new art was installed. See [current scope and evidence](DOCUMENTATION_BASELINE.md#2026-12-18--native-shop-idle-focus-and-wardrobe-review-continuation).
+
+## 2026-12-18 — Native phone Escape and completed validation
+
+Mana's phone now closes on an unhandled Escape after a layout switch, even when focus remains outside the phone. Focus returns to the current launcher if the original element was detached. Native Room + Chat / All three containment and dismissal were observed in the Living Space, and Room + Chat was restored with the phone closed. Nested handled Escape remains respected.
+
+Final split suite validation covers 1,538 passing executed tests and two existing skips. After the phone repair, the full affected foundation/camera suites pass 533 checks with two skips; the production build passes. Evidence and remaining gaps: [documentation baseline](DOCUMENTATION_BASELINE.md#2026-12-18--fresh-suite-verification-and-native-phone-acceptance).
+
+## 2026-12-18 — Repair town-clock migration and recovery audits
+
+Rooms missing a simulation clock now start at detection time. Plant watering history and the Unix epoch no longer imply town activity. Existing valid clocks remain intact. This prevents unrelated offline catch-up, payments and long recovery runs for migrated/raw rooms.
+
+The full festival, recovery, setback and weekly-commitment suites pass 33/33, with a regression for clock migration and preservation. The busy-week audit distinguishes ordinary scheduled economy changes from rewards for unfinished social plans; the setback fixture begins after its real weekly allowance. Production build passes. A fresh full-suite run and targeted fixture repairs are recorded in [the documentation baseline](DOCUMENTATION_BASELINE.md); native recovery, backup-restore and broader product acceptance remain open.
+
+## 2026-12-17 — Add optional art to shared pages
+
+- Completed shared pages can now request an optional generated illustration from the Town Projects phone menu.
+- The player reviews the preview and attaches it explicitly; the shared image persists for all credited participants and appears when they show the page in person, while original lines and credits stay unchanged. Artwork can be downloaded or removed, and image bytes are excluded from resident prompts.
+- Only completed pages with validated contributors qualify. Image storage remains bounded across personal and shared projects.
+- No tests/build or live image generation/save-reopen acceptance was run.
+
+## 2026-12-17 — Let younger residents choose a Town Square afternoon
+
+- Residents aged 7–12 can choose a short, no-cost reading, sketching or thinking session at a familiar Town Square spot.
+- Park choices and existing schedule, weather, commitment, route, and interruption rules remain in force; other destinations stay age-gated.
+- An already-arrived Town Square session may finish during offline catch-up only after its full activity interval passes the existing schedule, commitment, weather and overlap checks. Travel in progress is not completed offline.
+- No tests/build or live route/save-reopen acceptance was run.
+
+## 2026-12-17 — Keep the active town checkpoint aligned on hide
+
+- Hiding the app while Manaverse is active now flushes the pending continuity interval and records the current town timezone and needs checkpoint. Inactive town views keep the previous timestamp-only behavior.
+- No tests/build or live timezone-change/reopen check were run.
+
+## 2026-12-17 — Keep decoration schedule dates on the town calendar
+
+- New December decoration schedules now default to the year shown by the active Manaverse calendar.
+- Existing schedules and event timing are unchanged. No tests/build or New Year boundary check were run.
+
+## 2026-12-17 — Show profile moments in the town timezone
+
+- Dated recent shared moments in resident profiles now follow the active Manaverse timezone through both in-world phone surfaces.
+- Saved timestamps and memory records are unchanged. No tests/build were run; live timezone-change acceptance remains open.
+
+## 2026-12-17 — Match wallet history to the town clock
+
+- Wallet transaction receipts and home-improvement use times now use the active Manaverse timezone passed by the phone views, rather than a hardcoded Singapore timezone.
+- Stored timestamps and economy behavior are unchanged. No tests or build were run; live timezone-change acceptance remains open.
+
+## 2026-12-17 — Add reviewed artwork to finished resident projects
+
+- A finished project can now request one optional generated illustration from its project card in the in-world phone. The inline preview must be explicitly attached; the image is compressed and subject to per-image and total project-art storage limits.
+- Existing project copy, credits, deterministic SVG and its export path remain available.
+- Production build passed (624 modules). Existing offline/social and collaborative-creation tests passed 15/15 but do not exercise the new image flow; live generation and save/reopen acceptance remain open.
+
+## 2026-12-17 — Name Town Hall in saved-away encounter summaries
+
+A production build exposed that offline Town Hall encounters had no display label in the saved-away activity summary. Added the missing mapping; the production build and focused offline/social/recovery tests pass. Live away/return acceptance remains open.
+
+## 2026-12-17 — Town Chronicle records recurring group patterns
+
+- Completed group plans that cite two valid earlier sessions with the same residents and activity now receive a familiar-pattern label in Town Hall history. The original offer must match the source weekday and local time; unanimously accepted alternatives can move it while retaining the same cohort and activity.
+- The label requires full attendance for all three sessions and retains the source gathering IDs; it does not claim enjoyment or future plans.
+- No tests, build, live Chronicle or save/reopen check was run.
+
+## 2026-12-16 — Show factual shared history in profiles
+
+Resident profiles now summarize the types and counts of completed shared activities with Aishi using retained pair memories, and show up to three dated recent in-person shared moments with any resident friend, deduplicated across group memories. Private messages, invitations and schedule-only public co-presence are excluded. The summary adds no bond score or inferred feelings. Production build passed; live profile and save/reopen acceptance remains open.
+
+## 2026-12-16 — Preserve accepted short hangout routes
+
+An accepted Aishi hangout is now validated in the room save and can resume its travel route after a reload while its ten-minute plan remains valid. A shared-scene interruption still clears the plan without writing a completed memory. Production build passed; live reload/interruption acceptance remains open.
+
+## 2026-12-16 — Keep every Manaverse overlay inside its scene
+
+Map dialogs, phones, activity controls and Town Square decoration now render through a top-level overlay anchored to the visible scene rectangle. Clipping accounts for split-pane parents, scrolling containers and the window edge; chat and app chrome remain outside the overlay bounds. The away summary inherits its phone overlay frame. Production build passed. Full visual, keyboard, resize and native Tauri acceptance remains open.
+
+## 2026-12-16 — Record public art-display changes
+
+Town Hall now retains the dated action when Aishi adds a completed project page to its public display or takes it down. The Town Chronicle names the page and its validated creator credit without exposing private contribution text or implying an audience reaction. `npm run build` passed; live display and save/reopen acceptance remain open.
+## 2026-12-16 — Resident-led imagined story strips
+
+Creative-afternoon groups may now propose a digital story strip. Contributors offer their own fictional scenes, and the saved panels follow contribution order. Writing is optional; credit and the saved creation require a completed gathering and actual attendance. `npm run build` passed; live flow and save/reopen checks remain open.
+## 2026-12-16 — Browse older Town Chronicle entries
+
+- The Town Hall Chronicle now pages through all history it can assemble from currently retained validated records, eight entries at a time. The chronological order, saved evidence, and privacy filters stay unchanged. `npm run build` passed; live older-page display remains unverified.
+
+## 2026-12-16 — Frame a saved shared page
+
+- Added a market picture frame that Aishi can use at home to preserve one completed shared page as a physical keepsake. The original contributors keep credit for the digital page; the frame purchase is reserved, the finished print is saved and shown in the bag, and gift ownership changes only if a nearby resident accepts. `npm run build` passed; live craft, consent and save/reopen acceptance are pending.
+
+## 2026-12-16 — Reading Pavilion becomes a resident routine
+
+- After the pavilion project is saved as complete, residents with a supported reading pose may choose a quiet solo reading pause at its existing seat during a free afternoon. It uses the park route and existing schedule, weather, rest and interruption gates; no book title, contents, purchase or company is implied. Production build passed; no tests or live arrival/save-reopen acceptance were run.
+
+## 2026-12-16 — Pressed-flower shared-page craft
+
+- Added a saved, at-home card craft using a purchased small bouquet and floral paper from an actually completed shared page. Contributor credit remains attached to the digital page; Aishi is recorded as the physical maker. The recipe reserves both inputs against reuse, and the bag displays the card after hiding consumed supplies. Nearby recipients can accept or decline it as a keepsake gift. Production build passed after gift-flow wiring; live craft, consent and save/reopen acceptance remain open.
+
+## 2026-12-16 — Restore Mira's daytime park break
+
+- Mira may choose the familiar park's existing reading or sketching pose during an available, weather-safe free afternoon. The saved-plan validator now accepts it; the change does not permit solo market/beach trips or remove Luna from supervised family/group outings. Production build passed; live choice and save/reopen acceptance remain open.
+
+## 2026-12-16 — Teen free-afternoon destinations
+
+- Teens ages 13–17 may choose the existing schedule-checked solo destination outings; Tavi's supported quiet-window pose gives her a low-key option at those places. Under-13 solo restrictions and adult supervision for group destination outings stay in place. `npm run build` passed; no tests were run. Live outing and save/reopen acceptance remain open.
+
+## 2026-12-16 — Manaverse scene-contained overlays
+
+- Hardened scene menus, phone panels, the Activities launcher, the away summary and the Town Square editor by rendering them directly in the active map scroll viewport. The viewport now clips overlays at its own bounds, so they cannot dim or cover the chat pane when split layouts, scaling or overflowing map artwork change the geometry. This is a source fix; the desktop bridge could not open the app for a live visual check, so resized-layout and native Tauri acceptance remain open.
+
+## 2026-12-15 — Offline Manaverse gathering recovery
+
+- Accepted Community Garden workdays now recover with three recorded, distinct-bed tasks when full saved-plan checks pass. Plain accepted beach and market outings recover as time together without invented transactions; agreed beach-care gatherings recover as completed town records that drive the existing three-scrap cleanup state without crediting Aishi’s personal journal. Broader offline coverage and live acceptance remain open.
+
+## 2026-12-15 — Manaverse gap close-out verification
+
+- Fresh local Vite route check reached Community Garden from Park and returned to Mana’s Companion Room. The Lantern Market stalls menu stayed within the 510×544 px Manaverse scene pane at 1280×720 (dialog 471×520 px); chat remained outside and undimmed. No purchase or garden action was started.
+- Re-ran the static full-roster route/art audit: 25 residents, 177 routine plans and 50 areas; zero unreachable routine positions, missing character action sprites or blocked map connections. `npm run build` passed.
+- Reloaded the local preview after prior React update-depth console reports. Those entries were dated 2026-12-14 and did not recur; no code fix is claimed.
+- A fresh Vite preview confirmed Park → Community Garden arrival and return to Mana’s Companion Room; this closes one browser route sample only.
+- Browser-reviewed Mallow Outfit 2 against the installed walk; fixed the review page’s approved-frame strip redraw. Candidate remains unapproved and uninstalled.
+- Corrected the installed-walk URLs in the Soren and Mallow review pages to use the public root; reloaded both previews and confirmed their image comparisons rendered without Vite path warnings.
+- Native Tauri, full live map/menu and keyboard acceptance, offline recovery/save/reopen, unapproved wardrobe art and broader town-life scope remain open.
+
+## 2026-12-14 — Manaverse gap close-out follow-up
+
+- Preserve arrived solo destination afternoons during saved-time recovery, with schedule, accepted-commitment, weather and offline-timeline checks. Plans without saved physical-arrival evidence stay unfinished. `npm run build` passed; live recovery and save/reopen acceptance remain open.
+- Expanded adult residents’ optional free-afternoon trips to Town Square, the Community Garden and Town Hall, retaining existing beach/market trips, supported poses, public routes, schedule checks and child safeguards. These are zero-cost breaks or familiar practice only. Production build passed; live route, interruption and save/reopen acceptance remain open.
+- Added an optional shuffled matching game for completed shared pages with distinct, saved contributor lines; the saved page and its credits remain unchanged. Production build passed.
+- Expanded the All three layout menu sample to include Street Activities, the Town Hall notice board and Coffee Shop specials; each remained inside the scene pane with chat outside.
+- Recorded the Town Hall Art display empty state and unavailable café serving without inventing add/remove or order acceptance.
+- Kept Park → Community Garden arrival unconfirmed after the preview failed to show arrival within 30 seconds, despite a valid static route.
+- Kept unapproved wardrobe art and native/live save-recovery checks open.
+
+## 2026-12-14 — Coast Lane wardrobe review candidate
+
+- Added a review-only Mallow Outfit 2 full-sheet candidate with a true transparent background, 12 standard poses and eight walking frames.
+- Added a local review page that presents the full sheet and provides the eight-frame walk animation.
+- Kept the candidate out of the shop and asset manifest; the 48-set gap is unchanged pending user review and further complete sets.
+
+## 2026-12-14 — Full map destination and menu preview sweep
+
+Selected all 43 phone-map destinations and checked 13 view-only scene dialogs in an isolated production preview. Phone Map and dialogs stayed inside the active scene viewport; chat remained separate; Tab/Shift+Tab confinement and Escape close passed. No purchases, plans, messages or garden actions were started. Native Tauri, physical door routes and save/reopen checks remain open. Evidence is stored under `work/town-events/menu-containment-closeout-20261214/`.
+
+## 2026-12-14 — Verify Park Dive-in activity launcher
+
+In an isolated 1280×900 Room + Chat preview, Dive-in travel reached Park through Street. The Activities and invitations dialog stayed inside the Park scene pane with chat outside; Tab/Shift+Tab stayed on its only available control and Escape restored focus to the launcher. No invitation or activity was started. Native Tauri and restart/save/reopen acceptance remain open. Evidence: `work/town-events/menu-containment-closeout-20261214/activity-launcher-followup.json`.
+
+## 2026-12-14 — Sample menus in All three layout
+
+At 1280×720 in an isolated Vite preview, sampled Living Space and Park Activities, Beach activities, Thread & Tide Outfitters, the Coast Lane board and Aishi’s Phone Map. Every tested overlay stayed inside the middle Manaverse pane with chat outside. Escape closed tested dialogs; no purchase, plan join or activity was started. This supplements the Room + Chat sweep but does not replace remaining map/menu or native Tauri acceptance. Evidence: `work/town-events/menu-containment-closeout-20261214/full-map-menu-all-three-followup.json`.
+
+## 2026-12-14 — Resident home routing
+
+Coffee twins’ scheduled bedroom-desk breaks now route to their own bedrooms, and Ellis and Tavi’s homes are recognized as walkable resident interiors. A full-roster static route/asset audit covers 25 residents, 177 routine plans and 50 areas with zero unreachable positions, missing character action sprites or blocked map connections. Production build passed; live travel and save/reopen acceptance remain open.
+
+## 2026-12-14 — Verify full-app Beach and Market menu containment
+
+In an isolated full-app browser session, Shellglass Beach activities and Lantern Market stalls stayed within the Manaverse pane while the chat draft field remained reachable. Open dialogs remained contained when switching to All three and back. The draft was cleared without sending; no purchase or town action was started. Native Tauri, other scene/menu families, full keyboard/focus and restart/recovery acceptance remain open.
+
+## 2026-12-14 — Keep schedule-only co-presence out of relationship scoring
+
+Offline public co-presence remains a cautious location/time fact, but no longer increases friendship familiarity, supplies remembered shared activities, or biases later pair selection. Character prompts now label it separately and explicitly forbid inferring that residents noticed, met or interacted. `npm run build` passed; broader relationship and live-save acceptance remain open.
+
+## 2026-12-14 — Surface offline public co-presence in Town Chronicle
+
+Town Hall’s Chronicle now includes validated offline encounters where residents’ saved schedules independently placed them together in a public space. It lists the actual participants and place and explicitly records that no conversation or specific activity was inferred. It excludes incomplete pair-memory groups and private-home locations. `npm run build` passed; live Chronicle rendering and save/reopen acceptance remain open.
+
+## 2026-12-14 — Preserve agreed beach care during offline recovery
+
+An already accepted, not-yet-started Shellglass Beach clean-up can finish while the town is away when the full saved slot passes its schedule, commitment, conflict, adult-supervision and clear-weather checks. The same-day duplicate gate, recap, actual-attendee memories and Town Chronicle stay grounded in the three visible path scraps. `npm run build` passed; live away/return and save/reopen acceptance remains open.
+
+## 2026-12-14 — Record completed town projects in the Chronicle
+
+The Town Hall Chronicle now includes validated completed Little Reading Pavilion and Park Wayfinding Sign projects. Entries list actual contributors from saved live/offline work sessions and the public completion date; private reasons and unfinished work remain excluded. Production build passed; live project rendering and save/reopen acceptance remain open.
+
+## 2026-12-14 — Record public beach care in the Town Chronicle
+
+Completed Shellglass Beach clean-ups now appear in the Town Hall Chronicle when the saved group record contains at least three actual attendees. Private plans and invitation reasons are excluded.
+
+## 2026-12-14 — Add a resident-led beach cleanup
+
+Eligible resident groups can travel to Shellglass Beach and clear the three visible paper scraps after a supervised, schedule-checked work session. It has no swimming, collecting, purchase, offline credit or recurring-tradition side effects. Build passed; live acceptance remains open.
+
+## 2026-12-14 — Add a public Town Hall chronicle
+
+The in-scene Town Hall notice board now includes a Town Chronicle for recent completed shared celebrations. Entries come only from validated completed event records and list saved preparations, venue and recorded attendees; pending and missed events are excluded.
+
+## 2026-12-14 — Continue saved group pages while away
+
+Offline recovery can now complete an eligible Reading Pavilion gathering and finish an already-agreed shared reading/sketch page using the existing contributions. Full saved-window, schedule, commitment, overlap and outdoor weather checks still apply; no offline dialogue or new page lines are generated. Production build passed; live away/return acceptance remains open.
+
+## 2026-12-14 — Add shared reading-reflection pages
+
+Quiet resident-led reading groups can now optionally make a small digital reflection page with the book or bookmark design. Each credited participant supplies their own original line and attends the completed group session; book titles, contents and quotations are excluded. `npm run build` passed; no tests or live acceptance were run.
+
+## 2026-12-14 — Add Coast Lane lounge reading circles
+
+Coast Lane residents can now propose quiet reading circles in the public apartment lounge, with up to two invited friends. Plans keep the indoor route, reading pose, schedule and consent checks, adult accompaniment and child guardian rules, and venue-accurate offline records. `npm run build` passed; live invitation, route, interruption and save/reopen acceptance remain open.
+
+## 2026-12-14 — Resident-led park-path walk
+
+Added a one-time daytime group walk along the known pond-to-east-path route, using the shared walk animation and a clear-weather schedule window. Saved completion records only the walk; no dialogue, purchases or collected items are inferred. Production build passed; live proposal, movement and recovery still need acceptance.
+
 # Mana changelog
+
+## 2026-12-14 — Keep map overlays from capturing map gestures
+
+The “while away” report and open character chat bubble now ignore map-drag and wheel-pan input. A code-level menu pass confirmed Market and Beach dialogs use the bounded scene overlay, and phone/editor overlays target the visible Manaverse pane. Production build passed; a 1280×720 Room + Chat preview confirmed report scrolling leaves the map still and Mana’s chat composer stays in the map pane. Full map/layout, keyboard/focus, restart and native Tauri acceptance remain open.
+
+## 2026-12-14 — Verify Companion Room phone Map bounds
+
+Local 1280×720 All three preview confirmed Mana’s phone Map screen stays inside the Companion Room scene viewport, with chat outside. Closed it without choosing a destination; the broader map/menu and native Tauri sweeps remain open.
+
+## 2026-12-14 — Check Lyra’s Library phone containment
+
+Local 1280×720 All three preview confirmed the phone shell stays inside Lyra’s Library scene pane with chat outside. No phone app or town action was opened. The full map/menu and native Tauri sweeps remain open.
+
+## 2026-12-14 — Verify Street menu containment
+
+Local 1280×720 Room + Chat preview confirmed Street Activities and Aishi’s phone stay within the active map pane; focus returns to the Activities launcher on close. No town action, purchase or invitation was started. The full map/layout and native Tauri sweep remains open.
+
+## 2026-12-14 — Check Street overlays in All three layout
+
+At 1280×720, Street Activities and Aishi’s phone stayed within the narrow Manaverse pane between the avatar and chat panes. Closing each restored focus to its in-map launcher. No town action, purchase or invitation was started; remaining scene families and native Tauri remain open.
+
+## 2026-12-14 — Add shared-page notebook crafting
+
+Aishi can bind a purchased pocket notebook with a purchased reusable ribbon at home, using a completed saved shared page as inspiration. Materials are reserved, digital contributors retain their page credits, and the saved physical craft can be gifted only after the recipient accepts. Production build passed; live craft, gift and save/reopen acceptance remain open.
+
+## 2026-12-14 — Add Edda-hosted Town Square sketch groups
+
+Edda may propose a small creative sketch gathering in the public paved square, with up to two friends. The existing schedule, travel, attendance, adult/guardian and outdoor-weather rules apply. Live and offline records name Town Square and do not imply finished art. Production build passed; live invitation, route/arrival, weather and save/reopen acceptance remain open.
+
+## 2026-12-14 — Unify home-detail dialogs with scene menus
+
+Activity keepsakes and paid home improvements now use the shared scene-bounded dialog, keeping their overlays and keyboard focus behavior consistent with other in-world menus. Compact sizing retains a small detail view. Production build passed; saved detail visuals still need direct preview.
+
+## 2026-12-14 — Add pavilion sketch afternoons for resident groups
+
+Once the Reading Pavilion is finished, eligible residents may use it for creative sketch afternoons as well as group reading. The saved activity reflects the actual reading or sketching plan. Production build passed; live invitation, travel and save/reopen acceptance remain open.
+
+## 2026-12-14 — Allow optional shared sketch pages on beach and market outings
+
+Resident-led beach and market group plans now offer sketch practice alongside reading/browsing. Hosts can propose a shared digital page with the venue-matched shore or market motif. Attendance and credit are separate choices; a saved page requires a completed outing and at least two actual attending contributors. Production build passed. Live acceptance remains open.
+
+## 2026-12-14 — Keep the Coffee Shop specials menu inside its map
+
+The old Garden café specials panel above the map is now opened by a counter hotspot as a scene-contained dialog. A local 1280×720 preview confirmed the scene remains visible and chat stays outside the menu; no order was placed. Production build passed. The remaining scene/menu and native Tauri acceptance sweep stays open.
+
+## 2026-12-14 — Record supported adult quiet routines at scheduled public places
+
+Offline routine continuity now includes adult residents who were already scheduled at the Community Garden, beach, market, café, Lyra’s Library, Town Square, Coast Lane lobby or Workshop. It uses each character’s authored pose support and requires the same destination and a free, need-appropriate, weather-safe full interval. Children remain on existing home/park routine records. No social exchange, purchase, skill gain, group activity or finished creation is claimed. Production build passed; no tests or live acceptance were run.
+
+## 2026-12-14 — Extend offline resident encounters to public places
+
+Schedule-grounded co-presence now includes the park, Community Garden, beach, market, café, Lyra’s Library, Town Square, Coast Lane lobby and Workshop. Residents must remain free, nearby and co-located for the complete window; outdoor weather, pair boundaries, commitments and child-supervision rules remain in force. The away report and memories identify the actual place and record presence only. Park encounters keep priority; no dialogue, activity or intentional meetup is inferred. Production build passed; no automated tests or live save/reopen acceptance were run.
+
+## 2026-12-14 — Keep phone menus available in every visited map
+
+The phone overlay now refreshes its scene bounds when the viewed area changes and uses the active room/map body when a destination has no dedicated viewport element. The fallback stays within Manaverse and never covers the chat pane. The production build passed. Local 1280×720 previews confirmed the phone on Town Hall, Shellglass Beach, Lantern Market and Manaverse Park; Park also passed in the three-panel layout with chat outside. The Thread & Tide Outfitters menu stayed inside Lantern Market; no purchase or town action was made. Remaining maps, keyboard/focus cases, native Tauri and restart behavior stay open.
+
+## 2026-12-14 — Keep the away recap inside the map
+
+Moved the expandable “While you were away” recap into the active scene viewport as a compact overlay card. It no longer shifts or reduces the map; expanded details scroll inside the card, and changing scenes collapses it to reveal landmarks. The existing report and acknowledgement behavior remain unchanged. A 1280×720 Room + Chat preview confirmed the card on Living Space, Street, Shellglass Beach and Lantern Market, plus the in-map beach activities, market stalls and outfit shop dialogs. No beach action or purchase was started. Keyboard/focus, remaining map cases and native Tauri acceptance remain open.
+
+## 2026-12-14 — Include younger residents in keepsake gifting
+
+Extended resident-to-resident keepsake offers to minors. A giver and recipient decide separately, and the saved purchase transfers only after acceptance. Residents under 13 need their trusted adult nearby in the same area; the guardian check is repeated before the transfer. Teens 13–17 participate independently. Only an unused purchase still owned by the giver qualifies. Production build passed; live offer, decline, supervision and save/reopen acceptance remain open.
+
+## 2026-12-14 — Keep Dive-in actions inside the map
+
+Replaced the permanent activity/invitation tray below the Manaverse scene with a small in-map Activities launcher and a dialog clipped to the visible scene pane. Hangout, favor, group-join and current-activity controls remain available; the map no longer reserves space for the old tray. Production build passed. Local 1280×720 and 900×700 previews confirmed containment, chat outside the overlay, Tab/Shift+Tab containment, and Escape close with focus returning to the launcher. Native Tauri, other maps, broader keyboard/restart and action acceptance remain open.
+
+## 2026-12-14 — Check coast travel, swimming and shop containment
+
+In the local Vite preview, followed Street → Park → Shellglass Beach → Swimming Cove → Beach → Lantern Market. The beach activity panel, market stalls and Thread & Tide Outfitters stayed within the visible map pane, with chat outside; all shop panels remained internally scrollable. Aishi entered the water, returned to dry sand, and restored his everyday look after leaving the coast. No purchase or beach activity was started. This is browser-preview evidence only; native Tauri, other map/menu combinations, and restart acceptance remain open.
+
+## 2026-12-14 — Keep resident conversation controls inside home maps
+
+Moved the resident-room Talk control from above the scene viewport to a small in-map speech button beside the resident. It keeps the existing availability and chat behavior without shifting the map. Production build passed; a local Luna’s Home preview confirmed its placement within the map. Activation and native Tauri acceptance remain open.
+
+## 2026-12-14 — Put Community Garden care controls in the scene
+
+Removed the persistent bed/status/action panel outside the garden map. Selecting an in-world bed opens its status and available care actions in the shared scene dialog; choosing an action closes the menu, and leaving the garden clears any open dialog. The production build passed; a local 1280×720 preview confirmed the dialog stayed inside the visible garden pane and initially focused Close. Care activation, close-focus, resize and native Tauri acceptance remain open.
+
+## 2026-12-14 — Extend Manaverse scene-menu live review
+
+In a local Vite three-panel preview, followed the in-world route from Mana’s Living Space through Street and Park to Shellglass Beach and Lantern Market. The Living Space phone, Beach activities, market stall menu and Thread & Tide Outfitters remained inside the visible scene pane with chat outside the overlay; closing the stall menu returned focus to its opener. The Neri cottage exterior retained its in-world entry control and showed no menu below the map. No purchase was made. This closes only these representative browser checks; native Tauri and the remaining map, keyboard/focus and restart sweep remain open.
+
+## 2026-12-14 — Restore focus for scene-contained menus
+
+Shared scene dialogs focus a usable control when their map pane is ready, restore focus to the opening control on close, and keep focus stable when resizing the pane. Production build passed. Local Vite preview confirmed the Town Hall board remains inside the scene with the chat undimmed and focus returns correctly across open, resize and close. Full map/menu and native Tauri acceptance remain pending.
+
+## 2026-12-14 — Restore focus after the Town Square editor discard prompt
+
+The decoration editor and its unsaved-changes prompt now expose modal semantics. Keeping the layout restores focus to the action that opened the prompt; Escape does the same. Production build passed; whole-map keyboard/focus acceptance remains open.
+
+## 2026-12-14 — Align offline social grounding with the saved-plan rules
+
+Updated activity and town-wallet prompt contexts to describe the existing allow-list for saved gatherings that pass venue, time, schedule, supervision, commitment and overlap checks. It still forbids invented plans, attendance, dialogue, purchases, private visits and finished creations. Production build passed.
+
+## 2026-12-14 — Broaden resident personal project choices
+
+Every resident now has at least two character-themed project directions. New options reuse existing reading or sketching evidence, preserve saved schedules, and count only completed matching activities. Production build passed; broader planning, relationships and live acceptance remain open.
+
+## 2026-12-14 — Preserve indoor venue facts in offline memories
+
+Offline completions of eligible group gatherings now create venue-accurate shared memories for the Workshop, Lyra’s Library, Coast Lane lounge and Reading Pavilion. The outcome stays limited to the recorded reading/sketch-planning session. It does not claim a book, artwork, craft, lesson, private-apartment visit or conversation. Production build passed; live save/reopen acceptance remains open.
+
+## 2026-12-14 — Resident-led sketch planning at the Workshop
+
+Tessa or Orion can host a small creative afternoon at the public Second Street Workshop, using schedule-checked invitations, adult accompaniment and existing guardian rules. The indoor gathering has its own route and layout, does not use outdoor weather cancellation, and records shared sketch-planning time without claiming a physical craft, lesson or finished object. Production build passed; live invitation, arrival and save/reopen acceptance remain open.
+
+## 2026-12-14 — Share a saved creation with a small group
+
+A resident can now choose one to three nearby friends who already have a real connection with them and show the group one actual saved digital page. Each selected viewer gets a separate in-character response opportunity; if anyone leaves, becomes busy or the scene is interrupted before the exchange completes, no sharing memory is recorded. Completed records stay pair-specific, and only a viewer who responds gets later recollection context. The page is neither transferred nor made public. Production build passed; live scene and save/reopen acceptance remain open.
+
+## 2026-12-14 — Craft and share a bookmark from a saved shared page
+
+At home while standing still, Aishi can use one purchased pressed-leaf bookmark and one purchased sheet of floral paper to craft one physical bookmark inspired by a completed shared digital page. The page’s saved contributor credits remain intact; the physical craft is recorded as Aishi’s work. Materials are reserved once, the craft persists, a nearby resident chooses whether to accept it, and a decline keeps it with Aishi with a 24-hour cooldown for that recipient. The owner’s bag, recipient’s keepsakes, and market history reflect the craft/transfer. Production build passed; live crafting, consent, and save/reopen acceptance remain open. Bespoke generated art and playable outcomes remain open.
+
+## 2026-12-14 — Transfer accepted market keepsakes
+
+Aishi can offer a nearby resident a keepsake already purchased from the market: seeds, a bouquet, notebook, bookmark, ribbon, wrapping paper, postcard or ceramic shell. The recipient chooses freely; acceptance transfers that exact purchase once into their saved bag, while a decline leaves it with Aishi and pauses another offer of that item to that resident for 24 hours. Gift history and pair-specific shared memory record the outcome. Food, drinks and pantry groceries remain on their existing needs/supervision flow. `npm run build` passed; live in-app offer/reopen acceptance remains open. A later slice adds craft-from-shared-page for one handmade bookmark per page.
+
+## 2026-12-14 — Add Coast Lane lounge sketch gatherings
+
+Apartment residents can host a schedule-checked creative afternoon in the shared Coast Lane lobby lounge. Plans are limited to the public lounge and three participants, never enter private apartments, and require an accompanying adult for minors. Offline completion follows the saved full time slot, commitment and overlap rules and records only the gathering. The production build passed; live travel and arrival acceptance remain open. Mana’s phone was also checked inside the Living Space in the local Vite preview. A Tauri dev launch failed before opening a window with Windows error 183, so native acceptance remains open.
+
+## 2026-12-14 — Extend scene-contained menu preview
+
+The local Vite browser preview now also covers Aishi’s phone on the Street, the outfit shop and Coast Lane apartment house board. Both the outfit shop and house board scrolled within their map-bounded panels while the map stayed visible and chat remained undimmed. Travel from the market to the Coast Lane apartment exterior, into the lobby, and back through the market and Second Street to Manaverse Street completed in the preview. No purchase was made. This remains browser-preview evidence only; native Tauri, other dialogs/maps, focus/keyboard and save/recovery acceptance remain open.
+
+## 2026-12-14 — Opt-in Town Hall art display
+
+The Town Hall notice board now has an Art display tab for completed, saved digital creations. Aishi can choose up to eight pages to display or take them down; the original page and contributor credits remain intact. Only pages with validated completion evidence can be selected, and the display does not add memories or knowledge to residents. The production build passed. A local Vite preview confirmed the empty state stays within the scene pane; the preview save had no completed pages, so adding/removing a page and its persistence still need live acceptance. The board itself does not generate artwork or craft items; a separate, narrow shared-page bookmark recipe is tracked above.
+
+## 2026-12-14 — Bound every Manaverse overlay to its visible scene
+
+Phone panels, interaction dialogs, keepsake details, home-improvement details and the Town Square editor now use the measured visible scene rectangle, intersected with clipping ancestors. Their body-level fixed overlays no longer inherit a zoomed map's scrollable content size or cover the chat column. TypeScript and production build passed. A local Vite browser preview confirmed the Town Hall notice board, Lantern Market shop, Shellglass Beach activity dialog, Street phone/Map panel, Thread & Tide outfit shop and Coast Lane apartment board stay inside the scene while chat stays undimmed. The beach dialog stayed contained in a 900×700 layout and at 125% map zoom; the outfit shop and apartment board also scrolled within their bounded dialogs while the map remained visible. This was not a native Tauri run or a full sweep: other maps/menus, keyboard/focus, interrupted interactions and restart behavior remain open.
+
+## 2026-12-14 — Expand town sketch page designs
+
+Saved digital sketch pages now offer six trusted app-drawn cel-shaded motifs: pond, flowers, trees, shore, lanterns and market. Shore, lantern and market motifs are available to solo and shared pages, use the existing validated design field, and add matching local recollections. Existing saved page IDs, credited lines, SVG export and completion evidence remain unchanged. Static review only; no tests or build were run. These are vector templates, not bespoke generated artwork.
+
+## 2026-12-14 — Prepare Soren Outfit 2 for review
+
+Redrew the complete 20-pose Outfit 2 sheet from Soren’s approved idle reference and the staged design, restoring his lifeguard rescue-float work action and retaining a subtle alternating eight-frame walk. The candidate and side-by-side animated walk preview are review-only and not installed. The other Coast Lane wardrobe sets remain unfinished; no build or tests were run.
+
+## 2026-12-14 — Anchor dialogs to every scrollable scene
+
+Room-interior and Manaverse Park viewports now establish the positioning frame for scene-local phone/dialog overlays, matching street maps. This prevents absolute dialog layers from anchoring to an outer app container on those two viewport types. Static CSS review only; no tests or build were run. The broader live menu/map/scroll/resize acceptance remains open.
+
+## 2026-12-14 — Keep Manaverse interaction menus inside the map
+
+The resident invitation menu and Town Hall notice board now use the same active-scene dialog as the phone, beach and market interactions. Their overlays no longer use app-window placement or add height to the town scene; Town Hall decoration editing remains a separate nested scene editor. Static review and `git diff --check` passed. No tests, build or new asset generation were run. Live verification now covers Aishi’s phone/Map panel on Manaverse Street and the Town Hall notice board opened from the map; chat remained visible in both views. Other menus, destinations, scrolling and resizing remain open.
+
+The dialog helper now reselects the visible map viewport when the active scene changes or its container resizes, so an already-open invitation can follow the current scene. Static code review only; no build or tests were run. Live acceptance remains open.
+
+## 2026-12-14 — Manaverse map menu containment review
+
+The scene lookup for map dialogs and both phones now selects the active visible viewport when the control is mounted outside the scrollable map, follows direct viewport replacements inside a room, and never falls back to the full Companion Room/chat pane when no scene is available. Room interiors and the park also establish a local positioning frame for their overlays. A live screenshot confirmed Aishi’s phone stays inside Manaverse Street in the three-panel layout while chat remains undimmed. This is one combination only; the broader menu/map/scroll/resize sweep and unrelated Manaverse acceptance checks remain open. No build or tests were run. See [Current status](CURRENT_STATUS.md), [Roadmap](ROADMAP.md) and [Manaverse town scope](MANAVERSE_TOWN.md).
+
+## 2026-12-14 — Schedule-aware Community Garden group visits
+
+Residents can now propose a small Community Garden visit through the existing independent invitation, schedule, route and attendance flow. The visit records observed company only; it neither changes beds nor claims tending or harvest. Matching return-summary and group-circle labels preserve the real venue. Production build passed; live arrival/interruption acceptance remains open. See [Current status](CURRENT_STATUS.md), [Roadmap](ROADMAP.md) and [Manaverse town scope](MANAVERSE_TOWN.md).
+
+## 2026-12-14 — Manaverse offline continuity close-out recorded
+
+The offline activity timeline and overlap guard now cover confirmed routine, need, economy, project, garden, gathering, encounter and town-event activity; interrupted paid café portions remain truthful and refundable once, and timezone changes start a fresh catch-up baseline. Six focused café/recovery suites (30 tests) and the production build passed. A desktop close/reopen confirmed saved chat, mood/needs and the away summary. Live café interruption/refund, timezone-change and backup-restore acceptance remain unverified. See [Current status](CURRENT_STATUS.md#manaverse-current-close-out--2026-12-16) and [Roadmap](ROADMAP.md).
 
 ## 2026-11-12 — Cover milestone closed
 
@@ -1218,3 +2158,87 @@ Animagine candidate outcome: no completed image accepted. After user stopped mod
 User approved the intro, vocal excerpt and45svocal audition, then requested integration across cover tools. Create Cover backing style Piano trio uses Mega acoustic-piano extraction, local piano-specific CRNN (author checkpoint c3fa9730725bf4a762f1c14bc80cd5986eacda01b026f5a4a2525cd607876141), model note velocities, warm keys and sparse source-note bass. Soft percussion taps are optional/default off. Same Piano trio is default New accompaniment option in Edit Tracks; acoustic piano-source replacement in Builder/Edit Tracks uses shared CRNN for all banks, with existing destination/customizer paths retained. Acoustic piano extraction now uses accepted Mega target instead of nearly silent Banquet. Existing saved audio is not regenerated.
 Trio1–60s, best on piano-led sources; no general/full-song jazz guarantee. Original backing remains default. Rock/Pop ACE previews remain unaccepted and unchanged. User's background sound cause is unconfirmed.
 Validation: frontend/build/native check;394JS pass/2optional skips;5shared piano unit tests;2genre tests; existing direct-track Builder replacement regression passed. Production extraction/transcription reproduces accepted44-note intro pitches/onset/offset rounded. Real separate/LiveHQ/FluidR3 piano replacement render checks passed. Native debug build succeeded, packaged scripts verified. Artifacts/logs work/piano-shared-*. No active render/install job. App listening/UI acceptance after restart remains pending.
+
+
+### 2026-12-14 shared-page postcard craft
+At home, Aishi can use a purchased shore postcard and floral paper to prepare one handmade postcard inspired by a completed shared digital page. The page’s original credits stay intact; only Aishi is recorded as doing the physical work. Materials are reserved from gifting and other crafts, the result persists in the phone bag, and a nearby recipient must consent before it transfers. Production build passed; live crafting, gift and save/reopen acceptance remain open. Broader physical crafts, bespoke generated art and playable results are still open.
+
+
+### 2026-12-14 resident keepsake exchanges
+Adult residents may offer another nearby adult one non-food keepsake they actually purchased. The giver's choice and recipient's acceptance are separate; a successful gift transfers the item once, while a decline leaves it with the giver and records a cooldown. This does not change Aishi's explicit phone gifts and does not extend to children. Production build passed; live interaction and save/reopen acceptance remain open.
+## 2026-12-14 — Add completed public group plans to the Town Chronicle
+
+The Town Hall Chronicle now combines completed public celebrations with validated resident-led group plans at public venues. It shows supported activity labels and actual attendees, omitting private reasons, dialogue, Lyra’s home library gatherings and implied creative outcomes. `npm run build` passed; live Chronicle rendering/reopen acceptance remains open.
+
+## 2026-12-14 — Check additional map-contained menus
+
+Local 1280×720 All three preview measured the Shellglass Beach activity and Thread & Tide Outfitters dialogs at 495×528 px inside a 510×544 px map viewport, and the Coast Lane house board at 495×516 px inside its 510×532 px viewport. Chat remained outside; no purchase or activity was started. Native Tauri and the full map/menu, keyboard/focus and restart sweeps remain open.
+
+### 2026-12-14 age-aligned offline personal routines
+Under-thirteen residents retain their existing familiar daytime park routine records and can now also record a supported break in Town Square when their saved schedule keeps them there for the full 30-minute interval. Residents aged 13 and up retain eligible supported public routines. Weather, needs, events, commitments and existing schedule checks still apply. This records no supervision, conversation, shared activity, skill, purchase or finished creation. Code-only change; no build or tests were run, and live away/return and save/reopen acceptance remain open.
+
+### 2026-12-15 offline garden observation gatherings
+Saved-time recovery can now complete an already accepted Community Garden flowers-observation gathering only after its full saved slot passes schedule, child-safety, commitment, overlap and clear-weather checks. Optional shared flowers pages use only pre-agreed lines from actual attendees; the garden beds and work state do not change. Production build passed; tests and live away/return/save/reopen acceptance remain open.
+## 2026-12-14 — Prevent whole-room fallback for map dialogs
+
+- Shared map dialogs now wait for a visible scene viewport instead of using the full Companion Room body, which can include chat and avatar panes in split layouts.
+- Production build and 13 focused town-map layout checks pass. The screenshot-triggered source guard still needs fresh visual and native-app acceptance.
+
+## 2026-12-14 — First resident-authored playable project
+
+Added an optional workbench puzzle project for Tessa and Orion. After one recorded tinkering session, the resident AI authors a digital three-choice pattern/logic puzzle with a checked answer and explanation. It is saved with the completed project and can be played/replayed from the project view. The workbench illustration is app-drawn; no physical mechanism, prior play or testing is claimed. Production build passed. Live generation, play and save/reopen acceptance remain open; broader playable formats and bespoke artwork remain future work.
+## 2026-12-15 — Manaverse Workshop outings
+
+- Adult residents can choose a short, free-afternoon visit to the public Workshop for reading, sketch practice, notes or quiet observation. Visits use the existing route and offline-recovery safeguards and do not imply tool use, repairs, purchases or completed work. Live route and persistence acceptance remain open.
+
+## 2026-12-15 — Shared park-walk note pages
+
+- Added an optional co-authored digital note to a resident-led park walk. Only willing contributors who attend the completed walk are credited. The saved lines are planned reflections and do not claim observed landmarks or map changes. Production build passed; live attendance and save/reopen checks remain open.
+
+## 2026-12-15 — Align outing destination handling
+
+- Centralized supported adult outing areas so Workshop arrival, continuity and saved-time recovery use the same eligibility list as the available choices. Outdoor weather handling remains limited to outdoor destinations. `npm run build` passed; live away/return acceptance remains open.
+
+## 2026-12-16 — Keep saved walk-note memories accurate
+
+- Offline completion memories now name the optional park walk-note page and clarify that its lines were planned reflections, not observations. Live away/return and save/reopen acceptance remain open.
+## 2026-12-16 — Add a saved-page order game
+
+Completed shared pages with two to four credited contributors can now be played as a small line-order activity as well as the existing contributor-matching game. It uses the saved contribution order and labeled keyboard-operable controls; the creation and its credits remain unchanged. Production build passed; no tests or live interaction/save-reopen acceptance were run.
+
+## 2026-12-16 — Prepare Coast Lane outfit reviews
+
+- Updated the Soren Outfit 2 and Mallow Outfit 2 walk-comparison pages so approved reference frames resolve both when opened as workspace files and when served by the app. Both full sheets and eight-frame interactive comparisons remain review-only; no wardrobe catalog or resident art was changed. Browser playback could not be checked because computer-use preview initialization failed.
+
+## 2026-12-16 — Persist Town Chronicle history
+
+- Added a room-saved archive of up to 512 validated public Chronicle entries. Regular saves merge prior history before source queues rotate, and load backfills older saves from still-available sources. Town Hall shows archived and current entries eight at a time. Private dialogue and invitation reasons are not archived. `npm run build` passed (624 modules); no tests or live save/reload acceptance were run.
+## 2026-12-17 — Include Town Hall in offline continuity
+
+- Added Town Hall to the authored indoor locations for saved-time public co-presence and supported quiet personal routines.
+- Records still require residents' saved schedules to place them there for the full interval, and preserve the existing needs, commitment, overlap and age gates. Presence remains a location fact only; no conversation, relationship gain or civic/project result is created.
+- No tests, build, or live away/return/save/reopen check was run. Broader offline simulation remains open.
+
+## 2026-12-17 — Reject Soren Outfit 2 retry
+
+- A complete sheet generated from approved Soren/Luna/Lyra references still showed colored edge fringe. It was rejected and not installed or saved as a project candidate; do not treat it as wardrobe progress.
+
+## 2026-12-17 — Stabilize legacy room-save validation
+
+- Legacy room saves now normalize with a stable move-in fallback rather than receiving a different timestamp each time they are validated. Normal load records and persists the actual arrival time once.
+- Added a source-level regression guard for shared in-map menu containment and focus behavior. Focused backup, map-layout (14/14), café gathering (11/11), and selected asset/portrait/phone checks passed. Production build and live recovery acceptance were not run; the full map and native Tauri sweeps remain open.
+
+## 2026-12-17 — Reject Soren Outfit 2 regeneration previews
+
+- Two new full-sheet previews were rejected: one had opaque tile backgrounds and dividers; the other retained visible colored edge fringing. Neither was added to the project or installed. The Coast Lane wardrobe gap remains 48 complete sets.
+## 2026-12-17 —
+
+2026-12-18 migration follow-up: a previously persisted Unix-epoch clock is recognized as the old missing-clock sentinel and resets to detection time. Modern saved clocks are preserved. Focused recovery tests pass 7/7, including sentinel migration (`work/recovery-sentinel-verified.log`).
+
+## 2026-12-18 — Four more wardrobe review sheets
+
+Built-in image generation produced Fenn Outfit 2 (Mapmaker’s Green Layers), Corin Outfit 2 (Clay-Workshop Apron), Rhea Outfit 3 (Cardmaker’s Day) and Solene Outfit 3 (Pattern-Sampler). Original transparent PNGs and exact prompts are preserved under `work/town-events/wardrobe-expansion-v1/`; see `prompts-fenn-corin-20261218.json` and `prompts-rhea-solene-20261218.json`. All four sheets have 20 occupied cells according to the read-only `scripts/wardrobe-sheet-audit.py`; this establishes occupancy only, not correct poses or gait.
+
+The durable queue is `docs/manaverse/wardrobe-review-candidates.json`: seven candidates across six missing set IDs. `node scripts/wardrobe-review-pages.cjs` regenerates `work/town-events/wardrobe-expansion-v1/review-20261218.html` with original sheets, normal-alpha background selection and numbered eight-phase walk inspection. No visual acceptance is claimed. Identity, body scale, floor anchors, complete poses and distinct anatomical gait phases still require review. Tavi and Ellis have no new candidate in this queue yet.
+
+`node scripts/wardrobe-gap-audit.cjs` now reads the registry and checks candidate files as well as installed assets. Verification: 188 installed items, zero unavailable entries, zero missing referenced files; 48 missing sets / 1,088 frames remain. Zero new sets installed. Existing runtime art stays unchanged. Latest app regression remains 24/24 with a passing production build; this continuation adds review assets and read-only tooling. Work remains repository-only; outstanding native acceptance is still open.

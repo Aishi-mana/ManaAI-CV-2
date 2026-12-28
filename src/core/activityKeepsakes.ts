@@ -7,8 +7,8 @@ import {birthdayOwner} from './townEvents';
 import type {TownGuestbookVisit} from './townGuestbook';
 import {journalClock} from './clock';
 
-export type ActivityKeepsake={id:string;kind:'sketch'|'bookmark'|'trinket'|'birthday-card'|'event-lantern'|'event-blossom'|'event-programme'|'event-harvest';owner:TownCharacter;participants:SharedMemory['with'][];at:string;moment:string;project?:{id:string;title:string;sessions:number;creation?:ProjectCreation};birthday?:{date:string;title:string};event?:{id:string;definition:string;title:string;date:string;reason:string;chosenAt:string}};
-export const activityKeepsakeNames={sketch:'Pond sketch',bookmark:'Reading bookmark',trinket:'Workshop trinket','birthday-card':'Birthday card','event-lantern':'Lantern reminder','event-blossom':'Blossom sketch reminder','event-programme':'Music programme reminder','event-harvest':'Harvest card reminder'};
+export type ActivityKeepsake={id:string;kind:'sketch'|'bookmark'|'trinket'|'game'|'birthday-card'|'event-lantern'|'event-blossom'|'event-programme'|'event-harvest';owner:TownCharacter;participants:SharedMemory['with'][];at:string;moment:string;project?:{id:string;title:string;sessions:number;creation?:ProjectCreation};birthday?:{date:string;title:string};event?:{id:string;definition:string;title:string;date:string;reason:string;chosenAt:string}};
+export const activityKeepsakeNames={sketch:'Pond sketch',bookmark:'Reading bookmark',trinket:'Workshop trinket',game:'Resident puzzle','birthday-card':'Birthday card','event-lantern':'Lantern reminder','event-blossom':'Blossom sketch reminder','event-programme':'Music programme reminder','event-harvest':'Harvest card reminder'};
 
 export function homeDisplayKeepsakes(history:ActivityKeepsake[],goals:TownPersonalGoal[],now=Date.now(),birthdays:TownGuestbookVisit[]=[],timeZone='Asia/Singapore'):ActivityKeepsake[]{
  const clock=journalClock(new Date(now),timeZone);
@@ -30,7 +30,7 @@ export function homeDisplayKeepsakes(history:ActivityKeepsake[],goals:TownPerson
   }
   if(!goal){const existing=history.find(keepsake=>keepsake.owner===owner);return existing?[existing]:[];}
   const title=townGoalChoice(goal).title;
-  return [{id:`project-display-${goal.id}`,kind:owner==='mana'?'trinket' as const:owner==='luna'?'sketch' as const:'bookmark' as const,owner,
+  return [{id:`project-display-${goal.id}`,kind:goal.creation?.game?'game' as const:owner==='mana'?'trinket' as const:owner==='luna'?'sketch' as const:'bookmark' as const,owner,
    participants:[owner],at:goal.completedAt!,moment:goal.creation?`A saved digital ${goal.creation.kind} page: “${goal.creation.title}”.`:`A small reminder of “${title}”. All ${goal.evidence.length} planned work sessions were completed.`,
    project:{id:goal.id,title,sessions:goal.evidence.length,...(goal.creation?{creation:goal.creation}:{})}}];
  });
@@ -40,7 +40,7 @@ export function projectKeepsakeReflection(keepsake:ActivityKeepsake){
  if(keepsake.event)return `You are at home looking at a symbolic reminder you chose from ${JSON.stringify(keepsake.event.title)} on ${keepsake.event.date}, which you actually attended. Your chosen reason: ${JSON.stringify(keepsake.event.reason)}. Recorded attendees: ${JSON.stringify(keepsake.participants)}. Give one brief first-person reflection. This is a home memento, not a gift, purchase, newly drawn artwork or original festival equipment. Do not invent what happened, tastes, dialogue, feelings of others, or claim any attendee is here now. Do not propose an activity.`;
  if(keepsake.birthday)return `You are at home looking at your birthday card, a symbolic reminder of the celebration on ${keepsake.birthday.date}. Recorded company: ${JSON.stringify(keepsake.participants)}. Give one short warm thought about their company. Do not invent your age, card messages, gift givers, presents, cake, dialogue, or absent guests. This is a keepsake of the celebration, not evidence anyone physically made or delivered a card. Do not propose another activity.`;
  if(!keepsake.project)return;
- if(keepsake.project.creation)return `You are at home looking at your saved digital creation: ${JSON.stringify({title:keepsake.project.creation.title,lines:keepsake.project.creation.lines,kind:keepsake.project.creation.kind})}. Give one short warm thought in first person. This digital page exists; do not claim a physical object, delivered gift, working mechanism or game, or invent any other detail. Do not propose another activity.`;
+ if(keepsake.project.creation)return `You are at home looking at your saved digital creation: ${JSON.stringify({title:keepsake.project.creation.title,lines:keepsake.project.creation.lines,kind:keepsake.project.creation.kind,...(keepsake.project.creation.game?{game:keepsake.project.creation.game}:{})})}. Give one short warm thought in first person. This digital page exists${keepsake.project.creation.game?' and includes an app-playable puzzle':''}; do not claim a physical object, delivered gift, working mechanism, or that anyone has played or tested the puzzle, and do not invent any other detail. Do not propose another activity.`;
  return `You are at home reflecting on the displayed reminder of your completed project: ${JSON.stringify(keepsake.project.title)}. Recorded completion: ${keepsake.at}; ${keepsake.project.sessions} work sessions. Say one short, warm thought in first person. The display is a symbolic memento, not proof that a generated picture, book, game or machine exists. Do not invent project details, other participants, gifts or dialogue. Do not propose another activity.`;
 }
 

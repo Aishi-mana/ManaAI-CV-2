@@ -27,6 +27,12 @@ if not exist node_modules (
   )
 )
 
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\prepare-mana-launch.ps1" -ExecutablePath "%~dp0src-tauri\target\debug\mana.exe"
+if errorlevel 1 (
+  pause
+  exit /b 1
+)
+
 echo.
 echo Starting Mana...
 echo The first start compiles the Rust side and can take several minutes.

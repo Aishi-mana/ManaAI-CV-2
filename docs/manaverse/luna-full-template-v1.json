@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "resident": "luna",
+  "status": "Luna-only full-template review",
+  "canvas": 443,
+  "floor": 435,
+  "columns": 4,
+  "rows": 5,
+  "slots": [
+    "idle",
+    "blink",
+    "think",
+    "wave",
+    "read",
+    "sketch",
+    "work",
+    "window",
+    "sleep",
+    "drag",
+    "rest",
+    "play",
+    "walk-1",
+    "walk-2",
+    "walk-3",
+    "walk-4",
+    "walk-5",
+    "walk-6",
+    "walk-7",
+    "walk-8"
+  ],
+  "assets": {
+    "idle": "./companion-room/luna-template-v1/luna-idle.webp",
+    "blink": "./companion-room/luna-template-v1/luna-blink.webp",
+    "think": "./companion-room/luna-template-v1/luna-think.webp",
+    "wave": "./companion-room/luna-template-v1/luna-wave.webp",
+    "read": "./companion-room/luna-template-v1/luna-read.webp",
+    "sketch": "./companion-room/luna-template-v1/luna-sketch.webp",
+    "work": "./companion-room/luna-template-v1/luna-work.webp",
+    "window": "./companion-room/luna-template-v1/luna-window.webp",
+    "sleep": "./companion-room/luna-template-v1/luna-sleep.webp",
+    "drag": "./companion-room/luna-template-v1/luna-drag.webp",
+    "rest": "./companion-room/luna-template-v1/luna-rest.webp",
+    "play": "./companion-room/luna-template-v1/luna-play.webp",
+    "walk-1": "./companion-room/luna-walk-review-v3/contact-a.webp",
+    "walk-2": "./companion-room/luna-walk-review-v3/down-a.webp",
+    "walk-3": "./companion-room/luna-walk-review-v3/passing-a.webp",
+    "walk-4": "./companion-room/luna-walk-review-v3/up-a.webp",
+    "walk-5": "./companion-room/luna-walk-review-v3/contact-b.webp",
+    "walk-6": "./companion-room/luna-walk-review-v3/down-b.webp",
+    "walk-7": "./companion-room/luna-walk-review-v3/passing-b.webp",
+    "walk-8": "./companion-room/luna-walk-review-v3/up-b.webp"
+  },
+  "metrics": {
+    "idle": {
+      "bounds": [
+        135,
+        19,
+        308,
+        435
+      ],
+      "scale": 0.7622504537205081,
+      "sha256": "cf4c35a4436b1f05a767d3eedb4d8fdf31a7c04a45f6801dc37f2e0ea6ca0799"
+    },
+    "blink": {
+      "bounds": [
+        135,
+        19,
+        308,
+        435
+      ],
+      "scale": 0.7622504537205081,
+      "sha256": "3f192055899a6a9d4f468bdd9f840d92bf7823b92b0494dbd8252deeadc44e9f"
+    },
+    "think": {
+      "bounds": [
+        134,
+        15,
+        309,
+        435
+      ],
+      "scale": 0.7622504537205081,
+      "sha256": "d46064e1adf74e09132067e7b415e60ac37dacf24f56b33cbe17d80b82f7bd53"
+    },
+    "wave": {
+      "bounds": [
+        125,
+        15,
+        319,
+        435
+      ],
+      "scale": 0.7622504537205081,
+      "sha256": "0915b17f1e4cb7d34a4733ee26fd4e0850db7f7a46b88a82fc9cd5d93b6d7a43"
+    },
+    "read": {
+      "bounds": [
+        133,
+        17,
+        313,
+        435
+      ],
+      "scale": 0.7420494699646644,
+      "sha256": "0b4e651dcfb5c67a81edd7ed33311493fa44cc8814fcd468750eccafa81b2dbf"
+    },
+    "sketch": {
+      "bounds": [
+        138,
+        17,
+        315,
+        435
+      ],
+      "scale": 0.7420494699646644,
+      "sha256": "f3a1b342e649f4d25304474f15dd9c77b110b4d833b8e9fbf876825652ab0670"
+    },
+    "work": {
+      "bounds": [
+        138,
+        16,
+        321,
+        435
+      ],
+      "scale": 0.7420494699646644,
+      "sha256": "4274ee8205371b7e8e3a82df9b61885100ec6369bf7dbe5bb401d161d7e95069"
+    },
+    "window": {
+      "bounds": [
+        136,
+        15,
+        307,
+        435
+      ],
+      "scale": 0.7420494699646644,
+      "sha256": "9b19376214cf8f6c55ba3f3d26214a6aa048cb2682f5c31fd6487e087fc0420b"
+    },
+    "sleep": {
+      "bounds": [
+        12,
+        133,
+        432,
+        310
+      ],
+      "scale": 0.6542056074766355,
+      "sha256": "6bfafe2023d811a6b23aa8f8ffdd5d3533f9539d1b3c9169d4cd46934eca4145"
+    },
+    "drag": {
+      "bounds": [
+        135,
+        34,
+        328,
+        435
+      ],
+      "scale": 0.7342657342657343,
+      "sha256": "622c83818f491866b03980726ea523c9cd1f848023a8c9897f15e19a1dd255d9"
+    },
+    "rest": {
+      "bounds": [
+        133,
+        83,
+        393,
+        435
+      ],
+      "scale": 0.7342657342657343,
+      "sha256": "5663f01e591a32a3be95b069efc1a350ce9ea075b8c9ff0f1ebb0566a06e9046"
+    },
+    "play": {
+      "bounds": [
+        126,
+        15,
+        318,
+        435
+      ],
+      "scale": 0.7342657342657343,
+      "sha256": "9ccd9534d1a6fce87fca150c9d3ca4d2de24671bebab49f1def9a3e1736b5278"
+    }
+  },
+  "walk": {
+    "frameMs": 90,
+    "frames": [
+      "./companion-room/luna-walk-review-v3/contact-a.webp",
+      "./companion-room/luna-walk-review-v3/down-a.webp",
+      "./companion-room/luna-walk-review-v3/passing-a.webp",
+      "./companion-room/luna-walk-review-v3/up-a.webp",
+      "./companion-room/luna-walk-review-v3/contact-b.webp",
+      "./companion-room/luna-walk-review-v3/down-b.webp",
+      "./companion-room/luna-walk-review-v3/passing-b.webp",
+      "./companion-room/luna-walk-review-v3/up-b.webp"
+    ]
+  },
+  "atlas": "./companion-room/luna-template-v1/luna-full-template.webp",
+  "method": "Built-in ImageGen cutouts; extraction, uniform scaling, registration and encoding only; approved walk reused unchanged."
+}

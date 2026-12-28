@@ -13,33 +13,56 @@ src-tauri/gen
 *.log
 *.zip
 
-# Downloaded model caches and local research checkouts.
+# Local experiments, model downloads, test renders and backups
+/work/
 /models/**/*.bin
-/work/beat-this/
-/work/jasco-audiocraft/
-/work/melodyflow-native/
-/work/tsumugi/
+*.pt
+*.sft
+*.ggml
+*.ggmlv3
+*.tflite
+*.whl
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.bak
+*.dmp
 
-# Large generated files in the local scratch area.
-/work/**/*.wav
-/work/**/*.flac
-/work/**/*.mp3
-/work/**/*.mp4
-/work/**/*.webm
-/work/**/*.zip
-/work/**/*.7z
-/work/**/*.exe
-/work/**/*.dll
-/work/**/*.jpg
-/work/**/*.png
+# Generated environments, caches and build products
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage/
+*.tsbuildinfo
+*.exe
+*.pdb
+*.msi
+*.dll
 
-# Local portable backup archives.
-/Mana-portable-backup*.zip
+# Private configuration and local app state
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+Thumbs.db
+.DS_Store
 
 # Bundled WebP artwork is part of the app. Personal voice/training assets stay local.
 /assets/*
 !/assets/avatar/
-/work/webp-migration/
 
 # Claude's versions.
 /appsteps/

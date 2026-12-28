@@ -1,3 +1,4 @@
+import {isSwimmingAt} from '../core/beachSwimming';
 import {useLayoutEffect,useState,type RefObject} from 'react';
 import {createPortal} from 'react-dom';
 import type {ManaverseArea} from './ManaverseMap';
@@ -18,7 +19,7 @@ export default function HomeImprovementActor({root,area,journey,visible,thought,
  if(!journey||!visible||!stage||journey.actor.area!==area)return null;
  const a=journey.actor,id=a.id,room=['bedroom','living','library','luna-home','lyra-room'].includes(area),base=isMobileResident(id)?'companion-room-mana living-visitor workforce-actor':room?'companion-room-mana living-visitor':'manaverse-street-actor';
  const depth=area==='bedroom'||area==='living'?sharedRoomActorDepth({x:a.point.x*7.99,y:a.point.y*6.98}):area==='cafe'?cafeActorDepth(a.point):area==='office'?officeActorDepth(a.point):Math.round(a.point.y);
- return createPortal(<><CharacterGesture character={id} className={`${base} home-visit-actor`} style={{left:`${a.point.x}%`,top:`${a.point.y}%`,zIndex:depth}}>
-  <TownActivitySprite id={id} walking={a.walking} facing={a.facing} pose={a.pose}/>
+ return createPortal(<><CharacterGesture area={a.area} facing={a.facing} swimming={isSwimmingAt(a.area,a.point)} character={id} className={`${base} home-visit-actor`} style={{left:`${a.point.x}%`,top:`${a.point.y}%`,zIndex:depth}}>
+  <TownActivitySprite area={a.area} swimming={isSwimmingAt(a.area,a.point)} id={id} walking={a.walking&&!isSwimmingAt(a.area,a.point)} facing={a.facing} pose={a.pose}/>
  {caption&&stationary&&<span className="manaverse-park-activity">{caption}</span>}</CharacterGesture>{line&&<ActorSpeech stage={stage} speaker={id} line={line} ambient/>}</>,stage);
 }

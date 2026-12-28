@@ -10,41 +10,69 @@ MANAVERSE: 30-DAY BALANCE AUDIT
 
 AI OPPORTUNITIES (scarce, daily reloads)
 Resident | Free-time before -> after | Goal offer before -> after
-mana | 120 -> 12 | 0 -> 10
-luna | 0 -> 11 | 120 -> 11
-lyra | 0 -> 11 | 0 -> 11
-orion | 0 -> 11 | 0 -> 11
-atlas | 0 -> 11 | 0 -> 11
-iris | 0 -> 11 | 0 -> 11
-nova | 0 -> 11 | 0 -> 11
-edda | 0 -> 11 | 0 -> 11
-bram | 0 -> 11 | 0 -> 11
-tessa | 0 -> 11 | 0 -> 11
-mira | 0 -> 9 | 0 -> 11
+mana | 120 -> 5 | 0 -> 4
+luna | 0 -> 5 | 120 -> 5
+lyra | 0 -> 5 | 0 -> 5
+orion | 0 -> 5 | 0 -> 5
+atlas | 0 -> 5 | 0 -> 5
+iris | 0 -> 5 | 0 -> 5
+nova | 0 -> 5 | 0 -> 5
+edda | 0 -> 5 | 0 -> 5
+bram | 0 -> 5 | 0 -> 5
+tessa | 0 -> 5 | 0 -> 5
+mira | 0 -> 5 | 0 -> 5
+git-coffee | 0 -> 5 | 0 -> 5
+office-coffee | 0 -> 5 | 0 -> 5
+gem | 0 -> 5 | 0 -> 5
+banan | 0 -> 5 | 0 -> 5
+neri | 0 -> 5 | 0 -> 5
+pax | 0 -> 5 | 0 -> 5
+soren | 0 -> 5 | 0 -> 5
+mallow | 0 -> 5 | 0 -> 5
+fenn | 0 -> 5 | 0 -> 5
+rhea | 0 -> 4 | 0 -> 5
+corin | 0 -> 4 | 0 -> 4
+solene | 0 -> 4 | 0 -> 4
+ellis | 0 -> 4 | 0 -> 4
+tavi | 0 -> 4 | 0 -> 4
 
 CONDITIONAL ECONOMY AND PROJECT PROGRESSION
 Resident | Work income | Projects finished | Project sessions | Cafe purchases | Lamp purchased on day | Ending coins
 mana | 1056 | 3 | 9 | 30 | 1 | 964
 luna | 0 | 7 | 22 | 12 | 11 | 8
-lyra | 1056 | 7 | 22 | 29 | 1 | 1004
+lyra | 1056 | 6 | 20 | 29 | 1 | 989
 orion | 1056 | 5 | 15 | 29 | 2 | 944
-atlas | 1056 | 8 | 24 | 29 | 1 | 1024
-iris | 1056 | 7 | 23 | 29 | 1 | 1004
+atlas | 1056 | 6 | 20 | 29 | 1 | 989
+iris | 1056 | 7 | 21 | 29 | 1 | 1009
 nova | 1056 | 7 | 23 | 29 | 1 | 996
-edda | 1056 | 7 | 23 | 29 | 1 | 1004
-bram | 1248 | 7 | 23 | 29 | 1 | 1196
+edda | 1056 | 7 | 22 | 29 | 1 | 1004
+bram | 1248 | 8 | 24 | 29 | 1 | 1216
 tessa | 1248 | 6 | 18 | 29 | 2 | 1144
 mira | 0 | 6 | 18 | 30 | not purchased | 24
-Coin conservation: {"initial":1000,"minted":11288,"final":12288,"conserved":true}
-Receipt journal: 200; durable payment proofs: 1284
+git-coffee | 1056 | 7 | 21 | 29 | 1 | 1009
+office-coffee | 1056 | 7 | 21 | 29 | 1 | 1009
+gem | 1056 | 6 | 18 | 29 | 1 | 994
+banan | 1056 | 6 | 18 | 29 | 1 | 994
+neri | 1200 | 6 | 20 | 28 | 2 | 1130
+pax | 1200 | 8 | 24 | 28 | 1 | 1172
+soren | 1248 | 6 | 18 | 29 | 1 | 1186
+mallow | 1248 | 6 | 18 | 29 | 1 | 1186
+fenn | 1200 | 7 | 23 | 28 | 2 | 1152
+rhea | 1248 | 6 | 18 | 29 | 1 | 1186
+corin | 1248 | 6 | 18 | 29 | 1 | 1186
+solene | 1200 | 6 | 18 | 28 | 1 | 1142
+ellis | 1200 | 7 | 21 | 28 | 1 | 1150
+tavi | 1200 | 6 | 18 | 28 | 2 | 1142
+Coin conservation: {"initial":1840,"minted":29464,"final":31304,"conserved":true}
+Receipt journal: 200; durable payment proofs: 3243
 
 SCRIPTED FRIENDSHIP VARIETY
-Seed 7: 30 gatherings, 20 pairs, largest pair share 23.3%, longest repeated pair 2; activities {"read":7,"sketch":9,"cafe":14}; attendance {"mana":7,"luna":15,"lyra":7,"orion":7,"atlas":2,"iris":4,"nova":4,"edda":0,"bram":3,"tessa":4,"mira":7}
-Seed 23: 30 gatherings, 19 pairs, largest pair share 23.3%, longest repeated pair 1; activities {"read":6,"sketch":10,"cafe":14}; attendance {"mana":9,"luna":15,"lyra":5,"orion":3,"atlas":6,"iris":4,"nova":1,"edda":3,"bram":4,"tessa":3,"mira":7}
-Seed 101: 30 gatherings, 16 pairs, largest pair share 20.0%, longest repeated pair 2; activities {"read":11,"sketch":12,"cafe":7}; attendance {"mana":7,"luna":12,"lyra":7,"orion":6,"atlas":3,"iris":5,"nova":6,"edda":5,"bram":2,"tessa":1,"mira":6}
+Seed 7: 30 gatherings, 25 pairs, largest pair share 10.0%, longest repeated pair 1; activities {"read":8,"sketch":10,"cafe":12}; attendance {"mana":2,"luna":12,"lyra":2,"orion":2,"atlas":3,"iris":2,"nova":1,"edda":4,"bram":1,"tessa":1,"mira":1,"git-coffee":1,"office-coffee":2,"gem":0,"banan":2,"neri":6,"pax":3,"soren":3,"mallow":4,"fenn":0,"rhea":1,"corin":2,"solene":1,"ellis":4,"tavi":0}
+Seed 23: 30 gatherings, 26 pairs, largest pair share 6.7%, longest repeated pair 1; activities {"read":12,"sketch":9,"cafe":9}; attendance {"mana":4,"luna":7,"lyra":4,"orion":5,"atlas":1,"iris":3,"nova":4,"edda":2,"bram":2,"tessa":1,"mira":3,"git-coffee":3,"office-coffee":1,"gem":0,"banan":3,"neri":5,"pax":4,"soren":1,"mallow":1,"fenn":2,"rhea":2,"corin":0,"solene":0,"ellis":2,"tavi":0}
+Seed 101: 30 gatherings, 24 pairs, largest pair share 10.0%, longest repeated pair 2; activities {"read":7,"sketch":15,"cafe":8}; attendance {"mana":2,"luna":13,"lyra":1,"orion":1,"atlas":0,"iris":4,"nova":0,"edda":3,"bram":0,"tessa":2,"mira":1,"git-coffee":2,"office-coffee":3,"gem":2,"banan":5,"neri":2,"pax":3,"soren":3,"mallow":3,"fenn":2,"rhea":4,"corin":0,"solene":0,"ellis":3,"tavi":1}
 
 FESTIVAL AND FOLLOW-UP BOUNDS
-{"completed":true,"attendees":11,"supplyCost":30,"followupOptions":4,"optionsAfterOneReservedPlan":0,"repeatedPairRecallAllowed":false,"optionsAfterRecallWindow":0}
+{"completed":true,"attendees":25,"supplyCost":30,"followupOptions":4,"optionsAfterOneReservedPlan":0,"repeatedPairRecallAllowed":false,"optionsAfterRecallWindow":0}
 
 INTERPRETATION
 The fixed-order scarce queue starved later residents. Persisted least-recently-asked selection repairs opportunity coverage without forcing any AI acceptance.

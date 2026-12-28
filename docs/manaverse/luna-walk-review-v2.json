@@ -1,0 +1,71 @@
+{
+  "status": "Luna-only review; not approved as the shared cast template",
+  "method": "Built-in ImageGen edits; packaging only crops, uniformly scales, registers, pads and losslessly encodes the complete generated figures. No modular animation or synthetic mirroring of individual feet.",
+  "source": "work/town-events/luna-walk-review-v2/generated-sheet.png",
+  "preview": "work/town-events/luna-walk-review-v2/luna-walk.gif",
+  "canvas": 443,
+  "frames": [
+    "contact-a",
+    "passing-a",
+    "contact-b",
+    "passing-b"
+  ],
+  "intervalMs": 160,
+  "prompts": [
+    "Use case: identity-preserve. Asset: Luna's finished cel-shaded chibi game WALK ANIMATION sprite sheet, transparent background. Edit target/reference: attached Luna. Keep her EXACT dark navy bob, lavender beret, amber eyes, cream cardigan, teal dress, black boots, same age/chibi proportions, colors, outline and shading. Make ONE 2x2 grid with four equally sized SQUARE cells, generous transparent padding and complete feet, no text/grid lines/shadows. All four Luna figures must have IDENTICAL head pixels, face direction three-quarter toward screen RIGHT, head size and position, hat orientation, expression, torso size, center and ground baseline. No turning head between frames. Feet must perform a TRUE alternating walking gait, NOT mirrored whole bodies: top-left contact A, her nearer leg extends forward toward RIGHT and farther leg back LEFT; top-right passing A, nearer leg supporting underneath hip, farther knee bent moving forward; bottom-left contact B, FARTHER leg extends forward RIGHT and nearer leg back LEFT; bottom-right passing B, farther leg supporting underneath hip, nearer knee bent moving forward. Arm swing counterbalances corresponding leg. Small natural stride, quiet upper body, no huge lunges. Left-right foot identity must remain consistent by occlusion, near leg in front when crossing. Do not repeat the same foot lead in both contacts. All heads locked to exact same drawing and location. This is a looping animation with fixed camera and on-the-spot walk. No accessories added. No background, no props, no labels.",
+    "Edit this 2x2 Luna walking sprite sheet. Correct ONLY the BOTTOM TWO leg poses and bottom-right arm pose. The current bottom row repeats the SAME leg as the top row, which is wrong. Preserve TOP ROW EXACTLY. Preserve ALL FOUR HEADS, hats, faces and their sizes, positions and direction EXACTLY. Keep transparent background, 2x2 cell layout. In BOTTOM LEFT, nearer leg (the leg on SCREEN LEFT at its hip, with outline in FRONT of the other leg) must now stretch BACKWARD toward screen LEFT, while the farther leg (screen RIGHT hip, behind) stretches FORWARD toward screen RIGHT. Visibly show the BACKSIDE of the near calf/boot going left. Top left near leg forward right; bottom left near leg backward left, opposite roles, do not merely copy same silhouette. BOTTOM RIGHT must be opposite passing pose: the nearer knee lifts FORWARD toward RIGHT, while the farther leg is STRAIGHT with boot planted under hip. Top-right nearer leg remains straight planted; bottom-right farther leg planted. Both near and far leg origins must stay attached at the corresponding hip. In bottom-right nearer arm swings BACK left, farther arm forward right (opposite top-right arm swing). Four different physically coherent walk poses A contact, A passing, B contact, B passing. No shadows under feet. Nothing else changes. Keep entire body/feet in each cell. All face/head artwork completely fixed. No text.",
+    "Edit ONLY the BOTTOM RIGHT cell of this transparent four-frame Luna sheet. Keep the OTHER THREE CELLS completely unchanged. Keep bottom-right head, face, beret and torso exactly unchanged. Bottom-right is STILL repeating the lifted foot on the RIGHT of her silhouette. CHANGE that: bottom-right must have the bent/lifted boot on the LEFT side of the silhouette, behind her, knee low and foot tucked backward to screen LEFT, while the OTHER leg is straight and planted on screen RIGHT under the hip. The TOP RIGHT has raised foot to RIGHT; BOTTOM RIGHT must have raised foot to LEFT. This is essential. Put the near arm FORWARD screen RIGHT with elbow bent and far arm back screen LEFT, reversing its current arm swing. Do not mirror the entire character, do not change head or torso facing, ONLY redraw bottom-right legs and arms to this opposite passing pose. Exact same clothing, same chibi proportions, same scale. No shadows, no text, keep alpha transparency."
+  ],
+  "packaging": {
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a148f8-8892-73c0-ab61-f3b5fcf0462e\\exec-858d9eec-f4ca-4dec-bce8-1b9c545812f6.png",
+    "scale": 0.7749077490774908,
+    "canvas": 443,
+    "floor": 435,
+    "frames": [
+      {
+        "pose": "contact-a",
+        "path": "./companion-room/luna-walk-review-v2/contact-a.webp",
+        "bounds": [
+          129,
+          17,
+          355,
+          435
+        ],
+        "sha256": "a2f0cccc25d73ed25cc920d178279f36d0d92d6c509006f8b1895646b4c60b60"
+      },
+      {
+        "pose": "passing-a",
+        "path": "./companion-room/luna-walk-review-v2/passing-a.webp",
+        "bounds": [
+          130,
+          15,
+          314,
+          435
+        ],
+        "sha256": "8f4f4ddd4c264dfe9a9bfc76aa80f839e4c51555e341a0582663c6f63b3c04c3"
+      },
+      {
+        "pose": "contact-b",
+        "path": "./companion-room/luna-walk-review-v2/contact-b.webp",
+        "bounds": [
+          114,
+          25,
+          372,
+          435
+        ],
+        "sha256": "ccad8f6964121dc1086022554991bb355551d620c9f50ce4bc983848be6fb1f9"
+      },
+      {
+        "pose": "passing-b",
+        "path": "./companion-room/luna-walk-review-v2/passing-b.webp",
+        "bounds": [
+          129,
+          18,
+          317,
+          436
+        ],
+        "sha256": "e3f1e73d103679286d298e74faabd21ce29f4554a494ad4cafaee0238ba9ec12"
+      }
+    ]
+  }
+}

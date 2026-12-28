@@ -11,7 +11,7 @@ export function eligibleCoverTracks(tracks:LocalCoverTrack[],used:string[],prefe
     seen.has(track.path))return false;
   seen.add(track.path);return true;
  }).slice(0,200);
- const fresh=clean.filter(track=>!used.includes(track.path));
+ const fresh=rankCoverCandidates(clean,t=>t.name,preference).filter(track=>!used.includes(track.path));
  return rankCoverCandidates(fresh.length?fresh:clean,track=>track.name,preference);
 }
 export async function chooseLocalCover(args:{
@@ -44,6 +44,7 @@ export async function chooseReadyWebCover(args:{
 }):Promise<string>{
  if(!args.ideas.length)throw Error('No reviewed web cover recordings are ready.');
  const ranked=rankCoverCandidates(args.ideas,item=>item.title,args.preference??'any');
+ if(!ranked.length)throw Error('No matching approved song is available.');
  let result='';
  await streamChat({
   port:args.port,signal:args.signal,temperature:.5,maxTokens:72,rejectTruncated:true,
@@ -59,4 +60,28 @@ export async function chooseReadyWebCover(args:{
  if(typeof index!=='number'||!Number.isInteger(index)||index<1||index>Math.min(ranked.length,20))
   throw Error('Invalid web cover selection.');
  return ranked[index-1].id;
+}
+
+
+export async function acquireJapaneseTrack(args:{
+ folder:string;approved:boolean;used:string[];signal:AbortSignal;name:string;port:number;
+ list:(folder:string)=>Promise<LocalCoverTrack[]>;
+ importTrack:(folder:string,path:string)=>Promise<{path:string}>;
+ stillApproved:()=>boolean;
+}){
+ if(!args.approved||!args.folder)return;
+ function check(){
+  args.signal.throwIfAborted();
+  if(!args.stillApproved())throw Error('Music folder approval or cover preference changed.');
+ }
+ check();
+ const tracks=await args.list(args.folder);
+ check();
+ const fresh=eligibleCoverTracks(tracks,[],'japanese-anime').filter(t=>!args.used.includes(t.path));
+ if(!fresh.length)return;
+ const choice=await chooseLocalCover({...args,tracks:fresh,preference:'japanese-anime'});
+ check();
+ const imported=await args.importTrack(args.folder,choice.track.path);
+ check();
+ return {...choice,imported};
 }

@@ -4,7 +4,7 @@ const minute=60000,zone='Asia/Singapore';
 function plan(now,extra={}){return {id:'earlier',host:'mana',guest:'orion',kind:'read',title:'',message:'A reading break?',reply:'Yes.',createdAt:new Date(now-minute).toISOString(),startsAt:new Date(now+30*minute).toISOString(),endsAt:new Date(now+60*minute).toISOString(),status:'planned',...extra};}
 
 test('optimistic busy-week requests respect work, events, daily optional load, recovery gaps and child supervision after repeated reopen checkpoints',()=>{
- const r=runAudit();assert.equal(r.week.length,7);assert.ok(r.saves>14);assert.equal(r.walletUnchanged,true);assert.equal(r.noInventedCompletion,true);
+ const r=runAudit();assert.equal(r.week.length,7);assert.ok(r.saves>14);assert.equal(r.walletMatchesContinuity,true);assert.equal(r.noInventedCompletion,true);
  for(const d of r.week){assert.equal(d.restoredBreaks,true);assert.equal(d.limitsRespected,true);assert.equal(d.childSupervision,true);assert.equal(d.recoveryGaps,true);assert.equal(d.completedGatherings,0);assert.ok(d.refused.schedule>0);assert.ok(d.refused.loadOrRecovery>0);assert.ok(d.acceptedGatherings>0);}
 });
 

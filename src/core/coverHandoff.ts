@@ -4,6 +4,7 @@ import {normalizeCoverIdea,type CoverIdea} from './coverDiscovery';
 export const COVER_RIGHTS_BASIS=['owned','licensed','public-domain'] as const;
 export type CoverRightsBasis=typeof COVER_RIGHTS_BASIS[number];
 export interface CoverAttribution {
+ licenseUrl?:'https://creativecommons.org/licenses/by/4.0/'|'https://creativecommons.org/licenses/by/3.0/'|'https://creativecommons.org/licenses/by-sa/3.0/';
  ideaId:string;
  sourceTitle:string;
  sourceUrl:string;

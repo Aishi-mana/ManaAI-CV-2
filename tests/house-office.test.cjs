@@ -27,9 +27,9 @@ function loader(mocks = {}, globals = {}) {
 
 
 const load=loader(),walk=load('src/core/officeWalk.ts'),movement=load('src/core/workforce.ts'),routine=load('src/core/manaverseRoutine.ts'),zone='Asia/Singapore';
-test('six office characters reserve distinct reachable workstations, including moved furniture layouts',()=>{
+test('eight office characters reserve distinct reachable workstations, including moved furniture layouts',()=>{
  for(const layout of [undefined,{backRow:{x:13,y:72},frontRow:{x:29,y:83},sofa:{x:84,y:58}}]){
-  const points=walk.officeDeskOwners.map(id=>walk.officeWorkstation(id,layout));assert.ok(points.every(Boolean));assert.equal(new Set(points.map(p=>JSON.stringify(p))).size,6);
+  const points=walk.officeDeskOwners.map(id=>walk.officeWorkstation(id,layout));assert.ok(points.every(Boolean));assert.equal(new Set(points.map(p=>JSON.stringify(p))).size,8);
   points.forEach((p,i)=>{assert.ok(walk.officeRoute({x:55,y:83},p,layout).length,walk.officeDeskOwners[i]);for(const q of points.slice(i+1))assert.ok(Math.hypot(p.x-q.x,p.y-q.y)>=7);});
   assert.equal(walk.officeWorkApproach({x:55,y:83},layout),walk.officeWorkstation('mana',layout));
   const mana=walk.officeWorkstation('mana',layout),nova=walk.officeWorkstation('nova',layout);assert.ok(Math.hypot(mana.x-nova.x,mana.y-nova.y)>15);
@@ -62,9 +62,10 @@ test('the painted house door and lower-left bedroom exit use the shared two-way 
 
 test('world sprite sizing matches adult visible heights and keeps children smaller',()=>{
  const sizing=load('src/core/worldCharacterSizing.ts');assert.ok(sizing.worldCharacterWidth('mana')>=150);assert.ok(sizing.worldCharacterWidth('mira')>=140);
- const alphaHeights={luna:510/550,lyra:509/550,orion:426/443,atlas:419/444,iris:414/444,nova:425/444};const heights=Object.entries(alphaHeights).map(([id,ratio])=>sizing.worldCharacterWidth(id)*ratio);assert.ok(Math.max(...heights)-Math.min(...heights)<5,'adult visible heights match despite different transparent canvas padding');assert.ok(Math.min(...heights)>138);assert.ok(sizing.worldCharacterWidth('mana')*516/550<Math.min(...heights));
- assert.ok(sizing.worldCharacterWidth('mira')*339/362<Math.min(...heights));
- const aishiHeight=sizing.worldCharacterWidth('aishi')*613/627;assert.ok(aishiHeight>sizing.worldCharacterWidth('mana')*516/550*1.2,'Aishi must remain clearly adult-sized beside Mana');assert.ok(aishiHeight>sizing.worldCharacterWidth('mira')*339/362*1.2,'Aishi must remain clearly adult-sized beside Mira');
- const css=fs.readFileSync('src/styles.css','utf8');assert.doesNotMatch(css,/data-character="mana"[^\n]*width:19%/);assert.match(css,/town-world-character:not\(\[data-asleep="true"\]\)/);assert.match(css,/var\(--town-character-size,152\) \* var\(--scene-design-unit\)/);
+ const {avatarProportions}=load('src/core/characterProportions.ts');
+ const visible=id=>{const p=avatarProportions(id);return sizing.worldCharacterWidth(id)*p.standingHeight/p.canvas;};
+ for(const id of ['mana','mira','luna','lyra','orion','atlas','iris','nova','aishi','git-coffee']){const p=avatarProportions(id);assert.ok(Number.isFinite(visible(id))&&visible(id)>0);assert.ok(Math.abs(visible(id)-p.visibleHeight)<.01,'world scale follows measured approved age template');}
+ assert.ok(visible('aishi')>visible('mana'));assert.ok(visible('git-coffee')<visible('aishi'));
+ const css=fs.readFileSync('src/styles.css','utf8');assert.doesNotMatch(css,/data-character="mana"[^\n]*width:19%/);assert.match(css,/town-world-character\[data-character\]/);assert.match(css,/var\(--town-character-size,152\) \* var\(--scene-design-unit\)/);
  const gesture=fs.readFileSync('src/components/CharacterGesture.tsx','utf8');assert.match(gesture,/worldCharacterWidth\(character\)/);assert.match(gesture,/data-character=\{character\}/);assert.match(gesture,/--town-character-size/);
 });

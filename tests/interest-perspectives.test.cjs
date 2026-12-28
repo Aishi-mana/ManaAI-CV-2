@@ -10,7 +10,7 @@ function fixture(owner='atlas'){
  const friend=owner==='iris'?'mana':'iris',thought='Which curve would I look at again?';
  return {residentAfternoons:afternoons.validateResidentAfternoons({...state,plans:[root,p],interests:[r,note]}),smallNews:[{id:'heard-'+owner,source:{id:'interest:'+p.id,owner,kind:'interest',fact:'I kept a personal thought.',topic:p.choice.interest,at:note.at,thought},friend,channel:'phone',attemptedAt:iso(now-4*3600000),sharedAt:iso(now-3*3600000),lines:[thought,reply],thoughtExcerpt:thought}],energy:100};
 }
-const options=(room,owner='atlas',at=now)=>afternoons.afternoonOptions(owner,room.residentAfternoons,false,undefined,100,new Date(at));
+const options=(room,owner='atlas',at=now)=>afternoons.afternoonOptions(owner,room.residentAfternoons,false,undefined,100,false,new Date(at));
 function selection(room,owner='atlas',approach='try',choice=options(room,owner).find(o=>o.step)){
  const offered=api.interestPerspectives(room,owner,options(room,owner),now);
  return afternoons.readAfternoonChoice(JSON.stringify({id:choice.id,reason:'I want to consider that perspective in my own way.',perspective:{newsId:offered[0].newsId,approach,basis,focus:approach==='adapt'?'I will compare a softer curve with a sharper one while reading.':approach==='aside'?'I would rather follow my own question today.':'I will look for a softer curve in my reading.'}}),options(room,owner),offered);
@@ -50,13 +50,13 @@ test('completed, set-aside and repeatedly interrupted choices stop reoffering an
  const fresh={...room.smallNews[0],id:'newer-heard',attemptedAt:iso(now-7200000),sharedAt:iso(now-3600000),lines:[room.smallNews[0].lines[0],'Maybe compare a sharper curve instead.']};const newer={...room,smallNews:[...room.smallNews,fresh]};assert.equal(api.interestPerspectives(newer,'atlas',options(newer),now)[0].newsId,'newer-heard');
 });
 function harness(owner='atlas',approach='try',config={}){
- const env=runtime();env.advance(now+(owner==='bram'?2*3600000:0)-env.now);const roomApi=env.load('src/core/companionRoom.ts'),room={current:roomApi.validateRoom(fixture(owner))};let done=0,reflections=0;const calls=[];
+ const env=runtime();env.advance(now+(owner==='neri'?2*86400000:owner==='pax'?3*86400000:owner==='bram'?2*3600000:0)-env.now);for(let day=0;day<7&&!env.load('src/core/residentAfternoons.ts').afternoonWindow({},owner,zone,[],new Date(env.now));day++)env.advance(86400000);const roomApi=env.load('src/core/companionRoom.ts'),room={current:roomApi.validateRoom(fixture(owner))};let done=0,reflections=0;const calls=[];
  const opts={enabled:true,ready:true,busy:false,sheltering:false,events:[],objects:[],presence:()=>({[owner]:{area:owner==='mana'?'living':env.load('src/core/residentProfiles.ts').residentProfiles[owner].home,point:{x:40,y:73},walking:false}}),free:id=>id===owner,mode:()=>undefined,interests:()=>Array.from({length:30},(_,i)=>'Old fact '+i),decide:async(id,prompt,signal)=>{
   calls.push({id,prompt});assert.equal(id,owner);
   if(prompt.includes('Reflect only on YOUR')){reflections++;assert.match(prompt,/Your own decision about/);assert.match(prompt,/softer curve/);config.reflect?.({room,env,opts});return '{"decision":"curious","reason":"I am still unsure whether this approach suits me.","note":"I wonder which curve I would compare next."}';}
   assert.match(prompt,/Friends' perspectives you actually heard/);assert.match(prompt,/Maybe look for a softer curve/);assert.doesNotMatch(prompt.split("Friends' perspectives you actually heard")[1],/PRIVATE_UNSHARED_NOTE/,'the spoken excerpt never exposes the unshared note remainder');
   // The owner can also see their own private afternoon context, so only the offered perspective section is disclosure-limited.
-  const choices=afternoons.afternoonOptions(owner,room.current.residentAfternoons,false,undefined,100,new Date(env.now)),offered=api.interestPerspectives(room.current,owner,choices,env.now),choice=approach==='aside'?choices.find(o=>!o.interest):choices.find(o=>o.step);
+  const choices=afternoons.afternoonOptions(owner,room.current.residentAfternoons,false,undefined,100,false,new Date(env.now)),offered=api.interestPerspectives(room.current,owner,choices,env.now),choice=approach==='aside'?choices.find(o=>!o.interest):choices.find(o=>o.step);
   config.choose?.({room,env,opts});return JSON.stringify({id:choice.id,reason:'I would like a small afternoon in my own way.',perspective:{newsId:offered[0].newsId,approach,basis,focus:approach==='aside'?'I would rather follow my own direction.':approach==='adapt'?'I will compare a softer curve with another one in my reading.':'I will look for a softer curve during my reading.'}});
  },done:()=>done++};
  env.load('src/components/useResidentAfternoons.ts').useResidentAfternoons(room,zone,{current:undefined},()=>opts);env.mount();return {env,room,roomApi,opts,calls,get done(){return done;},get reflections(){return reflections;}};

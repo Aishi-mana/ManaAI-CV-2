@@ -1,4 +1,5 @@
 import {genderLabels,type Gender} from '../core/genderIdentity';
+import {ageFromBirthday,localDateString} from '../core/characterAges';
 import { useState } from "react";
 import { open } from "@tauri-apps/plugin-dialog";
 import { DEFAULT_PROMPT } from "../core/settings";
@@ -121,6 +122,7 @@ export default function SettingsDrawer({ settings, running, onSave, onClose, bac
 
           <p className="hint-soft">Leave the folder empty to use Mana's bundled avatar.</p>
           <button className="btn" onClick={() => set("avatarDir", "")}>Use bundled avatar</button>
+          <label className="field"><span>Mana’s Manaverse avatar</span><select aria-label="Mana’s Manaverse avatar" value={d.manaTownAvatar} onChange={e=>set('manaTownAvatar',e.target.value as Settings['manaTownAvatar'])}><option value="modular">My fitted modular avatar — follow equipped look</option><option value="original">Original sprites — white hoodie and loose hair</option></select><small>Uses your saved Mana builder base and appearance links. Actions without a modular animation use the original action sprites.</small></label>
 
           <h3>{d.charName || "Her"} and you</h3>
 
@@ -139,6 +141,12 @@ export default function SettingsDrawer({ settings, running, onSave, onClose, bac
               <input value={d.charName} onChange={(e) => set("charName", e.target.value)} />
             </label>
           </div>
+
+          <label className="field">
+            <span>Your birthday</span>
+            <input type="date" value={d.userBirthday} max={localDateString()} onChange={e=>set('userBirthday',e.target.value)}/>
+            <small>{ageFromBirthday(d.userBirthday)===undefined?'Optional. Used to calculate Aishi’s age.':`Aishi is ${ageFromBirthday(d.userBirthday)} years old.`}</small>
+          </label>
 
           <label className="field">
             <span>Creativity (temperature): {d.temperature.toFixed(2)}</span>

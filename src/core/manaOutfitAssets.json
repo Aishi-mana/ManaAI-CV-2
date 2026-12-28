@@ -1,0 +1,246 @@
+{
+  "default": {
+    "idle": {
+      "src": "./companion-room/mana-outfits-v1/default/idle.png",
+      "mask": "./companion-room/mana-outfits-v1/default/idle.mask.svg",
+      "sha256": "4fa819f9e04c04716eab48aa88d213c2af28b51d493b3cc30d0094f3c3dae03e"
+    },
+    "blink": {
+      "src": "./companion-room/mana-outfits-v1/default/blink.png",
+      "mask": "./companion-room/mana-outfits-v1/default/blink.mask.svg",
+      "sha256": "afe220a7f8b3e239e37a204bd17ffccc9c492f15942f763e5722de09058d4082"
+    },
+    "think": {
+      "src": "./companion-room/mana-outfits-v1/default/think.png",
+      "mask": "./companion-room/mana-outfits-v1/default/think.mask.svg",
+      "sha256": "d8624c1c73013327074091f5d4385a1fa633fa0a9ee55d0e41dfa58ccffe02f3"
+    },
+    "wave": {
+      "src": "./companion-room/mana-outfits-v1/default/wave.png",
+      "mask": "./companion-room/mana-outfits-v1/default/wave.mask.svg",
+      "sha256": "3910f6789f34d1286a12b8a990508f368751583cee309c22bee4ba3c682b6882"
+    },
+    "read": {
+      "src": "./companion-room/mana-outfits-v1/default/read.png",
+      "mask": "./companion-room/mana-outfits-v1/default/read.mask.svg",
+      "sha256": "1b600f749546657c3e87c5fe6df5e06429c96e3a988658cf06270263bdffd525"
+    },
+    "sketch": {
+      "src": "./companion-room/mana-outfits-v1/default/sketch.png",
+      "mask": "./companion-room/mana-outfits-v1/default/sketch.mask.svg",
+      "sha256": "c6a69722f228343ca0622392e490d27924ca21fb2695007d31dcc6a0258c7445"
+    },
+    "work": {
+      "src": "./companion-room/mana-outfits-v1/default/work.png",
+      "mask": "./companion-room/mana-outfits-v1/default/work.mask.svg",
+      "sha256": "932227443e7d960acdb43d9c6b39f729736d5338260474230cfbe1971951e4a8"
+    },
+    "window": {
+      "src": "./companion-room/mana-outfits-v1/default/window.png",
+      "mask": "./companion-room/mana-outfits-v1/default/window.mask.svg",
+      "sha256": "90f1cd262bb91a07556564d1ea7e415abbbe3ebd0292b0001cb45a8d71417b95"
+    },
+    "sleep": {
+      "src": "./companion-room/mana-outfits-v1/default/sleep.png",
+      "mask": "./companion-room/mana-outfits-v1/default/sleep.mask.svg",
+      "sha256": "8d8ac84347039d2ea94df2f37b554dcfa50a6d5d78fc9567345052efe24382fd"
+    },
+    "drag": {
+      "src": "./companion-room/mana-outfits-v1/default/drag.png",
+      "mask": "./companion-room/mana-outfits-v1/default/drag.mask.svg",
+      "sha256": "ce6923f0cfbb2a8cea52c34f0409ab3de65b8c9af35b4cb024aa4bb947f0cc52"
+    },
+    "rest": {
+      "src": "./companion-room/mana-outfits-v1/default/rest.png",
+      "mask": "./companion-room/mana-outfits-v1/default/rest.mask.svg",
+      "sha256": "53b3c45c2ba6b5d5eabf91986de259a4b3e9aa529d6390c35076a67800d0e123"
+    },
+    "play": {
+      "src": "./companion-room/mana-outfits-v1/default/play.png",
+      "mask": "./companion-room/mana-outfits-v1/default/play.mask.svg",
+      "sha256": "8984c01816427e7e06500a443a71be2530e87886cdfed8107f62ad3a87f9f653"
+    },
+    "water-a": {
+      "src": "./companion-room/mana-outfits-v1/default/water-a.png",
+      "mask": "./companion-room/mana-outfits-v1/default/water-a.mask.svg",
+      "sha256": "2708f4872cebefd394f1ee4ca7a3c2110ad7daa54988d707c0c3da9af62e33c3"
+    },
+    "water-b": {
+      "src": "./companion-room/mana-outfits-v1/default/water-b.png",
+      "mask": "./companion-room/mana-outfits-v1/default/water-b.mask.svg",
+      "sha256": "d0b31b8dd02ac8cb929856db969308430da1fa9eb7803e0db8928cc128944da8"
+    },
+    "nap-a": {
+      "src": "./companion-room/mana-outfits-v1/default/nap-a.png",
+      "mask": "./companion-room/mana-outfits-v1/default/nap-a.mask.svg",
+      "sha256": "e0e0ad3a353fe2ac8cf0bc3482c39d717261ba9ffe24b9998ff93d784bf92ac9"
+    },
+    "nap-b": {
+      "src": "./companion-room/mana-outfits-v1/default/nap-b.png",
+      "mask": "./companion-room/mana-outfits-v1/default/nap-b.mask.svg",
+      "sha256": "eb781cf1b44bf56ea9597887c560c87198f7d631a4e7c2282641a22d3553f695"
+    },
+    "walk-01": {
+      "src": "./companion-room/mana-outfits-v1/default/walk-01.png",
+      "mask": "./companion-room/mana-outfits-v1/default/walk-01.mask.svg",
+      "sha256": "34df3b8a8ec6fb15d9feb80c04e757507fe4832a515564772fb9b7867e0980d6"
+    },
+    "walk-02": {
+      "src": "./companion-room/mana-outfits-v1/default/walk-02.png",
+      "mask": "./companion-room/mana-outfits-v1/default/walk-02.mask.svg",
+      "sha256": "773f8d90064a645f39639e933839640b760724295b3ff0cb70d3f36a1c9b6d6b"
+    },
+    "walk-03": {
+      "src": "./companion-room/mana-outfits-v1/default/walk-03.png",
+      "mask": "./companion-room/mana-outfits-v1/default/walk-03.mask.svg",
+      "sha256": "c5d42ccf854d686284ab8ead6671f730794c34c7575fd8f1beb333dc2008bef3"
+    },
+    "walk-04": {
+      "src": "./companion-room/mana-outfits-v1/default/walk-04.png",
+      "mask": "./companion-room/mana-outfits-v1/default/walk-04.mask.svg",
+      "sha256": "3be96a96894c36d5d59adb395ba4e72effc042f6bf28a33825e9ba686023e687"
+    },
+    "walk-05": {
+      "src": "./companion-room/mana-outfits-v1/default/walk-05.png",
+      "mask": "./companion-room/mana-outfits-v1/default/walk-05.mask.svg",
+      "sha256": "6e645d70e8853aa03c1d38f39a34481cd964fb9c3ad992d94713d31fa1bb82f4"
+    },
+    "walk-06": {
+      "src": "./companion-room/mana-outfits-v1/default/walk-06.png",
+      "mask": "./companion-room/mana-outfits-v1/default/walk-06.mask.svg",
+      "sha256": "0b935f004eeb70369d01e8e10f2ba727e847f7c5eab180a840f8192c210a292a"
+    },
+    "walk-07": {
+      "src": "./companion-room/mana-outfits-v1/default/walk-07.png",
+      "mask": "./companion-room/mana-outfits-v1/default/walk-07.mask.svg",
+      "sha256": "89fc2807fcd43b1c28990eec0b3d05cdecba1b6874f87155769b12c07cc1af0b"
+    },
+    "walk-08": {
+      "src": "./companion-room/mana-outfits-v1/default/walk-08.png",
+      "mask": "./companion-room/mana-outfits-v1/default/walk-08.mask.svg",
+      "sha256": "9a2866baf0586d2675d8b6adf62eda66cc25ee4d5b7440ed3c4f0f195700ddee"
+    }
+  },
+  "sailor": {
+    "idle": {
+      "src": "./companion-room/mana-outfits-v1/sailor/idle.png",
+      "mask": "./companion-room/mana-outfits-v1/sailor/idle.mask.svg",
+      "sha256": "9c1570d0c32ca8280789fb0055e20a57c38728599d4c8e631c22423087aa215f"
+    },
+    "blink": {
+      "src": "./companion-room/mana-outfits-v1/sailor/blink.png",
+      "mask": "./companion-room/mana-outfits-v1/sailor/blink.mask.svg",
+      "sha256": "8eb4a5aa1f33580c23500bb3d49290c5e1a94f2194b969f18df948f47f0b9b41"
+    },
+    "think": {
+      "src": "./companion-room/mana-outfits-v1/sailor/think.png",
+      "mask": "./companion-room/mana-outfits-v1/sailor/think.mask.svg",
+      "sha256": "0835763a9abc3a49435ce543993a2ced321edac07d63a8a5457364070ff5eccb"
+    },
+    "wave": {
+      "src": "./companion-room/mana-outfits-v1/sailor/wave.png",
+      "mask": "./companion-room/mana-outfits-v1/sailor/wave.mask.svg",
+      "sha256": "70c9e5ae77d21331277ec5ecf2c398387337699e2aaa509dfbbd8105ecc65f8e"
+    },
+    "read": {
+      "src": "./companion-room/mana-outfits-v1/sailor/read.png",
+      "mask": "./companion-room/mana-outfits-v1/sailor/read.mask.svg",
+      "sha256": "5ba8b92411cee342fe1668a05268fb9d9d016a9efa3ad03a3e15b6d80b041e78"
+    },
+    "sketch": {
+      "src": "./companion-room/mana-outfits-v1/sailor/sketch.png",
+      "mask": "./companion-room/mana-outfits-v1/sailor/sketch.mask.svg",
+      "sha256": "1ef302e06a8c7c7fa4bb684e3ecddd598a26a732ce498caaf179ecf519864253"
+    },
+    "work": {
+      "src": "./companion-room/mana-outfits-v1/sailor/work.png",
+      "mask": "./companion-room/mana-outfits-v1/sailor/work.mask.svg",
+      "sha256": "6fff8bd9f4849d1adfa6f96f74097ddaee896f4bd68a68df889f2453bbe1ae5b"
+    },
+    "window": {
+      "src": "./companion-room/mana-outfits-v1/sailor/window.png",
+      "mask": "./companion-room/mana-outfits-v1/sailor/window.mask.svg",
+      "sha256": "afbd18b30a422fcaa99468d754d184783a4ba0df4dafd7389d72e9faa77fe296"
+    },
+    "sleep": {
+      "src": "./companion-room/mana-outfits-v1/sailor/sleep.png",
+      "mask": "./companion-room/mana-outfits-v1/sailor/sleep.mask.svg",
+      "sha256": "f523cbd220dde9092db3daeb2c0b3392a6fb23807a98ba9a362bee4f3b5e851c"
+    },
+    "drag": {
+      "src": "./companion-room/mana-outfits-v1/sailor/drag.png",
+      "mask": "./companion-room/mana-outfits-v1/sailor/drag.mask.svg",
+      "sha256": "c6ba32e72be855b21ac7135c715b82006afdebb0e37e6757d1fefbd8514e76fc"
+    },
+    "rest": {
+      "src": "./companion-room/mana-outfits-v1/sailor/rest.png",
+      "mask": "./companion-room/mana-outfits-v1/sailor/rest.mask.svg",
+      "sha256": "cd6d19aa4ae71b78e47c9e66cb5164724c21408ea9f8fe43bd5f316ddb7d80e4"
+    },
+    "play": {
+      "src": "./companion-room/mana-outfits-v1/sailor/play.png",
+      "mask": "./companion-room/mana-outfits-v1/sailor/play.mask.svg",
+      "sha256": "b39fa73d2e9370c7dd8d03a9e5e993d3d5bfae3dbe0ab2911b5cda91ba412664"
+    },
+    "water-a": {
+      "src": "./companion-room/mana-outfits-v1/sailor/water-a.png",
+      "mask": "./companion-room/mana-outfits-v1/sailor/water-a.mask.svg",
+      "sha256": "6f81406a71058ac2be721dde81c94fa6e0a0140d14fcc75fe91c1b1fa11b5ab0"
+    },
+    "water-b": {
+      "src": "./companion-room/mana-outfits-v1/sailor/water-b.png",
+      "mask": "./companion-room/mana-outfits-v1/sailor/water-b.mask.svg",
+      "sha256": "28067a1d724f64645fcaed661479ba433c5a3292e5afac6d546c234760b6be56"
+    },
+    "nap-a": {
+      "src": "./companion-room/mana-outfits-v1/sailor/nap-a.png",
+      "mask": "./companion-room/mana-outfits-v1/sailor/nap-a.mask.svg",
+      "sha256": "0b1e630674a50b11dd8545261604c63c608cfefa0dc1df6937d361ed75b1c0bf"
+    },
+    "nap-b": {
+      "src": "./companion-room/mana-outfits-v1/sailor/nap-b.png",
+      "mask": "./companion-room/mana-outfits-v1/sailor/nap-b.mask.svg",
+      "sha256": "74d3d9437fb6417611b4f1d54c795c9da33689c405c6c07b326a944021b91c65"
+    },
+    "walk-01": {
+      "src": "./companion-room/mana-outfits-v1/sailor/walk-01.png",
+      "mask": "./companion-room/mana-outfits-v1/sailor/walk-01.mask.svg",
+      "sha256": "2910d62dd25ade2e70cced763f281bf30c23d92f5d881e38dc0b5537d1156189"
+    },
+    "walk-02": {
+      "src": "./companion-room/mana-outfits-v1/sailor/walk-02.png",
+      "mask": "./companion-room/mana-outfits-v1/sailor/walk-02.mask.svg",
+      "sha256": "7b55464d57e5825f88a790d1dee08625497ca9e1624e57b5aa49773ea2759e21"
+    },
+    "walk-03": {
+      "src": "./companion-room/mana-outfits-v1/sailor/walk-03.png",
+      "mask": "./companion-room/mana-outfits-v1/sailor/walk-03.mask.svg",
+      "sha256": "26a3b7cf829ba98a0bd0a655a6284a74da78fbe79bb3fe06a88298e0d4d510a0"
+    },
+    "walk-04": {
+      "src": "./companion-room/mana-outfits-v1/sailor/walk-04.png",
+      "mask": "./companion-room/mana-outfits-v1/sailor/walk-04.mask.svg",
+      "sha256": "54cbf5651032e5fef6fad9ceaba8b6adcb64ced7836ae028cfc2c95bce760ee7"
+    },
+    "walk-05": {
+      "src": "./companion-room/mana-outfits-v1/sailor/walk-05.png",
+      "mask": "./companion-room/mana-outfits-v1/sailor/walk-05.mask.svg",
+      "sha256": "0753cb9bc52aa9dc6ba52afd193b20ddc5471521c396bd7fd2036de3915b2d27"
+    },
+    "walk-06": {
+      "src": "./companion-room/mana-outfits-v1/sailor/walk-06.png",
+      "mask": "./companion-room/mana-outfits-v1/sailor/walk-06.mask.svg",
+      "sha256": "8119e62febd090e43a42c81f05df72f4f9c8d40277fed49d8bdbce45608e172c"
+    },
+    "walk-07": {
+      "src": "./companion-room/mana-outfits-v1/sailor/walk-07.png",
+      "mask": "./companion-room/mana-outfits-v1/sailor/walk-07.mask.svg",
+      "sha256": "7b4147b01fb9c87b26aed0163d58e08a5c88a6673441c9d3237ade27c1e6bc6e"
+    },
+    "walk-08": {
+      "src": "./companion-room/mana-outfits-v1/sailor/walk-08.png",
+      "mask": "./companion-room/mana-outfits-v1/sailor/walk-08.mask.svg",
+      "sha256": "eba6abfa10e0b0f9b7f0639fd8b36640709202bad1a254e4ed343032eaa5ec25"
+    }
+  }
+}

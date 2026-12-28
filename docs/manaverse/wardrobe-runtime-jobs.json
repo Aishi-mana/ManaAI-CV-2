@@ -1,0 +1,381 @@
+{
+  "tavi": {
+    "name": "Route-Card Day",
+    "slug": "tavi-route-card-day",
+    "sourceDirectory": "tavi-outfit-2-continuity-v4"
+  },
+  "fenn": {
+    "name": "Mapmaker\u00e2\u20ac\u2122s Green Layers",
+    "slug": "fenn-mapmaker-green-layers",
+    "sourceDirectory": "fenn-outfit-2-continuity-v6"
+  },
+  "corin": {
+    "name": "Clay-Workshop Apron",
+    "slug": "corin-clay-workshop-apron-v2",
+    "sourceDirectory": "corin-outfit-2-continuity-v3"
+  },
+  "ellis": {
+    "name": "Shaded-Route Layers",
+    "slug": "ellis-shaded-route-layers",
+    "sourceDirectory": "ellis-outfit-2-continuity-v2"
+  },
+  "soren": {
+    "name": "Weatherwise Harbor Jacket",
+    "slug": "soren-weatherwise-harbor-jacket-v2",
+    "sourceDirectory": "soren-outfit-2-proportions-v1",
+    "replacesInstallation": "work/town-events/wardrobe-expansion-v1/soren-outfit-2-runtime-v1/installation.json",
+    "runtimeDirectory": "soren-outfit-2-runtime-v2"
+  },
+  "mallow": {
+    "name": "Herb-Garden Wrap",
+    "slug": "mallow-herb-garden-wrap",
+    "sourceDirectory": "mallow-outfit-2-continuity-v7"
+  },
+  "rhea": {
+    "name": "Ribbon Workshop",
+    "slug": "rhea-ribbon-workshop",
+    "sourceDirectory": "rhea-outfit-2-continuity-v1"
+  },
+  "solene": {
+    "name": "Pocket-First Set",
+    "slug": "solene-pocket-first-set",
+    "sourceDirectory": "solene-outfit-2-continuity-v1"
+  },
+  "rhea3": {
+    "owner": "rhea",
+    "outfit": 3,
+    "name": "Cardmaker\u00e2\u20ac\u2122s Day",
+    "slug": "rhea-cardmakers-day",
+    "sourceDirectory": "rhea-outfit-3-continuity-v4",
+    "runtimeDirectory": "rhea-outfit-3-runtime-v1"
+  },
+  "solene3": {
+    "owner": "solene",
+    "outfit": 3,
+    "name": "Pattern-Sampler",
+    "slug": "solene-pattern-sampler",
+    "sourceDirectory": "solene-outfit-3-continuity-v4",
+    "runtimeDirectory": "solene-outfit-3-runtime-v1"
+  },
+  "tavi3": {
+    "owner": "tavi",
+    "outfit": 3,
+    "name": "Quiet-Coast Weekend",
+    "slug": "tavi-quiet-coast-weekend",
+    "sourceDirectory": "tavi-outfit-3-continuity-v1",
+    "runtimeDirectory": "tavi-outfit-3-runtime-v1"
+  },
+  "fenn3": {
+    "owner": "fenn",
+    "outfit": 3,
+    "name": "Binding-Bench Apron",
+    "slug": "fenn-binding-bench-apron",
+    "sourceDirectory": "fenn-outfit-3-continuity-v1",
+    "runtimeDirectory": "fenn-outfit-3-runtime-v1"
+  },
+  "soren3": {
+    "owner": "soren",
+    "outfit": 3,
+    "name": "Model-Boat Afternoon",
+    "slug": "soren-model-boat-afternoon-v2",
+    "sourceDirectory": "soren-outfit-3-proportions-v1",
+    "runtimeDirectory": "soren-outfit-3-runtime-v2",
+    "replacesInstallation": "work/town-events/wardrobe-expansion-v1/soren-outfit-3-runtime-v1/installation.json"
+  },
+  "mallow3": {
+    "owner": "mallow",
+    "outfit": 3,
+    "name": "Orchard Flowers",
+    "slug": "mallow-orchard-flowers",
+    "sourceDirectory": "mallow-outfit-3-continuity-v1",
+    "runtimeDirectory": "mallow-outfit-3-runtime-v1"
+  },
+  "corin3": {
+    "owner": "corin",
+    "outfit": 3,
+    "name": "Sea-Glass Walk",
+    "slug": "corin-sea-glass-walk",
+    "sourceDirectory": "corin-outfit-3-continuity-v1",
+    "runtimeDirectory": "corin-outfit-3-runtime-v1"
+  },
+  "ellis3": {
+    "owner": "ellis",
+    "outfit": 3,
+    "name": "Landmark Sketch Day",
+    "slug": "ellis-landmark-sketch-day",
+    "sourceDirectory": "ellis-outfit-3-continuity-v1",
+    "runtimeDirectory": "ellis-outfit-3-runtime-v1"
+  },
+  "tavi4": {
+    "owner": "tavi",
+    "outfit": 4,
+    "name": "Study-and-Repair Layers",
+    "slug": "tavi-study-and-repair-layers",
+    "sourceDirectory": "tavi-outfit-4-continuity-v1",
+    "runtimeDirectory": "tavi-outfit-4-runtime-v1"
+  },
+  "fenn4": {
+    "owner": "fenn",
+    "outfit": 4,
+    "name": "Story Exchange",
+    "slug": "fenn-story-exchange",
+    "sourceDirectory": "fenn-outfit-4-continuity-v1",
+    "runtimeDirectory": "fenn-outfit-4-runtime-v1"
+  },
+  "rhea4": {
+    "owner": "rhea",
+    "outfit": 4,
+    "name": "Color Study",
+    "slug": "rhea-color-study",
+    "sourceDirectory": "rhea-outfit-4-continuity-v1",
+    "runtimeDirectory": "rhea-outfit-4-runtime-v1"
+  },
+  "solene4": {
+    "owner": "solene",
+    "outfit": 4,
+    "name": "Shop-Floor Ease",
+    "slug": "solene-shop-floor-ease",
+    "sourceDirectory": "solene-outfit-4-continuity-v1",
+    "runtimeDirectory": "solene-outfit-4-runtime-v1"
+  },
+  "mallow4": {
+    "owner": "mallow",
+    "outfit": 4,
+    "name": "Seasonal Crate",
+    "slug": "mallow-seasonal-crate",
+    "sourceDirectory": "mallow-outfit-4-continuity-v1",
+    "runtimeDirectory": "mallow-outfit-4-runtime-v1"
+  },
+  "soren4": {
+    "owner": "soren",
+    "outfit": 4,
+    "name": "Tide-Chart Notes",
+    "slug": "soren-tide-chart-notes",
+    "sourceDirectory": "soren-outfit-4-continuity-v1",
+    "runtimeDirectory": "soren-outfit-4-runtime-v1"
+  },
+  "corin4": {
+    "owner": "corin",
+    "outfit": 4,
+    "name": "Careful Repair",
+    "slug": "corin-careful-repair",
+    "sourceDirectory": "corin-outfit-4-continuity-v1",
+    "runtimeDirectory": "corin-outfit-4-runtime-v1"
+  },
+  "ellis4": {
+    "owner": "ellis",
+    "outfit": 4,
+    "name": "Scenic Detour",
+    "slug": "ellis-scenic-detour",
+    "sourceDirectory": "ellis-outfit-4-continuity-v1",
+    "runtimeDirectory": "ellis-outfit-4-runtime-v1"
+  },
+  "tavi5": {
+    "owner": "tavi",
+    "outfit": 5,
+    "name": "Keyless Afternoon",
+    "slug": "tavi-keyless-afternoon",
+    "sourceDirectory": "tavi-outfit-5-continuity-v1",
+    "runtimeDirectory": "tavi-outfit-5-runtime-v1"
+  },
+  "fenn5": {
+    "owner": "fenn",
+    "outfit": 5,
+    "name": "Lantern-Tale Dress",
+    "slug": "fenn-lantern-tale-dress",
+    "sourceDirectory": "fenn-outfit-5-continuity-v1",
+    "runtimeDirectory": "fenn-outfit-5-runtime-v1"
+  },
+  "ellis5": {
+    "owner": "ellis",
+    "outfit": 5,
+    "name": "Rest-Stop Weekend",
+    "slug": "ellis-rest-stop-weekend",
+    "sourceDirectory": "ellis-outfit-5-continuity-v1",
+    "runtimeDirectory": "ellis-outfit-5-runtime-v1"
+  },
+  "rhea5": {
+    "owner": "rhea",
+    "outfit": 5,
+    "name": "Thoughtful Errands",
+    "slug": "rhea-thoughtful-errands",
+    "sourceDirectory": "rhea-outfit-5-continuity-v1",
+    "runtimeDirectory": "rhea-outfit-5-runtime-v1"
+  },
+  "solene5": {
+    "owner": "solene",
+    "outfit": 5,
+    "name": "After-Hours Linen",
+    "slug": "solene-after-hours-linen",
+    "sourceDirectory": "solene-outfit-5-continuity-v1",
+    "runtimeDirectory": "solene-outfit-5-runtime-v1"
+  },
+  "soren5": {
+    "owner": "soren",
+    "outfit": 5,
+    "name": "Quiet Breakwater",
+    "slug": "soren-quiet-breakwater",
+    "sourceDirectory": "soren-outfit-5-continuity-v1",
+    "runtimeDirectory": "soren-outfit-5-runtime-v1"
+  },
+  "mallow5": {
+    "owner": "mallow",
+    "outfit": 5,
+    "name": "Harvest Picnic",
+    "slug": "mallow-harvest-picnic",
+    "sourceDirectory": "mallow-outfit-5-continuity-v1",
+    "runtimeDirectory": "mallow-outfit-5-runtime-v1"
+  },
+  "corin5": {
+    "owner": "corin",
+    "outfit": 5,
+    "name": "Pottery Gallery",
+    "slug": "corin-pottery-gallery",
+    "sourceDirectory": "corin-outfit-5-continuity-v1",
+    "runtimeDirectory": "corin-outfit-5-runtime-v1"
+  },
+  "sorenSwim2": {
+    "owner": "soren",
+    "kind": "swimsuit",
+    "outfit": 2,
+    "name": "Red Buoy Rashguard",
+    "slug": "soren-red-buoy-rashguard",
+    "sourceDirectory": "soren-swimsuit-2-continuity-v1",
+    "runtimeDirectory": "soren-swimsuit-2-runtime-v1"
+  },
+  "mallowSwim2": {
+    "owner": "mallow",
+    "kind": "swimsuit",
+    "outfit": 2,
+    "name": "Garden-Leaf Suit",
+    "slug": "mallow-garden-leaf-suit",
+    "sourceDirectory": "mallow-swimsuit-2-continuity-v1",
+    "runtimeDirectory": "mallow-swimsuit-2-runtime-v1"
+  },
+  "fennSwim2": {
+    "owner": "fenn",
+    "kind": "swimsuit",
+    "outfit": 2,
+    "name": "Sea-Route Suit",
+    "slug": "fenn-sea-route-suit",
+    "sourceDirectory": "fenn-swimsuit-2-continuity-v1",
+    "runtimeDirectory": "fenn-swimsuit-2-runtime-v1"
+  },
+  "corinSwim2": {
+    "owner": "corin",
+    "kind": "swimsuit",
+    "outfit": 2,
+    "name": "Sea-Glass Panels",
+    "slug": "corin-sea-glass-panels",
+    "sourceDirectory": "corin-swimsuit-2-continuity-v1",
+    "runtimeDirectory": "corin-swimsuit-2-runtime-v1"
+  },
+  "rheaSwim2": {
+    "owner": "rhea",
+    "kind": "swimsuit",
+    "outfit": 2,
+    "name": "Knotwork Suit",
+    "slug": "rhea-knotwork-suit",
+    "sourceDirectory": "rhea-swimsuit-2-continuity-v1",
+    "runtimeDirectory": "rhea-swimsuit-2-runtime-v1"
+  },
+  "soleneSwim2": {
+    "owner": "solene",
+    "kind": "swimsuit",
+    "outfit": 2,
+    "name": "Seamline Suit",
+    "slug": "solene-seamline-suit",
+    "sourceDirectory": "solene-swimsuit-2-continuity-v1",
+    "runtimeDirectory": "solene-swimsuit-2-runtime-v1"
+  },
+  "taviSwim2": {
+    "owner": "tavi",
+    "kind": "swimsuit",
+    "outfit": 2,
+    "name": "Seafoam Buoy Set",
+    "slug": "tavi-seafoam-buoy-set",
+    "sourceDirectory": "tavi-swimsuit-2-continuity-v1",
+    "runtimeDirectory": "tavi-swimsuit-2-runtime-v1"
+  },
+  "ellisSwim2": {
+    "owner": "ellis",
+    "kind": "swimsuit",
+    "outfit": 2,
+    "name": "Quiet-Cove Rashguard",
+    "slug": "ellis-quiet-cove-rashguard",
+    "sourceDirectory": "ellis-swimsuit-2-continuity-v1",
+    "runtimeDirectory": "ellis-swimsuit-2-runtime-v1"
+  },
+  "sorenSwim3": {
+    "owner": "soren",
+    "kind": "swimsuit",
+    "outfit": 3,
+    "name": "Tiny-Sail Trunks",
+    "slug": "soren-tiny-sail-trunks",
+    "sourceDirectory": "soren-swimsuit-3-continuity-v1",
+    "runtimeDirectory": "soren-swimsuit-3-runtime-v1"
+  },
+  "mallowSwim3": {
+    "owner": "mallow",
+    "kind": "swimsuit",
+    "outfit": 3,
+    "name": "Citrus-Blossom Swim Set",
+    "slug": "mallow-citrus-blossom-swim-set",
+    "sourceDirectory": "mallow-swimsuit-3-continuity-v1",
+    "runtimeDirectory": "mallow-swimsuit-3-runtime-v1"
+  },
+  "corinSwim3": {
+    "owner": "corin",
+    "kind": "swimsuit",
+    "outfit": 3,
+    "name": "Ceramic-Glaze Suit",
+    "slug": "corin-ceramic-glaze-suit",
+    "sourceDirectory": "corin-swimsuit-3-continuity-v1",
+    "runtimeDirectory": "corin-swimsuit-3-runtime-v1"
+  },
+  "rheaSwim3": {
+    "owner": "rhea",
+    "kind": "swimsuit",
+    "outfit": 3,
+    "name": "Handmade-Card Swim Set",
+    "slug": "rhea-handmade-card-swim-set",
+    "sourceDirectory": "rhea-swimsuit-3-continuity-v1",
+    "runtimeDirectory": "rhea-swimsuit-3-runtime-v1"
+  },
+  "soleneSwim3": {
+    "owner": "solene",
+    "kind": "swimsuit",
+    "outfit": 3,
+    "name": "Fabric-Pattern Swim Set",
+    "slug": "solene-fabric-pattern-swim-set",
+    "sourceDirectory": "solene-swimsuit-3-continuity-v1",
+    "runtimeDirectory": "solene-swimsuit-3-runtime-v1"
+  },
+  "taviSwim3": {
+    "owner": "tavi",
+    "kind": "swimsuit",
+    "outfit": 3,
+    "name": "Route-Card Swim Set",
+    "slug": "tavi-route-card-swim-set",
+    "sourceDirectory": "tavi-swimsuit-3-continuity-v1",
+    "runtimeDirectory": "tavi-swimsuit-3-runtime-v1"
+  },
+  "ellisSwim3": {
+    "owner": "ellis",
+    "kind": "swimsuit",
+    "outfit": 3,
+    "name": "Scenic-Detour Swim Set",
+    "slug": "ellis-scenic-detour-swim-set",
+    "sourceDirectory": "ellis-swimsuit-3-continuity-v1",
+    "runtimeDirectory": "ellis-swimsuit-3-runtime-v1"
+  },
+  "fennSwim3": {
+    "owner": "fenn",
+    "kind": "swimsuit",
+    "outfit": 3,
+    "name": "Paper-Boat Swim Set",
+    "slug": "fenn-paper-boat-swim-set",
+    "sourceDirectory": "fenn-swimsuit-3-continuity-v1",
+    "runtimeDirectory": "fenn-swimsuit-3-runtime-v1"
+  }
+}

@@ -1,3 +1,5 @@
+import {townArt} from '../core/townArt';
+import PhonePortrait from './PhonePortrait';
 import {townMapLandmarks as mapLandmarks,townMapLandmark as mapLandmark,townMapConnections} from '../core/townMapLayout';
 import {townActors,trackedTownIds,type TownCharacter} from '../core/townCharacters';
 import {useId,useRef,useState,type CSSProperties} from 'react';
@@ -5,8 +7,12 @@ import SceneViewport,{ScenePanContext,SceneZoomControls} from './SceneViewport';
 import {districtBuildings,officeRooms,townHall} from '../core/manaverseStreet';
 
 
+import {coastApartmentFloorCount,coastApartmentTenantIds,coastHomeLabels,coastResidentIds,coastResidents} from '../core/coastResidents';
 export const manaversePlaces={
- 'coffee-lane':'Coffee Lane','git-coffee-home':'Git Coffee’s Home','office-coffee-home':'Office Coffee’s Home','gem-home':'Gem’s Home','banan-home':'Banan’s Home',
+  ...coastHomeLabels,...(coastApartmentFloorCount()>1?{'coast-apartments-upper':'Apartment Lobby · Floor 2'}:{}),'coast-lane':'Coast Lane Apartments','coast-apartments':'Apartment Lobby · Floor 1',
+ beach:'Shellglass Beach',market:'Lantern Market','swimming-cove':'Shellglass Swimming Cove','neri-home':'Neri’s Cottage','pax-home':'Pax’s Home',
+ 'git-coffee-room':'Git Coffee’s Bedroom','office-coffee-room':'Office Coffee’s Bedroom',
+ 'coffee-lane':'Coffee Lane','git-coffee-home':'Coffee Twins’ Home','gem-home':'Gem’s Home','banan-home':'Banan’s Home',
  'mira-home':'Mira’s Bedroom',
  'community-garden':'Community Garden',
  'garden-lane':'Garden Lane','edda-home':'Edda’s Home','bram-home':'Bram’s Home','tessa-home':'Tessa’s Home',
@@ -33,7 +39,7 @@ export const manaversePlaces={
 };
 
 export type ManaverseArea=keyof typeof manaversePlaces;
-const characterPortraits=Object.fromEntries(trackedTownIds.map(id=>[id,{name:townActors[id].name,image:townActors[id].mapImage}])) as Record<TownCharacter|'aishi',{name:string;image:string}>;
+const characterPortraits=Object.fromEntries(trackedTownIds.map(id=>[id,{name:townActors[id].name}])) as Record<TownCharacter|'aishi',{name:string}>;
 type MapCharacter={location:ManaverseArea;activity?:string;next?:{place:ManaverseArea;start?:string}};
 type CharacterId=keyof typeof characterPortraits;
 export type MapCharacters=Partial<Record<CharacterId,MapCharacter>>;
@@ -61,12 +67,13 @@ export default function ManaverseMap({area,characters,onChoose,diving}:{
 
  return <div className="manaverse-map">
    <p>{diving?'Use nearby doors to travel as Aishi.':'Choose a place to look around. Mana stays where she is.'}</p>
+   <button className="btn" onClick={()=>onChoose('market')}>Visit Thread & Tide Outfitters</button>
    <SceneZoomControls zoom={zoom} onZoom={setZoom}/>
    <p className="manaverse-map-hint">Drag anywhere on the map to explore</p>
    <ScenePanContext.Provider value={()=>{}}><SceneViewport className="phone-map-viewport" focus={focus} label="Town map. Drag to pan, or focus here and use the arrow keys.">
    <div className="manaverse-town-art" style={{'--phone-map-zoom':zoom} as CSSProperties}>
-    <img className="manaverse-town-illustration" src="./companion-room/manaverse-town-map.webp" draggable={false}
-     alt="Illustrated Manaverse: park west of the main street, plaza and Second Street to the right, Garden Lane by the plaza stairs, and Workforce Lane joined to the park and the far end of Second Street."/>
+    <img className="manaverse-town-illustration" src={townArt("./companion-room/manaverse-town-map-coffee-v3.webp")} draggable={false}
+     alt="Illustrated Manaverse with paved neighborhood lanes, a pond park and garden, the main street and town square, Second Street, and a southern coast with Shellglass Beach, its sheltered swimming cove, Lantern Market and Coast Lane Apartments."/>
     {mapLandmarks.map(({id,label,x,y})=>{
      const neighbors=townMapConnections.flatMap(road=>road.from===id?[road.to]:road.to===id?[road.from]:[]);
      return <button className="btn manaverse-map-pin" key={id} type="button"
@@ -76,20 +83,27 @@ export default function ManaverseMap({area,characters,onChoose,diving}:{
     {mapLandmarks.map(pin=>{const {id,x,y}=pin;
      const group=tracked.filter(character=>mapLandmark(character.location)===id);
      return group.length>0&&<div className="manaverse-map-characters" key={id} data-landmark={id} style={{left:`${x}%`,top:`${y}%`,maxWidth:`${Math.min(72,2*Math.min(x,100-x)-4)}%`}}>
-      {group.map(({id,name,image,location})=>{
+      {group.map(({id,name,location})=>{
        const label=`${name} · ${manaversePlaces[location]}`;
        return <button key={id} type="button" className={`manaverse-map-portrait manaverse-map-portrait-${id}`}
         aria-label={label} title={label} aria-expanded={selected===id} aria-controls={activityId}
-        style={{backgroundImage:`url("${image}")`}}
         onClick={()=>{
          setSelected(id);
          requestAnimationFrame(()=>activityCard.current?.focus());
-        }}/>;
+        }}><PhonePortrait character={id} variant="map"/></button>;
       })}
      </div>;
     })}
    </div>
    </SceneViewport></ScenePanContext.Provider>
+   <section className="manaverse-coast-map" aria-label="Coast and market map">
+    <h3>Coast & market</h3>
+    <p>Park → Shellglass Beach → Swimming Cove · Beach → Lantern Market → Coast Lane Apartments · Market → Second Street</p>
+    <div>{(['beach','swimming-cove','market','coast-lane','coast-apartments',...(coastApartmentFloorCount()>1?['coast-apartments-upper' as const]:[])] as const).map(id=><button type="button" className="btn" key={id} aria-current={area===id?'location':undefined} onClick={()=>onChoose(id)}>
+     <img src={id==='coast-lane'?'./companion-room/coast-residents-v1/coast-apartment-exterior.webp':id==='coast-apartments'||id==='coast-apartments-upper'?'./companion-room/coast-residents-v1/coast-apartment-lobby.webp':`./companion-room/coast-market-v1/${id}.webp`} alt="" draggable={false}/><strong>{manaversePlaces[id]}</strong>
+     <small>{id==='beach'?'Neri’s cottage · shore activities':id==='swimming-cove'?'Swimmable water · connected to the beach':id==='market'?'Thread & Tide Outfitters · market stalls · Pax’s home':id==='coast-lane'?'One shared apartment building · enter through the main door':id==='coast-apartments-upper'?'Private apartments · reached by the shared stair':coastApartmentFloorCount()>1?'Residents live across two connected apartment floors':`${coastApartmentTenantIds.length} private apartments · Tavi’s manager suite is separate, by the stair`}</small>
+    </button>)}</div>
+   </section>
    {current&&<section className="manaverse-map-activity" id={activityId} ref={activityCard} tabIndex={-1} aria-label={`${current.name}’s activity`}>
     <h3>{current.name}</h3>
     <p>{manaversePlaces[current.location]}</p>
@@ -108,6 +122,7 @@ export default function ManaverseMap({area,characters,onChoose,diving}:{
     {place('lyra-room')}
     {place('luna-home')}
     {place('park','Park')}{place('community-garden')}
+    {place('coast-lane')}{place('coast-apartments')}{coastApartmentFloorCount()>1&&place('coast-apartments-upper')}{coastResidentIds.map(id=>place(coastResidents[id].home))}{place('beach')}{place('swimming-cove')}{place('neri-home')}{place('market','Lantern Market · Outfit Shop')}{place('pax-home')}
     {place('garden-lane')}{place('edda-home')}{place('bram-home')}{place('tessa-home')}
     {place('residential-lane')}{place('orion-home')}{place('atlas-home')}{place('iris-home')}{place('nova-home')}
     </div>

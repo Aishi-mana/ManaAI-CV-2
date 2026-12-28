@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "resident": "mira",
+  "status": "First child batch review",
+  "age": "7\u20138",
+  "canvas": 443,
+  "floor": 435,
+  "columns": 4,
+  "rows": 5,
+  "slots": [
+    "idle",
+    "blink",
+    "think",
+    "wave",
+    "read",
+    "sketch",
+    "work",
+    "window",
+    "sleep",
+    "drag",
+    "rest",
+    "play",
+    "walk-contact-a",
+    "walk-down-a",
+    "walk-pass-a",
+    "walk-up-a",
+    "walk-contact-b",
+    "walk-down-b",
+    "walk-pass-b",
+    "walk-up-b"
+  ],
+  "assets": {
+    "idle": "./companion-room/mira-template-v1/mira-idle.webp",
+    "blink": "./companion-room/mira-template-v1/mira-blink.webp",
+    "think": "./companion-room/mira-template-v1/mira-think.webp",
+    "wave": "./companion-room/mira-template-v1/mira-wave.webp",
+    "read": "./companion-room/mira-template-v1/mira-read.webp",
+    "sketch": "./companion-room/mira-template-v1/mira-sketch.webp",
+    "work": "./companion-room/mira-template-v1/mira-work.webp",
+    "window": "./companion-room/mira-template-v1/mira-window.webp",
+    "sleep": "./companion-room/mira-template-v1/mira-sleep.webp",
+    "drag": "./companion-room/mira-template-v1/mira-drag.webp",
+    "rest": "./companion-room/mira-template-v1/mira-rest.webp",
+    "play": "./companion-room/mira-template-v1/mira-play.webp",
+    "walk-contact-a": "./companion-room/mira-template-v1/mira-walk-contact-a.webp",
+    "walk-down-a": "./companion-room/mira-template-v1/mira-walk-down-a.webp",
+    "walk-pass-a": "./companion-room/mira-template-v1/mira-walk-pass-a.webp",
+    "walk-up-a": "./companion-room/mira-template-v1/mira-walk-up-a.webp",
+    "walk-contact-b": "./companion-room/mira-template-v1/mira-walk-contact-b.webp",
+    "walk-down-b": "./companion-room/mira-template-v1/mira-walk-down-b.webp",
+    "walk-pass-b": "./companion-room/mira-template-v1/mira-walk-pass-b.webp",
+    "walk-up-b": "./companion-room/mira-template-v1/mira-walk-up-b.webp"
+  },
+  "metrics": {
+    "idle": {
+      "bounds": [
+        123,
+        16,
+        320,
+        435
+      ],
+      "scale": 0.759493670886076,
+      "sha256": "1c81894fcc62f73be0bb1f036d1cd7be50312403c27984c28e1832eaac11e281"
+    },
+    "blink": {
+      "bounds": [
+        123,
+        17,
+        320,
+        435
+      ],
+      "scale": 0.759493670886076,
+      "sha256": "68a910de623c88c12ab00df10f731fd93d343495ca022fe3ac37e62725971cdb"
+    },
+    "think": {
+      "bounds": [
+        121,
+        15,
+        322,
+        435
+      ],
+      "scale": 0.759493670886076,
+      "sha256": "f8e9a2838c02445be708b4447e9cd63a8f3810903dc9f4f10f8de571acfc1bdd"
+    },
+    "wave": {
+      "bounds": [
+        103,
+        15,
+        339,
+        435
+      ],
+      "scale": 0.759493670886076,
+      "sha256": "97ab6d51d67613f008a5e6206b60c71ef03f5bd7e2fac09658b7680627d87089"
+    },
+    "read": {
+      "bounds": [
+        119,
+        15,
+        325,
+        435
+      ],
+      "scale": 0.7094594594594594,
+      "sha256": "c63e3cbd2a39b111f2a15db7be5af04189c4814a09026d656764b45a69731a5d"
+    },
+    "sketch": {
+      "bounds": [
+        125,
+        15,
+        318,
+        435
+      ],
+      "scale": 0.7094594594594594,
+      "sha256": "d52d87e733efab07ef6c6745ee8e758415c0cf7a646dd49b9b740fae793fe94d"
+    },
+    "work": {
+      "bounds": [
+        121,
+        16,
+        322,
+        435
+      ],
+      "scale": 0.7094594594594594,
+      "sha256": "47b503205883b9135fdbceca1123acd057077ee350fd2a5c48866d386fbed8de"
+    },
+    "window": {
+      "bounds": [
+        123,
+        16,
+        320,
+        435
+      ],
+      "scale": 0.7094594594594594,
+      "sha256": "8ba827d468247eff61dc2d2beec174d9d4f7519d898451c8efb75d85d07e8ccf"
+    },
+    "sleep": {
+      "bounds": [
+        20,
+        125,
+        424,
+        318
+      ],
+      "scale": 0.7381370826010545,
+      "sha256": "3ec61f88ef1dc41fc2778a254d8a506d7707aab21ff08854a278cb61377ad2f9"
+    },
+    "drag": {
+      "bounds": [
+        122,
+        24,
+        340,
+        435
+      ],
+      "scale": 0.7381370826010545,
+      "sha256": "63e1f6d42bd01b22f6cfa8b4183e8f966aa36f1ae3931db99c4c35f226099175"
+    },
+    "rest": {
+      "bounds": [
+        119,
+        101,
+        386,
+        435
+      ],
+      "scale": 0.7381370826010545,
+      "sha256": "6e8dd88cff5f7474c67af2e8f00a3f0966a6d2f1c7a08614d00a078a7b3cf648"
+    },
+    "play": {
+      "bounds": [
+        123,
+        15,
+        320,
+        435
+      ],
+      "scale": 0.7381370826010545,
+      "sha256": "85a360b81da4a98cffce20e917062d74c40e931e65830394cb0aba293c9d0329"
+    },
+    "walk-contact-a": {
+      "bounds": [
+        121,
+        20,
+        332,
+        435
+      ],
+      "scale": 1.0144927536231885,
+      "sha256": "832dac95524c5a27ae3e56c0e392be2cc9a61343eea02a13966b8fa7f984609a"
+    },
+    "walk-down-a": {
+      "bounds": [
+        125,
+        17,
+        318,
+        435
+      ],
+      "scale": 1.0144927536231885,
+      "sha256": "2f6e0072fdf5100f10bf6edc93978ce7f70252bef88624724fc42b4e03239681"
+    },
+    "walk-pass-a": {
+      "bounds": [
+        126,
+        16,
+        318,
+        435
+      ],
+      "scale": 1.0144927536231885,
+      "sha256": "121b3744a2b9cc9fa221337cfae662fa865ae520d8424495a233ec7d0b920983"
+    },
+    "walk-up-a": {
+      "bounds": [
+        126,
+        18,
+        318,
+        435
+      ],
+      "scale": 1.0144927536231885,
+      "sha256": "dff7c689f49345adb892f17fbde811726e9006ba0c69bd759a5b28b036a5b6d7"
+    },
+    "walk-contact-b": {
+      "bounds": [
+        126,
+        15,
+        324,
+        435
+      ],
+      "scale": 1.0144927536231885,
+      "sha256": "8463d0e17a963bd124120b84c2ffb09e168b8db466238d48b4ae08d9d4eddc96"
+    },
+    "walk-down-b": {
+      "bounds": [
+        125,
+        16,
+        318,
+        435
+      ],
+      "scale": 1.0144927536231885,
+      "sha256": "409d49399a693909c3dbae70052de4a99f95fa2eae26ccfc58b41477b44d0063"
+    },
+    "walk-pass-b": {
+      "bounds": [
+        126,
+        15,
+        318,
+        435
+      ],
+      "scale": 1.0144927536231885,
+      "sha256": "4bd67b2636861cb729bb9e88190ed1dbde1bd29c8cad68b488c8afd14e88e536"
+    },
+    "walk-up-b": {
+      "bounds": [
+        126,
+        18,
+        318,
+        435
+      ],
+      "scale": 1.0144927536231885,
+      "sha256": "1f5f807fedb2ee61873db2aa92025b5c5b13209db25308a08fa831ab89cb8216"
+    }
+  },
+  "walk": {
+    "frameMs": 90,
+    "frames": [
+      "./companion-room/mira-template-v1/mira-walk-contact-a.webp",
+      "./companion-room/mira-template-v1/mira-walk-down-a.webp",
+      "./companion-room/mira-template-v1/mira-walk-pass-a.webp",
+      "./companion-room/mira-template-v1/mira-walk-up-a.webp",
+      "./companion-room/mira-template-v1/mira-walk-contact-b.webp",
+      "./companion-room/mira-template-v1/mira-walk-down-b.webp",
+      "./companion-room/mira-template-v1/mira-walk-pass-b.webp",
+      "./companion-room/mira-template-v1/mira-walk-up-b.webp"
+    ]
+  },
+  "atlas": "./companion-room/mira-template-v1/mira-full-template.webp",
+  "method": "Built-in ImageGen whole-figure cutouts, crop/registration/uniform resize/padding/lossless encoding only."
+}

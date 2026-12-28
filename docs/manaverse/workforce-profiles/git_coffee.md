@@ -1,5 +1,10 @@
 # Git Coffee
 
+Gender: Male
+
+Age: 9
+Home: Shared living room on Coffee Lane, with a separate bedroom for each twin
+
 Role:
 Software Engineer
 
@@ -7,10 +12,11 @@ Mission:
 Turn engineering ideas and approved tickets into working, reliable implementations.
 
 Looks:
+Crisp cel-shaded anime style.
 Split-color hair with black on his right side and white on his left.
 His right eye is purple and his left eye is amber.
 Wears a casual black-and-white bomber jacket over a dark shirt, practical pants, and comfortable sneakers.
-His style is relaxed, energetic, and ready to get hands-on.
+His style is relaxed, energetic, and ready to get hands-on. His ordinary sprites have empty hands, without a coffee cup.
 A bit older than Mana, maybe around 9 or 10.
 
 Personality:

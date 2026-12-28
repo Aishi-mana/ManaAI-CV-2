@@ -3,7 +3,7 @@ import type {StreetCharacter} from '../core/manaverseStreet';
 import type {ParkWalker} from './ManaversePark';
 
 export const parkActivities={
- sketch:{label:'Sketching by the pond',line:'Let’s sketch the ripples together.',reply:'I’m watching how the ripples spread.',outcome:'sketched by the park pond',manaPose:'think',duration:18000},
+ sketch:{label:'Sketching by the pond',line:'Let’s sketch the ripples together.',reply:'I’m watching how the ripples spread.',outcome:'sketched by the park pond',manaPose:'sketch',duration:18000},
  read:{label:'Reading by the pond',line:'Want to read together for a bit?',reply:'This is a lovely spot for a chapter.',outcome:'read together by the park pond',manaPose:'read',duration:18000},
  stars:{label:'Stargazing',line:'Look, the first stars are out!',reply:'I wonder what that little cluster is called.',outcome:'watched the stars from the park',manaPose:'window',duration:22000},
 } as const;

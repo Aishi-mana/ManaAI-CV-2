@@ -1,4 +1,5 @@
-import {townCharacterName} from './townCharacters';
+import {townCharacterName,townCharacterIds} from './townCharacters';
+import {isRecord} from './validation';
 import {manaverseDoorways} from './manaversePassage';
 import {residentProfiles} from './residentProfiles';
 import {sharedMemoryContext,type SharedMemory,type TownCharacter} from './residentRelationships';
@@ -7,17 +8,21 @@ import type {MemoryInvitation} from './memoryInvitations';
 export type CharacterHangoutOffer={owner:TownCharacter;kind:AishiHangoutKind;text:string;expires:number};
 export const CHARACTER_HANGOUT_GAP=30*60_000;
 export function characterHangoutChoices(owner:TownCharacter,context:string):MemoryInvitation[]{
- if(owner==='mira')return [];
- const kinds:AishiHangoutKind[]=owner==='lyra'?['read','cafe','park']:owner==='mana'?['cafe','park','read']:['park','cafe','read'];
- return kinds.map(kind=>({id:`nearby-hangout-${owner}-${kind}`,owner,recipient:'aishi',activity:kind==='cafe'?'cafe':'park',...(kind==='read'?{parkActivity:'read' as const}:{}),fact:`Aishi is nearby. You can invite Aishi to ${aishiHangoutKinds[kind].label}. This is only an optional proposal. Both must walk normally after Aishi accepts. Do not claim acceptance, arrival, completion, or a past shared activity. Decline if your current plans leave no free time. Current facts: ${context}`}));
+ const kinds:AishiHangoutKind[]=owner==='mira'?['park','read']:owner==='lyra'?['read','cafe','park']:owner==='mana'?['cafe','park','read']:['park','cafe','read'];
+ return kinds.map(kind=>({id:`nearby-hangout-${owner}-${kind}`,owner,recipient:'aishi',activity:kind==='cafe'?'cafe':'park',...(kind==='read'?{parkActivity:'read' as const}:{}),fact:`Aishi is nearby. You can invite Aishi to ${aishiHangoutKinds[kind].label}. ${owner==='mira'?'This is a familiar daytime park visit; do not invite Aishi to a café or suggest a purchase. ':''}This is only an optional proposal. Both must walk normally after Aishi accepts. Do not claim acceptance, arrival, completion, or a past shared activity. Decline if your current plans leave no free time. Current facts: ${context}`}));
 }
 export function characterHangoutKind(owner:TownCharacter,id:string):AishiHangoutKind|undefined{
- if(owner==='mira')return;
- return (Object.keys(aishiHangoutKinds) as AishiHangoutKind[]).find(kind=>id===`nearby-hangout-${owner}-${kind}`);
+ const kind=(Object.keys(aishiHangoutKinds) as AishiHangoutKind[]).find(kind=>id===`nearby-hangout-${owner}-${kind}`);
+ return kind==='shop'||owner==='mira'&&kind==='cafe'?undefined:kind;
 }
-export const aishiHangoutKinds={park:{label:'Visit the park',area:'park',outcome:'spent a quiet break together by the park pond'},read:{label:'Read by the pond',area:'park',outcome:'read together by the park pond'},cafe:{label:'Take a café break',area:'cafe',outcome:'shared a quiet break at the Coffee Shop'}} as const;
+export const aishiHangoutKinds={park:{label:'Visit the park',area:'park',outcome:'spent a quiet break together by the park pond'},read:{label:'Read by the pond',area:'park',outcome:'read together by the park pond'},cafe:{label:'Take a café break',area:'cafe',outcome:'shared a quiet break at the Coffee Shop'},shop:{label:'Visit the outfit shop with Lyra',area:'market',outcome:'browsed the outfit shop with Lyra'}} as const;
 export type AishiHangoutKind=keyof typeof aishiHangoutKinds;
-export type AishiHangout={id:string;owner:TownCharacter;kind:AishiHangoutKind;phase:'travelling'|'sharing';reply:string;expires?:number};
+export type AishiHangout={id:string;owner:TownCharacter;kind:AishiHangoutKind;phase:'travelling'|'sharing';reply:string;expires?:number;guardianConsent?:string};
+export function validateAishiHangout(value:unknown):AishiHangout|undefined{
+ if(!isRecord(value)||typeof value.id!=='string'||!value.id||value.id.length>128||!townCharacterIds.includes(value.owner as TownCharacter)||!Object.prototype.hasOwnProperty.call(aishiHangoutKinds,String(value.kind))||!['travelling','sharing'].includes(String(value.phase))||typeof value.reply!=='string'||value.reply.length>200||typeof value.expires!=='number'||!Number.isFinite(value.expires))return;
+ if(value.kind==='shop'&&(value.owner!=='mana'||value.phase!=='travelling'||typeof value.guardianConsent!=='string'||!value.guardianConsent.trim()||value.guardianConsent.length>200))return;
+ return {id:value.id,owner:value.owner as TownCharacter,kind:value.kind as AishiHangoutKind,phase:value.phase as AishiHangout['phase'],reply:value.reply.trim(),expires:value.expires,...(value.kind==='shop'?{guardianConsent:(value.guardianConsent as string).trim()}:{})};
+}
 export type PhoneHangoutReply={accepted:boolean;text:string;hangoutId?:string;expires?:number};
 export const hangoutName=townCharacterName;
 export function aishiHangoutPrompt(owner:TownCharacter,kind:AishiHangoutKind,context:string,memories:SharedMemory[],remote=false){

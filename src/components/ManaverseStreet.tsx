@@ -1,3 +1,4 @@
+import {townArt} from '../core/townArt';
 import LanternFestivalScene,{type LanternSceneProps} from './LanternFestivalScene';
 import NeighborhoodTransfers from './NeighborhoodTransfers';
 import type {ManaverseArea} from './ManaverseMap';
@@ -13,6 +14,7 @@ import {activeDecorationObjects,townFestivities,type TownDecorationSettings} fro
 import {useContext,useEffect,useRef,useState} from 'react';
 import SceneViewport,{ScenePanContext} from './SceneViewport';
 import MapTransferArrow from './MapTransferArrow';
+import ManaverseDoor from './ManaverseDoor';
 import ResidentSprite from './ResidentSprite';
 import ManaSprite from './ManaSprite';
 import type {RoomContact} from '../core/roomPhone';
@@ -20,11 +22,6 @@ import OutdoorPetBot from './OutdoorPetBot';
 import type {OutdoorPetPosition} from './useOutdoorPetWalk';
 import {useSceneLine} from './SceneVoice';
 import {districtBuildings,streetPositionAt,streetLegAt,streetTripDuration,townHall,type TownBuilding,type StreetCharacter,type StreetDoor,type StreetPoint,type StreetTrip} from '../core/manaverseStreet';
-const doorArt={
- living:{x:24.4,y:71.8,width:6.8,height:22.5},
- library:{x:51.4,y:63.7,width:7.5,height:21},
- 'luna-home':{x:85.8,y:53.4,width:6.2,height:21},
-} satisfies Record<Exclude<StreetDoor,'park'|'square'>,{x:number;y:number;width:number;height:number}>;
 
 function useStreetWalk(trip:StreetTrip|undefined,position:StreetPoint){
  const [now,setNow]=useState(Date.now);
@@ -128,7 +125,7 @@ export default function ManaverseStreet({lanternScene,petBot,manaPosition,manaTr
    {showDecorations?'Return to map view':'View decorations'}</button>}
   <SceneViewport className="street-viewport" focus={showDecorations&&decorationTheme?.active?decorationFocus:undefined}>
   <div className={plaza?'manaverse-street manaverse-square':'manaverse-street'} role="group" aria-label={district?'Second Street':square?'Town Square':'Manaverse Street'}>
-   <img className="manaverse-street-art" src={`./companion-room/manaverse-${district?'second-street':square?'square':'street'}.webp`} alt="" draggable={false}/>
+   <img className="manaverse-street-art" src={townArt(`./companion-room/manaverse-${district?'second-street':square?'square':'street'}.webp`)} alt="" draggable={false}/>
    <WinterScenery area={district?'district':square?'square':'street'}/>
    <AutumnScenery area={district?'district':square?'square':'street'}/>
    <SpringScenery area={district?'district':square?'square':'street'}/>
@@ -138,18 +135,9 @@ export default function ManaverseStreet({lanternScene,petBot,manaPosition,manaTr
    {square&&<TownFestivities events={activeEvents} reaction={festivalReaction} settings={decorations} date={calendarDate}/>}
    {square&&<SquareFountainWater/>}
    <TownWeatherEffects/>
-   {!plaza&&(Object.keys(doorArt) as (keyof typeof doorArt)[]).map(destination=>{
-    const entry=doorArt[destination];
-    return <button key={destination} className="manaverse-street-door" type="button" aria-label={labels[destination]}
-     style={{left:`${entry.x}%`,top:`${entry.y}%`,width:`${entry.width}%`,height:`${entry.height}%`}}
-     onClick={()=>door(destination)}/>;
-   })}
-   {square&&<button className="manaverse-street-door" type="button" aria-label={townHall.name}
-    style={{left:`${townHall.door.x}%`,top:`${townHall.artBottom}%`,width:'6%',height:'16%'}}
-    onClick={()=>onBuilding?.('town-hall')}/>}
-   {district&&Object.entries(districtBuildings).map(([id,building])=><button key={id} className="manaverse-street-door" type="button" aria-label={building.name}
-    style={{left:`${building.door.x}%`,top:`${building.artBottom}%`,width:'7%',height:'24%'}}
-    onClick={()=>onBuilding?.(id as TownBuilding)}/>)}
+   {!plaza&&(['living','library','luna-home'] as const).map(destination=><ManaverseDoor key={destination} from="street" to={destination} className="manaverse-street-door" label={labels[destination]} onClick={()=>door(destination)}/>)}
+   {square&&<ManaverseDoor from="square" to="town-hall" className="manaverse-street-door" label={townHall.name} onClick={()=>onBuilding?.('town-hall')}/>}
+   {district&&Object.entries(districtBuildings).map(([id,building])=><ManaverseDoor key={id} from="district" to={id as TownBuilding} className="manaverse-street-door" label={building.name} onClick={()=>onBuilding?.(id as TownBuilding)}/>)}
    {plaza?<><MapTransferArrow from={district?'district':'square'} to={district?'square':'street'}
     label={district?'Return to Town Square':'Return to Manaverse Street'} onClick={onStreet}/>
     {square&&<MapTransferArrow from="square" to="district" label="Go to Second Street" onClick={onDistrict}/>}</>:<>

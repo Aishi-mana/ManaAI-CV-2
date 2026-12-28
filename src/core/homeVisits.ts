@@ -17,12 +17,12 @@ export type HomeVisit={id:string;host:TownCharacter;guest:TownCharacter;home:Man
 export type VisitPhase='travelling'|'welcome'|'sharing'|'goodbye'|'returning';
 export type VisitJourney={id:string;phase:VisitPhase;actors:Partial<Record<TownCharacter,TownWalkActor>>;origins:Partial<Record<TownCharacter,GatheringPresence>>;elapsed:number;aishiElapsed:number;shared:boolean;ending?:string};
 export const publicHome=(owner:TownCharacter):ManaverseArea=>owner==='mana'?'living':residentProfiles[owner].home;
-export function isAtOwnHome(owner:TownCharacter,p:GatheringPresence|undefined){return !!p&&!p.walking&&!p.blocked&&(owner==='mana'?p.area==='bedroom'||p.area==='living':p.area===residentProfiles[owner].home);}
+export function isAtOwnHome(owner:TownCharacter,p:GatheringPresence|undefined){return !!p&&!p.walking&&!p.blocked&&(owner==='mana'?p.area==='bedroom'||p.area==='living':p.area===residentProfiles[owner].home||p.area===residentProfiles[owner].upstairs);}
 export function homeVisitActivities(owner:TownCharacter):HomeVisitActivity[]{return owner==='luna'?['quiet','sketch']:owner==='nova'?['quiet','read','sketch']:['quiet','read'];}
 export function homeVisitPairActivities(host:TownCharacter,guest:TownCharacter){return homeVisitActivities(host).filter(activity=>guest==='luna'?activity!=='read':guest==='lyra'?activity!=='sketch':true);}
 export function homeVisitSpot(home:ManaverseArea,role:'host'|'guest'|'aishi'):StreetPoint{
  const index=['host','guest','aishi'].indexOf(role);
- return home==='living'?[{x:42,y:76},{x:50,y:76},{x:58,y:76}][index]:home==='library'?[{x:40,y:74},{x:49,y:74},{x:58,y:74}][index]:[{x:40,y:73},{x:49,y:73},{x:58,y:73}][index];
+ return home==='git-coffee-home'?[{x:36,y:80},{x:48,y:84},{x:58,y:80}][index]:home==='living'?[{x:42,y:76},{x:50,y:76},{x:58,y:76}][index]:home==='library'?[{x:40,y:74},{x:49,y:74},{x:58,y:74}][index]:[{x:40,y:73},{x:49,y:73},{x:58,y:73}][index];
 }
 export function homeVisitWindowAvailable(host:TownCharacter,guest:TownCharacter,now:Date,timeZone:string,events:readonly CustomTownEvent[],until=new Date(now.getTime()+20*60_000)){
  if(host==='mira'||guest==='mira')return false; // Family company uses the supervised native walker, not a solo visit journey.

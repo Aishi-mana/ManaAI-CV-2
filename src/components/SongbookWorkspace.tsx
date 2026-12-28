@@ -38,6 +38,11 @@ interface Props {
  onCompose:()=>void;
  onComposeAnime:()=>void;
  onDiscoverCover:(theme:string)=>void;
+ onLicensedCover:()=>void;
+ onLicensedImports:(enabled:boolean)=>void;
+ onOpeningHunt:()=>void;
+ onOpeningVote:(index:number,vote:'more'|'less')=>void;
+ onOpeningPicks:(enabled:boolean)=>void;
  onRemoveCoverIdea:(id:string)=>void;
  onPrepareCover:(id:string,rightsBasis:CoverRightsBasis,acknowledged:boolean)=>void;
  onQueueWebAudio:(id:string,rightsBasis:CoverRightsBasis,acknowledged:boolean)=>void;
@@ -65,7 +70,7 @@ const defaultVersion=(entry:SongbookEntry):AudioVersion=>entry.voiceMixPath?'man
 
 export default function SongbookWorkspace({
  name,state,status,busy,unavailableReason,voiceUnavailableReason,translationStatus,translationBusy,translationDraftUnavailableReason,voiceHandoffUnavailableReason,onCreateTranslation,onDraftTranslation,onEditTranslation,onSaveTranslationVersion,onRestoreTranslationVersion,onRemoveTranslation,
- onImportMelody,onEditMelody,onSeedMelody,onSyncMelody,onReviewMelody,onRemoveMelody,onExportMelody,onPrepareEnglishGuide,onCompose,onComposeAnime,onDiscoverCover,onRemoveCoverIdea,onPrepareCover,onQueueWebAudio,onSelectLocalCoverFolder,onApproveLocalCoverFolder,onSetWeeklyCoverEnabled,onSetCoverMusicPreference,onConvertVoice,onStop,onEnable,onCatchUp,onOpenStudio,onClose,
+ onImportMelody,onEditMelody,onSeedMelody,onSyncMelody,onReviewMelody,onRemoveMelody,onExportMelody,onPrepareEnglishGuide,onCompose,onComposeAnime,onDiscoverCover,onLicensedCover,onLicensedImports,onOpeningHunt,onOpeningVote,onOpeningPicks,onRemoveCoverIdea,onPrepareCover,onQueueWebAudio,onSelectLocalCoverFolder,onApproveLocalCoverFolder,onSetWeeklyCoverEnabled,onSetCoverMusicPreference,onConvertVoice,onStop,onEnable,onCatchUp,onOpenStudio,onClose,
 }:Props){
  const [now,setNow]=useState(()=>new Date());
  const [selectedId,setSelectedId]=useState('');
@@ -146,7 +151,7 @@ export default function SongbookWorkspace({
      <div className="songbook-feature-copy">
       <span className="songbook-eyebrow">HER LITTLE MUSIC CORNER</span>
       <h2>Another song, another little world.</h2>
-      <p>Mana writes the lyrics, makes an original recording, then brings it to life with her trained singing voice.</p>
+      <p>Mana writes the lyrics, makes an original recording, then brings it to life with the selected singing voice.</p>
       <div className="songbook-steps" aria-label="Song creation stages">
        <span>01 · Write</span><span>02 · Compose</span><span>03 · Sing</span>
       </div>
@@ -225,16 +230,20 @@ export default function SongbookWorkspace({
      </div>
      <span className="songbook-small-status">Off by default</span>
     </div>
+    <p className="songbook-muted">Mousey v2 automatically chooses the vocal octave for each new song. The backing stays in its original key.</p>
     <div className="songbook-cover-preference">
      <label htmlFor="songbook-music-preference">Her cover-song preference</label>
      <select id="songbook-music-preference" value={state.weeklyCovers.musicPreference}
       disabled={busy}
       onChange={event=>onSetCoverMusicPreference(event.target.value as CoverMusicPreference)}>
       <option value="any">Any music she likes</option>
+      <option value="japanese-anime">Japanese anime songs · CHiAKi + Mousey v2</option>
       <option value="english-anime">English anime-opening covers</option>
      </select>
-     {state.weeklyCovers.musicPreference==='english-anime'?
-      <p className="songbook-muted">Mana favors titles that suggest English anime openings or English vocal covers. She does not translate Japanese lyrics yet, verify the language from audio, or download recordings. Existing songs still require your permissions.</p>:
+     {state.weeklyCovers.musicPreference==='japanese-anime'?
+      <p className="songbook-muted">Mana chooses approved recordings with Japanese and anime title hints, such as “Anime OP Japanese”. Web runs download unused tracks from your authorized Subsonic playlist first. Without a match Mana checks reviewed audio or searches for ideas. Select Mousey v2 for singing.</p>:
+      state.weeklyCovers.musicPreference==='english-anime'?
+      <p className="songbook-muted">Mana favors titles that suggest English anime openings or English vocal covers. She does not translate Japanese lyrics yet. Titles are hints. For other songs, queue an existing English recording you can use. Existing songs still require your permissions.</p>:
       <p className="songbook-muted">Mana can choose among approved songs without a special genre preference.</p>}
     </div>
     <div className="songbook-weekly-grid">
@@ -265,7 +274,7 @@ export default function SongbookWorkspace({
      <article className="songbook-weekly-card">
       <span className="songbook-eyebrow">FRIDAY · WEB</span>
       <h3>From her discoveries</h3>
-      <p className="songbook-muted">Mana chooses from cleared web discoveries with owner-supplied audio. If none are ready, Friday saves a new idea for review, not a recording.{state.weeklyCovers.musicPreference==='english-anime'?' Anime-opening and English-vocal-cover sources receive priority.':''}</p>
+      <p className="songbook-muted">Queued recordings come first on Friday. With no queue, Mana can import a licensed single or save a web idea for review.{state.weeklyCovers.musicPreference==='english-anime'?' Anime-opening and English-vocal-cover sources receive priority.':''}</p>
       <span className="songbook-tag is-sung">{
        state.coverIdeas.filter(idea=>!!idea.approvedAudio&&!state.weeklyCovers.records.some(record=>record.sourceUrl===idea.url)).length
       } approved songs ready</span>
@@ -274,6 +283,41 @@ export default function SongbookWorkspace({
        <input type="checkbox" checked={state.weeklyCovers.web.enabled} disabled={busy}
         onChange={event=>onSetWeeklyCoverEnabled('web',event.target.checked)}/>
       </label>
+      {state.weeklyCovers.musicPreference==='japanese-anime'?
+       <button type="button" className="btn" disabled={busy||!!voiceUnavailableReason} onClick={onLicensedCover}>Find and download a Japanese anime song from my library</button>:<>
+      <label className="songbook-toggle">
+       <span>Let Mana explore English anime openings</span>
+       <input type="checkbox" checked={!!state.weeklyCovers.web.openingPicks} disabled={busy}
+        onChange={event=>onOpeningPicks(event.target.checked)}/>
+      </label>
+      {state.weeklyCovers.web.openingPicks?<p className="songbook-muted">
+       After queued songs, Mana checks The Day, Guren no Yumiya and ADAMAS first. Then she chooses new openings and searches the web. She only imports from Internet Archive or Wikimedia Commons with explicit CC BY 4.0 declarations for the song, English lyrics and recording. Uploader claims are unverified.
+      </p>:null}
+      {state.weeklyCovers.web.openingPicks?<>
+       <p className="songbook-muted">Mana keeps trying new openings while idle, even across restarts. She stops after saving one cover. Waits increase from 5 minutes to an hour. Close Songbook between rounds.</p>
+       {state.weeklyCovers.web.hunt&&<div>
+        <p>Search active · Round {state.weeklyCovers.web.hunt.round} · Next check when idle after {new Date(state.weeklyCovers.web.hunt.next).toLocaleString()}</p>
+        <button type="button" className="btn" disabled={busy} onClick={onOpeningHunt}>Stop ongoing search</button>
+       </div>}
+       {!!state.weeklyCovers.web.explored?.length&&<details><summary>Mana’s recent choices</summary>
+        <p>Mana keeps up to 36 suggestions, giving older votes priority. When a search comes up empty, she tries alternate English cover titles.</p>
+        {state.weeklyCovers.web.explored.map((a,i)=><div key={i}>
+         <strong>{a.song?a.song+' · ':''}{a.show}</strong>
+         <p>{a.why}</p>
+         <p>{a.result==='eligible'?'Eligible recording found':a.result==='miss'?'No eligible recording found':'English opening unconfirmed'}</p>
+         {(['more','less'] as const).map(v=><button type="button" className="btn" key={v} disabled={busy}
+          aria-pressed={a.vote===v} onClick={()=>onOpeningVote(i,v)}>{a.vote===v?'✓ ':''}{v==='more'?'More like this':'Less like this'}</button>)}
+        </div>)}
+       </details>}
+      </>:<>
+      <label className="songbook-toggle">
+       <span>Import a licensed song when the Friday queue is empty</span>
+       <input type="checkbox" checked={!!state.weeklyCovers.web.licensedImports} disabled={busy}
+        onChange={event=>onLicensedImports(event.target.checked)}/>
+      </label>
+      <p className="songbook-muted"> {state.weeklyCovers.musicPreference==='english-anime'?'The anime catalog starts with Scarborough Fair, sung by Makemi (CC BY-SA 3.0). After that, Friday searches for new ideas to review.':'Mana checks Josh Woodward singles from Internet Archive (CC BY 3.0).'} Music Studio keeps the credits. Nothing is published.</p>
+      </>}
+      <button className="btn" disabled={busy||!!voiceUnavailableReason} onClick={onLicensedCover} type="button">{state.weeklyCovers.web.openingPicks?(state.weeklyCovers.web.hunt?'Search again now':'Keep searching until Mana sings one'):'Find and cover a licensed song now'}</button></>}
       <p className="songbook-muted">Next Friday: {scheduleDateLabel(nextCoverDay(state.weeklyCovers,'web',now))} · 12:00</p>
      </article>
     </div>
@@ -347,7 +391,7 @@ export default function SongbookWorkspace({
          Queue audio for Friday
         </button>
        </div>
-       <p className="songbook-muted">You choose the file; Mana doesn't download or use audio from this page. Use Make cover now to preview in Studio, or queue the approved local recording for an automatic Friday cover.</p>
+       <p className="songbook-muted">You choose the file for this idea. Automatic imports use only the separate licensed catalog. Use Make cover now to preview in Studio, or queue the approved local recording for an automatic Friday cover.</p>
       </div>
       <div className="songbook-cover-actions">
        <button className="btn" type="button" onClick={()=>{setCoverSourceError('');void invoke('open_web_source',{url:idea.url}).catch(error=>setCoverSourceError('Could not open the source: '+String(error)));}}>Review source</button>
@@ -434,7 +478,7 @@ export default function SongbookWorkspace({
            preload="metadata" aria-label={(activeVersion==='mana'?"Mana's voice: ":'Guide recording: ')+selected.title}/>:
           <p className="songbook-player-prompt">Choose {activeVersion==='mana'?"Mana's singing voice":'the original guide'} above to load the recording.</p>}
          <div className="songbook-listening-foot">
-          {selected.voiceMixPath?<span>Mana's trained voice and the ACE-Step guide are saved separately.</span>:
+          {selected.voiceMixPath?<span>The converted vocal and the ACE-Step guide are saved separately.</span>:
            <span>The original guide WAV is safely recorded.</span>}
           {selected.seconds&&<span>Guide {durationLabel(selected.seconds)}{selected.voiceSeconds?' · Mana '+durationLabel(selected.voiceSeconds):''}</span>}
          </div>

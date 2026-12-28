@@ -23,6 +23,7 @@ mod vision;
 mod custom_voice;
 mod singing;
 mod memory_embeddings;
+mod licensed_music;
 mod web_search;
 
 #[tauri::command]
@@ -515,8 +516,15 @@ fn songbook_export_ustx(path: String, content: String) -> Result<(), String> {
     Ok(())
 }
 
-#[cfg_attr(mobile, tauri::mobile_entry_point)]
+// Desktop embeds the large frontend once, in the executable rather than in
+// each library output (rlib/staticlib/cdylib).
+#[cfg(mobile)]
+#[tauri::mobile_entry_point]
 pub fn run() {
+    run_with_context(tauri::generate_context!());
+}
+
+pub fn run_with_context(context: tauri::Context<tauri::Wry>) {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .manage(LlamaState::default())
@@ -587,6 +595,7 @@ pub fn run() {
             singing::singing_audio,
             singing::singing_import_track,
             singing::songbook_mix_translation_backing,
+            singing::japanese_library,
             singing::singing_local_cover_files,
             singing::singing_import_folder_track,
             singing::singing_library,
@@ -627,6 +636,8 @@ pub fn run() {
             start_llama,
             stop_llama,
             memory_embeddings::memory_embeddings,
+            licensed_music::opening_search_requested, licensed_music::licensed_cover_search,
+            licensed_music::licensed_cover_import,
             web_search::search_web,
             web_search::open_web_source,
             pause_llama_for_image,
@@ -649,7 +660,7 @@ pub fn run() {
             restore_backup_store,
             list_safety_backups
         ])
-        .build(tauri::generate_context!())
+        .build(context)
         .expect("error while building Mana")
         .run(|app, event| {
             // Make sure llama-server never outlives the app.

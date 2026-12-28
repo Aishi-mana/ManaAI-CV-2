@@ -1,4 +1,11 @@
+> Current source and remaining acceptance: [2026-12-19 documentation baseline](docs/DOCUMENTATION_BASELINE.md). Dated entries below retain their original verification scope.
+
 # Mana
+
+## Wardrobe acceptance — 2026-12-19
+
+All 48 originally missing wardrobe sets are complete (236 usable records). A new nearby Mana/Lyra shopping route requires separate agreements and actual escorted counter arrival; native Mana declined, so the positive child purchase remains open. Offscreen dialog focus wrapping is fixed and native-debug verified. An updated installer with these changes and the settled-return handoff is built and verified; the installed copy still needs an approved upgrade and retest. No sprite assets changed. See [current status](docs/CURRENT_STATUS.md), [the supervised flow](docs/manaverse/supervised-wardrobe-shopping.md) and [the proportion review](docs/manaverse/wardrobe-proportion-review.md).
+
 
 ## Current status — 2026-11-12
 

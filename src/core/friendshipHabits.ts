@@ -27,6 +27,8 @@ export function sharedFriendMoments(memories:readonly SharedMemory[],first:Frien
  let nextFuture=Infinity;
  for(const memory of friendshipPairMemories(memories,first,second)){
   if(!(memory.owner===first&&memory.with===second||memory.owner===second&&memory.with===first))continue;
+  // Schedule-only public co-presence is not a shared interaction or evidence of closeness.
+  if(memory.id.startsWith('offline-encounter:'))continue;
   const at=Date.parse(memory.at);
   if(!Number.isFinite(at)||/cancel|declin|invit|request|while-mana-slept|sleep-followup/i.test(`${memory.id} ${memory.activity}`))continue;
   if(at>now){nextFuture=Math.min(nextFuture,at);continue;}
@@ -71,11 +73,22 @@ export function friendshipHabitContext(owner:TownCharacter,memories:readonly Sha
  return habits.length?`\nFamiliar shared experiences (recorded facts, not feelings or commitments): ${JSON.stringify(habits.map(habit=>({friend:friendName(habit.first===owner?habit.second:habit.first),sharedMoments:habit.moments,activities:habit.activities,familiarActivities:habit.profile.filter(item=>item.sessions>=2).map(item=>({activity:friendActivityLabels[item.activity],separateSessions:item.sessions})),lastTogether:habit.lastTogether,catchingUpOpportunity:habit.catchingUp})))}. These may gently inform optional free-time invitations. Repeated activities suggest familiar options, never a proven favorite or an exclusive bond. Time apart only suggests an opportunity to catch up when both are free; never imply anyone missed, neglected or owes another person company. Keep variety and respect current availability. Do not infer affection levels, dislikes, loneliness, exclusivity, promises or automatic acceptance. Past company never proves anyone is present now.\n`:'';
 }
 
-export type FriendActivity='sketch'|'read'|'quiet'|'cafe'|'tinker'|'stars';
-export const friendActivityLabels:Record<FriendActivity,string>={sketch:'Sketching',read:'Reading',quiet:'Quiet company',cafe:'Café breaks',tinker:'Workbench time',stars:'Stargazing'};
+export type FriendActivity='sketch'|'read'|'quiet'|'cafe'|'tinker'|'stars'|'walk'|'garden'|'gardenWork'|'beach'|'beachCare'|'market'|'project'|'meal'|'celebration';
+export const friendActivityLabels:Record<FriendActivity,string>={sketch:'Sketching',read:'Reading',quiet:'Quiet company',cafe:'Café breaks',tinker:'Workbench time',stars:'Stargazing',walk:'Park walks',garden:'Community Garden visits',gardenWork:'Community Garden workdays',beach:'Dry-land beach outings',beachCare:'Beach clean-ups',market:'Market browsing',project:'Town project work',meal:'Shared home meals',celebration:'Town celebrations'};
 function rememberedActivity(moment:ReturnType<typeof sharedFriendMoments>[number]):FriendActivity|undefined{
  // Dialogue about a project is not evidence that its activity happened together.
  if(/project-update:|project-news:|phone|check-in|small-favor/i.test(`${moment.id} ${moment.activity}`))return;
+ // These labels are written only after the corresponding resident-led outing completes.
+ if(moment.activity==='shared town project work')return 'project';
+ if(moment.activity==='shared home meal')return 'meal';
+ if(moment.activity==='shared town celebration')return 'celebration';
+ if(/^(?:agreed quiet park-path walk|a quiet park walk)$/i.test(moment.activity))return 'walk';
+ if(/^(?:agreed Community Garden visit|A Community Garden visit)$/i.test(moment.activity))return 'garden';
+ if(/^(?:agreed Community Garden workday|A Community Garden workday)$/i.test(moment.activity))return 'gardenWork';
+ if(/^(?:agreed Shellglass Beach clean-up|A beach clean-up)$/i.test(moment.activity))return 'beachCare';
+ if(/^(?:agreed dry-land beach outing|A small beach outing)$/i.test(moment.activity))return 'beach';
+ if(/^(?:agreed market browsing trip|A market outing with friends)$/i.test(moment.activity))return 'market';
+ if(/^agreed (?:shoreline sketch outing|market sketch outing)$/i.test(moment.activity))return 'sketch';
  const identity=`${moment.id} ${moment.activity}`;
  const text=`${identity} ${moment.fact}`;
  if(/quiet[- ]company|quiet companionship/i.test(identity))return 'quiet';

@@ -1,0 +1,68 @@
+{
+  "id": "mana-kimono-outfit-match-v1",
+  "name": "Kimono outfit \u2014 fit and cleanup",
+  "layers": [
+    {
+      "slot": "dress",
+      "order": 4.3,
+      "attachment": {
+        "bone": "root",
+        "x": 180,
+        "y": 266,
+        "width": 100,
+        "height": 126.24434389140272
+      },
+      "image": "./companion-room/modular-v1/mana-kimono-outfit-match-v1/kimono-dress.webp"
+    },
+    {
+      "slot": "nearSleeve",
+      "image": "./companion-room/modular-v1/mana-kimono-outfit-match-v1/sleeve-near.webp",
+      "order": 4.4,
+      "attachment": {
+        "bone": "nearArm",
+        "x": -42.42588582104879,
+        "y": -12.273675403897721,
+        "width": 55.86699613919181,
+        "height": 93.89575842341361
+      }
+    },
+    {
+      "slot": "farSleeve",
+      "image": "./companion-room/modular-v1/mana-kimono-outfit-match-v1/sleeve-far.webp",
+      "order": 0.25,
+      "attachment": {
+        "bone": "farArm",
+        "x": -12.070177350725443,
+        "y": -12.273889995756587,
+        "width": 49.25509967971075,
+        "height": 106.99302208203837
+      }
+    },
+    {
+      "slot": "nearShoe",
+      "image": "./companion-room/modular-v1/mana-kimono-outfit-match-v1/shoe-near.webp",
+      "order": 3.1,
+      "attachment": {
+        "bone": "nearLeg",
+        "x": -25,
+        "y": 44.83660130718954,
+        "width": 50,
+        "height": 50.16339869281046,
+        "angle": -3
+      }
+    },
+    {
+      "slot": "farShoe",
+      "image": "./companion-room/modular-v1/mana-kimono-outfit-match-v1/shoe-far.webp",
+      "order": 1.25,
+      "attachment": {
+        "bone": "farLeg",
+        "x": -23,
+        "y": 48.99126637554585,
+        "width": 46,
+        "height": 48.00873362445415,
+        "angle": -3
+      }
+    }
+  ]
+}

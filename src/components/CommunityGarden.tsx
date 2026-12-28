@@ -1,3 +1,4 @@
+import {townArt} from '../core/townArt';
 import {gardenPlotGeometry,gardenPlotStyle,gardenPlotOutline,gardenPlantSpots} from '../core/gardenPlantLayout';
 import {useEffect,useRef,useState} from 'react';
 import SceneViewport from './SceneViewport';
@@ -12,34 +13,35 @@ import {TownWeatherEffects} from './TownWeather';
 import WinterScenery from './WinterScenery';
 import AutumnScenery from './AutumnScenery';
 import FlowerScenery from './FlowerScenery';
+import {SceneInteractionDialog} from './SceneInteraction';
 import {availableGardenTasks,gardenApproach,gardenBeds,gardenCrops,gardenEntry,gardenReady,gardenStage,gardenTaskLabel,type CommunityGardenState,type GardenBed,type GardenBedId,type GardenJob,type GardenTask} from '../core/communityGarden';
 import type {GatheringPresence} from '../core/workforce';
 type Original='mana'|'luna'|'lyra';
 export default function CommunityGarden({shown,state,day,job,original,diving,busy,working,onAction,onExit,onOriginalPresence,onOriginalExit,petBot}:{shown:boolean;state:CommunityGardenState;day:string;job?:GardenJob;original?:Original;diving:boolean;busy:boolean;working?:GardenTask;onAction:(task:GardenTask)=>void;onExit:()=>void;onOriginalPresence:(actor:Original,presence:GatheringPresence)=>void;onOriginalExit:(actor:Original)=>void;petBot?:OutdoorPetPosition}){
- const [selected,setSelected]=useState<GardenBedId>('west');
+ const [selected,setSelected]=useState<GardenBedId>('west'),[open,setOpen]=useState(false);
  const bed=state.beds.find(b=>b.id===selected)!,tasks=availableGardenTasks(state,day,'aishi').filter(t=>t.bed===selected);
  const reserved=job?.phase!=='returning'&&job?.task.bed===selected;
+ useEffect(()=>{if(!shown)setOpen(false);},[shown]);
  return <div className="companion-room-body manaverse-outside" hidden={!shown}>
-  <section className="garden-controls" aria-label="Community Garden beds">
-   <strong>{gardenBeds.find(b=>b.id===selected)!.name} · {bed.crop?gardenCrops[bed.crop].name:'Unplanted'}</strong>
-   <p>{gardenStage(bed)}{bed.crop&&!gardenReady(bed)?` · ${bed.wateredOn===day?'Watered today':'Needs water'}`:''} · Garden harvests: {state.harvests}</p>
-   {!diving&&<p>Dive in to plant, water, tend, or gather. Friends may help during their park breaks.</p>}
-   {reserved&&<p>A friend is caring for this bed.</p>}
-   {diving&&tasks.map(t=><button className="btn" key={`${t.action}-${t.crop??''}`} disabled={busy||!!working||reserved} onClick={()=>onAction(t)}>{gardenTaskLabel(t)}</button>)}
-   {(state.stock?.length??0)>=64&&<p>The basket shelf is full. Share a harvest before gathering more.</p>}
-   {working&&<p role="status">Walking over and {gardenTaskLabel(working).toLowerCase()}…</p>}
-  </section>
   <SceneViewport className="garden-viewport" label="Community Garden. Drag to look around.">
    <div className="district-interior community-garden-scene" role="group" aria-label="Community Garden">
-    <img className="manaverse-street-art" src="./companion-room/manaverse-community-garden.webp" alt="Three raised planting beds surrounded by stone paths, with the park gate to the south" draggable={false}/>
+    <img className="manaverse-street-art" src={townArt("./companion-room/manaverse-community-garden.webp")} alt="Three raised planting beds surrounded by stone paths, with the park gate to the south" draggable={false}/>
     <WinterScenery area="community-garden"/><AutumnScenery area="community-garden"/>
     <FlowerScenery season="spring" area="community-garden"/><FlowerScenery season="summer" area="community-garden"/><TownWeatherEffects/>
-    {state.beds.map(b=><button key={b.id} className="garden-bed-button" style={gardenPlotStyle(b.id)} aria-label={`${gardenBeds.find(p=>p.id===b.id)!.name}: ${b.crop?gardenCrops[b.crop].name:'empty'}, ${gardenStage(b)}`} aria-pressed={b.id===selected} onClick={()=>setSelected(b.id)}><GardenPlants bed={b}/><svg className="garden-bed-outline" viewBox={`0 0 ${gardenPlotGeometry[b.id].width} ${gardenPlotGeometry[b.id].height}`} aria-hidden="true"><polygon points={gardenPlotOutline(b.id)}/></svg></button>)}
+    {state.beds.map(b=><button key={b.id} className="garden-bed-button" style={gardenPlotStyle(b.id)} aria-label={`${gardenBeds.find(p=>p.id===b.id)!.name}: ${b.crop?gardenCrops[b.crop].name:'empty'}, ${gardenStage(b)}. Open bed details`} aria-pressed={b.id===selected&&open} onClick={()=>{setSelected(b.id);setOpen(true);}}><GardenPlants bed={b}/><svg className="garden-bed-outline" viewBox={`0 0 ${gardenPlotGeometry[b.id].width} ${gardenPlotGeometry[b.id].height}`} aria-hidden="true"><polygon points={gardenPlotOutline(b.id)}/></svg></button>)}
     {original&&job&&<OriginalGardener actor={original} job={job} shown={shown} onPresence={onOriginalPresence} onExit={onOriginalExit}/>}
     {petBot&&<OutdoorPetBot point={petBot.point} facing={petBot.facing}/>}
     <MapTransferArrow from="community-garden" to="park" label="Return to the park" onClick={onExit}/>
    </div>
   </SceneViewport>
+  {shown&&open&&<SceneInteractionDialog title={`${gardenBeds.find(p=>p.id===selected)!.name} · ${bed.crop?gardenCrops[bed.crop].name:'Unplanted'}`} onClose={()=>setOpen(false)}><section className="garden-controls" aria-label="Community Garden bed details">
+   <p>{gardenStage(bed)}{bed.crop&&!gardenReady(bed)?` · ${bed.wateredOn===day?'Watered today':'Needs water'}`:''} · Garden harvests: {state.harvests}</p>
+   {!diving&&<p>Dive in to plant, water, tend, or gather. Friends may help during their park breaks.</p>}
+   {reserved&&<p>A friend is caring for this bed.</p>}
+   {diving&&tasks.map(t=><button className="btn" key={`${t.action}-${t.crop??''}`} disabled={busy||!!working||reserved} onClick={()=>{onAction(t);setOpen(false);}}>{gardenTaskLabel(t)}</button>)}
+   {(state.stock?.length??0)>=64&&<p>The basket shelf is full. Share a harvest before gathering more.</p>}
+   {working&&<p role="status">Walking over and {gardenTaskLabel(working).toLowerCase()}…</p>}
+  </section></SceneInteractionDialog>}
  </div>;
 }
 function OriginalGardener({actor,job,shown,onPresence,onExit}:{actor:Original;job:GardenJob;shown:boolean;onPresence:(actor:Original,p:GatheringPresence)=>void;onExit:(actor:Original)=>void}){

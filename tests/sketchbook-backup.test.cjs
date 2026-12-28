@@ -39,6 +39,7 @@ function otherModule(name){
    if(key==='GAME_DEV_KEY')return 'mana.game_dev.v1';
    if(key==='ROOM_KEY')return 'mana.companion_room.v1';
    if(key==='MUSIC_DRAFTS_KEY')return 'mana.music_drafts.v1';
+   if(key==='CHARACTER_BUILDER_KEY')return 'mana.character_builder.v1';
    if(key==='upgradeCustomVoice')return value=>value;
    if(key==='validateInitiative')return value=>value??{music:{songs:[]},studio:{projects:[]}};
    if(key==='validateCodeGames')return value=>value??{games:[],reports:[]};

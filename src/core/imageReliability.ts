@@ -45,6 +45,10 @@ export function chooseReadyImageModel<T extends LocalImageModel>(
  if(typeof preferred==='string'&&checkpointPattern.test(preferred)){
   const known=models.find(model=>model.name===preferred);
   if(known)return known;
+  if(options.preferredModel==='Illustrious-XL-v2.0.safetensors'&&!options.preferEfficientModel){
+   const fallback=models.find(model=>model.kind==='qwen');
+   if(fallback)return fallback;
+  }
  }
  if(options.preferEfficientModel){
   return models.find(model=>model.kind==='sd1'&&model.name.toLowerCase()==='photon_v1.safetensors')??

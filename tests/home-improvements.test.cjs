@@ -48,7 +48,8 @@ test('saving prioritizes an existing project and paying for supplies does not sp
 });
 
 function runtime(owner='mana',coins=200,owned=false){
- let now=owner==='bram'?base+6*3600000:base,perf=0,journey;const completed=[],timers=[],tasks=[],effects=[],room={current:{homeImprovements:{goals:[goal(owner)],checked:{}},economy:wallet(owner,coins)}};
+ let now=owner==='neri'?base+2*86400000:owner==='pax'?base+3*86400000:owner==='bram'?base+6*3600000:owner==='gem'?base+3600000:base,perf=0,journey;const completed=[],timers=[],tasks=[],effects=[],room={current:{homeImprovements:{goals:[goal(owner)],checked:{}},economy:wallet(owner,coins)}};
+ for(let attempt=0;attempt<7*48&&!home.improvementWindow(owner,new Date(now),zone,[]);attempt++)now+=30*60000;
  if(owned){room.current.homeImprovements.goals[0].purchasedAt=new Date(base-500).toISOString();room.current.economy.processed.push(home.homePurchaseKey(goal(owner)));}
  const origin={area:home.improvementHome(owner),point:{x:40,y:73},walking:false},opts={enabled:true,ready:true,busy:false,sheltering:false,events:[],objects:[],done:g=>completed.push(g),presence:()=>({[owner]:origin}),free:id=>id===owner,decide:async()=>'{"item":"lamp","spot":"left","reason":"A warm corner."}'};
  class ClockDate extends Date{constructor(...args){super(...(args.length?args:[now]));}static now(){return now;}}

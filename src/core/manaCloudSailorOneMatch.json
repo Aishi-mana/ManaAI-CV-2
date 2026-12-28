@@ -1,0 +1,80 @@
+{
+  "id": "mana-cloud-sailor-one-match-v1",
+  "name": "Cloud sailor (original) outfit \u2014 fit and cleanup",
+  "layers": [
+    {
+      "slot": "top",
+      "image": "./companion-room/modular-v1/mana-cloud-sailor-one-match-v1/sailor-blouse.webp",
+      "order": 4.3,
+      "attachment": {
+        "bone": "root",
+        "x": 189,
+        "y": 266,
+        "width": 78,
+        "height": 84.94145199063232
+      }
+    },
+    {
+      "slot": "nearSleeve",
+      "image": "./companion-room/modular-v1/mana-cloud-sailor-one-match-v1/sleeve-near.webp",
+      "order": 4.4,
+      "attachment": {
+        "bone": "nearArm",
+        "x": -42.42588582104879,
+        "y": -12.273675403897721,
+        "width": 55.86699613919181,
+        "height": 124.00384657063604
+      }
+    },
+    {
+      "slot": "farSleeve",
+      "image": "./companion-room/modular-v1/mana-cloud-sailor-one-match-v1/sleeve-far.webp",
+      "order": 0.25,
+      "attachment": {
+        "bone": "farArm",
+        "x": -12.070177350725443,
+        "y": -12.273889995756587,
+        "width": 49.25509967971075,
+        "height": 130.45138521232485
+      }
+    },
+    {
+      "slot": "bottom",
+      "image": "./companion-room/modular-v1/mana-cloud-sailor-one-match-v1/pleated-skirt.webp",
+      "order": 3.4,
+      "attachment": {
+        "bone": "root",
+        "x": 183,
+        "y": 322,
+        "width": 91,
+        "height": 70.6268656716418
+      }
+    },
+    {
+      "slot": "nearShoe",
+      "image": "./companion-room/modular-v1/mana-cloud-sailor-one-match-v1/near-sock-shoe.webp",
+      "order": 3.1,
+      "attachment": {
+        "bone": "nearLeg",
+        "x": -25,
+        "y": 36.72185430463576,
+        "width": 50,
+        "height": 58.27814569536424,
+        "angle": -3
+      }
+    },
+    {
+      "slot": "farShoe",
+      "image": "./companion-room/modular-v1/mana-cloud-sailor-one-match-v1/far-sock-shoe.webp",
+      "order": 1.25,
+      "attachment": {
+        "bone": "farLeg",
+        "x": -23,
+        "y": 34.36607142857143,
+        "width": 46,
+        "height": 62.63392857142857,
+        "angle": -3
+      }
+    }
+  ]
+}

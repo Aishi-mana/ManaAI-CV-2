@@ -1,0 +1,388 @@
+{
+  "version": 2,
+  "resident": "banan",
+  "age": "adult",
+  "status": "Approved compact Banan design, consistent whole-source set",
+  "canvas": 443,
+  "floor": 435,
+  "columns": 4,
+  "rows": 5,
+  "slots": [
+    "idle",
+    "blink",
+    "think",
+    "wave",
+    "read",
+    "sketch",
+    "work",
+    "window",
+    "sleep",
+    "drag",
+    "rest",
+    "play",
+    "walk-contact-a",
+    "walk-down-a",
+    "walk-pass-a",
+    "walk-up-a",
+    "walk-contact-b",
+    "walk-down-b",
+    "walk-pass-b",
+    "walk-up-b"
+  ],
+  "assets": {
+    "idle": "./companion-room/banan-template-v2/banan-idle.webp",
+    "blink": "./companion-room/banan-template-v2/banan-blink.webp",
+    "think": "./companion-room/banan-template-v2/banan-think.webp",
+    "wave": "./companion-room/banan-template-v2/banan-wave.webp",
+    "read": "./companion-room/banan-template-v2/banan-read.webp",
+    "sketch": "./companion-room/banan-template-v2/banan-sketch.webp",
+    "work": "./companion-room/banan-template-v2/banan-work.webp",
+    "window": "./companion-room/banan-template-v2/banan-window.webp",
+    "sleep": "./companion-room/banan-template-v2/banan-sleep.webp",
+    "drag": "./companion-room/banan-template-v2/banan-drag.webp",
+    "rest": "./companion-room/banan-template-v2/banan-rest.webp",
+    "play": "./companion-room/banan-template-v2/banan-play.webp",
+    "walk-contact-a": "./companion-room/banan-template-v2/banan-walk-contact-a.webp",
+    "walk-down-a": "./companion-room/banan-template-v2/banan-walk-down-a.webp",
+    "walk-pass-a": "./companion-room/banan-template-v2/banan-walk-pass-a.webp",
+    "walk-up-a": "./companion-room/banan-template-v2/banan-walk-up-a.webp",
+    "walk-contact-b": "./companion-room/banan-template-v2/banan-walk-contact-b.webp",
+    "walk-down-b": "./companion-room/banan-template-v2/banan-walk-down-b.webp",
+    "walk-pass-b": "./companion-room/banan-template-v2/banan-walk-pass-b.webp",
+    "walk-up-b": "./companion-room/banan-template-v2/banan-walk-up-b.webp"
+  },
+  "metrics": {
+    "idle": {
+      "bounds": [
+        109,
+        55,
+        335,
+        435
+      ],
+      "uniformSheetScale": 1.7757009345794392,
+      "sha256": "c1ff9a2335040f6d097b97e55feaeb48711e4f86cf75c3204f294cc423cea5e0"
+    },
+    "blink": {
+      "bounds": [
+        110,
+        57,
+        334,
+        435
+      ],
+      "uniformSheetScale": 1.7757009345794392,
+      "sha256": "a2521c40611a601ae2b1af866b01eb5e38a463d895f5241074ef5135176880c4"
+    },
+    "think": {
+      "bounds": [
+        109,
+        55,
+        335,
+        435
+      ],
+      "uniformSheetScale": 1.7757009345794392,
+      "sha256": "fd6b0a372bac9fb789e0d3d39e36c14d4aacbf8d8ec56336890c2ff0438c6a68"
+    },
+    "wave": {
+      "bounds": [
+        109,
+        57,
+        351,
+        435
+      ],
+      "uniformSheetScale": 1.7757009345794392,
+      "sha256": "83809b86d073228b51ef93d10f7b7b1add94a8a61df70aa99455176c751f3def"
+    },
+    "read": {
+      "bounds": [
+        109,
+        60,
+        338,
+        435
+      ],
+      "uniformSheetScale": 1.7757009345794392,
+      "sha256": "12f3da4558ea662a627fbce21a5f7eed1ec049376664f4dac41b278382936bb4"
+    },
+    "sketch": {
+      "bounds": [
+        110,
+        60,
+        334,
+        435
+      ],
+      "uniformSheetScale": 1.7757009345794392,
+      "sha256": "08c1b0e7bcb98373311b4ae72b8df65262cf69825b0122a94c4a0fde690b1521"
+    },
+    "work": {
+      "bounds": [
+        111,
+        62,
+        333,
+        435
+      ],
+      "uniformSheetScale": 1.7757009345794392,
+      "sha256": "9b40c3ad879cde8a0b4be654c65e4c51e88b2fe1fe127c61a7baa132dbd92e25"
+    },
+    "window": {
+      "bounds": [
+        110,
+        61,
+        334,
+        435
+      ],
+      "uniformSheetScale": 1.7757009345794392,
+      "sha256": "d22e59f323ce2f66c47a8b0e73a49b9647463e13328b9b300e7362c6aa2441da"
+    },
+    "sleep": {
+      "bounds": [
+        17,
+        113,
+        428,
+        330
+      ],
+      "uniformSheetScale": 1.7757009345794392,
+      "sha256": "7280be0093da7885be3d27ef29328254bb0788d200e7278d0197375652b383b9"
+    },
+    "drag": {
+      "bounds": [
+        112,
+        83,
+        357,
+        435
+      ],
+      "uniformSheetScale": 1.7757009345794392,
+      "sha256": "61a046c567cd18df73bdf4d99e5512f1033a1ccc7ed3bff49a67bbbf1e827834"
+    },
+    "rest": {
+      "bounds": [
+        103,
+        128,
+        392,
+        435
+      ],
+      "uniformSheetScale": 1.7757009345794392,
+      "sha256": "37943aa32e2d7930f90dee13ff34e9e848bc03bef1d23876c705e3d66526432b"
+    },
+    "play": {
+      "bounds": [
+        112,
+        83,
+        352,
+        435
+      ],
+      "uniformSheetScale": 1.7757009345794392,
+      "sha256": "60453a66d010814859b797da7723130642d4f3bb2dc792086716588422f220d3"
+    },
+    "walk-contact-a": {
+      "bounds": [
+        113,
+        83,
+        330,
+        435
+      ],
+      "uniformSheetScale": 1.7757009345794392,
+      "sha256": "fa7eee6580550eb6c129ef264de49e30655712139e5cfe6c1ffeb65c3d9832f9",
+      "wholeFrameTranslation": [
+        0,
+        0
+      ]
+    },
+    "walk-down-a": {
+      "bounds": [
+        116,
+        84,
+        331,
+        435
+      ],
+      "uniformSheetScale": 1.7757009345794392,
+      "sha256": "59a7e6ffe10c2460543d59439beaf9724767afedd313ea720bf5d53adab76985",
+      "wholeFrameTranslation": [
+        2,
+        0
+      ]
+    },
+    "walk-pass-a": {
+      "bounds": [
+        116,
+        83,
+        329,
+        429
+      ],
+      "uniformSheetScale": 1.7757009345794392,
+      "sha256": "5433e89fe3087abaa8c3a91fef1b70572419ca782caa0249431729448d6fb40d",
+      "wholeFrameTranslation": [
+        1,
+        -6
+      ]
+    },
+    "walk-up-a": {
+      "bounds": [
+        117,
+        83,
+        335,
+        435
+      ],
+      "uniformSheetScale": 1.7757009345794392,
+      "sha256": "bdf955158be0883fe563f54e651d8cb2fdd86a23e18ea30523e1c05bda728a05",
+      "wholeFrameTranslation": [
+        2,
+        0
+      ]
+    },
+    "walk-contact-b": {
+      "bounds": [
+        115,
+        83,
+        330,
+        438
+      ],
+      "uniformSheetScale": 1.7757009345794392,
+      "sha256": "ced59b1e65d58b0ff04ad3508636b1b9195ac6520f2b6d18a48554ad3fb9452e",
+      "wholeFrameTranslation": [
+        1,
+        3
+      ]
+    },
+    "walk-down-b": {
+      "bounds": [
+        115,
+        83,
+        331,
+        442
+      ],
+      "uniformSheetScale": 1.7757009345794392,
+      "sha256": "ffe78197a23c1c314d7847e986de1e867e19a1f02e408bb9e5b2196ec3f9504f",
+      "wholeFrameTranslation": [
+        1,
+        7
+      ]
+    },
+    "walk-pass-b": {
+      "bounds": [
+        113,
+        84,
+        330,
+        439
+      ],
+      "uniformSheetScale": 1.7757009345794392,
+      "sha256": "ccce4953d10487c0361dff843e57ae7af6d478c1c595f92c94fe7aa5ea52e877",
+      "wholeFrameTranslation": [
+        0,
+        4
+      ]
+    },
+    "walk-up-b": {
+      "bounds": [
+        114,
+        84,
+        336,
+        436
+      ],
+      "uniformSheetScale": 1.7757009345794392,
+      "sha256": "3dcb7283e18124b126bcaf37339bc55741bb9ca78dba4d0bdc00bdae821f67f2",
+      "wholeFrameTranslation": [
+        0,
+        1
+      ]
+    }
+  },
+  "walk": {
+    "frameMs": 90,
+    "frames": [
+      "./companion-room/banan-template-v2/banan-walk-contact-a.webp",
+      "./companion-room/banan-template-v2/banan-walk-down-a.webp",
+      "./companion-room/banan-template-v2/banan-walk-pass-a.webp",
+      "./companion-room/banan-template-v2/banan-walk-up-a.webp",
+      "./companion-room/banan-template-v2/banan-walk-contact-b.webp",
+      "./companion-room/banan-template-v2/banan-walk-down-b.webp",
+      "./companion-room/banan-template-v2/banan-walk-pass-b.webp",
+      "./companion-room/banan-template-v2/banan-walk-up-b.webp"
+    ],
+    "sourceFrameOrder": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "templateSource": "Lyra-reference low-step Banan walk; whole set regenerated together",
+    "alignment": [
+      {
+        "pose": "walk-contact-a",
+        "translation": [
+          0,
+          0
+        ],
+        "correlation": 0.9999999999999998
+      },
+      {
+        "pose": "walk-down-a",
+        "translation": [
+          2,
+          0
+        ],
+        "correlation": 0.9514906480053851
+      },
+      {
+        "pose": "walk-pass-a",
+        "translation": [
+          1,
+          -6
+        ],
+        "correlation": 0.937154755007909
+      },
+      {
+        "pose": "walk-up-a",
+        "translation": [
+          2,
+          0
+        ],
+        "correlation": 0.9619336137570669
+      },
+      {
+        "pose": "walk-contact-b",
+        "translation": [
+          1,
+          3
+        ],
+        "correlation": 0.903969249116636
+      },
+      {
+        "pose": "walk-down-b",
+        "translation": [
+          1,
+          7
+        ],
+        "correlation": 0.9280478801389532
+      },
+      {
+        "pose": "walk-pass-b",
+        "translation": [
+          0,
+          4
+        ],
+        "correlation": 0.9178150461062403
+      },
+      {
+        "pose": "walk-up-b",
+        "translation": [
+          0,
+          1
+        ],
+        "correlation": 0.9110314058602165
+      }
+    ]
+  },
+  "atlas": "./companion-room/banan-template-v2/banan-full-template.webp",
+  "proportions": {
+    "heads": 3.25,
+    "standingHeight": 380,
+    "sharedCanvasWidth": 186.52631578947367,
+    "templateReference": "public/companion-room/luna-template-v1/luna-full-template.webp",
+    "visibleHeight": 160
+  },
+  "method": "One built-in ImageGen complete full-body sheet; one common sheet scale, whole-figure registration and lossless encoding.",
+  "approvedReference": "work/town-events/banan-standing-v2/banan-standing.png"
+}

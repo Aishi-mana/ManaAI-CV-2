@@ -1,0 +1,7 @@
+{
+  "method": "Built-in ImageGen edit; fixed-scale crop, registration and lossless WebP encoding",
+  "reference": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-b8ea4af2-8660-4436-b0f5-bc4962f85d8c.png",
+  "output": "C:/Users/Admin/.codex/generated_images/01a148f8-8892-73c0-ab61-f3b5fcf0462e/exec-955c492a-f7b8-4782-97ba-9811f19fcb16.png",
+  "prompt": "Repair ONLY the gait in this Office Coffee sprite sheet. Keep exact same girl, cel shaded anime style, face, hair, costume and body proportions. Produce a transparent 3 by 3 grid, nine equal square cells, each full character with generous margins. Cell0 neutral idle anchor. Cells1-8 ONE complete gentle WALK cycle facing right, NOT marching. CRITICAL anatomical leg identity: her LEFT trouser leg has a cream vertical seam, her RIGHT leg is plain dark. Cells1-4 LEFT striped leg moves from FORWARD contact through planted under torso to BACK, while RIGHT plain leg swings FORWARD. Cells5-8 RIGHT PLAIN leg is visibly FORWARD at contact and LEFT STRIPED leg is BEHIND, then plain leg planted and striped leg swings forward. Make second contact unmistakably opposite leg; do NOT repeat same leading foot. Both feet near floor, tiny heel lift, knees never lifted high. Consistent head size and torso, no camera shifts. Free relaxed counter-swinging arms, notebook tucked in satchel. No icons, text, shadows or ground.",
+  "assets": "public/companion-room/cel/workforce/office-coffee-walk-{1..8}-v5.webp"
+}

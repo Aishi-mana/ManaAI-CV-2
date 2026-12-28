@@ -22,7 +22,7 @@ fn web_url(raw: &str) -> Result<tauri::Url, String> {
     Ok(url)
 }
 
-fn search(query: &str) -> Result<Vec<WebSource>, String> {
+fn search(query: &str, videos: bool) -> Result<Vec<WebSource>, String> {
     let mut command = Command::new("curl.exe");
     #[cfg(windows)]
     {
@@ -48,7 +48,11 @@ fn search(query: &str) -> Result<Vec<WebSource>, String> {
             "--data-urlencode",
             "format=json",
             "--data-urlencode",
-            "categories=general",
+            if videos {
+                "engines=youtube"
+            } else {
+                "categories=general"
+            },
             SEARCH_URL,
         ])
         .stdin(Stdio::null())
@@ -61,10 +65,10 @@ fn search(query: &str) -> Result<Vec<WebSource>, String> {
     if !output.status.success() {
         return Err("Local SearXNG could not return search results. Check that it is running with JSON search enabled.".into());
     }
-    parse_sources(&output.stdout)
+    parse_sources(&output.stdout, videos)
 }
 
-fn parse_sources(body: &[u8]) -> Result<Vec<WebSource>, String> {
+fn parse_sources(body: &[u8], videos: bool) -> Result<Vec<WebSource>, String> {
     #[derive(Deserialize)]
     struct SearchResult {
         url: String,
@@ -85,8 +89,17 @@ fn parse_sources(body: &[u8]) -> Result<Vec<WebSource>, String> {
         .into_iter()
         .filter_map(|result| {
             let url = web_url(&result.url).ok()?;
-            let snippet: String = result.content?.trim().chars().take(850).collect();
-            if snippet.is_empty() || url.as_str().len() > 2048 || !seen.insert(url.to_string()) {
+            let snippet: String = result
+                .content
+                .unwrap_or_default()
+                .trim()
+                .chars()
+                .take(850)
+                .collect();
+            if (snippet.is_empty() && !videos)
+                || url.as_str().len() > 2048
+                || !seen.insert(url.to_string())
+            {
                 return None;
             }
             let title = result
@@ -101,21 +114,25 @@ fn parse_sources(body: &[u8]) -> Result<Vec<WebSource>, String> {
             Some(WebSource {
                 url: url.to_string(),
                 title,
-                snippets: vec![snippet],
+                snippets: if snippet.is_empty() {
+                    vec![]
+                } else {
+                    vec![snippet]
+                },
             })
         })
-        .take(5)
+        .take(if videos { 10 } else { 5 })
         .collect())
 }
 
 #[tauri::command]
-pub async fn search_web(query: String) -> Result<Vec<WebSource>, String> {
+pub async fn search_web(query: String, videos: Option<bool>) -> Result<Vec<WebSource>, String> {
     let query = query.trim();
     if query.is_empty() || query.chars().count() > 600 || query.split_whitespace().count() > 75 {
         return Err("Enter a question of up to 600 characters and 75 words.".into());
     }
     let query = query.to_owned();
-    tauri::async_runtime::spawn_blocking(move || search(&query))
+    tauri::async_runtime::spawn_blocking(move || search(&query, videos == Some(true)))
         .await
         .map_err(|_| "Web search was interrupted.")?
 }
@@ -135,6 +152,13 @@ mod tests {
     use super::*;
 
     #[test]
+    fn video_titles_can_have_empty_snippets() {
+        let data =
+            br#"{"results":[{"title":"Opening","url":"https://www.youtube.com/watch?v=1"}]}"#;
+        assert_eq!(parse_sources(data, true).unwrap().len(), 1);
+        assert!(parse_sources(data, false).unwrap().is_empty());
+    }
+    #[test]
     fn parses_searxng_results_and_excludes_duplicates_unsafe_or_empty_sources() {
         let sources = parse_sources(
             br#"{"results":[
@@ -143,6 +167,7 @@ mod tests {
             {"url":"https://example.net/","title":"Empty","content":null},
             {"url":"https://example.org/","title":"Duplicate","content":"Evidence"}
         ]}"#,
+            false,
         )
         .unwrap();
         assert_eq!(sources.len(), 1);

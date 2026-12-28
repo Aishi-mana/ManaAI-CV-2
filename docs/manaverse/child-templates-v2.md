@@ -1,0 +1,11 @@
+# Child reference proportions, revision 2
+
+This supersedes the first Mana/Mira batch. The user's three-age reference is preserved in `work/town-events/child-templates-v2/proportion-guide.png`. Both characters use the small middle figure as their anatomy guide: a large round head, compact torso and short limbs, targeting roughly two heads tall. Luna remains unchanged.
+
+The child standing artwork occupies 300 pixels on the common 443-pixel frame, versus the adult template's 420 pixels. Feet share the 435-pixel baseline. The relative height is baked into the artwork. The sizing manifest supplies the SAME canvas display width as Luna, so `avatarProportions` does not normalize the shorter artwork back to the previous 144-pixel child height. Ordinary scene zoom and responsive scaling still apply to the whole scene equally.
+
+Mana retains 24 frames and Mira 20, including eight-frame walks. Walks were regenerated against the revised idle reference; Mana's opposite-contact leg assignments were corrected using her asymmetric socks as a visible check. Normal-speed previews use 90 ms/frame, and inspection previews use 180 ms/frame. Walking heads retain one viewing direction. The generated art remains subject to visual review; successful playback tests do not certify animation quality.
+
+Final assets: `public/companion-room/mana-template-v2` and `public/companion-room/mira-template-v2`. Pose order, registration and hashes: `mana-full-template-v2.json` and `mira-full-template-v2.json`. Built-in ImageGen prompts and selected source paths: `child-template-prompts-v2.json`. Packaging only extracts, uniformly scales, registers, pads and losslessly encodes complete generated figures.
+
+Review files under `work/town-events/child-templates-v2` include `walk-comparison.gif`, `walk-comparison-slow.gif`, `age-size-comparison.png`, room sleep screenshots, and each character's full sheet and individual walk loops. `scripts/inspect-child-templates.cjs v2` exercises actual sprite resolution, blinking, eight-frame timing, facing, hidden/reduced motion, and verifies all three canvas display widths are equal. Focused tests cover the reference calibration, asset hashes, legacy aliases and mattress placement.

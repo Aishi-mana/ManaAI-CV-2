@@ -1,4 +1,5 @@
 import {MANAVERSE_RETURN_KEY,validateManaverseReturn} from './manaverseReturn';
+import {CHARACTER_BUILDER_KEY,validateCharacterBuilder} from './characterBuilder';
 import {GAME_DEV_KEY,validateGameDev} from "./gameDev";
 import {ROOM_KEY,validateRoom} from "./companionRoom";
 import {validateStudio} from './musicStudio';
@@ -38,6 +39,7 @@ import {SKETCHBOOK_KEY,validateSketchbook} from './sketchbook';
 import {SONGBOOK_KEY,validateSongbook} from './songbook';
 
 const validators:Record<string,(value:unknown)=>unknown>={
+ [CHARACTER_BUILDER_KEY]:validateCharacterBuilder,
  [MANAVERSE_RETURN_KEY]:validateManaverseReturn,
  [MUSIC_DRAFTS_KEY]:validateMusicDrafts,
  [GAME_DEV_KEY]:validateGameDev,
@@ -74,15 +76,19 @@ export function validateBackup(raw:string):Backup {
  const value:unknown=JSON.parse(raw);
  if(!isRecord(value)||value.format!=='mana-backup'||value.version!==1||typeof value.createdAt!=='string'||!Number.isFinite(Date.parse(value.createdAt))||!isRecord(value.data))throw new Error('Unsupported or malformed Mana backup.');
  const data={...value.data};
+ // Validate time-limited room records at export time, not at restore time.
+ // Ordinary room loading still expires intentions against the current clock.
+ const roomAtSnapshot=(room:unknown)=>validateRoom(room,undefined,value.createdAt as string,Date.parse(value.createdAt as string));
+ if(!Object.prototype.hasOwnProperty.call(data,CHARACTER_BUILDER_KEY))data[CHARACTER_BUILDER_KEY]=validateCharacterBuilder(null);
  if(!Object.prototype.hasOwnProperty.call(data,GAME_DEV_KEY))data[GAME_DEV_KEY]=validateGameDev(null);
- if(!Object.prototype.hasOwnProperty.call(data,ROOM_KEY))data[ROOM_KEY]=validateRoom(null);
+ if(!Object.prototype.hasOwnProperty.call(data,ROOM_KEY))data[ROOM_KEY]=roomAtSnapshot(null);
  if(!Object.prototype.hasOwnProperty.call(data,MANAVERSE_RETURN_KEY))data[MANAVERSE_RETURN_KEY]=validateManaverseReturn(null);
  const room=data[ROOM_KEY];
  if(isRecord(room)&&room.layout===undefined&&isRecord(room.position)){
    const {u,v}=room.position;
    if(typeof u==='number'&&u>=0&&u<=1&&typeof v==='number'&&v>=0&&v<=1){
      const legacyRoom={position:{u,v},...(typeof room.wateredAt==='string'&&Number.isFinite(Date.parse(room.wateredAt))?{wateredAt:room.wateredAt}:{})};
-     if(JSON.stringify(sorted(room))===JSON.stringify(sorted(legacyRoom)))data[ROOM_KEY]=validateRoom(legacyRoom);
+     if(JSON.stringify(sorted(room))===JSON.stringify(sorted(legacyRoom)))data[ROOM_KEY]=roomAtSnapshot(legacyRoom);
    }
  }
  if(!Object.prototype.hasOwnProperty.call(data,MUSIC_DRAFTS_KEY))data[MUSIC_DRAFTS_KEY]=validateMusicDrafts(null);
@@ -135,14 +141,15 @@ export function validateBackup(raw:string):Backup {
  }
  if(Object.keys(data).length!==Object.keys(validators).length||Object.keys(data).some(k=>!Object.prototype.hasOwnProperty.call(validators,k)))throw new Error('Backup has missing or unknown data sections.');
  for(const [key,validate] of Object.entries(validators)){
-   if(JSON.stringify(sorted(data[key]))!==JSON.stringify(sorted(validate(data[key]))))throw new Error(`Invalid data in ${key}. Restore cancelled rather than silently repairing records.`);
+   if(JSON.stringify(sorted(data[key]))!==JSON.stringify(sorted(key===ROOM_KEY?roomAtSnapshot(data[key]):validate(data[key]))))throw new Error(`Invalid data in ${key}. Restore cancelled rather than silently repairing records.`);
  }
  return {...value,data} as unknown as Backup;
 }
 export function snapshotBackup():Backup{
+ const createdAt=new Date().toISOString();
  const data:Record<string,unknown>={};
- for(const [key,validate] of Object.entries(validators)){const raw=readStored(key);data[key]=validate(raw===null?null:JSON.parse(raw));}
- return {format:'mana-backup',version:1,createdAt:new Date().toISOString(),data};
+ for(const [key,validate] of Object.entries(validators)){const raw=readStored(key),value=raw===null?null:JSON.parse(raw);data[key]=key===ROOM_KEY?validateRoom(value,undefined,createdAt,Date.parse(createdAt)):validate(value);}
+ return {format:'mana-backup',version:1,createdAt,data};
 }
 export async function createBackup():Promise<Backup>{
  await flushPersistence();

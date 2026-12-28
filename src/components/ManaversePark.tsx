@@ -1,5 +1,7 @@
+import {townArt} from '../core/townArt';
 import type {PavilionCareRecord} from '../core/pavilionCare';
 import ReadingPavilion from './ReadingPavilion';
+import ParkWayfinding from './ParkWayfinding';
 import type {ResidentTownProject} from '../core/residentTownProjects';
 import LanternFestivalScene,{type LanternSceneProps} from './LanternFestivalScene';
 import NeighborhoodTransfers from './NeighborhoodTransfers';
@@ -24,7 +26,7 @@ import {parkActivities,type ParkChat} from './useParkChat';
 export type ParkWalker={point:ParkPoint;frame:number;facing:number;walking:boolean};
 type ParkResident={contact:RoomContact;walker:ParkWalker;drop?:(point:ParkPoint)=>void;bench?:{point:ParkPoint;pose:string;label:string}};
 
-export default function ManaversePark({pavilionUses,pavilionCare,townProject,lanternScene,onNavigate,friendActivity,aishiReading,petBot,walker,residents,chat,follow,onPan,exit,onManaDrop}:{pavilionUses?:{id:string;at:string}[];pavilionCare?:PavilionCareRecord[];townProject?:ResidentTownProject;onNavigate?:(area:ManaverseArea)=>void;friendActivity?:{owner:'mana'|'luna'|'lyra';kind:'read'|'sketch';point:ParkPoint};aishiReading?:'mana'|'luna'|'lyra';petBot?:OutdoorPetPosition;lanternScene?:LanternSceneProps;onManaDrop?:(point:ParkPoint)=>void;walker?:ParkWalker;residents:(ParkResident|undefined)[];chat?:ParkChat;follow:boolean;onPan:()=>void;exit:()=>void}){
+export default function ManaversePark({pavilionUses,pavilionCare,townProject,wayfindingProject,lanternScene,onNavigate,friendActivity,aishiReading,petBot,walker,residents,chat,follow,onPan,exit,onManaDrop}:{pavilionUses?:{id:string;at:string}[];pavilionCare?:PavilionCareRecord[];townProject?:ResidentTownProject;wayfindingProject?:ResidentTownProject;onNavigate?:(area:ManaverseArea)=>void;friendActivity?:{owner:'mana'|'luna'|'lyra';kind:'read'|'sketch';point:ParkPoint};aishiReading?:'mana'|'luna'|'lyra';petBot?:OutdoorPetPosition;lanternScene?:LanternSceneProps;onManaDrop?:(point:ParkPoint)=>void;walker?:ParkWalker;residents:(ParkResident|undefined)[];chat?:ParkChat;follow:boolean;onPan:()=>void;exit:()=>void}){
  const view=useRef<HTMLDivElement>(null);
  const map=useRef<HTMLDivElement>(null);
  const drag=useRef<{id:number;x:number;y:number;left:number;top:number;moved:boolean}|undefined>(undefined);
@@ -77,8 +79,9 @@ export default function ManaversePark({pavilionUses,pavilionCare,townProject,lan
    <div className="manaverse-park-map" ref={map}>
     <TownWeatherEffects/>
     {lanternScene&&<LanternFestivalScene {...lanternScene}/>}
-    <img className="manaverse-street-art" src="./companion-room/manaverse-park-small-pond.webp" alt="" draggable={false}/>
+    <img className="manaverse-street-art" src={townArt("./companion-room/manaverse-park-small-pond.webp")} alt="" draggable={false}/>
     <ReadingPavilion project={townProject} uses={pavilionUses} care={pavilionCare}/>
+    <ParkWayfinding project={wayfindingProject}/>
     <WinterScenery area="park"/>
     <AutumnScenery area="park"/>
     <SpringScenery area="park"/>
@@ -96,17 +99,15 @@ export default function ManaversePark({pavilionUses,pavilionCare,townProject,lan
      const together=chat?.planned&&(chat.first===contact||chat.second===contact);
      const pose=together
       ?doingActivity&&(chat.activity==='stars'?(contact==='luna'?'window':'think'):bench?.pose)
-      :aishiReading===contact&&contact==='luna'?undefined:bench?.pose;
+      :aishiReading===contact?'read':bench?.pose;
      return <CharacterGesture character={contact} onDrop={!chat&&!walker.walking&&!bench?resident.drop:undefined} key={contact} className="manaverse-street-actor manaverse-park-actor" style={{left:`${point.x}%`,top:`${point.y}%`,zIndex:Math.round(point.y)}}>
-      {pose?<img className={together?'park-shared-pose':undefined} src={`./companion-room/${contact}-${pose}.webp`}
-       style={together||friendActivity?.owner===contact?{scale:`${facingPartner(contact,point,walker.facing)} 1`}:undefined} alt={together?name:bench?.label}/>:
-       <ResidentSprite resident={contact} walking={walker.walking} facing={facingPartner(contact,point,walker.facing)} visible/>}
+      <ResidentSprite resident={contact} pose={pose||'idle'} walking={walker.walking} facing={facingPartner(contact,point,walker.facing)} visible/>
       {bench&&!together&&<span className="manaverse-park-activity">{name} · {aishiReading===contact?'Reading together':contact==='luna'?'Sketching':'Reading'}</span>}
      {doingActivity&&chat?.first===contact&&<span className="manaverse-park-activity">{shared.label}</span>}
      </CharacterGesture>;
     })}
     {walker&&<CharacterGesture character="mana" onDrop={!chat&&!walker.walking?onManaDrop:undefined} className="manaverse-street-actor manaverse-park-actor" style={{left:`${walker.point.x}%`,top:`${walker.point.y}%`,zIndex:Math.round(walker.point.y)}}>
-     <ManaSprite walking={walker.walking&&!(doingActivity&&chat?.second==='mana')} pose={friendActivity?.owner==='mana'?(friendActivity.kind==='read'?'read':'think'):aishiReading==='mana'?'read':doingActivity&&chat?.second==='mana'?shared.manaPose:'idle'} facing={facingPartner('mana',walker.point,walker.facing)}/>
+     <ManaSprite walking={walker.walking&&!(doingActivity&&chat?.second==='mana')} pose={friendActivity?.owner==='mana'?friendActivity.kind:aishiReading==='mana'?'read':doingActivity&&chat?.second==='mana'?shared.manaPose:'idle'} facing={facingPartner('mana',walker.point,walker.facing)}/>
      {doingActivity&&chat?.second==='mana'&&<span className="manaverse-park-activity">{shared.label}</span>}
     </CharacterGesture>}
     {chat&&!doingActivity&&<ParkConversation chat={chat} walker={walker} residents={residents}/>}

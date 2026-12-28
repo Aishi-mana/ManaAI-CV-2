@@ -28,6 +28,202 @@ def third_steps(pitch,tonic,mode,direction='above'):
  options=[d for d in intervals if (pitch+d)%12 in allowed]
  return options[0] if len(options)==1 else min(intervals,key=lambda d:min(min((pitch+d-q)%12,(q-pitch-d)%12) for q in allowed))
 
+def backing_choice(part,arrangement):
+    """Leave room around intimate phrases, ornaments and quieter endings."""
+    arc=part.get('arc',{})
+    section=arc.get('section')
+    mood=part.get('mood')
+    intensity=arc.get('intensity',3)
+    if (mood in ('neutral','tender','wistful','calm') or section in ('intro','outro')
+            or intensity<=2.5 or part.get('ornament',{}).get('kind')=='run'
+            or arrangement.get('cue') in ('drop','sparse','decrescendo')):
+        return 'solo'
+    refrain=section=='chorus' or ('returnOf' in arrangement and arrangement.get('cue')=='full')
+    if refrain and intensity>=4 and mood in ('hopeful','joyful','defiant'):
+        return 'layer'
+    if refrain or (section=='bridge' and mood in ('hopeful','joyful') and intensity>=3.5):
+        return 'harmony'
+    if (section=='build' or part.get('gesture')=='accent' or arrangement.get('cue')=='entrance') and (
+            intensity>=3.5 or mood in ('defiant','tense')):
+        return 'double'
+    return 'solo'
+
+
+def harmony_notes(pitch,offset,music):
+    """Choose a nearby chord tone on each stable note. Mute ambiguous intervals."""
+    from singing_phrasing import runs
+    from scipy.ndimage import median_filter
+    steps=np.zeros(len(pitch),dtype=int)
+    if not music:
+        return steps
+    midi=69+12*np.log2(np.maximum(1,pitch)/440)
+    centers=np.rint(median_filter(midi,5)).astype(int)
+    valid=(pitch>130)&(pitch<710)&(abs(midi-centers)<.48)
+    # Use the local backing, not a fixed third across chord changes.
+    for a,b in zip(music['beats'],music['beats'][1:]):
+        if b<=offset or a>=offset+len(pitch):
+            continue
+        block=music['chroma'][:,a//2:b//2]
+        if block.shape[1]<4:
+            continue
+        power=block.mean(axis=1)
+        triad=set(np.argsort(power)[-3:])
+        if (power.max()<1e-6 or not triad<=music['scale'] or
+                power[list(triad)].sum()<.55*power.sum() or min(power[list(triad)])<.14*power.max()
+                or not any({r,(r+t)%12,(r+7)%12}==triad for r in triad for t in (3,4))):
+            continue
+        if any(set(np.argsort(half.mean(axis=1))[-3:])!=triad
+               for half in np.array_split(block,2,axis=1)):
+            continue
+        for i in range(max(0,a-offset),min(len(steps),b-offset)):
+            note=centers[i]
+            if not valid[i] or note%12 not in triad:
+                continue
+            choices=[d for d in (3,4,-3,-4,5,-5,7,-7)
+                     if (note+d)%12 in triad and 52<=note+d<=76]
+            if choices:
+                steps[i]=min(choices,key=lambda d:abs(d)+.35*abs(note+d-65))
+    for step in np.unique(steps[steps!=0]):
+        for i,j in runs(steps==step):
+            if j-i<18:
+                steps[i:j]=0
+    return steps
+
+
+def backing_take(review,source,pitch,offset,lo,hi,kind,music,seed):
+    """Render a separate Mousey take and check its actual voicing, pitch and identity."""
+    import torch
+    from singing_phrasing import runs
+    c=review.converter
+    harmony=kind=='harmony'
+    steps=harmony_notes(pitch,offset,music) if harmony else np.zeros(len(pitch))
+    active=(steps!=0) if harmony else ((pitch>100)&(pitch<850))
+    active[:lo]=False
+    active[hi:]=False
+    if active.sum()<(28 if harmony else 50):
+        return None
+    # A small continuous detuning separates the double from the center lead.
+    target=pitch*2**(steps/12) if harmony else pitch*2**((5+2*np.sin(np.arange(len(pitch))*.051+seed))/1200)
+    with torch.inference_mode(),torch.random.fork_rng(devices=[]):
+        torch.random.default_generator.manual_seed(seed)
+        rendered=c.render(source.copy(),0,c.settings('clear' if harmony else 'gentle'),melody=target)
+    sr=c.sample_rate
+    if abs(len(rendered)/sr-len(source)/16000)>.06 or not np.isfinite(rendered).all():
+        return None
+    audio=librosa.resample(rendered,orig_sr=sr,target_sr=16000)
+    notes=review.f0(audio)
+    if min(len(notes),len(audio)//160)<hi:
+        return None
+    similarity=float(np.mean(review.refs@review.encoder(audio[lo*160:hi*160])))
+    original=float(np.mean(review.refs@review.encoder(source[lo*160:hi*160])))
+    if not np.isfinite([original,similarity]).all() or similarity<max(.48,original-.09):
+        return None
+    error=np.full(len(pitch),np.inf)
+    indices=np.flatnonzero(active)
+    error[indices]=abs(1200*np.log2(np.maximum(1,notes[indices])/target[indices]))
+    if not (np.median(error[active])<=45 and np.mean(error[active]<85)>=.8):
+        return None
+    # Gate weak or inaccurate notes and taper both ends of every audible region.
+    env=np.zeros(len(pitch))
+    for i,j in runs(active&(error<85)):
+        if j-i<(13 if harmony else 7):
+            continue
+        ramp=np.minimum(np.arange(j-i)+.5,np.arange(j-i)[::-1]+.5)
+        env[i:j]=np.sin(np.pi/2*np.minimum(1,ramp/(4 if harmony else 2)))**2
+    if np.sum(env) < (18 if harmony else 30):
+        return None
+    return rendered,env,dict(kind=kind,similarity=round(similarity,4),
+        medianCents=round(float(np.median(error[active])),1),seconds=round(float(np.sum(env))/100,2))
+
+
+def arrange_backing(review,lead,sr,backing,report,scan):
+    """Return a stereo backing stem. The center vocal is never modified."""
+    import torch
+    from singing_phrasing import accompaniment_map
+    parts=report.get('passages') or []
+    cues={row['start']:row for row in report.get('arrangement',[])}
+    if not parts:
+        parts=[dict(start=r['start'],end=r['end'],mood='instrumental') for r in cues.values()]
+    music=None
+    analyzed=False
+    stem=None
+    events=[]
+    for index,part in enumerate(parts):
+        start,end=part['start'],part['end']
+        mode=backing_choice(part,cues.get(start,{}))
+        if mode=='solo' or end-start<1.5 or end-start>45:
+            continue
+        windows=[r for r in scan.get('windows',[]) if r['start']<end and r['end']>start]
+        if not windows or any(r['status'] not in ('ok','repaired') for r in windows):
+            continue
+        if any(not r.get('repaired') and r['start']<end and r['end']>start for r in scan.get('leaks',[])):
+            continue
+        first,last=max(0,round(start*100)),min(round(end*100),len(lead)*100//sr)
+        left,right=max(0,first-45),min(len(lead)*100//sr,last+45)
+        if last-first<150:
+            continue
+        lo,hi=first-left,last-left
+        source=librosa.resample(lead[round(left*sr/100):round(right*sr/100)].astype('float32'),
+                                orig_sr=sr,target_sr=16000)
+        with torch.inference_mode():
+            pitch=review.f0(source)
+        if len(pitch)<hi:
+            continue
+        if mode!='double' and not analyzed:
+            try:
+                music=accompaniment_map(backing,sr)
+            except (ValueError,RuntimeError,ImportError):
+                music=None
+            analyzed=True
+        voices=[]
+        a,b=round(first*sr/100),round(last*sr/100)
+        group=np.zeros((b-a,2),dtype='float32')
+        for kind in (['harmony','double'] if mode=='layer' else [mode]):
+            if kind=='harmony' and not music:
+                continue
+            try:
+                take=backing_take(review,source,pitch,left,lo,hi,kind,music,2000+index*2+int(kind=='double'))
+            except (ValueError,RuntimeError) as exc:
+                print(f'Skipping {kind} at {start:.1f}s after {type(exc).__name__}',flush=True)
+                continue
+            if take is None:
+                continue
+            rendered,env,metrics=take
+            t=np.arange(b-a)/sr
+            delay=.012 if kind=='double' else .006
+            pos=t+lo/100-delay
+            gate=np.interp(pos*100-.5,np.arange(len(env)),env,left=0,right=0)
+            gate*=np.sin(np.pi/2*np.clip(np.minimum(t,t[-1]-t)/.06,0,1))**2
+            voice=np.interp(pos*review.converter.sample_rate,np.arange(len(rendered)),rendered)*gate
+            rms=np.sqrt(np.mean(voice**2))
+            if rms<1e-5:
+                continue
+            ratio=.19 if kind=='double' else .25
+            voice*=min(2.,ratio*np.sqrt(np.mean((lead[a:b]*gate)**2))/rms,.24/max(abs(voice)))
+            pan=(.65,1.) if kind=='double' else (1.,.65)
+            group+=voice[:,None]*pan
+            voices.append(metrics)
+        if voices:
+            # Check the audible combination too. Try a quieter blend before going solo.
+            center=source[lo*160:hi*160]
+            support=librosa.resample(group.mean(axis=1),orig_sr=sr,target_sr=16000)
+            support=librosa.util.fix_length(support,size=len(center))
+            reference=float(np.mean(review.refs@review.encoder(center)))
+            for level in (1.,.55):
+                combined=center+support*level
+                if np.max(abs(combined))>.99:
+                    continue
+                score=float(np.mean(review.refs@review.encoder(combined)))
+                if np.isfinite(score) and score>=max(.48,reference-.025):
+                    if stem is None:
+                        stem=np.zeros((len(lead),2),dtype='float32')
+                    stem[a:b]=group*level
+                    events.append(dict(start=start,end=end,voices=voices,level=level,
+                                       leadSimilarity=round(reference,4),blendSimilarity=round(score,4)))
+                    break
+    return stem,events
+
+
 def load_section(path,start,seconds):
  # Validate against original file metadata, not a resampler's rounded frame count.
  info=sf.info(path)

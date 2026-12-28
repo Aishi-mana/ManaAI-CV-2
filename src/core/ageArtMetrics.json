@@ -1,0 +1,162 @@
+{
+  "orion": {
+    "canvasWidth": 443,
+    "standingHeight": 421,
+    "standingBounds": [
+      161,
+      14,
+      285,
+      435
+    ]
+  },
+  "mira": {
+    "canvasWidth": 443,
+    "standingHeight": 420,
+    "standingBounds": [
+      148,
+      15,
+      297,
+      435
+    ]
+  },
+  "office-coffee": {
+    "canvasWidth": 443,
+    "standingHeight": 421,
+    "standingBounds": [
+      133,
+      14,
+      310,
+      435
+    ]
+  },
+  "mana": {
+    "canvasWidth": 443,
+    "standingHeight": 419,
+    "standingBounds": [
+      104,
+      16,
+      314,
+      435
+    ]
+  },
+  "luna": {
+    "canvasWidth": 443,
+    "standingHeight": 421,
+    "standingBounds": [
+      164,
+      14,
+      285,
+      435
+    ]
+  },
+  "lyra": {
+    "canvasWidth": 443,
+    "standingHeight": 420,
+    "standingBounds": [
+      144,
+      15,
+      305,
+      435
+    ]
+  },
+  "atlas": {
+    "canvasWidth": 443,
+    "standingHeight": 420,
+    "standingBounds": [
+      164,
+      15,
+      288,
+      435
+    ]
+  },
+  "iris": {
+    "canvasWidth": 443,
+    "standingHeight": 419,
+    "standingBounds": [
+      118,
+      16,
+      315,
+      435
+    ]
+  },
+  "nova": {
+    "canvasWidth": 443,
+    "standingHeight": 420,
+    "standingBounds": [
+      128,
+      15,
+      312,
+      435
+    ]
+  },
+  "edda": {
+    "canvasWidth": 443,
+    "standingHeight": 420,
+    "standingBounds": [
+      167,
+      15,
+      295,
+      435
+    ]
+  },
+  "bram": {
+    "canvasWidth": 443,
+    "standingHeight": 419,
+    "standingBounds": [
+      165,
+      16,
+      288,
+      435
+    ]
+  },
+  "tessa": {
+    "canvasWidth": 443,
+    "standingHeight": 420,
+    "standingBounds": [
+      159,
+      15,
+      300,
+      435
+    ]
+  },
+  "git-coffee": {
+    "canvasWidth": 443,
+    "standingHeight": 420,
+    "standingBounds": [
+      148,
+      15,
+      295,
+      435
+    ]
+  },
+  "gem": {
+    "canvasWidth": 443,
+    "standingHeight": 420,
+    "standingBounds": [
+      105,
+      15,
+      329,
+      435
+    ]
+  },
+  "banan": {
+    "canvasWidth": 443,
+    "standingHeight": 420,
+    "standingBounds": [
+      155,
+      15,
+      312,
+      435
+    ]
+  },
+  "aishi": {
+    "canvasWidth": 443,
+    "standingHeight": 420,
+    "standingBounds": [
+      168,
+      15,
+      282,
+      435
+    ]
+  }
+}

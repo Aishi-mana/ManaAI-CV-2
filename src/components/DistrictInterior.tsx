@@ -1,3 +1,4 @@
+import {townArt} from '../core/townArt';
 import {frameScenePoint} from '../core/sceneCamera';
 import LanternFestivalScene,{type LanternSceneProps} from './LanternFestivalScene';
 import CafeGatheringScene from './CafeGatheringScene';
@@ -11,6 +12,7 @@ import {useEntranceWalk} from './useEntranceWalk';
 import {sceneTravelMs,travelPoint} from '../core/manaverseMovement';
 import {useSceneLine} from './SceneVoice';
 import MapTransferArrow from './MapTransferArrow';
+import ManaverseDoor from './ManaverseDoor';
 import {useEffect,useLayoutEffect,useRef,useState,type PointerEvent} from 'react';
 import {districtInteriorThresholds,isOfficeRoom,officeFurnitureDefaults,officeFurniturePoint,officeRooms,type OfficeFurniture,type OfficeLayout,townBuildings,townHallThreshold,workforceExitPoints,type OfficeRoom,type StreetPoint,type StreetTrip,type TownInterior} from '../core/manaverseStreet';
 import {ROOM_CONTACTS,type RoomContact} from '../core/roomPhone';
@@ -220,24 +222,24 @@ export default function DistrictInterior({
     if(!event.currentTarget.hasPointerCapture(event.pointerId))drag.current=undefined;
    }}>
   <div ref={scene} className={`district-interior district-interior-${building}`}>
-   <img className="district-interior-shell" src={`./companion-room/cartoon/${interior}.webp`} alt="" draggable={false}/>
+   <img className="district-interior-shell" src={townArt(`./companion-room/cartoon/${interior}.webp`)} alt="" draggable={false}/>
    {building==='meeting-room'&&(['table','console','plant'] as const).map(piece=>
     <img key={piece} className={`meeting-room-foreground meeting-room-foreground-${piece}`}
-     src={`./companion-room/cartoon/${interior}.webp`} alt="" aria-hidden="true" draggable={false}/>)}
+     src={townArt(`./companion-room/cartoon/${interior}.webp`)} alt="" aria-hidden="true" draggable={false}/>)}
 
    {building==='rest-area'&&(['table','vase'] as const).map(piece=>
     <img key={piece} className={`meeting-room-foreground rest-area-foreground-${piece}`}
-     src={`./companion-room/cartoon/${interior}.webp`} alt="" aria-hidden="true" draggable={false}/>)}
+     src={townArt(`./companion-room/cartoon/${interior}.webp`)} alt="" aria-hidden="true" draggable={false}/>)}
    {building==='aishi-office'&&<img className="meeting-room-foreground aishi-office-foreground-vase"
-    src={`./companion-room/cartoon/${interior}.webp`} alt="" aria-hidden="true" draggable={false}/>}
+    src={townArt(`./companion-room/cartoon/${interior}.webp`)} alt="" aria-hidden="true" draggable={false}/>}
    {building==='cafe'&&<>
     <div className="cafe-lights" aria-hidden="true"/>
     {(['left-chair','table','right-chair'] as const).map(piece=>
      <img key={piece} className={`cafe-foreground cafe-foreground-${piece}`}
-      src={`./companion-room/cartoon/${interior}.webp`} alt="" draggable={false}/>)}
+      src={townArt(`./companion-room/cartoon/${interior}.webp`)} alt="" draggable={false}/>)}
    </>}
    {building==='office'&&<div className="district-interior-piece office-sofa" style={floorPosition(layout.sofa)}>
-    <img src="./companion-room/cartoon/workforce-sofa.webp" alt="Navy sofa" draggable={false}/>
+    <img src={townArt("./companion-room/cartoon/workforce-sofa.webp")} alt="Navy sofa" draggable={false}/>
     {furnitureHandle('sofa','Move sofa')}
    </div>}
    {building==='office'&&(['Workforce desks','Shared helper desks'] as const).map((owner,index)=>{
@@ -245,13 +247,13 @@ export default function DistrictInterior({
     const position=floorPosition(layout[id]);
     return <figure className="office-desk-bank" key={owner}
      style={{...position,zIndex:position.zIndex-15}}>
-     <img src="./companion-room/cartoon/workforce-desk-bank.webp" alt={owner} draggable={false}/>
+     <img src={townArt("./companion-room/cartoon/workforce-desk-bank.webp")} alt={owner} draggable={false}/>
 
      {furnitureHandle(id,`Move ${owner.toLowerCase()}`)}
     </figure>;
    })}
    {manaPresent&&<CharacterGesture character="mana" onDrop={onManaDrop&&!officeTrip&&!draftLayout&&!workshopWorking&&!tableGuest&&!cafeMana.walking?point=>dropCharacter('mana',point):undefined} className="district-interior-piece interior-actor" style={manaPosition}>
-    <ManaSprite walking={!!officeTrip||building==='cafe'&&cafeMana.walking} pose={workshopWorking||officeWorking?'think':'idle'}
+    <ManaSprite walking={!!officeTrip||building==='cafe'&&cafeMana.walking} pose={workshopWorking||officeWorking?'work':'idle'}
      facing={officeTrip?officeTrip.to.x<officeTrip.from.x?-1:1:building==='cafe'?friendFacing('mana',cafeMana.point,cafeMana.facing):1}/>
    </CharacterGesture>}
    {building==='cafe'&&([...cafeResidents,...cafeLeaving]).map(contact=><CharacterGesture key={contact} character={contact}
@@ -268,19 +270,17 @@ export default function DistrictInterior({
    {building==='town-hall'&&noticePlans&&<TownNoticeBoard {...noticePlans}/>}
    {workshopWorking&&<p className="workshop-status" role="status">Mana is fitting the gears together.</p>}
    {building==='office'&&<>
-    <button type="button" className="office-door office-door-meeting" aria-label="Go to the meeting room"
+    <ManaverseDoor from="office" to="meeting-room" className="office-door" label="Go to the meeting room"
      disabled={!!officeTrip||!!draftLayout} onClick={()=>openOfficeRoom('meeting-room')}/>
-    <button type="button" className="office-door office-door-aishi" aria-label="Go to the hallway"
+    <ManaverseDoor from="office" to="office-hallway" className="office-door" label="Go to the hallway"
      disabled={!!officeTrip||!!draftLayout} onClick={()=>openOfficeRoom('office-hallway')}/>
    </>}
    {building==='office-hallway'&&(['pantry','rest-area','aishi-office'] as const).map(room=>{
-    const {name,door}=officeRooms[room];
-    return <button type="button" key={room} className="office-door hallway-door" aria-label={`Go to ${name}`}
-     style={{left:`${door.x}%`,top:`${door.y-15}%`}} disabled={!!officeTrip} onClick={()=>openOfficeRoom(room)}/>;
+    const {name}=officeRooms[room];
+    return <ManaverseDoor key={room} from="office-hallway" to={room} className="office-door hallway-door" label={`Go to ${name}`} disabled={!!officeTrip} onClick={()=>openOfficeRoom(room)}/>;
    })}
-   {exitPoint&&(illustratedExit?<button type="button" className="office-door interior-archway"
-    aria-label={`Return to ${exitDestination}`}
-    style={{left:`${exitPoint.x}%`,top:`${exitPoint.y-13}%`}} disabled={!!officeTrip} onClick={exit}/>:
+   {exitPoint&&(illustratedExit?<ManaverseDoor from={building} to="office-hallway" className="office-door interior-archway"
+    label={`Return to ${exitDestination}`} disabled={!!officeTrip} onClick={exit}/>:
     <MapTransferArrow from={building} to={building==='town-hall'?'square':building==='office'||districtThreshold?'district':officeRooms[building as OfficeRoom].parent}
      label={`Return to ${exitDestination}`} disabled={!!officeTrip||!!draftLayout} onClick={exit}/>)}
   </div>

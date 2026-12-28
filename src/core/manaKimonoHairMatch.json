@@ -1,0 +1,30 @@
+{
+  "id": "mana-kimono-hair-match-v1",
+  "name": "Kimono hairstyle \u2014 fit and cleanup",
+  "layers": [
+    {
+      "slot": "backHair",
+      "image": "./companion-room/modular-v1/mana-kimono-hair-match-v1/hair-back.webp",
+      "order": -2,
+      "attachment": {
+        "bone": "head",
+        "x": -84,
+        "y": -126,
+        "width": 170,
+        "height": 301.5682281059063
+      }
+    },
+    {
+      "slot": "frontHair",
+      "image": "./companion-room/modular-v1/mana-kimono-hair-match-v1/hair-front.webp",
+      "order": 6,
+      "attachment": {
+        "bone": "head",
+        "x": -69,
+        "y": -130,
+        "width": 143,
+        "height": 161.304
+      }
+    }
+  ]
+}

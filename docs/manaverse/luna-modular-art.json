@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "status": "review-only",
+  "method": "Built-in ImageGen for semantic artwork and transparent extraction. Crop/pad/lossless WebP packaging. One shared rig animates body and clothes together.",
+  "jobs": [
+    {
+      "output": "C:\\Users\\Admin\\.codex\\generated_images\\01a148f8-8892-73c0-ab61-f3b5fcf0462e\\exec-2da6cef8-f49e-49ad-8966-909e72d81944.png",
+      "prompt": "Use case: identity-preserve. Production MODULAR LUNA character parts for a cel-shaded anime CHIBI town game, matching the approved standing Luna reference EXACTLY in face, navy bob hairstyle, golden eyes, lavender beret, cream cardigan, teal sleeveless dress, dark boots, compact proportions, outline thickness and shading style. Create genuine separate CLOTHING layers so she can change outfits without replacing her face or body. Transparent background, no ground/shadows/text/labels/icons/stray fragments. EXACT 4 columns by4 rows,16 equal square cells. Every part complete with ample transparent padding; front three-quarter camera facing slightly right SAME for all parts. NO alternative views or character redesign. ROW-MAJOR cells: 1 HEAD with face and navy bob hair, open golden eyes, NO hat, NO neck/body, clean whole hair silhouette. 2 lavender BERET ONLY separated from hair, in exact reference angle. 3 base TORSO ONLY including neck and hips, simple opaque neutral light-gray camisole and shorts shape, no head/arms/legs. 4 near ARM ONLY bare arm from shoulder to fingertips, relaxed hanging, soft natural elbow, no sleeve. 5 far ARM ONLY bare shoulder to fingertips. 6 near LEG ONLY, thigh to complete bare foot, relaxed nearly straight, no boot. 7 far LEG ONLY same. 8 teal sleeveless DRESS ONLY including bodice and pleated skirt hem, NO body, hands, legs, head or cardigan. 9 cream CARDIGAN TORSO ONLY: open front panels, trim, buttons and hem, NO sleeves, body, head or dress; open center genuinely transparent. 10 near CARDIGAN SLEEVE ONLY cream shoulder to cuff, no skin or hand. 11 far CARDIGAN SLEEVE ONLY. 12 near dark BOOT ONLY knee/calf top opening to whole sole, matches reference. 13 far dark BOOT ONLY. 14 HEAD with CLOSED eyes, EXACT same head/hair as cell1, NO hat or body, blink replacement. 15 full assembled Luna standing exactly like approved reference as a visual guide. 16 EMPTY transparent cell. Cells4–7 contain exactly one isolated SKIN limb each. Cells8–13 contain exactly one isolated GARMENT each. No extra garments or full figures in those cells. All component colors and anatomical style match the reference. These parts are assembled on one stable skeleton: independent arm and leg movement; head shape does not change between walk frames. Preserve Luna's approved chibi appearance.",
+      "method": "Built-in ImageGen: separate identity, body and garments. Review only."
+    },
+    {
+      "output": "C:\\Users\\Admin\\.codex\\generated_images\\01a148f8-8892-73c0-ab61-f3b5fcf0462e\\exec-14aa681d-4ab2-4a82-af8d-28d2847074cb.png",
+      "prompt": "Use case: background-extraction. Edit THIS EXISTING modular Luna parts sheet. Preserve every drawn Luna part, clothing item, position, scale, shape and color EXACTLY; no redraw or redesign. Remove the WHITE BACKGROUND and all GRAY GRID LINES, replacing them with genuine alpha transparency. The white space BETWEEN cardigan panels must also become transparent. Keep white-gray camisole clothing, cream cardigan/sleeves, skin and all character parts intact. Do not erase white or cream areas belonging to the subjects. Keep the exact 4x4 part layout. No new background, checkerboard, grid, shadow, text or decoration. Return the same sheet with TRUE TRANSPARENT BACKGROUND, clean edges."
+    },
+    {
+      "output": "C:\\Users\\Admin\\.codex\\generated_images\\01a148f8-8892-73c0-ab61-f3b5fcf0462e\\exec-f11e9ed9-9619-48c9-b67c-1d3f5b4cdac6.png",
+      "prompt": "Use case: precise-object-edit. This is a cardigan overlay for a modular character. Remove ONLY the WHITE/LIGHT-GRAY INNER SHIRT visible in the open vertical center between the two cream cardigan panels, including the center region near the neck and below the open hem. Make that inner opening genuinely transparent so a teal dress underneath will show through. Keep BOTH cream cardigan panels, all buttons, pockets, trim, outer shape, colors and exact drawing unchanged. Do not join the panels, add fabric or redraw anything. Preserve existing transparent background. Output only the unchanged open cream cardigan with a transparent empty middle. No shadow, grid, body or new background."
+    }
+  ],
+  "assets": [
+    {
+      "path": "./companion-room/modular-v1/luna/body.webp",
+      "sha256": "be8f014b318c3f4c73bb46d382806abf126a886ac1bcc2d3690861b6ce4adf88"
+    },
+    {
+      "path": "./companion-room/modular-v1/luna/head.webp",
+      "sha256": "291700eabaf1122027052135207211cdeef10d4e321aba840acaf5b4366738c1"
+    },
+    {
+      "path": "./companion-room/modular-v1/luna/blink.webp",
+      "sha256": "8b30f6cce4952e824067c5ff4962538e44c58b89f5a5772c205f17631cd0319b"
+    },
+    {
+      "path": "./companion-room/modular-v1/luna/far-arm.webp",
+      "sha256": "f7a90791f2239467f6a99eba3936f3853607cde98cd39af4c05d9df4cdeca909"
+    },
+    {
+      "path": "./companion-room/modular-v1/luna/near-arm.webp",
+      "sha256": "d96645768d6f860aac3cdcd4529da5444c2e90ffeaae8f163c9b00eca51caecf"
+    },
+    {
+      "path": "./companion-room/modular-v1/luna/far-leg.webp",
+      "sha256": "499a8cbd099e30278df97f5d51bd39ea9a34279b4a01e6e57206411994886bd0"
+    },
+    {
+      "path": "./companion-room/modular-v1/luna/near-leg.webp",
+      "sha256": "ebec814bce741d4bfde81220db83780804a3149a99071d0833e580b0c1e5295d"
+    },
+    {
+      "path": "./companion-room/modular-v1/luna/dress.webp",
+      "sha256": "af22537e141e4251c11267ec8dd9fff7945451c53ee102292e4974542864b745"
+    },
+    {
+      "path": "./companion-room/modular-v1/luna/cardigan.webp",
+      "sha256": "60b11f6eefc431a217639c2bd2ff83302edf4e5b6a545a95d55a12bffecf2424"
+    },
+    {
+      "path": "./companion-room/modular-v1/luna/far-sleeve.webp",
+      "sha256": "8650e773bc0e4a9c2349242f4cb506acd8e37aed486539be729b4014ad83c7f9"
+    },
+    {
+      "path": "./companion-room/modular-v1/luna/near-sleeve.webp",
+      "sha256": "cf217de8e95a0397dc9000678c2d8507c10e6342683e25a04d8b5201c26a5a31"
+    },
+    {
+      "path": "./companion-room/modular-v1/luna/far-boot.webp",
+      "sha256": "cde5ce7ee46bd2316140e6dcc1227272a69fa453cbaf3c73339aa95c983a6e79"
+    },
+    {
+      "path": "./companion-room/modular-v1/luna/near-boot.webp",
+      "sha256": "bf82a0dff56c5acce8c9000e7b2db38bb55c4d423021451362d8a5f894c900ae"
+    },
+    {
+      "path": "./companion-room/modular-v1/luna/beret.webp",
+      "sha256": "bab9e94811424ab1f2baba28a6c389efba4c61dc76575717c207e55eb15f2517"
+    }
+  ]
+}

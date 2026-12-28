@@ -539,3 +539,11 @@ fn manaverse_return_checkpoint_persists_without_creating_memories_or_activities(
     assert!(!loaded.contains_key("mana.companion_room.v1"));
     assert!(!loaded.contains_key("mana.memories.v1"));
 }
+#[test]
+fn modular_character_builder_projects_survive_native_save_and_reload() {
+    let mut db = open(Path::new(":memory:")).unwrap();
+    let raw = r#"{"version":1,"projects":[{"id":"luna","baseCoverage":"opaque-underlayers"}],"selected":"luna"}"#;
+    save(&mut db, &values(&[("mana.character_builder.v1", raw)])).unwrap();
+    let restored = initialize(&mut db, &BTreeMap::new()).unwrap();
+    assert_eq!(restored["mana.character_builder.v1"], raw);
+}

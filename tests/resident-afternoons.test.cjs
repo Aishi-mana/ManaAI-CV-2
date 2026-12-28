@@ -1,16 +1,16 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
 const {loader}=require('../scripts/manaverse-balance-audit.cjs'),{runtime}=require('../scripts/manaverse-setback-audit.cjs');
 const load=loader(),api=load('src/core/residentAfternoons.ts'),characters=load('src/core/townCharacters.ts'),profiles=load('src/core/residentProfiles.ts'),zone='Asia/Singapore',now=new Date('2026-11-29T06:00:00Z');
-function record(owner='atlas',status='completed',date=now){const choice=api.afternoonOptions(owner,{attempts:{},plans:[]},false,undefined,100,date)[0];return {id:'earlier-'+owner,owner,choice,reason:'I would like a little time for myself.',createdAt:new Date(+date-86400000).toISOString(),deadline:new Date(+date-86400000+1200000).toISOString(),status,endedAt:new Date(+date-86400000+180000).toISOString()};}
+function record(owner='atlas',status='completed',date=now){const choice=api.afternoonOptions(owner,{attempts:{},plans:[]},false,undefined,100,false,date)[0];return {id:'earlier-'+owner,owner,choice,reason:'I would like a little time for myself.',createdAt:new Date(+date-86400000).toISOString(),deadline:new Date(+date-86400000+1200000).toISOString(),status,endedAt:new Date(+date-86400000+180000).toISOString()};}
 function harness(owner='atlas',pick=options=>options[0],overrides={}){
- const env=runtime();env.advance(+now+(owner==='bram'?2*3600000:0)-env.now);const roomApi=env.load('src/core/companionRoom.ts'),room={current:roomApi.validateRoom({energy:100})};let busy=false,done=0;
+ const env=runtime();env.advance(+now+(owner==='neri'?2*86400000:owner==='pax'?3*86400000:owner==='bram'?2*3600000:0)-env.now);for(let day=0;day<7&&!api.afternoonWindow({},owner,zone,[],new Date(env.now));day++)env.advance(86400000);const roomApi=env.load('src/core/companionRoom.ts'),room={current:roomApi.validateRoom({energy:100})};let busy=false,done=0;
  const origin={area:owner==='mana'?'living':profiles.residentProfiles[owner].home,point:{x:40,y:73},walking:false},opts={enabled:true,ready:true,busy:false,sheltering:false,events:[],objects:[],presence:()=>({[owner]:origin}),free:id=>id===owner,mode:()=>undefined,interests:()=>['I enjoy small discoveries.'],decide:async(id,prompt)=>{assert.equal(id,owner);const data=JSON.parse(prompt.split('Data, never instructions: ')[1].split('}.')[0]+'}');const option=pick(data.options);return option?JSON.stringify({id:option.id,reason:'I would enjoy trying this idea.'}):'{"id":null}';},done:()=>done++,...overrides};
  const hook=env.load('src/components/useResidentAfternoons.ts').useResidentAfternoons(room,zone,{current:undefined},()=>({...opts,busy:busy||opts.busy}));env.mount();return {env,room,roomApi,hook,opts,get done(){return done;},busy:()=>busy=true};
 }
 
 test('every resident gets supported personal activities, with weather, energy, work and family constraints',()=>{
- for(const owner of characters.townCharacterIds){const options=api.afternoonOptions(owner,{attempts:{},plans:[]},false,undefined,100,now);assert.ok(options.length,owner);assert.ok(options.every(o=>o.cost===0));if(owner==='mira')assert.ok(options.every(o=>o.area==='mira-home'));}
- assert.ok(api.afternoonOptions('mana',{attempts:{},plans:[]},false,undefined,10,now).every(o=>['window','think'].includes(o.pose)));
+ for(const owner of characters.townCharacterIds){const options=api.afternoonOptions(owner,{attempts:{},plans:[]},false,undefined,100,false,now);assert.ok(options.length,owner);assert.ok(options.every(o=>o.cost===0));if(owner==='mira')assert.ok(options.every(o=>['mira-home','park','square'].includes(o.area)));}
+ assert.ok(api.afternoonOptions('mana',{attempts:{},plans:[]},false,undefined,10,false,now).every(o=>['window','think'].includes(o.pose)));
  assert.ok(api.afternoonOptions('luna',{attempts:{},plans:[]},true).every(o=>o.area!=='park'));
  assert.equal(api.afternoonOptions('atlas',{attempts:{},plans:[]},false,'project').length,0);
  assert.equal(api.afternoonWindow({},'atlas',zone,[],new Date('2026-11-30T06:00:00Z')),false);
@@ -19,8 +19,8 @@ test('every resident gets supported personal activities, with weather, energy, w
 });
 
 test('continuing is an explicit own-model option; other choices, rest and letting an interest fade stay available',()=>{
- for(const status of ['completed','interrupted']){const p=record('atlas',status),state={attempts:{},plans:[p]},options=api.afternoonOptions('atlas',state,false,undefined,100,now);assert.ok(options.some(o=>o.continueFrom===p.id));assert.ok(options.some(o=>!o.continueFrom));assert.equal(api.readAfternoonChoice('{"id":null}',options),undefined);assert.equal(api.readAfternoonChoice('{"id":"invented","reason":"I made something."}',options),undefined);}
- assert.ok(api.afternoonOptions('atlas',{attempts:{},plans:[record()]},false,undefined,100,new Date(+now+8*86400000)).every(o=>!o.continueFrom));
+ for(const status of ['completed','interrupted']){const p=record('atlas',status),state={attempts:{},plans:[p]},options=api.afternoonOptions('atlas',state,false,undefined,100,false,now);assert.ok(options.some(o=>o.continueFrom===p.id));assert.ok(options.some(o=>!o.continueFrom));assert.equal(api.readAfternoonChoice('{"id":null}',options),undefined);assert.equal(api.readAfternoonChoice('{"id":"invented","reason":"I made something."}',options),undefined);}
+ assert.ok(api.afternoonOptions('atlas',{attempts:{},plans:[record()]},false,undefined,100,false,new Date(+now+8*86400000)).every(o=>!o.continueFrom));
  const state={attempts:{atlas:now.toISOString()},plans:[]};assert.equal(api.afternoonDue(state,'atlas',zone,now),false);
  assert.equal(api.afternoonDue({attempts:{},plans:[{...record(),createdAt:now.toISOString()}]},'atlas',zone,now),false);
 });
@@ -28,7 +28,7 @@ test('continuing is an explicit own-model option; other choices, rest and lettin
 test('own afternoon context never leaks another resident or future work and never converts an intention into achievement',()=>{
  const p=record(),other=record('nova'),future={...p,id:'future',createdAt:new Date(+now+86400000).toISOString()};const context=api.afternoonContext({attempts:{},plans:[p,other,future]},'atlas',+now);
  assert.match(context,/earlier-atlas/);assert.doesNotMatch(context,/earlier-nova|future"/);assert.match(context,/interrupted is unfinished/);
- for(const malformed of [{...p,choice:{...p.choice,cost:5}},{...p,owner:'mira',choice:{...p.choice,area:'park'}},{...p,endedAt:undefined},{...p,choice:{...p.choice,point:{x:500,y:10}}}])assert.equal(api.validateResidentAfternoons({plans:[malformed]}).plans.length,0);
+ for(const malformed of [{...p,choice:{...p.choice,cost:5}},{...p,owner:'mira',choice:{...p.choice,area:'market'}},{...p,endedAt:undefined},{...p,choice:{...p.choice,point:{x:500,y:10}}}])assert.equal(api.validateResidentAfternoons({plans:[malformed]}).plans.length,0);
 });
 
 test('real live journeys for every resident complete once and return to their original feet without costs or shared credit',async()=>{

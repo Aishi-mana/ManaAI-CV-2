@@ -14,6 +14,7 @@ export interface SongbookIdeaContext {
  mood:string;
  interests:readonly string[];
  recentSongTitles:readonly string[];
+ sharedMoments?:readonly string[];
  creativeDirection?:'anime-opening-original';
 }
 export function songbookIdeaMessages(context:SongbookIdeaContext):ChatMessage[]{
@@ -22,12 +23,17 @@ export function songbookIdeaMessages(context:SongbookIdeaContext):ChatMessage[]{
   mood:context.mood.trim().slice(0,40),
   interests:context.interests.slice(0,5).filter(s=>typeof s==='string').map(s=>s.slice(0,60)),
   recentSongTitles:context.recentSongTitles.slice(0,5).filter(s=>typeof s==='string').map(s=>s.slice(0,100)),
+  sharedMoments:context.sharedMoments?.slice(0,3),
   creativeDirection:context.creativeDirection==='anime-opening-original'?'anime-opening-original':undefined,
  };
  return [
  {role:'system',content:
   'You are Mana, a creative local companion writing one completely ORIGINAL song. '+
-  'Choose a personal musical mood and subject based only on supplied interests and your own imagination. '+
+  (inspiration.sharedMoments?.length?
+   'Choose ONE shared theme that resonates with your mood and interests. Explain why it matters in creativeReason. '+
+   'Use the suggested feeling as an interpretation and images as fiction. Never claim imagined details happened. '+
+   'No names, private details or quotes. Tell the story through a small action and return to a chorus whose meaning changes. ':
+   'Choose a personal musical mood and subject based only on supplied interests and your own imagination. ')+
   'No web search, outside song lyrics, copyrighted melodies, quotations, artist names, soundalikes or covers. '+
   'No claims to have performed, heard, visited, experienced or recorded things you have not. '+
   'Write your OWN short original English lyrics suitable for 60–120 seconds, with simple [Verse] and [Chorus] sections. '+

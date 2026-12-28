@@ -6,6 +6,9 @@ export function creationSetting(kind:string,design:string,area:ManaverseArea){
  if(kind==='sketch'&&design==='pond'&&area==='park')return 'the small park pond';
  if(kind==='sketch'&&design==='trees'&&area==='park')return 'the trees around the park';
  if(kind==='sketch'&&design==='flowers'&&area==='community-garden')return 'the flowers around the community garden';
+ if(kind==='sketch'&&design==='shore'&&area==='beach')return 'the shore at Shellglass Beach';
+ if(kind==='sketch'&&design==='lanterns'&&area==='square')return 'the lanterns in Town Square';
+ if(kind==='sketch'&&design==='market'&&area==='market')return 'the Lantern Market stalls';
  if(kind==='notes'&&['book','bookmark'].includes(design)&&area==='library')return 'the books in the library';
  if(kind==='trinket'&&area==='workshop')return 'the workshop workbench and tools, not a physical copy of the digital design';
  return undefined;

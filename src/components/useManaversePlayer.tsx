@@ -1,3 +1,8 @@
+import PlayerWardrobeAppearance from './PlayerWardrobeAppearance';
+import {AISHI_SWIM_FRAMES,AISHI_SWIMWEAR,AISHI_SWIM_CANVAS_SCALE,aishiSwimFrame} from '../core/aishiSwimming';
+import {isSwimmingAt} from '../core/beachSwimming';
+import {chibiActionArt,chibiWalkArt,chibiWalkFrameMs} from '../core/spriteTemplate';
+import {useWalkFrame} from './useWalkFrame';
 import {worldCharacterWidth} from '../core/worldCharacterSizing';
 import {frameScenePoint,visibleScene,sceneSelector} from '../core/sceneCamera';
 import {useEffect,useLayoutEffect,useRef,useState,type PointerEvent,type KeyboardEvent} from 'react';
@@ -17,7 +22,7 @@ import {manaversePassage} from '../core/manaversePassage';
 
 
 const {livingToStreet}=homeThresholds;
-const sceneSpeakers={Mana:'mana',Luna:'luna',Lyra:'lyra',Orion:'orion',Atlas:'atlas',Iris:'iris',Nova:'nova',Edda:'edda',Bram:'bram',Tessa:'tessa'} as const;
+const sceneSpeakers={Mana:'mana',Luna:'luna',Lyra:'lyra',Orion:'orion',Atlas:'atlas',Iris:'iris',Nova:'nova',Edda:'edda',Bram:'bram',Tessa:'tessa',Neri:'neri',Pax:'pax',Soren:'soren',Mallow:'mallow',Fenn:'fenn',Rhea:'rhea',Corin:'corin',Solene:'solene'} as const;
 type Name=keyof typeof sceneSpeakers;
 type Player={area:ManaverseArea;point:StreetPoint;facing:number};
 export type JoinedActivityScene={area:ManaverseArea;point:StreetPoint;facing:number;speaker:Name;activity:string;context?:string;onComplete?:()=>void};
@@ -32,6 +37,9 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
  const stageArea=useRef(area);
  const [frame,setFrame]=useState(0);
  const [walking,setWalking]=useState(false);
+ const [soloPose,setSoloPose]=useState<string>();
+ const walkFrames=chibiWalkArt('aishi')!;
+ const walkFrame=useWalkFrame(walking,!!player,walkFrames.length,chibiWalkFrameMs('aishi'));
  const [speech,setSpeech]=useState<{name:Name;speaker:HTMLElement}>();
  const generatedGreeting=useSceneLine(speech&&stage?.contains(speech.speaker)?`Quick greeting: Aishi just walked up to you in ${area}. Say a casual hello that fits the moment.`:undefined,speech?sceneSpeakers[speech.name]:'mana');
  const [notice,setNotice]=useState('');
@@ -77,12 +85,12 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
  useEffect(()=>{
   if(!player)return;
   setFrame(0);
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(walking||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   let blink=0;
   const timer=window.setInterval(()=>{
    setFrame(value=>1-value);
    if(!walking)blink=window.setTimeout(()=>setFrame(0),140);
-  },walking?145:2800);
+  },2800);
   return ()=>{clearInterval(timer);clearTimeout(blink);};
  },[!!player,walking]);
  useEffect(()=>{
@@ -115,12 +123,14 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
   return ()=>clearTimeout(timer);
  },[speech]);
  function diveIn(){
+  setSoloPose(undefined);
   manualPan.current=false;
   setNotice('');
   setArea('living');
   setPlayer({area:'living',point:livingToStreet,facing:-1});
  }
  function diveOut(){
+  setSoloPose(undefined);
   stopJoining();
   cancelAnimationFrame(tripFrame.current);
   travelling.current=false;
@@ -152,7 +162,8 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
   const route=fullRoute?.slice(1)??[];
   // Already standing on the threshold is a valid transfer, with no extra walk required.
   if(destination&&fullRoute?.length===1&&Math.hypot(player.point.x-to.x,player.point.y-to.y)<.001)route.push(fullRoute[0]);
-  if(!route.length){setNotice('That spot isn’t reachable.');return false;}
+  if(!route.length){setNotice('That spot isnâ€™t reachable.');return false;}
+  setSoloPose(undefined);
   if(activity){
    joining.current=activity;
    setJoining(activity);
@@ -162,14 +173,18 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
   manualPan.current=false;
   setNotice('');travelling.current=true;setWalking(true);setFrame(0);
   let from=player.point,index=0,facing=player.facing;
-  let leg:StreetTrip={from,to:route[0],started:performance.now()};
-  let previous=leg.started;
+  let leg:StreetTrip={from,to:route[0],started:0};
+  let previous:number|undefined;
+  const requestedAt=typeof performance==='undefined'?undefined:performance.now();
   const routeGeometry=JSON.stringify([furniture[player.area],officeLayout]);
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function tick(now:number){
-   if(document.visibilityState!=='visible'||!Number.isFinite(now)||now<previous||now-previous>2500||routeGeometry!==JSON.stringify([geometry.current.furniture[player!.area],geometry.current.officeLayout])){
+   if(document.visibilityState!=='visible'||!Number.isFinite(now)||(previous===undefined&&requestedAt!==undefined&&now-requestedAt>2500)||(previous!==undefined&&(now<previous||now-previous>2500))||routeGeometry!==JSON.stringify([geometry.current.furniture[player!.area],geometry.current.officeLayout])){
     stopWalking();setNotice('The walk was interrupted. Choose a destination to continue.');return;
    }
+   // rAF timestamps describe the frame's start, which may precede the click's
+   // performance.now(). Initialize and advance the trip on the same clock.
+   if(previous===undefined)leg.started=now;
    previous=now;
    const duration=sceneTravelMs(player!.area,leg.from,leg.to);
    const done=reduced||now-leg.started>=duration;
@@ -239,11 +254,22 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
   const stride=3.5;
   move({x:player.point.x+direction[0]*stride,y:player.point.y+direction[1]*stride});
  }
- const avatar=player&&stage&&player.area===area&&stageArea.current===area?createPortal(<div className="manaverse-player town-world-player" data-room={player.area==='library'||player.area==='lyra-room'||player.area==='luna-home'||!!furniture[player.area]||isOfficeRoom(player.area)||isTownBuilding(player.area)}
-  style={{'--town-character-width':`${worldCharacterWidth('aishi')}px`,'--town-character-size':worldCharacterWidth('aishi'),left:`${player.point.x}%`,top:`${player.point.y}%`,zIndex:furniture[player.area]?sharedRoomActorDepth({x:player.point.x,y:player.point.y*6.98}):player.area==='cafe'?cafeActorDepth(player.point):player.area==='office'?officeActorDepth(player.point,officeLayout):player.area==='meeting-room'?meetingRoomActorDepth(player.point):isWalkableOfficeRoom(player.area)?officeRoomActorDepth(player.area,player.point):Math.round(player.point.y)} as import('react').CSSProperties}>
-  <div className="manaverse-player-sprite" role="img" aria-label="Aishi"
-   style={{backgroundImage:'url("./companion-room/aishi-sprites.webp")',backgroundPosition:`${frame*100}% ${walking?100:0}%`,scale:`${player.facing} 1`}}/>
- </div>,stage):null;
+ const swimming=!!player&&isSwimmingAt(player.area,player.point);
+ const [swimElapsed,setSwimElapsed]=useState(0);
+ useEffect(()=>{
+  setSwimElapsed(0);
+  if(!swimming)return;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let last=performance.now();
+  const timer=window.setInterval(()=>{const now=performance.now(),delta=now-last;last=now;if(document.visibilityState==='visible'&&!reduced.matches)setSwimElapsed(value=>value+Math.min(delta,100));},40);
+  return()=>clearInterval(timer);
+ },[swimming]);
+ const swimFrame=aishiSwimFrame(swimElapsed);
+ const joinedArt=!walking&&(soloPose||joining.current)?chibiActionArt('aishi',soloPose??joining.current!):undefined;
+ const avatar=player&&stage&&player.area===area&&stageArea.current===area?createPortal(<PlayerWardrobeAppearance area={player.area} walking={walking} swimming={swimming} facing={player.facing} pose={soloPose??joining.current??(frame?'blink':'idle')}><div className="manaverse-player town-world-player" data-swimming={swimming||undefined} data-swim-cycle={swimming||undefined} data-facing={player.facing} data-room={player.area==='library'||player.area==='lyra-room'||player.area==='luna-home'||!!furniture[player.area]||isOfficeRoom(player.area)||isTownBuilding(player.area)}
+  style={{'--town-character-width':`${worldCharacterWidth('aishi')*(swimming?AISHI_SWIM_CANVAS_SCALE:1)}px`,'--town-character-size':worldCharacterWidth('aishi')*(swimming?AISHI_SWIM_CANVAS_SCALE:1),left:`${player.point.x}%`,top:`${player.point.y}%`,zIndex:furniture[player.area]?sharedRoomActorDepth({x:player.point.x,y:player.point.y*6.98}):player.area==='cafe'?cafeActorDepth(player.point):player.area==='office'?officeActorDepth(player.point,officeLayout):player.area==='meeting-room'?meetingRoomActorDepth(player.point):isWalkableOfficeRoom(player.area)?officeRoomActorDepth(player.area,player.point):Math.round(player.point.y)} as import('react').CSSProperties}>
+  <img className="manaverse-player-sprite" src={swimming?AISHI_SWIM_FRAMES[swimFrame]:walking?walkFrames[walkFrame]:player.area==='swimming-cove'?AISHI_SWIMWEAR:joinedArt??chibiActionArt('aishi',frame?'blink':'idle')} alt="Aishi" data-activity-pose={swimming?'swim':walking?'walk':soloPose??joining.current??(frame?'blink':'idle')} data-swim-frame={swimming?swimFrame:undefined} data-walk-frame={walking&&!swimming?walkFrame:undefined} draggable={false} style={{scale:`${player.facing} 1`}}/>
+ {swimming&&<span className="swim-ripples" aria-hidden="true"/>}</div></PlayerWardrobeAppearance>,stage):null;
  const sceneLine=sharedScene;
  const sceneSpeaker=sceneLine&&stage?.querySelector(`.character-gesture:has(button[aria-label="Interact with ${sceneLine.speaker}"])`);
  const sharedText=generatedSharedLine;
@@ -254,5 +280,5 @@ export function useManaversePlayer(area:ManaverseArea,setArea:(area:ManaverseAre
  const greeting=speech&&greetingText&&stage?.contains(speech.speaker)?createPortal(
   <p className="manaverse-player-greeting scene-proximity-line" role="status" aria-label={`${speech.name}: ${greetingText}`}>{greetingText}</p>,speech.speaker
  ):null;
- return {active:!!player,playerArea:player?.area,playerPoint:player?.point,walking,diveIn,diveOut,go,walkToPoint:(point:StreetPoint)=>move(point),stopWalking,joinActivity,stopJoining,avatar:<>{avatar}{greeting}{sharedDialogue}</>,notice,root,onPan:()=>{manualPan.current=true;},onPointerDown,onPointerUp,onKeyDown};
+ return {setSoloPose,active:!!player,playerArea:player?.area,playerPoint:player?.point,walking,diveIn,diveOut,go,walkToPoint:(point:StreetPoint)=>move(point),stopWalking,joinActivity,stopJoining,avatar:<>{avatar}{greeting}{sharedDialogue}</>,notice,root,onPan:()=>{manualPan.current=true;},onPointerDown,onPointerUp,onKeyDown};
 }

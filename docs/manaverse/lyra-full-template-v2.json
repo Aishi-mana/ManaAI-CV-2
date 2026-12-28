@@ -1,0 +1,288 @@
+{
+  "version": 3,
+  "resident": "lyra",
+  "age": "adult",
+  "status": "approved-master full set",
+  "canvas": 443,
+  "floor": 435,
+  "columns": 4,
+  "rows": 5,
+  "slots": [
+    "idle",
+    "blink",
+    "think",
+    "wave",
+    "read",
+    "sketch",
+    "work",
+    "window",
+    "sleep",
+    "drag",
+    "rest",
+    "play",
+    "walk-contact-a",
+    "walk-down-a",
+    "walk-pass-a",
+    "walk-up-a",
+    "walk-contact-b",
+    "walk-down-b",
+    "walk-pass-b",
+    "walk-up-b"
+  ],
+  "assets": {
+    "idle": "./companion-room/lyra-template-v3/lyra-idle.webp",
+    "blink": "./companion-room/lyra-template-v3/lyra-blink.webp",
+    "think": "./companion-room/lyra-template-v3/lyra-think.webp",
+    "wave": "./companion-room/lyra-template-v3/lyra-wave.webp",
+    "read": "./companion-room/lyra-template-v3/lyra-read.webp",
+    "sketch": "./companion-room/lyra-template-v3/lyra-sketch.webp",
+    "work": "./companion-room/lyra-template-v3/lyra-work.webp",
+    "window": "./companion-room/lyra-template-v3/lyra-window.webp",
+    "sleep": "./companion-room/lyra-template-v3/lyra-sleep.webp",
+    "drag": "./companion-room/lyra-template-v3/lyra-drag.webp",
+    "rest": "./companion-room/lyra-template-v3/lyra-rest.webp",
+    "play": "./companion-room/lyra-template-v3/lyra-play.webp",
+    "walk-contact-a": "./companion-room/lyra-template-v3/lyra-walk-contact-a.webp",
+    "walk-down-a": "./companion-room/lyra-template-v3/lyra-walk-down-a.webp",
+    "walk-pass-a": "./companion-room/lyra-template-v3/lyra-walk-pass-a.webp",
+    "walk-up-a": "./companion-room/lyra-template-v3/lyra-walk-up-a.webp",
+    "walk-contact-b": "./companion-room/lyra-template-v3/lyra-walk-contact-b.webp",
+    "walk-down-b": "./companion-room/lyra-template-v3/lyra-walk-down-b.webp",
+    "walk-pass-b": "./companion-room/lyra-template-v3/lyra-walk-pass-b.webp",
+    "walk-up-b": "./companion-room/lyra-template-v3/lyra-walk-up-b.webp"
+  },
+  "metrics": {
+    "idle": {
+      "bounds": [
+        98,
+        15,
+        331,
+        435
+      ],
+      "sha256": "a779e469523ff2baac991af2ca1e76f54ce917442cd8960a0755e65391f8a316",
+      "approvedMasterRetainedExactly": true
+    },
+    "blink": {
+      "bounds": [
+        87,
+        15,
+        329,
+        435
+      ],
+      "uniformSheetScale": 1.6342412451361867,
+      "sha256": "0dc3d9dee8995814c050fa4fec363fc96c74d951661d1d001dd1e4801d1d4f2e"
+    },
+    "think": {
+      "bounds": [
+        87,
+        15,
+        331,
+        435
+      ],
+      "uniformSheetScale": 1.6342412451361867,
+      "sha256": "ab6ec65ea30f3686882386d3bea6c1bb741b1b958c85805662daac8092cc1bf9"
+    },
+    "wave": {
+      "bounds": [
+        79,
+        15,
+        336,
+        435
+      ],
+      "uniformSheetScale": 1.6342412451361867,
+      "sha256": "5e9ba5c43c7a7b37a1239bc9c41bff2120d192d4bf8bc6eb1bb16973fbd85e60"
+    },
+    "read": {
+      "bounds": [
+        90,
+        4,
+        334,
+        435
+      ],
+      "uniformSheetScale": 1.6342412451361867,
+      "sha256": "205a74884e6cb14de61dce786f55036f0f21fcf71e9118e759347219c6a8a139"
+    },
+    "sketch": {
+      "bounds": [
+        94,
+        4,
+        342,
+        435
+      ],
+      "uniformSheetScale": 1.6342412451361867,
+      "sha256": "df3e9340ef8db858ca6f1c49d5cd529c6b863f1f9158221b70017becc99a8ea9"
+    },
+    "work": {
+      "bounds": [
+        83,
+        4,
+        346,
+        435
+      ],
+      "uniformSheetScale": 1.6342412451361867,
+      "sha256": "98709927eb5a458551095f482d6f4f4d04c32babcb8ad13cc28b8523d82cbb26"
+    },
+    "window": {
+      "bounds": [
+        95,
+        2,
+        342,
+        435
+      ],
+      "uniformSheetScale": 1.6342412451361867,
+      "sha256": "2242ea6cdb6dc122bb21760bf9f5c557d5c2beffee32cdb1bc78250508be0bf1"
+    },
+    "sleep": {
+      "bounds": [
+        5,
+        126,
+        439,
+        317
+      ],
+      "uniformSheetScale": 1.6342412451361867,
+      "sha256": "6d1900da320fbdf0cbb9071c165c0aeaf306583f95bbbbc697d80e753cf6d591"
+    },
+    "drag": {
+      "bounds": [
+        102,
+        26,
+        355,
+        435
+      ],
+      "uniformSheetScale": 1.6342412451361867,
+      "sha256": "31fa0b8abc38fbd4ceb8956a651235029fe9c6f1561fcf0c9dad7d568ae87c0d"
+    },
+    "rest": {
+      "bounds": [
+        89,
+        64,
+        398,
+        435
+      ],
+      "uniformSheetScale": 1.6342412451361867,
+      "sha256": "4fb9e52824f251bdec74359642a9e3c3e2d78bff7fdd15e7b894b57d4daefb07"
+    },
+    "play": {
+      "bounds": [
+        91,
+        22,
+        331,
+        435
+      ],
+      "uniformSheetScale": 1.6342412451361867,
+      "sha256": "5b7f5060f399b5298fcc2f46b0cb5e51f5be73221ceb0b8a48920a2507430af3"
+    },
+    "walk-contact-a": {
+      "bounds": [
+        98,
+        26,
+        332,
+        435
+      ],
+      "uniformSheetScale": 1.6342412451361867,
+      "sha256": "ddc6869f195391e307104987a1af6fbce2bc42baf0116bf5d12ad20edd7716cc"
+    },
+    "walk-down-a": {
+      "bounds": [
+        101,
+        26,
+        328,
+        435
+      ],
+      "uniformSheetScale": 1.6342412451361867,
+      "sha256": "104ed6bb23f902b4a7702d088c5dc2439b0de7820b0c82dd0de0608febafad1b"
+    },
+    "walk-pass-a": {
+      "bounds": [
+        99,
+        26,
+        329,
+        434
+      ],
+      "uniformSheetScale": 1.6342412451361867,
+      "sha256": "95d8330392d49fd365d796fef9b4f8e531aa19174c5c46762dc66529cb555287"
+    },
+    "walk-up-a": {
+      "bounds": [
+        102,
+        30,
+        326,
+        435
+      ],
+      "uniformSheetScale": 1.6342412451361867,
+      "sha256": "15303abb4be1a0bb46e9026af64d45e28caa9d5bb8cee50c7243306f86a00982"
+    },
+    "walk-contact-b": {
+      "bounds": [
+        96,
+        23,
+        330,
+        435
+      ],
+      "uniformSheetScale": 1.6342412451361867,
+      "sha256": "2c3c3f3352f2beeec4a45a06202d036176c09254832802dda9fcfa72dacd0f86"
+    },
+    "walk-down-b": {
+      "bounds": [
+        99,
+        25,
+        328,
+        435
+      ],
+      "uniformSheetScale": 1.6342412451361867,
+      "sha256": "64e62a46dd3b158e17f8293585a86e3218d455bb62ba4eb553c0c0d487c54c81"
+    },
+    "walk-pass-b": {
+      "bounds": [
+        96,
+        20,
+        330,
+        435
+      ],
+      "uniformSheetScale": 1.6342412451361867,
+      "sha256": "2a31f7ea70ab6d37354fe73d39a59723d440e6b73b7792875fd411503f4cba13"
+    },
+    "walk-up-b": {
+      "bounds": [
+        103,
+        23,
+        324,
+        434
+      ],
+      "uniformSheetScale": 1.6342412451361867,
+      "sha256": "8583bd2e1141860f847d8b71c03518442e2cc611cb0ac2449787b0faa3e14c05"
+    }
+  },
+  "walk": {
+    "frameMs": 90,
+    "frames": [
+      "./companion-room/lyra-template-v3/lyra-walk-contact-a.webp",
+      "./companion-room/lyra-template-v3/lyra-walk-down-a.webp",
+      "./companion-room/lyra-template-v3/lyra-walk-pass-a.webp",
+      "./companion-room/lyra-template-v3/lyra-walk-up-a.webp",
+      "./companion-room/lyra-template-v3/lyra-walk-contact-b.webp",
+      "./companion-room/lyra-template-v3/lyra-walk-down-b.webp",
+      "./companion-room/lyra-template-v3/lyra-walk-pass-b.webp",
+      "./companion-room/lyra-template-v3/lyra-walk-up-b.webp"
+    ],
+    "sourceFrameOrder": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "templateSource": "approved Luna full template"
+  },
+  "atlas": "./companion-room/lyra-template-v3/lyra-full-template.webp",
+  "proportions": {
+    "heads": 3.25,
+    "standingHeight": 420,
+    "sharedCanvasWidth": 168.76190476190476,
+    "approvedMaster": "work/town-events/lyra-restart-v1/lyra-proposed-master.webp"
+  },
+  "method": "One built-in ImageGen complete full-body sheet; one common sheet scale, whole-figure registration and lossless encoding. Approved idle retained exactly."
+}

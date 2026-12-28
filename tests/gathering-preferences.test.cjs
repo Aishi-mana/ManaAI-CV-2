@@ -25,14 +25,14 @@ function loader(mocks = {}, globals = {}) {
   return load;
 }
 const zone='Asia/Singapore',base=Date.parse('2026-11-29T02:00:00Z'),minute=60000;
-function fixture(group=false){return {id:'change-test',host:'mana',guest:'orion',kind:'sketch',title:'',message:'Would you like to sketch together?',reply:'Yes.',createdAt:new Date(base-60*minute).toISOString(),startsAt:new Date(base+30*minute).toISOString(),endsAt:new Date(base+60*minute).toISOString(),status:'planned',...(group?{kind:'cafe',group:true,guests:['orion','iris'],invitations:['orion','iris'].map(guest=>({guest,accepted:true,reply:'Yes.'}))}:{})};}
+function fixture(group=false){return {id:'change-test',host:'nova',guest:'orion',kind:'sketch',title:'',message:'Would you like to sketch together?',reply:'Yes.',createdAt:new Date(base-60*minute).toISOString(),startsAt:new Date(base+30*minute).toISOString(),endsAt:new Date(base+60*minute).toISOString(),status:'planned',...(group?{kind:'cafe',group:true,guests:['orion','iris'],invitations:['orion','iris'].map(guest=>({guest,accepted:true,reply:'Yes.'}))}:{})};}
 function runtime(decide,initial=fixture(),hook=false){
  let now=base,task,tick,starts=0,cancels=0,canGround=true;const effects=[],calls=[],room={current:{characterGatherings:initial?[initial]:[]}};
  class ClockDate extends Date {constructor(...args){super(...(args.length?args:[now]));}static now(){return now;}}
  const react={useRef:v=>({current:v}),useState:v=>[typeof v==='function'?v():v,()=>{}],useEffect:fn=>effects.push(fn)};
  const math=Object.create(Math);math.random=()=>.1;
  const options={room,groupCafe:false,enabled:true,ready:true,busy:false,sheltering:false,timeZone:zone,events:[],lease:{current:undefined},socialAllowed:()=>true,free:()=>true,decide:async(owner,prompt,signal)=>{calls.push({owner,prompt});return decide(owner,prompt,signal);},start:()=>{starts++;return true;},running:()=>true,cancel:()=>cancels++};
- const load=loader({react,'./useSceneTask':{useSceneTask:(_e,_r,_ms,_lease,fn)=>task=fn},'../core/companionRoom':{saveRoom(){}},'../core/friendshipHabits':{chooseFriendshipPair:()=>({first:'mana',second:'orion'}),availableFriendshipPairs:()=>[{first:'mana',second:'orion'},{first:'mana',second:'iris'}]}},{Date:ClockDate,Math:math,document:{visibilityState:'visible'},window:{setInterval:fn=>{tick=fn;return 1;},clearInterval(){}}});
+ const load=loader({react,'./useSceneTask':{useSceneTask:(_e,_r,_ms,_lease,fn)=>task=fn},'../core/companionRoom':{saveRoom(){}},'../core/friendshipHabits':{chooseFriendshipPair:()=>({first:'nova',second:'orion'}),availableFriendshipPairs:()=>[{first:'nova',second:'orion'},{first:'nova',second:'iris'}]}},{Date:ClockDate,Math:math,document:{visibilityState:'visible'},window:{setInterval:fn=>{tick=fn;return 1;},clearInterval(){}}});
  const changes=load('src/core/gatheringChanges.ts'),g=load('src/core/characterGatherings.ts');
  const api=hook?load('src/components/useCharacterGatherings.ts').useCharacterGatherings(options):undefined;if(hook)effects.forEach(fn=>fn());
  return {load,g,changes,options,room,calls,api,get starts(){return starts;},get cancels(){return cancels;},get now(){return now;},setNow:at=>now=at,unground:()=>canGround=false,tick:()=>tick(),run:()=>task(new AbortController().signal),negotiate:signal=>load('src/components/negotiateGatheringChange.ts').negotiateGatheringChange(room.current.characterGatherings[0],signal??new AbortController().signal,{get:()=>({...options,room:room.current}),save:plan=>{const valid=g.validateCharacterGatherings([plan]);assert.equal(valid.length,1,'every saved change remains valid');room.current.characterGatherings=valid;},grounded:()=>canGround})};
@@ -43,12 +43,12 @@ function pending(h,reason='schedule',candidate){const p=h.changes.requestGatheri
 
 
 test('quiet and social wishes can agree on relaxed company without losing either wish',async()=>{
- const initial={...fixture(true),style:'quiet',preferences:[{owner:'mana',activity:'cafe',pace:'quiet',reason:'I would like a peaceful break.',at:new Date(base).toISOString()},{owner:'orion',activity:'cafe',pace:'social',reason:'I would like to catch up.',at:new Date(base).toISOString()}]};
- const h=runtime((owner)=>JSON.stringify({decision:'accept',text:'A relaxed catch-up works.',preference:{activity:'cafe',pace:owner==='mana'?'quiet':owner==='orion'?'social':'either',reason:'My wish for this break.'}}),initial);
+ const initial={...fixture(true),style:'quiet',preferences:[{owner:'nova',activity:'cafe',pace:'quiet',reason:'I would like a peaceful break.',at:new Date(base).toISOString()},{owner:'orion',activity:'cafe',pace:'social',reason:'I would like to catch up.',at:new Date(base).toISOString()}]};
+ const h=runtime((owner)=>JSON.stringify({decision:'accept',text:'A relaxed catch-up works.',preference:{activity:'cafe',pace:owner==='nova'?'quiet':owner==='orion'?'social':'either',reason:'My wish for this break.'}}),initial);
  const pref=h.load('src/core/gatheringPreferences.ts');assert.equal(pref.differentGatheringPreferences(initial),true);
  const slots=h.changes.gatheringAlternatives(initial,zone,[],new Date(base));const compromise=slots.find(s=>s.startsAt===initial.startsAt&&s.style==='relaxed');assert.ok(compromise);
  pending(h,'preferences',compromise);await h.negotiate();const plan=h.room.current.characterGatherings[0];
- assert.equal(plan.status,'planned');assert.equal(plan.style,'relaxed');assert.equal(plan.preferences.find(p=>p.owner==='mana').pace,'quiet');assert.equal(plan.preferences.find(p=>p.owner==='orion').pace,'social');assert.equal(plan.change.messages.filter(m=>m.decision==='accept').length,3);
+ assert.equal(plan.status,'planned');assert.equal(plan.style,'relaxed');assert.equal(plan.preferences.find(p=>p.owner==='nova').pace,'quiet');assert.equal(plan.preferences.find(p=>p.owner==='orion').pace,'social');assert.equal(plan.change.messages.filter(m=>m.decision==='accept').length,3);
  assert.match(h.calls[1].prompt,/peaceful break|My wish/);assert.match(h.calls[1].prompt,/exact time, activity and shared style/);
  const saved=h.load('src/core/companionRoom.ts').validateRoom({characterGatherings:JSON.parse(JSON.stringify([plan]))});assert.equal(saved.characterGatherings[0].style,'relaxed');
  assert.equal(h.g.validateCharacterGatherings([{...plan,style:'lively'}]).length,0,'consent to relaxed does not authorize lively');
@@ -72,12 +72,12 @@ test('pace alternatives preserve work, weather, group membership and future choi
  assert.ok(slots.some(s=>s.startsAt.slice(0,10)!==initial.startsAt.slice(0,10)));assert.ok(slots.every(s=>s.kind==='cafe'));
  for(const slot of slots){assert.ok(['quiet','relaxed','lively'].includes(slot.style));assert.ok(h.changes.gatheringAlternativeAvailable(initial,slot,zone,[],new Date(base),true));}
  const p=h.load('src/core/gatheringPreferences.ts');assert.ok(p.gatheringConversationRhythm({style:'quiet'}).turns<p.gatheringConversationRhythm({style:'lively'}).turns);
- assert.match(h.load('src/core/cafeGatherings.ts').cafeGroupConversationPrompt({...initial,status:'going',style:'relaxed'},'mana',['mana','orion','iris'],0,false),/gentle middle ground/);
+ assert.match(h.load('src/core/cafeGatherings.ts').cafeGroupConversationPrompt({...initial,status:'going',style:'relaxed'},'nova',['nova','orion','iris'],0,false),/gentle middle ground/);
  assert.match(p.gatheringStylePrompt(initial),/not how noisy or empty/);
 });
 
 test('live invitations share declared wishes while private preference context stays with its owner',async()=>{
  const h=runtime((owner,prompt)=>prompt.includes('organize a small optional gathering')?JSON.stringify({id:'sketch:'+new Date(base+30*minute).toISOString(),style:'quiet',preference:{activity:'sketch',pace:'quiet',reason:'I want a quiet drawing break.'},text:'A peaceful sketch together?'}):JSON.stringify({decision:'alternative',id:data(prompt).alternatives.find(s=>s.kind==='cafe'&&s.style==='relaxed').id,preference:{activity:'cafe',pace:'social',reason:'I would like to catch up.'},text:'Could we have a relaxed café catch-up?'}),null,true);
  h.options.preferenceContext=owner=>` PRIVATE-${owner}-ONLY `;await h.run();const p=h.room.current.characterGatherings[0];assert.equal(p.status,'pending');assert.equal(p.change.reason,'preferences');assert.equal(p.change.candidate.style,'relaxed');assert.equal(p.preferences.length,2);assert.equal(h.starts,0);
- assert.match(h.calls[1].prompt,/quiet drawing break/);assert.match(h.calls[0].prompt,/PRIVATE-mana-ONLY/);assert.match(h.calls[1].prompt,/PRIVATE-orion-ONLY/);assert.doesNotMatch(h.calls[1].prompt,/PRIVATE-mana-ONLY/);
+ assert.match(h.calls[1].prompt,/quiet drawing break/);assert.match(h.calls[0].prompt,/PRIVATE-nova-ONLY/);assert.match(h.calls[1].prompt,/PRIVATE-orion-ONLY/);assert.doesNotMatch(h.calls[1].prompt,/PRIVATE-nova-ONLY/);
 });

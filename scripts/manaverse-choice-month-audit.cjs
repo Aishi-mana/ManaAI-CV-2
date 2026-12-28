@@ -95,9 +95,9 @@ function preferenceEffect(seed=1){
 async function invitationTrials(){
  let now=START;class Clock extends Date{constructor(...args){super(...(args.length?args:[now]));}static now(){return now;}}
  const load=loader({}, {Date:Clock,document:{visibilityState:'visible'}}),g=load('src/core/characterGatherings.ts'),changes=load('src/core/gatheringChanges.ts'),negotiate=load('src/components/negotiateGatheringChange.ts').negotiateGatheringChange;
- const adults=load('src/core/townCharacters.ts').townCharacterIds.filter(id=>id!=='mira'),records=[];
+ const adults=load('src/core/townCharacters.ts').townCharacterIds.filter(id=>load('src/core/characterAges.ts').characterAges[id]>=18),records=[];
  for(let day=0;day<30;day++){
-  now=START+day*DAY+18*3600000+10*60000;const host=adults[day%adults.length],guest=adults[(day+3)%adults.length],scenario=['accept','decline','counteroffer','malformed','offline','abort','busy','withdrawn'][day%8];
+  now=START+day*DAY+18*3600000+10*60000;const host=adults[day%adults.length],guest=adults.find((id,index)=>index>day%adults.length&&id!==host&&g.gatheringKindsForPair(host,id).includes('cafe'))??adults.find(id=>id!==host&&g.gatheringKindsForPair(host,id).includes('cafe')),scenario=['accept','decline','counteroffer','malformed','offline','abort','busy','withdrawn'][day%8];
   const slot=g.gatheringSlots(host,guest,ZONE,[],new Clock()).find(s=>s.kind==='cafe'&&Date.parse(s.startsAt)-now>=45*60000);if(!slot)throw Error('Missing valid café slot');
   const original={host,guest,...slot,id:`choice-audit-${day}`,style:'quiet',message:'A quiet café break?',reply:'Let us agree on the pace.',createdAt:new Clock().toISOString(),status:'planned'};
   const candidate=changes.gatheringAlternatives(original,ZONE,[],new Clock()).find(s=>s.kind===slot.kind&&s.startsAt===slot.startsAt&&s.style==='relaxed');if(!candidate)throw Error('Missing relaxed compromise');

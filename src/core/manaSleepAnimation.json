@@ -1,0 +1,13 @@
+{
+  "frames": 16,
+  "frameMs": 220,
+  "face": "./companion-room/modular-v1/mana-sleep-v1/closed-eyes.png",
+  "transform": "translate(221.5 221.5) rotate(-90) translate(-225 -300)",
+  "rootBreath": 0.35,
+  "headAngle": 35,
+  "headSway": 0.1,
+  "nearArmAngle": -12,
+  "nearArmSway": 0.12,
+  "farArmAngle": 8,
+  "farArmSway": -0.12
+}

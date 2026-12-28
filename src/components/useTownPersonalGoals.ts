@@ -1,6 +1,9 @@
-import {validateProjectCreation,type ProjectCreation} from '../core/projectCreations';
+import {PROJECT_ILLUSTRATION_IMAGE_LIMIT,projectCreationIllustrationPrompt,validateProjectCreation,type ProjectCreation} from '../core/projectCreations';
+import {validateCharacterGatherings,type CharacterGathering} from '../core/characterGatherings';
+import {compactDiaryImage} from '../core/diaryArtwork';
+import type {ImageAttachment} from '../core/vision';
 import {roomEconomy,economyPatch,postCoins,projectSupplyKey,projectSupplyPrice,townEconomyContext} from '../core/townEconomy';
-import {townCharacterIds} from '../core/townCharacters';
+import {townCharacterIds,townCharacterName} from '../core/townCharacters';
 import {nextTownDecisionOwner,recordTownDecisionAttempt} from '../core/townDecisionFairness';
 import {useRef,useState,type RefObject} from 'react';
 import {saveRoom,roomSleepNight,type RoomState} from '../core/companionRoom';
@@ -64,6 +67,57 @@ export function useTownPersonalGoals(room:RefObject<RoomState>,enabled:boolean,r
   const next=validateTownPersonalGoals([...(room.current.personalGoals??[]),project]);
   room.current={...room.current,personalGoals:next};saveRoom(room.current);setGoals(next);return true;
  }
+ async function saveIllustration(id:string,image:ImageAttachment){
+  const compact=await compactDiaryImage(image);
+  if(compact.dataUrl.length>PROJECT_ILLUSTRATION_IMAGE_LIMIT)throw Error('This picture is still too large to attach. Generate it again at a smaller size.');
+  const previous=room.current.personalGoals??[],target=previous.find(goal=>goal.id===id);
+  const plans=room.current.characterGatherings??[];
+  const shared=target?undefined:plans.find(plan=>id===`shared-page-${plan.id}`&&plan.collaboration||id===`shared-group-page-${plan.id}`&&plan.groupCollaboration);
+  if(target){
+   if(!target.completedAt||!target.creation)throw Error('This finished project is no longer available.');
+   if(target.creation.illustration)throw Error('This project already has a saved illustration.');
+   const stored=previous.reduce((sum,goal)=>sum+(goal.creation?.illustration?.dataUrl.length??0),0)+plans.reduce((sum,plan)=>sum+(plan.collaboration?.illustration?.dataUrl.length??0)+(plan.groupCollaboration?.illustration?.dataUrl.length??0),0);
+   if(stored+compact.dataUrl.length>3_500_000)throw Error('Project artwork storage is full. Remove some saved project illustrations before adding another.');
+   const next=validateTownPersonalGoals(previous.map(goal=>goal.id===id&&goal.creation?{...goal,creation:{...goal.creation,illustration:{...compact,prompt:projectCreationIllustrationPrompt(goal.creation)}}}:goal));
+   const updated=next.find(goal=>goal.id===id);
+   if(!updated?.creation?.illustration)throw Error('The picture could not be attached to this project.');
+   room.current={...room.current,personalGoals:next};saveRoom(room.current);setGoals(next);return;
+  }
+  if(!shared||shared.status!=='completed'||!shared.startedAt||!shared.completedAt||Date.parse(shared.completedAt)<Date.parse(shared.startedAt))throw Error('This finished shared page is no longer available.');
+  let creation:ProjectCreation|undefined;
+  if(shared.collaboration&&id===`shared-page-${shared.id}`){
+   const work=shared.collaboration,credits=[shared.host,shared.guest];
+   creation={version:1,projectId:id,sessionIds:[shared.id],createdAt:shared.completedAt,kind:shared.kind==='sketch'?'sketch':'notes',title:work.title,design:work.design,lines:work.contributions.map(value=>`${townCharacterName(value.owner)}: ${value.text}`),credits};
+  }else if(shared.groupCollaboration&&id===`shared-group-page-${shared.id}`&&shared.attendees){
+   const work=shared.groupCollaboration,contributions=work.contributions.filter(value=>shared.attendees!.includes(value.owner));
+   if(contributions.length>=2){const credits=contributions.map(value=>value.owner),reading=work.activity==='read'||work.activity==='walk';creation={version:1,projectId:id,sessionIds:[shared.id],createdAt:shared.completedAt,kind:reading?'notes':'sketch',title:work.title,design:work.design,lines:contributions.map(value=>`${townCharacterName(value.owner)}: ${value.text}`),credits,...(work.format?{format:work.format}:{})};}
+  }
+  if(!creation)throw Error('This shared page is no longer available.');
+  if(shared.collaboration?.illustration||shared.groupCollaboration?.illustration)throw Error('This shared page already has a saved illustration.');
+  const stored=previous.reduce((sum,goal)=>sum+(goal.creation?.illustration?.dataUrl.length??0),0)+plans.reduce((sum,plan)=>sum+(plan.collaboration?.illustration?.dataUrl.length??0)+(plan.groupCollaboration?.illustration?.dataUrl.length??0),0);
+  if(stored+compact.dataUrl.length>3_500_000)throw Error('Project artwork storage is full. Remove some saved project illustrations before adding another.');
+  const illustration={...compact,prompt:projectCreationIllustrationPrompt(creation)};
+  const nextPlans=validateCharacterGatherings(plans.map(plan=>plan.id!==shared.id?plan:plan.collaboration?{...plan,collaboration:{...plan.collaboration,illustration}}:{...plan,groupCollaboration:{...plan.groupCollaboration!,illustration}}));
+  const updated=nextPlans.find(plan=>plan.id===shared.id);
+  if(!updated?.collaboration?.illustration&&!updated?.groupCollaboration?.illustration)throw Error('The picture could not be attached to this shared page.');
+  room.current={...room.current,characterGatherings:nextPlans};saveRoom(room.current);setGoals(value=>[...value]);
+ }
+ function removeIllustration(id:string){
+  const previous=room.current.personalGoals??[],target=previous.find(goal=>goal.id===id);
+  if(target?.creation?.illustration){
+   const next=validateTownPersonalGoals(previous.map(goal=>{if(goal.id!==id||!goal.creation)return goal;const {illustration,...creation}=goal.creation;return {...goal,creation};}));
+   room.current={...room.current,personalGoals:next};saveRoom(room.current);setGoals(next);return;
+  }
+  const plans=room.current.characterGatherings??[],shared=plans.find(plan=>id===`shared-page-${plan.id}`&&plan.collaboration?.illustration||id===`shared-group-page-${plan.id}`&&plan.groupCollaboration?.illustration);
+  if(!shared)return;
+  const nextPlans=validateCharacterGatherings(plans.map(plan=>{
+   if(plan.id!==shared.id)return plan;
+   if(plan.collaboration?.illustration){const {illustration,...collaboration}=plan.collaboration;return {...plan,collaboration};}
+   if(plan.groupCollaboration?.illustration){const {illustration,...groupCollaboration}=plan.groupCollaboration;return {...plan,groupCollaboration};}
+   return plan;
+  }));
+  room.current={...room.current,characterGatherings:nextPlans};saveRoom(room.current);setGoals(value=>[...value]);
+ }
  function preferred(owner:TownCharacter,shared=false){
   const goal=goals.find(goal=>goal.owner===owner&&!goal.completedAt);
   if(!goal||townDailyIntention([goal],owner,new Date(),options.timeZone??'Asia/Singapore')?.done)return;
@@ -71,5 +125,5 @@ export function useTownPersonalGoals(room:RefObject<RoomState>,enabled:boolean,r
   if(!shared&&activity.startsWith('shared-'))return;
   return activity.replace('shared-','');
  }
- return {goals,record,preferred,start};
+ return {goals,record,preferred,start,saveIllustration,removeIllustration};
 }

@@ -1,4 +1,12 @@
+import {validateWardrobe,type WardrobeState} from './townWardrobe';
+import {validateBeachJournal,type BeachJournal} from './beachActivities';
+import {validateMarket,type MarketState} from './marketShops';
+import {validateResidentNeeds,type ResidentNeedsState} from './residentNeeds';
+import {validateMarketItemGifts,validateMarketItemGiftDeclines,type MarketItemGift,type MarketItemGiftDecline} from './residentFoodGifts';
+import {validateCraftedBookmarks,validateCraftedPostcards,validateCraftedNotebooks,validateCraftedFlowerCards,validateCraftedFramedPages,validateCraftedPageCharms} from './marketCrafting';
+import type {CraftedBookmark as CraftedBookmarkRecord,CraftedPostcard as CraftedPostcardRecord,CraftedNotebook as CraftedNotebookRecord,CraftedFlowerCard as CraftedFlowerCardRecord,CraftedFramedPage as CraftedFramedPageRecord,CraftedPageCharm as CraftedPageCharmRecord} from './marketCrafting';
 import {interestRoutineWeight} from './interestRoutines';
+import {validateCoastApartmentLife,type CoastApartmentLife} from './coastApartmentLife';
 import {validateSharedInterestResponses,type SharedInterestResponses} from './sharedInterestResponses';
 import {validateResidentAfternoons,type ResidentAfternoons} from './residentAfternoons';
 import {validateSocialOpportunities,type SocialOpportunities} from './socialOpportunities';
@@ -35,6 +43,7 @@ import {validateTownWeather,type TownWeatherSettings} from './townWeather';
 import {validateActivityPreferenceAttempts,validateActivityPreferences,activityPreferenceWeight,type ActivityPreferenceAttemptState,type ActivityPreferences} from './activityPreferences';
 import {validateEveningWindDown,type EveningWindDownDates} from './eveningWindDown';
 import {validatePhoneReadState,type PhoneReadState} from './phoneReadState';
+import {buildTownChronicle,mergeTownChronicle,validateTownChronicle,type TownChronicleEntry} from './townChronicle';
 import {validateTownDecorations,type TownDecorationSettings} from './townFestivities';
 import {townGoalChoice,validateTownPersonalGoals,type TownPersonalGoal} from './townPersonalGoals';
 import {validatePetBotFriends,type PetBotFriends} from './petBot';
@@ -49,11 +58,15 @@ import {validateLibraryStory,type LibraryStory} from './libraryStory';
 import {validatePondSketch,type PondSketchGoal} from './pondSketch';
 import {readStored,writeStored} from './persistence';
 import {isRecord} from './validation';
-import {journalClock} from './clock';
+import {journalClock,validTimeZone} from './clock';
+import {validateOfflineRoutineActions,type OfflineRoutineAction} from './offlineRoutineActions';
+import {validateOfflineActivityTimeline,type OfflineTimelineEntry} from './offlineActivityTimeline';
 import {validatePhone,type PhoneMessage} from './roomPhone';
 import {ROOM_BACKGROUND_LIMIT,shopPieceActivity,validRoomBackground,validateRoomShop,type RoomShop} from './roomShop';
-import {validateTownEconomy,type TownEconomy} from './townEconomy';
+import {validateTownEconomy,validateWorkLedger,type TownEconomy,type WorkLedger} from './townEconomy';
+import {validateWorkforceLocations,type WorkforceLocationState} from './workforce';
 import {validateCoreMemories} from './sceneMemory';
+import {validateAishiHangout,type AishiHangout} from './aishiHangouts';
 
 export const ROOM_KEY='mana.companion_room.v1';
 export const ROOM_ART='./companion-room/cartoon/';
@@ -72,7 +85,9 @@ export type RoomPieceColors=Partial<Record<string,Exclude<typeof ROOM_PIECE_COLO
 type ResidentMemoryProfile=(typeof residentProfiles)[AllResidentId]['memory'];
 type ResidentMemoryFields=Partial<Record<ResidentMemoryProfile['coreKey'],string[]>>
  & Partial<Record<ResidentMemoryProfile['visitKey'],LunaVisitMemory[]>>;
-export interface RoomState extends ResidentMemoryFields, ActivityPreferenceAttemptState {sharedInterestResponses?:SharedInterestResponses;residentAfternoons?:ResidentAfternoons;socialOpportunities?:SocialOpportunities;freeTimeChoices?:FreeTimeChoices;residentBoundaries?:ResidentBoundary[];townDecisionAttempts?:TownDecisionAttempts;manaverseRecoveredThrough?:string;residentLessons?:ResidentLessons;townPlaceRoutines?:TownPlaceRoutines;residentTownProjects?:ResidentTownProjects;newsFollowups?:NewsFollowup[];smallNews?:SmallNewsRecord[];milestones?:MilestoneRecord[];gentleCheckins?:GentleCheckin[];quietCompany?:QuietCompanyRecord[];creationRecalls?:CreationShareRecord[];creationShares?:CreationShareRecord[];favorFollowups?:FavorFollowup[];friendshipRepair?:FriendshipRepairState;homeFurnitureActivities?:HomeFurnitureActivities;homeImprovementNoticing?:HomeImprovementNoticing;homeImprovements?:HomeImprovementState;eventHomeDisplays?:EventHomeDisplays;eventAftercare?:EventAftercare;economy?:TownEconomy;homeVisits?:HomeVisit[];homeVisitAttemptAt?:string;sharedTownEvents?:SharedTownEvent[];layout:2;townNoticing?:TownNoticingState;garden?:CommunityGardenState;workforcePhone?:WorkforceMessage[];workforcePhoneState?:WorkforcePhoneState;characterGatherings?:CharacterGathering[];gatheringProposedAt?:string;aishiPhone?:AishiPhoneState;hangoutInvitedAt?:string;eveningWindDownDates?:EveningWindDownDates;activityPreferences?:ActivityPreferences;weather?:TownWeatherSettings;phoneReadMessages?:PhoneReadState;townDecorations?:TownDecorationSettings;personalGoals?:TownPersonalGoal[];petBotFriends?:PetBotFriends;activityKeepsakes?:ActivityKeepsake[];sharedMemories?:SharedMemory[];petBotMemory?:string[];officeLayout?:OfficeLayout;townEvents?:CustomTownEvent[];townGuestbook?:TownGuestbookVisit[];position:RoomPosition;wateredAt?:string;lastActivity?:RoomActivity;idleActivities?:boolean;activityCooldownUntil?:string;placements?:RoomPlacements;finishes?:RoomFinishes;pieceColors?:RoomPieceColors;energy?:number;sleep?:{night:string;startedAt:string};skipSleepNight?:string;furnitureUses?:Partial<Record<RoomActivity,number>>;shop?:RoomShop;background?:string;backgrounds?:string[];effectStats?:RoomEffectStats;livingPosition?:RoomPosition;phoneMessages?:PhoneMessage[];aiPhone?:true;pondSketch?:PondSketchGoal;libraryStory?:LibraryStory;manaKeepsake?:ManaKeepsake;sharedKeepsake?:ManaKeepsake}
+export interface RoomState extends ResidentMemoryFields, ActivityPreferenceAttemptState {apartmentLife?:CoastApartmentLife;wardrobe?:WardrobeState;needs?:ResidentNeedsState;marketItemGifts?:MarketItemGift[];marketItemGiftDeclines?:MarketItemGiftDecline[];craftedBookmarks?:CraftedBookmarkRecord[];craftedPostcards?:CraftedPostcardRecord[];craftedNotebooks?:CraftedNotebookRecord[];craftedFlowerCards?:CraftedFlowerCardRecord[];beachJournal?:BeachJournal;market?:MarketState;sharedInterestResponses?:SharedInterestResponses;residentAfternoons?:ResidentAfternoons;socialOpportunities?:SocialOpportunities;freeTimeChoices?:FreeTimeChoices;residentBoundaries?:ResidentBoundary[];townDecisionAttempts?:TownDecisionAttempts;manaverseRecoveredThrough?:string;aishiHangout?:AishiHangout;residentLessons?:ResidentLessons;townPlaceRoutines?:TownPlaceRoutines;residentTownProjects?:ResidentTownProjects;newsFollowups?:NewsFollowup[];smallNews?:SmallNewsRecord[];milestones?:MilestoneRecord[];gentleCheckins?:GentleCheckin[];quietCompany?:QuietCompanyRecord[];creationRecalls?:CreationShareRecord[];creationShares?:CreationShareRecord[];favorFollowups?:FavorFollowup[];friendshipRepair?:FriendshipRepairState;homeFurnitureActivities?:HomeFurnitureActivities;homeImprovementNoticing?:HomeImprovementNoticing;homeImprovements?:HomeImprovementState;eventHomeDisplays?:EventHomeDisplays;eventAftercare?:EventAftercare;economy?:TownEconomy;townSimulationAt?:string;townNeedsAt?:string;townSimulationTimeZone?:string;offlineRoutineActions?:OfflineRoutineAction[];offlineTimeline?:OfflineTimelineEntry[];townWorkLedger?:WorkLedger;workforceLocations?:WorkforceLocationState;homeVisits?:HomeVisit[];homeVisitAttemptAt?:string;sharedTownEvents?:SharedTownEvent[];layout:2;townNoticing?:TownNoticingState;garden?:CommunityGardenState;workforcePhone?:WorkforceMessage[];workforcePhoneState?:WorkforcePhoneState;characterGatherings?:CharacterGathering[];gatheringProposedAt?:string;aishiPhone?:AishiPhoneState;hangoutInvitedAt?:string;eveningWindDownDates?:EveningWindDownDates;activityPreferences?:ActivityPreferences;weather?:TownWeatherSettings;phoneReadMessages?:PhoneReadState;townDecorations?:TownDecorationSettings;personalGoals?:TownPersonalGoal[];petBotFriends?:PetBotFriends;activityKeepsakes?:ActivityKeepsake[];sharedMemories?:SharedMemory[];petBotMemory?:string[];officeLayout?:OfficeLayout;townEvents?:CustomTownEvent[];townGuestbook?:TownGuestbookVisit[];position:RoomPosition;wateredAt?:string;lastActivity?:RoomActivity;idleActivities?:boolean;activityCooldownUntil?:string;placements?:RoomPlacements;finishes?:RoomFinishes;pieceColors?:RoomPieceColors;energy?:number;sleep?:{night:string;startedAt:string};skipSleepNight?:string;furnitureUses?:Partial<Record<RoomActivity,number>>;shop?:RoomShop;background?:string;backgrounds?:string[];effectStats?:RoomEffectStats;livingPosition?:RoomPosition;phoneMessages?:PhoneMessage[];aiPhone?:true;pondSketch?:PondSketchGoal;libraryStory?:LibraryStory;manaKeepsake?:ManaKeepsake;sharedKeepsake?:ManaKeepsake}
+export interface RoomState {townChronicle?:TownChronicleEntry[]}
+export interface RoomState {craftedFramedPages?:CraftedFramedPageRecord[];craftedPageCharms?:CraftedPageCharmRecord[]}
 export const ROOM_TIMING={walk:20_000,idle:15_000,activity:120_000,cooldown:300_000,homePause:30_000,activityChance:.25} as const;
 export const ROOM_ACTIVITY_FURNITURE:Record<RoomActivity,string>={
  water:'Plant',read:'Bookshelf',play:'Game table',sleep:'Beanbag',bed:'Bed',think:'Desk',window:'Window',remember:'Photo board',
@@ -407,7 +422,7 @@ export function roomPlacementProblem(id:string,objects:readonly RoomObject[]){
  if(waypoints.some(point=>!roomRoute(center,roomPosition(point.x,point.y,objects),objects).length))return 'Leave Mana a route around the room.';
 }
 
-export function validateRoom(value:unknown):RoomState {
+export function validateRoom(value:unknown,moveInDetectedAt?:string,clockFallback?:string,validationAt=Date.now()):RoomState {
  const point=isRecord(value)&&isRecord(value.position)?value.position:{};
  const coordinate=(value:unknown,fallback:number)=>typeof value==='number'&&Number.isFinite(value)?clamp(value):fallback;
  const u=coordinate(point.u,.42),v=coordinate(point.v,.65);
@@ -426,6 +441,11 @@ export function validateRoom(value:unknown):RoomState {
  const skipSleepNight=isRecord(value)&&day(value.skipSleepNight)?value.skipSleepNight:undefined;
  const rawPlacements=isRecord(value)&&isRecord(value.placements)?value.placements:{};
  const shop=validateRoomShop(isRecord(value)?value.shop:undefined);
+ const economy=validateTownEconomy(isRecord(value)?value.economy:undefined,shop?.coins);
+ const market=validateMarket(isRecord(value)?value.market:undefined,economy);
+ const needs=validateResidentNeeds(isRecord(value)?value.needs:undefined,market,economy);
+ const marketItemGifts=validateMarketItemGifts(isRecord(value)?value.marketItemGifts:undefined,market);
+ const marketItemGiftDeclines=validateMarketItemGiftDeclines(isRecord(value)?value.marketItemGiftDeclines:undefined,market);
  const catalog=roomCatalog(shop);
  const catalogIds=new Set(catalog.map(piece=>piece.id));
  const rawFinishes=isRecord(value)&&isRecord(value.finishes)?value.finishes:{};
@@ -487,20 +507,45 @@ export function validateRoom(value:unknown):RoomState {
  const townDecorations=isRecord(value)&&value.townDecorations!==undefined?validateTownDecorations(value.townDecorations):undefined;
  const townEvents=validateTownEvents(isRecord(value)?value.townEvents:undefined);
  const officeLayout=validateOfficeLayout(isRecord(value)?value.officeLayout:undefined);
+  const rawRoomClock=isRecord(value)?value:{};
+  // An absent town clock is not evidence that the town ran since a plant was
+  // watered (or since the epoch). Start migration at detection time, including
+  // the epoch sentinel persisted by earlier versions of this validator.
+  const stableClockFallback=clockFallback??new Date().toISOString();
+  const nowIso=Number.isFinite(Date.parse(stableClockFallback))?stableClockFallback:new Date().toISOString();
+  const townSimulationAt=typeof rawRoomClock.townSimulationAt==='string'&&Number.isFinite(Date.parse(rawRoomClock.townSimulationAt))&&Date.parse(rawRoomClock.townSimulationAt)!==0&&Date.parse(rawRoomClock.townSimulationAt)<=validationAt?rawRoomClock.townSimulationAt:nowIso;
+  const townNeedsAt=typeof rawRoomClock.townNeedsAt==='string'&&Number.isFinite(Date.parse(rawRoomClock.townNeedsAt))&&Date.parse(rawRoomClock.townNeedsAt)!==0&&Date.parse(rawRoomClock.townNeedsAt)<=validationAt?rawRoomClock.townNeedsAt:townSimulationAt;
+  const townSimulationTimeZone=validTimeZone(rawRoomClock.townSimulationTimeZone)?rawRoomClock.townSimulationTimeZone:undefined;
+  const offlineRoutineActions=validateOfflineRoutineActions(rawRoomClock.offlineRoutineActions);
+  const offlineTimeline=validateOfflineActivityTimeline(rawRoomClock.offlineTimeline);
+  const townWorkLedger=validateWorkLedger(rawRoomClock.townWorkLedger);
+  const workforceLocations=validateWorkforceLocations(rawRoomClock.workforceLocations);
  const characterGatherings=validateCharacterGatherings(isRecord(value)?value.characterGatherings:undefined);
  const gatheringProposedAt=isRecord(value)&&typeof value.gatheringProposedAt==='string'&&Number.isFinite(Date.parse(value.gatheringProposedAt))?value.gatheringProposedAt:undefined;
  const personalGoals=validateTownPersonalGoals(isRecord(value)?value.personalGoals:undefined);
+ const craftedBookmarks=validateCraftedBookmarks(isRecord(value)?value.craftedBookmarks:undefined,market,[...personalGoals,...collaborativeGoals(characterGatherings)]);
+  const craftedPostcards=validateCraftedPostcards(isRecord(value)?value.craftedPostcards:undefined,market,[...personalGoals,...collaborativeGoals(characterGatherings)],craftedBookmarks);
+ const craftedNotebooks=validateCraftedNotebooks(isRecord(value)?value.craftedNotebooks:undefined,market,[...personalGoals,...collaborativeGoals(characterGatherings)],craftedBookmarks,craftedPostcards);
+ const craftedFlowerCards=validateCraftedFlowerCards(isRecord(value)?value.craftedFlowerCards:undefined,market,[...personalGoals,...collaborativeGoals(characterGatherings)],craftedBookmarks,craftedPostcards,craftedNotebooks);
+  const craftedFramedPages=validateCraftedFramedPages(isRecord(value)?value.craftedFramedPages:undefined,market,[...personalGoals,...collaborativeGoals(characterGatherings)],marketItemGifts.map(item=>item.purchaseId));
+ const craftedPageCharms=validateCraftedPageCharms(isRecord(value)?value.craftedPageCharms:undefined,market,[...personalGoals,...collaborativeGoals(characterGatherings)],craftedBookmarks,craftedPostcards,craftedNotebooks,craftedFlowerCards,craftedFramedPages,marketItemGifts.map(item=>item.purchaseId));
  const townDecisionAttempts=validateTownDecisionAttempts(isRecord(value)?value.townDecisionAttempts:undefined);
  const activityPreferences=validateActivityPreferences(isRecord(value)?value.activityPreferences:undefined);
  const activityPreferenceAttempts=validateActivityPreferenceAttempts(isRecord(value)?value.activityPreferenceAttempts:undefined);
+ const aishiHangout=validateAishiHangout(isRecord(value)?value.aishiHangout:undefined);
  const eveningWindDownDates=validateEveningWindDown(isRecord(value)?value.eveningWindDownDates:undefined);
  const petBotFriends=validatePetBotFriends(isRecord(value)?value.petBotFriends:undefined);
  const activityKeepsakes=validateActivityKeepsakes(isRecord(value)?value.activityKeepsakes:undefined);
  const sharedMemories=validateSharedMemories(isRecord(value)?value.sharedMemories:undefined);
  const petBotMemory=validateCoreMemories(isRecord(value)?value.petBotMemory:undefined);
- return {layout:2,sharedInterestResponses:validateSharedInterestResponses(isRecord(value)?value.sharedInterestResponses:undefined,characterGatherings),residentAfternoons:validateResidentAfternoons(isRecord(value)?value.residentAfternoons:undefined,isRecord(value)?value.smallNews:undefined),socialOpportunities:validateSocialOpportunities(isRecord(value)?value.socialOpportunities:undefined),freeTimeChoices:validateFreeTimeChoices(isRecord(value)?value.freeTimeChoices:undefined),residentBoundaries:validateResidentBoundaries(isRecord(value)?value.residentBoundaries:undefined),...(Object.keys(townDecisionAttempts).length?{townDecisionAttempts}:{}),homeFurnitureActivities:validateHomeFurnitureActivities(isRecord(value)?value.homeFurnitureActivities:undefined),homeImprovementNoticing:validateHomeImprovementNoticing(isRecord(value)?value.homeImprovementNoticing:undefined),homeImprovements:validateHomeImprovements(isRecord(value)?value.homeImprovements:undefined),eventHomeDisplays:validateEventHomeDisplays(isRecord(value)?value.eventHomeDisplays:undefined),eventAftercare:validateEventAftercare(isRecord(value)?value.eventAftercare:undefined),economy:validateTownEconomy(isRecord(value)?value.economy:undefined,shop?.coins),position,homeVisits:validateHomeVisits(isRecord(value)?value.homeVisits:undefined),...(isRecord(value)&&typeof value.homeVisitAttemptAt==='string'&&Number.isFinite(Date.parse(value.homeVisitAttemptAt))?{homeVisitAttemptAt:value.homeVisitAttemptAt}:{}),sharedTownEvents:validateSharedTownEvents(isRecord(value)?value.sharedTownEvents:undefined),...(isRecord(value)&&value.townNoticing?{townNoticing:validateTownNoticing(value.townNoticing)}:{}),...(isRecord(value)&&value.garden?{garden:validateCommunityGarden(value.garden)}:{}),...(characterGatherings.length?{characterGatherings}:{}),...(gatheringProposedAt?{gatheringProposedAt}:{}),...(isRecord(value)&&value.aishiPhone?{aishiPhone:validateAishiPhone(value.aishiPhone)}:{}),...(isRecord(value)&&typeof value.hangoutInvitedAt==='string'&&Number.isFinite(Date.parse(value.hangoutInvitedAt))?{hangoutInvitedAt:value.hangoutInvitedAt}:{}),...(Object.keys(eveningWindDownDates).length?{eveningWindDownDates}:{}),...(Object.keys(activityPreferences).length?{activityPreferences}:{}),...(Object.keys(activityPreferenceAttempts).length?{activityPreferenceAttempts}:{}),...(weather?{weather}:{}),...(Object.keys(phoneReadMessages).length?{phoneReadMessages}:{}),...(townDecorations?{townDecorations}:{}),...(personalGoals.length?{personalGoals}:{}),...(Object.keys(petBotFriends).length?{petBotFriends}:{}),...(activityKeepsakes.length?{activityKeepsakes}:{}),...(sharedMemories.length?{sharedMemories}:{}),...(townGuestbook.length?{townGuestbook}:{}),...(townEvents.length?{townEvents}:{}),...(officeLayout?{officeLayout}:{}),...(wateredAt?{wateredAt}:{}),...(lastActivity?{lastActivity}:{}),
+ const townChronicle=validateTownChronicle(isRecord(value)?value.townChronicle:undefined);
+ const clockForMoveIn=isRecord(value)?value.townSimulationAt:undefined;
+ const stableMoveInDetectedAt=moveInDetectedAt??(typeof clockForMoveIn==='string'&&Number.isFinite(Date.parse(clockForMoveIn))?clockForMoveIn:wateredAt??'1970-01-01T00:00:00.000Z');
+ return {layout:2,apartmentLife:validateCoastApartmentLife(isRecord(value)?value.apartmentLife:undefined,stableMoveInDetectedAt),wardrobe:validateWardrobe(isRecord(value)?value.wardrobe:undefined,economy),needs,...(marketItemGifts.length?{marketItemGifts}:{}),...(marketItemGiftDeclines.length?{marketItemGiftDeclines}:{}),...(craftedBookmarks.length?{craftedBookmarks}:{}),...(craftedPostcards.length?{craftedPostcards}:{}),...(craftedNotebooks.length?{craftedNotebooks}:{}),...(craftedFlowerCards.length?{craftedFlowerCards}:{}),beachJournal:validateBeachJournal(isRecord(value)?value.beachJournal:undefined),sharedInterestResponses:validateSharedInterestResponses(isRecord(value)?value.sharedInterestResponses:undefined,characterGatherings),residentAfternoons:validateResidentAfternoons(isRecord(value)?value.residentAfternoons:undefined,isRecord(value)?value.smallNews:undefined),socialOpportunities:validateSocialOpportunities(isRecord(value)?value.socialOpportunities:undefined),freeTimeChoices:validateFreeTimeChoices(isRecord(value)?value.freeTimeChoices:undefined,validationAt),residentBoundaries:validateResidentBoundaries(isRecord(value)?value.residentBoundaries:undefined),...(Object.keys(townDecisionAttempts).length?{townDecisionAttempts}:{}),...(aishiHangout?{aishiHangout}:{}),homeFurnitureActivities:validateHomeFurnitureActivities(isRecord(value)?value.homeFurnitureActivities:undefined),homeImprovementNoticing:validateHomeImprovementNoticing(isRecord(value)?value.homeImprovementNoticing:undefined),homeImprovements:validateHomeImprovements(isRecord(value)?value.homeImprovements:undefined),eventHomeDisplays:validateEventHomeDisplays(isRecord(value)?value.eventHomeDisplays:undefined),eventAftercare:validateEventAftercare(isRecord(value)?value.eventAftercare:undefined),economy,market,position,homeVisits:validateHomeVisits(isRecord(value)?value.homeVisits:undefined),...(isRecord(value)&&typeof value.homeVisitAttemptAt==='string'&&Number.isFinite(Date.parse(value.homeVisitAttemptAt))?{homeVisitAttemptAt:value.homeVisitAttemptAt}:{}),sharedTownEvents:validateSharedTownEvents(isRecord(value)?value.sharedTownEvents:undefined),...(isRecord(value)&&value.townNoticing?{townNoticing:validateTownNoticing(value.townNoticing)}:{}),...(isRecord(value)&&value.garden?{garden:validateCommunityGarden(value.garden)}:{}),...(characterGatherings.length?{characterGatherings}:{}),...(gatheringProposedAt?{gatheringProposedAt}:{}),...(isRecord(value)&&value.aishiPhone?{aishiPhone:validateAishiPhone(value.aishiPhone)}:{}),...(isRecord(value)&&typeof value.hangoutInvitedAt==='string'&&Number.isFinite(Date.parse(value.hangoutInvitedAt))?{hangoutInvitedAt:value.hangoutInvitedAt}:{}),...(Object.keys(eveningWindDownDates).length?{eveningWindDownDates}:{}),...(Object.keys(activityPreferences).length?{activityPreferences}:{}),...(Object.keys(activityPreferenceAttempts).length?{activityPreferenceAttempts}:{}),...(weather?{weather}:{}),...(Object.keys(phoneReadMessages).length?{phoneReadMessages}:{}),...(townDecorations?{townDecorations}:{}),...(personalGoals.length?{personalGoals}:{}),...(Object.keys(petBotFriends).length?{petBotFriends}:{}),...(activityKeepsakes.length?{activityKeepsakes}:{}),...(sharedMemories.length?{sharedMemories}:{}),...(townGuestbook.length?{townGuestbook}:{}),...(townEvents.length?{townEvents}:{}),...(officeLayout?{officeLayout}:{}),...(wateredAt?{wateredAt}:{}),...(lastActivity?{lastActivity}:{}),
   ...(typeof idleActivities==='boolean'?{idleActivities}:{}),...(activityCooldownUntil?{activityCooldownUntil}:{}),
+  townSimulationAt,townNeedsAt,...(townSimulationTimeZone?{townSimulationTimeZone}:{}),...(offlineRoutineActions.length?{offlineRoutineActions}:{}),...(offlineTimeline.length?{offlineTimeline}:{}),townWorkLedger,...(Object.keys(workforceLocations).length?{workforceLocations}:{}),
   ...(Object.keys(placements).length?{placements}:{}),
+  ...(townChronicle.length?{townChronicle}:{}),
   ...(wall!=='Original'||floor!=='Original'?{finishes:{wall,floor}}:{}),
   ...(Object.keys(pieceColors).length?{pieceColors}:{}),
   ...(shop?{shop}:{}),
@@ -513,7 +558,7 @@ export function validateRoom(value:unknown):RoomState {
   ...(libraryStory?{libraryStory}:{}),
   ...(pondSketch?{pondSketch}:{}),
   ...(workforcePhone.length?{workforcePhone}:{}),
-  ...(isRecord(value)&&typeof value.manaverseRecoveredThrough==='string'&&Number.isFinite(Date.parse(value.manaverseRecoveredThrough))&&Date.parse(value.manaverseRecoveredThrough)<=Date.now()?{manaverseRecoveredThrough:value.manaverseRecoveredThrough}:{}),
+  ...(isRecord(value)&&typeof value.manaverseRecoveredThrough==='string'&&Number.isFinite(Date.parse(value.manaverseRecoveredThrough))&&Date.parse(value.manaverseRecoveredThrough)<=validationAt?{manaverseRecoveredThrough:value.manaverseRecoveredThrough}:{}),
   ...(isRecord(value)&&value.residentLessons?{residentLessons:validateResidentLessons(value.residentLessons)}:{}),
   ...(isRecord(value)&&value.townPlaceRoutines?{townPlaceRoutines:validateTownPlaceRoutines(value.townPlaceRoutines,validateResidentTownProjects(value.residentTownProjects,validateTownEconomy(value.economy).processed).uses)}:{}),
   ...(isRecord(value)&&value.residentTownProjects?{residentTownProjects:validateResidentTownProjects(value.residentTownProjects,validateTownEconomy(value.economy).processed)}:{}),
@@ -533,11 +578,15 @@ export function validateRoom(value:unknown):RoomState {
   ...(rawEffects?{effectStats}:{}),
   ...(typeof energy==='number'&&Number.isInteger(energy)&&energy>=0&&energy<=100?{energy}:{}),
   ...(sleep?{sleep}:{}),...(skipSleepNight?{skipSleepNight}:{}),
-  ...(Object.keys(furnitureUses).length?{furnitureUses}:{})};
+   ...(Object.keys(furnitureUses).length?{furnitureUses}:{}),...(craftedFramedPages.length?{craftedFramedPages}:{}),...(craftedPageCharms.length?{craftedPageCharms}:{})};
 }
 export function loadRoom():RoomState {
  try{
-  const room=validateRoom(JSON.parse(readStored(ROOM_KEY)??'null'));
+  const loadTime=new Date().toISOString(),stored=JSON.parse(readStored(ROOM_KEY)??'null'),room=validateRoom(stored,loadTime,loadTime);
+  const archived=mergeTownChronicle(room.townChronicle,buildTownChronicle(room));
+  const knownChronicleIds=new Set((room.townChronicle??[]).map(entry=>entry.id));
+  const chronicleChanged=archived.length!==(room.townChronicle?.length??0)||archived.some(entry=>!knownChronicleIds.has(entry.id));
+  if(chronicleChanged)room.townChronicle=archived;
   if(room.placements){
    const placements=room.placements;
    const placed=roomCatalog(room.shop).filter(piece=>placements[piece.id]);
@@ -555,12 +604,22 @@ export function loadRoom():RoomState {
   const location=roomPoint(room.position);
   // Furniture can move between layouts without invalidating an older backup.
   room.position=roomPosition(location.x,location.y,arrangedRoom(room.placements,room.shop));
+  // Persist the current resident roster once so a later app update can distinguish
+  // genuinely new arrivals from residents who were already here before this feature.
+  const storedResidents=isRecord(stored)&&isRecord(stored.apartmentLife)&&Array.isArray(stored.apartmentLife.knownResidentIds)?stored.apartmentLife.knownResidentIds:[];
+  const rosterChanged=room.apartmentLife?.knownResidentIds.some(id=>!storedResidents.includes(id))??false;
+  if(chronicleChanged||rosterChanged||!isRecord(stored))saveRoom(room);
   return room;
  }
- catch{return validateRoom(null);}
+ catch{const now=new Date().toISOString();return validateRoom(null,now,now);}
 }
 export function saveRoom(state:RoomState){
  const next=validateRoom(state);
+ try{
+  const previous=JSON.parse(readStored(ROOM_KEY)??'null');
+  next.townChronicle=mergeTownChronicle(previous?.townChronicle,next.townChronicle??[]);
+ }catch{/* A damaged earlier save must not block the current save. */}
+ next.townChronicle=mergeTownChronicle(next.townChronicle,buildTownChronicle(next));
  // Speech may finish while a scene still holds an earlier snapshot. Retain only
  // recall timing for memories that snapshot still contains; never restore deleted memories.
  try{
@@ -572,6 +631,7 @@ export function saveRoom(state:RoomState){
   });
  }catch{/* A damaged earlier save must not prevent saving current state. */}
  writeStored(ROOM_KEY,JSON.stringify(next));
+ state.townChronicle=next.townChronicle;
 }
 
 

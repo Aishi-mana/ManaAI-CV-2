@@ -1,0 +1,8 @@
+{
+  "frames": 16,
+  "frameMs": 130,
+  "armImage": "./companion-room/modular-v1/mana-wave-v1/open-palm-arm.png",
+  "nearArmAngle": 115,
+  "swayDegrees": 4.5,
+  "blinkFrame": 11
+}

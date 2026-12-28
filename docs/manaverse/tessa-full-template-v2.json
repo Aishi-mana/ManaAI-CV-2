@@ -1,0 +1,388 @@
+{
+  "version": 2,
+  "resident": "tessa",
+  "age": "adult",
+  "status": "Approved compact Tessa design, consistent whole-source set",
+  "canvas": 443,
+  "floor": 435,
+  "columns": 4,
+  "rows": 5,
+  "slots": [
+    "idle",
+    "blink",
+    "think",
+    "wave",
+    "read",
+    "sketch",
+    "work",
+    "window",
+    "sleep",
+    "drag",
+    "rest",
+    "play",
+    "walk-contact-a",
+    "walk-down-a",
+    "walk-pass-a",
+    "walk-up-a",
+    "walk-contact-b",
+    "walk-down-b",
+    "walk-pass-b",
+    "walk-up-b"
+  ],
+  "assets": {
+    "idle": "./companion-room/tessa-template-v2/tessa-idle.webp",
+    "blink": "./companion-room/tessa-template-v2/tessa-blink.webp",
+    "think": "./companion-room/tessa-template-v2/tessa-think.webp",
+    "wave": "./companion-room/tessa-template-v2/tessa-wave.webp",
+    "read": "./companion-room/tessa-template-v2/tessa-read.webp",
+    "sketch": "./companion-room/tessa-template-v2/tessa-sketch.webp",
+    "work": "./companion-room/tessa-template-v2/tessa-work.webp",
+    "window": "./companion-room/tessa-template-v2/tessa-window.webp",
+    "sleep": "./companion-room/tessa-template-v2/tessa-sleep.webp",
+    "drag": "./companion-room/tessa-template-v2/tessa-drag.webp",
+    "rest": "./companion-room/tessa-template-v2/tessa-rest.webp",
+    "play": "./companion-room/tessa-template-v2/tessa-play.webp",
+    "walk-contact-a": "./companion-room/tessa-template-v2/tessa-walk-contact-a.webp",
+    "walk-down-a": "./companion-room/tessa-template-v2/tessa-walk-down-a.webp",
+    "walk-pass-a": "./companion-room/tessa-template-v2/tessa-walk-pass-a.webp",
+    "walk-up-a": "./companion-room/tessa-template-v2/tessa-walk-up-a.webp",
+    "walk-contact-b": "./companion-room/tessa-template-v2/tessa-walk-contact-b.webp",
+    "walk-down-b": "./companion-room/tessa-template-v2/tessa-walk-down-b.webp",
+    "walk-pass-b": "./companion-room/tessa-template-v2/tessa-walk-pass-b.webp",
+    "walk-up-b": "./companion-room/tessa-template-v2/tessa-walk-up-b.webp"
+  },
+  "metrics": {
+    "idle": {
+      "bounds": [
+        131,
+        55,
+        313,
+        435
+      ],
+      "uniformSheetScale": 1.5019762845849802,
+      "sha256": "8ad31c2bd99da395df02e85f174dbefae110b988af215559081e653e3729c7e8"
+    },
+    "blink": {
+      "bounds": [
+        131,
+        55,
+        313,
+        435
+      ],
+      "uniformSheetScale": 1.5019762845849802,
+      "sha256": "561e27474065ea21f541126b56ba3874f1ea658e0ad6cd0c687bb3b6ef6c5543"
+    },
+    "think": {
+      "bounds": [
+        131,
+        55,
+        313,
+        435
+      ],
+      "uniformSheetScale": 1.5019762845849802,
+      "sha256": "fa305e450ac6369620e8d797524131dc070152e1702bfa9a6fe4184aa5e733ae"
+    },
+    "wave": {
+      "bounds": [
+        115,
+        55,
+        328,
+        435
+      ],
+      "uniformSheetScale": 1.5019762845849802,
+      "sha256": "d23ee86e7a9d66a88caab9ef37a84ffebea61518a943da9c2e2dce67c08a65d9"
+    },
+    "read": {
+      "bounds": [
+        111,
+        57,
+        332,
+        435
+      ],
+      "uniformSheetScale": 1.5019762845849802,
+      "sha256": "d4854bfbd636432919f3f89655ee3993e0ad4ebaf6e8f14316ad4676e47c80a4"
+    },
+    "sketch": {
+      "bounds": [
+        123,
+        57,
+        326,
+        434
+      ],
+      "uniformSheetScale": 1.5019762845849802,
+      "sha256": "c47869d6f3eea262df6cbbb1cbcfb5f9acfb79ef8ba85686d04130140aa09670"
+    },
+    "work": {
+      "bounds": [
+        128,
+        58,
+        331,
+        435
+      ],
+      "uniformSheetScale": 1.5019762845849802,
+      "sha256": "b469f87572a4526b76fa4a645432bb6d74b81fd6e7edd892dffb395ee78a4ab5"
+    },
+    "window": {
+      "bounds": [
+        131,
+        55,
+        311,
+        435
+      ],
+      "uniformSheetScale": 1.5019762845849802,
+      "sha256": "a04170cb0bdefb3499265103e3f9883b97efc939ba5729bcaf76a891235595fd"
+    },
+    "sleep": {
+      "bounds": [
+        21,
+        126,
+        422,
+        318
+      ],
+      "uniformSheetScale": 1.5019762845849802,
+      "sha256": "2e978a5fe031f59736cd3d5320b9aa8e9555b42e49239d5cbd76447a78a48b39"
+    },
+    "drag": {
+      "bounds": [
+        128,
+        81,
+        338,
+        435
+      ],
+      "uniformSheetScale": 1.5019762845849802,
+      "sha256": "0d32435b0a0869fc95fb525d97a9ffb9c742bbd143dc192dfa24f239506d9161"
+    },
+    "rest": {
+      "bounds": [
+        128,
+        136,
+        440,
+        435
+      ],
+      "uniformSheetScale": 1.5019762845849802,
+      "sha256": "aa7089f0302415474b60167cf46cfd930e335c649cc40361cc350832aecce067"
+    },
+    "play": {
+      "bounds": [
+        119,
+        85,
+        325,
+        435
+      ],
+      "uniformSheetScale": 1.5019762845849802,
+      "sha256": "7e4b68f5e437fac66e34144fb89e1261f19cdad316a0ec84cffc66b729ad1b74"
+    },
+    "walk-contact-a": {
+      "bounds": [
+        134,
+        50,
+        334,
+        435
+      ],
+      "uniformSheetScale": 1.5019762845849802,
+      "sha256": "30f90081df2fee08eece388dbe48d1195a755a8e822f673131fa0f0ea9e7d5cc",
+      "wholeFrameTranslation": [
+        0,
+        0
+      ]
+    },
+    "walk-down-a": {
+      "bounds": [
+        138,
+        52,
+        317,
+        436
+      ],
+      "uniformSheetScale": 1.5019762845849802,
+      "sha256": "a96f612789dec79808929c52183ad5072f7208fbcb1eb0abe57701d04ad31f94",
+      "wholeFrameTranslation": [
+        3,
+        2
+      ]
+    },
+    "walk-pass-a": {
+      "bounds": [
+        135,
+        51,
+        311,
+        435
+      ],
+      "uniformSheetScale": 1.5019762845849802,
+      "sha256": "ea7515cdbfb92dae3076fa88bd282702306b444b4b93fbc1c850511d68d0e54a",
+      "wholeFrameTranslation": [
+        1,
+        1
+      ]
+    },
+    "walk-up-a": {
+      "bounds": [
+        126,
+        50,
+        338,
+        432
+      ],
+      "uniformSheetScale": 1.5019762845849802,
+      "sha256": "5742adf356f0fcab6bf79373fa613ba4c6a69fd3cacb7ad8ce96deadd944f868",
+      "wholeFrameTranslation": [
+        1,
+        -3
+      ]
+    },
+    "walk-contact-b": {
+      "bounds": [
+        132,
+        50,
+        342,
+        439
+      ],
+      "uniformSheetScale": 1.5019762845849802,
+      "sha256": "3a588befbbe680d62ae98f8f44f7942ec520bc474fd28d56f1e0b0c3ae02ab42",
+      "wholeFrameTranslation": [
+        0,
+        4
+      ]
+    },
+    "walk-down-b": {
+      "bounds": [
+        133,
+        51,
+        318,
+        441
+      ],
+      "uniformSheetScale": 1.5019762845849802,
+      "sha256": "e0f13ddd665da8533a81b3674aff0be69625c2b47d824571f5ff93fcd286a9a7",
+      "wholeFrameTranslation": [
+        -1,
+        7
+      ]
+    },
+    "walk-pass-b": {
+      "bounds": [
+        131,
+        51,
+        310,
+        439
+      ],
+      "uniformSheetScale": 1.5019762845849802,
+      "sha256": "5f3c4d43674a62ea335c5edfb3597b51e09ba32d5808e2bdf718c97c5a670221",
+      "wholeFrameTranslation": [
+        -1,
+        4
+      ]
+    },
+    "walk-up-b": {
+      "bounds": [
+        128,
+        51,
+        352,
+        437
+      ],
+      "uniformSheetScale": 1.5019762845849802,
+      "sha256": "4ff5df21617c2c5ccc3c0c108b6a1ab02e1e180007a4e976cc3309139de07d38",
+      "wholeFrameTranslation": [
+        0,
+        2
+      ]
+    }
+  },
+  "walk": {
+    "frameMs": 90,
+    "frames": [
+      "./companion-room/tessa-template-v2/tessa-walk-contact-a.webp",
+      "./companion-room/tessa-template-v2/tessa-walk-down-a.webp",
+      "./companion-room/tessa-template-v2/tessa-walk-pass-a.webp",
+      "./companion-room/tessa-template-v2/tessa-walk-up-a.webp",
+      "./companion-room/tessa-template-v2/tessa-walk-contact-b.webp",
+      "./companion-room/tessa-template-v2/tessa-walk-down-b.webp",
+      "./companion-room/tessa-template-v2/tessa-walk-pass-b.webp",
+      "./companion-room/tessa-template-v2/tessa-walk-up-b.webp"
+    ],
+    "sourceFrameOrder": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "templateSource": "Lyra-reference low-step Tessa walk; whole set regenerated together",
+    "alignment": [
+      {
+        "pose": "walk-contact-a",
+        "translation": [
+          0,
+          0
+        ],
+        "correlation": 0.9999999999999999
+      },
+      {
+        "pose": "walk-down-a",
+        "translation": [
+          3,
+          2
+        ],
+        "correlation": 0.8676888610545405
+      },
+      {
+        "pose": "walk-pass-a",
+        "translation": [
+          1,
+          1
+        ],
+        "correlation": 0.8536192314576991
+      },
+      {
+        "pose": "walk-up-a",
+        "translation": [
+          1,
+          -3
+        ],
+        "correlation": 0.8762148945562604
+      },
+      {
+        "pose": "walk-contact-b",
+        "translation": [
+          0,
+          4
+        ],
+        "correlation": 0.8994360142531572
+      },
+      {
+        "pose": "walk-down-b",
+        "translation": [
+          -1,
+          7
+        ],
+        "correlation": 0.872615729238586
+      },
+      {
+        "pose": "walk-pass-b",
+        "translation": [
+          -1,
+          4
+        ],
+        "correlation": 0.9075239380454614
+      },
+      {
+        "pose": "walk-up-b",
+        "translation": [
+          0,
+          2
+        ],
+        "correlation": 0.8728293572458835
+      }
+    ]
+  },
+  "atlas": "./companion-room/tessa-template-v2/tessa-full-template.webp",
+  "proportions": {
+    "heads": 3.25,
+    "standingHeight": 380,
+    "sharedCanvasWidth": 186.52631578947367,
+    "templateReference": "public/companion-room/luna-template-v1/luna-full-template.webp",
+    "visibleHeight": 160
+  },
+  "method": "One built-in ImageGen complete full-body sheet; one common sheet scale, whole-figure registration and lossless encoding.",
+  "approvedReference": "work/town-events/tessa-standing-v2/tessa-standing.png"
+}

@@ -1,0 +1,23 @@
+{
+  "frames": 16,
+  "frameMs": 180,
+  "armAngle": 75,
+  "tapDegrees": 0.5,
+  "headAngle": 7,
+  "headSway": 0.2,
+  "nearArmOrder": 14,
+  "nearSleeveOrder": 14.1,
+  "blinkFrame": 11,
+  "console": {
+    "image": "./companion-room/modular-v1/mana-play-v1/console.png",
+    "order": 13.5,
+    "attachment": {
+      "bone": "root",
+      "x": 245,
+      "y": 316,
+      "width": 60,
+      "height": 30.51261187957689,
+      "angle": 0
+    }
+  }
+}

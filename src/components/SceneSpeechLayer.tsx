@@ -20,7 +20,7 @@ export default function SceneSpeechLayer({root,area,enabled=true}:{root:RefObjec
     const rect=viewport.getBoundingClientRect();
     const view={left:Math.max(0,rect.left),top:Math.max(0,rect.top),right:Math.min(window.innerWidth,rect.left+viewport.clientWidth),bottom:Math.min(window.innerHeight,rect.top+viewport.clientHeight)};
     const candidates=Array.from(stage.querySelectorAll<HTMLElement>(selector));
-    const open=!!document.querySelector('.scene-chat-portal')||candidates.some(node=>node.classList.contains('scene-open-chat')&&getComputedStyle(node).display!=='none');
+    const open=!!document.querySelector('.scene-chat-portal,.scene-interaction-overlay,.room-phone-overlay,[role="dialog"][aria-modal="true"]')||candidates.some(node=>node.classList.contains('scene-open-chat')&&getComputedStyle(node).display!=='none');
     candidates.sort((a,b)=>priority(b)-priority(a));
     for(const source of candidates){
      if(source.classList.contains('scene-open-chat'))continue;

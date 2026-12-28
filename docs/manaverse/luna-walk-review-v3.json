@@ -1,0 +1,22 @@
+{
+  "status": "Luna-only review; not approved for other residents",
+  "method": "Built-in ImageGen generation plus targeted leg refinement; complete raster figures, no modular animation. Packaging crops, uniformly scales, registers, pads and losslessly encodes.",
+  "canvas": 443,
+  "frameMs": 90,
+  "frames": [
+    "contact-a",
+    "down-a",
+    "passing-a",
+    "up-a",
+    "contact-b",
+    "down-b",
+    "passing-b",
+    "up-b"
+  ],
+  "source": "work/town-events/luna-walk-review-v3/generated-sheet.png",
+  "preview": "work/town-events/luna-walk-review-v3/luna-walk.gif",
+  "prompts": [
+    "Create a production-quality EIGHT-FRAME looping WALK CYCLE sprite sheet of Luna from this reference, fixing her old choppy four-pose walk. Keep EXACT identity: navy bob, lavender beret, amber eyes, cream cardigan, teal skirt/dress, black ankle boots, cel shaded chibi. Transparent background. ONE sheet with exactly FOUR columns and TWO rows, equal-size cells, reading order left to right then next row. One complete full-body Luna per cell with generous padding; all eight figures same height, head size, head center, neckline position, floor baseline, facing three-quarter RIGHT throughout. Draw the exact same head/face/hat in every frame, no turning or scaling, calm expression. Do not redesign her.\nAnimation: ordinary relaxed walking ON THE SPOT, small strides, NOT running, marching, high knees or kicking. Feet travel in smooth low arcs just above floor. Hip and head nearly stationary. Natural slight knee flex, alternating feet. Top row frames 1-4: near foot forward/far foot back CONTACT; weight DOWN and rear heel lifting; near foot supports under body while far foot passes low forward; far foot reaches forward with near heel lifting. Bottom row frames 5-8: far foot forward/near foot back CONTACT; weight DOWN and near heel lifting; far foot supports under body while near foot passes low forward; near foot reaches forward as far heel lifts. Near and far leg identities must alternate, reverse roles after four frames. At passing, toes barely clear floor and knee raises only a little, never horizontal thigh. Low gentle opposite arm swings, never thrusting both arms forward, no abrupt pose changes. Keep skirt, cardigan and neck stable with only small cloth motion. Feet do not spread wider than shoulder width by much. Fixed camera, no whole-character mirroring, no rotation. Flat opaque cel shading, crisp clean outline. No labels, gridlines, props, floor shadows or scenery. True alpha background. Intended for eight-frame game loop.",
+    "Refine this exact Luna 4-column by 2-row 8-frame sprite sheet for smooth relaxed walking. Preserve ALL heads/faces/berets/hair pixels, alignment, colors and proportions. Do not change cells 1,3,5,7. Edit ONLY legs in cells 2,4,6,8 (count reading order). These are subtle BETWEEN poses, not new extreme poses: Cell 2 (top second): both boots on floor, rear heel only slightly lifted, knees slightly bent, stride half as wide as cell1. No boot lifted behind calf. Cell 4 (top fourth): feet close under hips, forward foot just reaching toward right, rear heel lifting, small stride halfway from cell3 passing into cell5 contact. Both feet close to ground. Cell 6 (bottom second): both boots on floor, rear heel slightly lifted, knees slightly bent, half-width stride of cell5, opposite leg identities to cell2. Cell8 (bottom fourth): feet close under hips, low reaching step halfway between cell7 passing and next cell1 contact, rear heel lifting. No wide stride. Keep arms exactly as they are across ALL eight cells. All figures same floor, head and torso center. Zero high knees, zero running. Only smooth low walking steps. Preserve original transparency with no background or shadows or colored fringes. No text."
+  ]
+}

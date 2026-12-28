@@ -63,7 +63,7 @@ test('visit counts never become preferences, and only each actual visitor can re
 });
 test('real visits lead to one own-model reflection and preferences can later change without invented activity',async()=>{
  let reflections=0;const h=runtime(async(_id,p)=>p.includes('actually completed this visit')?JSON.stringify({choice:++reflections===1?'return':'elsewhere',reason:reflections===1?'I would enjoy another visit.':'I would prefer my usual reading spot for now.'}):'{"action":"read","reason":"I would like a reading pause here."}',completedRoom());h.allow(['iris']);await h.run();h.step(110000);assert.equal(places(h).opinions.length,0);assert.equal(h.done.length,1);await h.run();assert.equal(places(h).opinions[0].choice,'return');assert.equal(h.done.length,1);await h.run();assert.equal(h.calls.length,2);
- h.jump(86400000);await h.run();h.step(110000);await h.run();assert.equal(core.pavilionOpinion(places(h),'iris',h.now).choice,'elsewhere');h.jump(86400000);const count=h.calls.length;await h.run();assert.equal(h.calls.length,count);assert.equal(h.state.uses.length,2);
+ h.jump(86400000);await h.run();h.step(110000);await h.run();assert.equal(core.pavilionOpinion(places(h),'iris',h.now).choice,'elsewhere');h.jump(86400000);const count=h.calls.length;await h.run();assert.equal(h.calls.length,count+1);assert.equal(h.state.uses.length,2);
 });
 test('usual spots, rest and private project choices remain available, while quiet mode can read alone',async()=>{
  const usual=runtime(async()=>'{"action":"usual-place","reason":"I would rather use my usual bench today."}',completedRoom());await usual.run();assert.equal(usual.session,undefined);assert.equal(usual.state.uses.length,0);assert.equal(usual.done.length,0);
