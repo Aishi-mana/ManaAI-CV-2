@@ -23,9 +23,14 @@ mod vision;
 mod custom_voice;
 mod singing;
 mod memory_embeddings;
-mod licensed_music;
 mod public_music;
 mod web_search;
+
+#[tauri::command]
+fn opening_search_requested() -> bool {
+    std::env::args().any(|arg| arg == "--find-one-opening")
+}
+
 
 #[tauri::command]
 fn export_conversation(content: String) -> Result<String, String> {
@@ -637,7 +642,7 @@ pub fn run_with_context(context: tauri::Context<tauri::Wry>) {
             start_llama,
             stop_llama,
             memory_embeddings::memory_embeddings,
-            licensed_music::opening_search_requested,
+            opening_search_requested,
             public_music::public_music_import,
             web_search::search_web,
             web_search::open_web_source,
