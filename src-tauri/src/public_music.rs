@@ -259,6 +259,7 @@ mod tests {
         assert!(public_https("http://example.org/music").is_err());
         assert!(public_https("https://localhost/music").is_err());
         assert!(public_https("https://127.0.0.1/music").is_err());
+        assert!(public_https("https://[::1]/music").is_err());
         assert!(public_https("https://user@example.org/music").is_err());
     }
     #[test]
