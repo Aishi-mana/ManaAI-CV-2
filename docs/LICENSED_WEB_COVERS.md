@@ -4,7 +4,7 @@ Songbook's web-cover flow now searches broadly across artists, genres, languages
 
 ## Zero-budget public download rule
 
-Mana imports a web recording only when its source page explicitly advertises a free public audio download. The native importer follows the advertised link using anonymous HTTPS requests and accepts only supported audio files. It does not send cookies, saved credentials or account sessions.
+Mana imports a web recording only when its source page exposes a public audio download link that works anonymously without payment or login. The native importer follows the advertised link using anonymous HTTPS requests and accepts only supported audio files. It does not send cookies, saved credentials or account sessions.
 
 - Free public download links may be imported without a manual per-song catalog approval.
 - Listening-only pages are not treated as download sources. Mana does not capture streams or extract audio from web players.
