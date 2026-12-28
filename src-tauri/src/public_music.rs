@@ -1,4 +1,4 @@
-//! Import audio only when a source page explicitly offers a free public download.
+//! Import audio only from public download links that work anonymously without payment or login.
 //! Requests are anonymous: no cookies, credentials, subscriptions or payment flows.
 use serde_json::json;
 use sha2::{Digest, Sha256};
