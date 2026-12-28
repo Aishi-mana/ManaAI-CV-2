@@ -25,6 +25,9 @@ test('Two cover slots are separate, default off and require owner permission',()
  let state=weekly.defaultWeeklyCovers('Asia/Manila');
  assert.equal(state.local.enabled,false);
  assert.equal(state.web.enabled,false);
+ assert.equal('licensedImports' in state.web,false);
+ const migrated=weekly.validateWeeklyCovers({web:{licensedImports:false}},'Asia/Manila');
+ assert.equal('licensedImports' in migrated.web,false);
  assert.equal(weekly.dueWeeklyCover(state,'local',at('2026-11-24T04:30:00Z')),null);
  assert.throws(()=>weekly.configureWeeklyCover(state,'local',true),/Choose and approve/);
  state=weekly.setLocalCoverFolder(state,folder);
