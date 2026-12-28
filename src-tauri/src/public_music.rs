@@ -17,9 +17,11 @@ fn public_https(raw: &str) -> Result<tauri::Url, String> {
         return Err("Only public HTTPS music pages are supported.".into());
     }
     let host = url.host_str().unwrap_or_default().trim_end_matches('.').to_ascii_lowercase();
+    let ip_host = host.trim_start_matches('[').trim_end_matches(']');
     if host == "localhost" || host.ends_with(".localhost") || host.ends_with(".local")
+        || host.ends_with(".lan") || host.ends_with(".home.arpa")
         || host.ends_with(".internal") || host == "metadata.google.internal"
-        || host.parse::<IpAddr>().is_ok()
+        || ip_host.parse::<IpAddr>().is_ok()
     {
         return Err("This is not a public music source.".into());
     }
