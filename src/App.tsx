@@ -76,7 +76,7 @@ import {songMoments,momentPrompt} from './core/songMemories';
 import {addCoverIdea,removeCoverIdea,approveWebCoverAudio,coverSearchQuery,pickCoverSource,type CoverSearchSource} from './core/coverDiscovery';
 import {planDelivery} from './core/lyricDelivery';
 import {loadWhisper} from './core/whisper';
-import {eligibleCoverTracks,chooseLocalCover,chooseReadyWebCover,type LocalCoverTrack} from './core/coverSelection';
+import {chooseLocalCover,chooseReadyWebCover,type LocalCoverTrack} from './core/coverSelection';
 import {advanceOpeningSearch,configureWeeklyCover,setCoverMusicPreference,setLocalCoverFolder,approveLocalCoverFolder,dueWeeklyCover,reserveWeeklyCover,retryWebDiscovery,recordWeeklyCover,recordCoverOutcome,type WeeklyCoverKind} from './core/weeklyCovers';
 import {prepareCoverHandoff,type CoverHandoff,type CoverRightsBasis} from './core/coverHandoff';
 import {loadCustomVoice,singingVoiceReference} from './core/customVoice';
@@ -1769,7 +1769,7 @@ export default function App() {
         if(ctrl.signal.aborted)throw Error('Local cover stopped.');
         const choice=await chooseLocalCover({
           tracks,used:scheduled.local.used,name:settings.charName,
-          port:llama.port,signal:ctrl.signal,preference:scheduled.musicPreference,
+          port:llama.port,signal:ctrl.signal,preference:'any',
         });
         if(ctrl.signal.aborted)throw Error('Local cover stopped.');
         selectedTrack=choice.track.path;sourceLabel=choice.track.name;
