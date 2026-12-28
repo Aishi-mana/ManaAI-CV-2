@@ -62,16 +62,34 @@ fn text_only(html: &str) -> String {
 
 fn attribute(tag: &str, name: &str) -> Option<String> {
     let lower = tag.to_ascii_lowercase();
-    let needle = format!("{name}=");
-    let at = lower.find(&needle)? + needle.len();
-    let rest = tag[at..].trim_start();
-    let quote = rest.chars().next()?;
-    if quote == '"' || quote == '\'' {
-        let end = rest[1..].find(quote)? + 1;
-        Some(rest[1..end].to_string())
-    } else {
-        Some(rest.split_whitespace().next()?.trim_end_matches('>').to_string())
+    let bytes = lower.as_bytes();
+    let mut cursor = 0usize;
+    while let Some(relative) = lower[cursor..].find(name) {
+        let start = cursor + relative;
+        let boundary = start == 0 || bytes[start - 1].is_ascii_whitespace() || bytes[start - 1] == b'<';
+        let mut at = start + name.len();
+        if !boundary {
+            cursor = at;
+            continue;
+        }
+        while bytes.get(at).is_some_and(|b| b.is_ascii_whitespace()) { at += 1; }
+        if bytes.get(at) != Some(&b'=') {
+            cursor = at;
+            continue;
+        }
+        at += 1;
+        while bytes.get(at).is_some_and(|b| b.is_ascii_whitespace()) { at += 1; }
+        let quote = *bytes.get(at)?;
+        if quote == b'"' || quote == b'\\'' {
+            at += 1;
+            let tail = tag.get(at..)?;
+            let finish = tail.find(quote as char)? + at;
+            return Some(tag[at..finish].replace("&amp;", "&"));
+        }
+        let finish = tag.get(at..)?.find(|ch: char| ch.is_whitespace() || ch == '>')? + at;
+        return Some(tag[at..finish].replace("&amp;", "&"));
     }
+    None
 }
 
 fn public_download_context(value: &str) -> bool {
