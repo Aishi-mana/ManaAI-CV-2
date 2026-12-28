@@ -74,14 +74,13 @@ fn attribute(tag: &str, name: &str) -> Option<String> {
     }
 }
 
-fn free_download_context(value: &str) -> bool {
+fn public_download_context(value: &str) -> bool {
     let s = text_only(value).to_ascii_lowercase().replace('\n', " ").replace('\r', " ").replace('\t', " ");
-    let free = ["free download", "download for free", "download free", "free mp3", "free audio"]
-        .iter().any(|term| s.contains(term));
+    let download = s.contains("download");
     let paid = ["premium", "paid", "buy now", "purchase", "subscribe",
         "subscription", "members only", "member-only", "checkout", "paywall", "payment required",
         "price:", "$", "€", "£", "₱"].iter().any(|term| s.contains(term));
-    free && !paid
+    download && !paid
 }
 
 fn direct_audio_url(url: &tauri::Url) -> bool {
@@ -122,7 +121,7 @@ fn downloadable_links(page: &str, base: &tauri::Url) -> Vec<(String, String)> {
         let mut context_end = (close + 350).min(page.len());
         while !page.is_char_boundary(context_end) { context_end += 1; }
         let context = &page[context_start..context_end];
-        if free_download_context(context) {
+        if public_download_context(context) {
             if let Some(href) = attribute(tag, "href") {
                 if let Ok(link) = base.join(&href) {
                     if public_https(link.as_str()).is_ok() && !found.iter().any(|(url, _)| url == link.as_str()) {
