@@ -1986,7 +1986,7 @@ export default function App() {
   useEffect(()=>{
     const check=()=>{
       const hunt=songbookRef.current.weeklyCovers.web.hunt;
-      const due=songbookRef.current.weeklyCovers.musicPreference!=='japanese-anime'&&!!hunt&&Date.parse(hunt.next)<=Date.now();
+      const due=!!hunt&&Date.parse(hunt.next)<=Date.now();
       if(songbookRunning.current||sketchbookPlanning.current||sketchbookJob||
         llama.status!=='ready'||llama.imageBusy||storage.error||busy||reflecting||
         abortRef.current||hasChatDraft.current||mediaOccupied()||autoOutfitRunning||
