@@ -1817,7 +1817,7 @@ export default function App() {
           if(!track||ctrl.signal.aborted)throw Error('No public music source selected.');
           setSongbookStatus('Checking that '+track.title+' offers a free public audio download…');
           const imported=await invoke<{path:string;seconds:number;name:string}>(
-            'public_music_import',{url:track.url,title:track.title});
+            'public_music_import',{url:track.url,title:track.title,evidence:track.reason+' '+track.title});
           if(ctrl.signal.aborted||!Number.isFinite(imported.seconds)||imported.seconds<1||imported.seconds>3600)
             throw Error('The public audio download could not be imported.');
           source=generatedAudioPath(imported.path);
