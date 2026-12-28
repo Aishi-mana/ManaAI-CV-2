@@ -1764,7 +1764,7 @@ export default function App() {
       let source='',sourceLabel='',title='',reason='',sourceUrl:string|undefined;
       let selectedTrack:string|undefined;
       let attribution:StudioProject['coverAttribution'];
-      const japaneseFull=scheduled.musicPreference==='japanese-anime';
+      const japaneseFull=false; // Music preference guides Mana's choice; it never blocks other public music.
       if(kind==='local'){
         const folder=scheduled.local.folder;
         setSongbookStatus('Mana is browsing titles in her approved local song folder…');
@@ -1792,81 +1792,38 @@ export default function App() {
         const fairUrl='https://commons.wikimedia.org/wiki/File:Scarborough_Fair.ogg';
         const used=new Set([...scheduled.records.map(r=>r.sourceUrl),
           ...initiativeRef.current.studio.projects.map(p=>p.coverAttribution?.sourceUrl)]);
-        if(!japaneseFull&&(manual||(!ready.length&&(openings||(scheduled.web.licensedImports&&(!anime||!used.has(fairUrl))))))){
+        if(manual||(!ready.length&&scheduled.web.licensedImports)){
           searching=true;
-          const round=scheduled.web.hunt?.round??0;
-          if(openings){
-            hunting=true;
-            setSongbookState({...songbookRef.current,weeklyCovers:advanceOpeningSearch(scheduled)});
-            await flushPersistence();
-            ctrl.signal.throwIfAborted();
-          }
-          setSongbookStatus(openings&&round%24!==0?'Exploring fresh anime openings…':openings?'Checking The Day, Guren no Yumiya and ADAMAS for licensed English recordings…':anime?'Checking the English anime song catalog…':'Searching Internet Archive for licensed vocal recordings…');
-          let incomplete=false;
-          const catalog=openings&&round%24!==0?[]:await invoke<{id:string;url:string;title:string;song?:string}[]>('licensed_cover_search',{anime,openings}).catch(error=>{
-            if(!openings||ctrl.signal.aborted)throw error;
-            incomplete=true;
-            return [];
+          const preferenceTheme=scheduled.web.openingPicks?'anime opening songs':
+            scheduled.musicPreference==='english-anime'?'English anime songs':
+            scheduled.musicPreference==='japanese-anime'?'Japanese anime songs':'songs from any genre, artist and language';
+          setSongbookStatus('Mana is exploring '+preferenceTheme+' and looking for free public downloads…');
+          const sources=await invoke<CoverSearchSource[]>('search_web',{
+            query:preferenceTheme+' free public audio download MP3 OGG FLAC',
           });
-          if(ctrl.signal.aborted)throw Error('Search stopped.');
-          let pairs:[string,string][]|undefined;
-          const fresh=(item:typeof catalog[number])=>!used.has(item.url)&&(!openings||(
-            !!item.song&&!scheduled.records.some(r=>r.kind==='web'&&r.sourceLabel.startsWith(item.song+' · '))&&
-            !initiativeRef.current.studio?.projects.some(p=>p.coverAttribution?.sourceTitle.startsWith(item.song+' · '))));
-          let candidates=catalog.filter(fresh);
-          if(openings&&!candidates.length){
-            setSongbookStatus('Mana is choosing new openings and checking the web for English covers…');
-            const covered=[...scheduled.records.map(r=>r.sourceLabel),...initiativeRef.current.studio.projects.map(p=>p.coverAttribution?.sourceTitle??'')]
-              .filter(t=>t.includes(' · ')).map(t=>t.split(' · ')[0]);
-            const plan=await exploreOpenings(llama.port,ctrl.signal,scheduled.web.explored??[],
-              (query,videos)=>invoke<CoverSearchSource[]>('search_web',{query,videos}),covered,round);
-            ctrl.signal.throwIfAborted();
-            incomplete=incomplete||!!plan.errors;
-            if(plan.pairs.length){
-              pairs=plan.pairs;
-              setSongbookStatus('Checking recording permissions for '+pairs.map(p=>p[0]).join(', ')+'…');
-              candidates=(await invoke<typeof catalog>('licensed_cover_search',{anime,openings,pairs})).filter(fresh);
-              ctrl.signal.throwIfAborted();
-            }
-            for(const a of plan.attempts)if(a.result==='checking')
-              a.result=candidates.some(c=>c.song===a.song)?'eligible':'miss';
-            const book=songbookRef.current,w=book.weeklyCovers;
-            const history=[...plan.attempts,...(w.web.explored??[])];
-            const explored=[...history.slice(0,24),...history.slice(24).filter(a=>a.vote),
-              ...history.slice(24).filter(a=>!a.vote)].slice(0,36);
-            setSongbookState({...book,weeklyCovers:{...w,web:{...w.web,explored}}});
-            await flushPersistence();
-            ctrl.signal.throwIfAborted();
-          }
-          if(openings&&!candidates.length){
-            searching=false;
-            const msg=(incomplete?'Some web searches failed. ':'')+'No eligible English recording found for the original picks or Mana’s new suggestions. Nothing downloaded. Mana will try new openings when idle.';
-            if(!manual){
-              setSongbookState({...songbookRef.current,weeklyCovers:recordCoverOutcome(songbookRef.current.weeklyCovers,msg)});
-              await flushPersistence();
-            }
-            setSongbookStatus(msg);
-            return;
-          }
-          searching=false;
-          if(!candidates.length)throw Error(anime?'Scarborough Fair is already in your library or history. Queue another English vocal or use Find a cover idea.':'All available licensed singles have already been covered.');
+          if(ctrl.signal.aborted)throw Error('Public music search stopped.');
+          const candidates=sources.map((item,index)=>({
+            id:'cover-'+uid()+'-'+index,url:item.url,title:item.title,
+            reason:item.snippets.join(' ').slice(0,400)||'Public music source page',
+          }));
+          if(!candidates.length)throw Error('No public music source pages were found. Nothing was downloaded.');
           const id=await chooseReadyWebCover({
-            ideas:candidates.map(item=>({...item,reason:openings?'English anime opening · CC BY 4.0':anime?'Traditional English song heard in WorldEnd · CC BY-SA 3.0':'Original vocal single · CC BY 3.0'})),
-            name:settings.charName,port:llama.port,signal:ctrl.signal,preference:scheduled.musicPreference,
+            ideas:candidates.map(item=>({id:item.id,title:item.title,reason:item.reason})),
+            name:settings.charName,port:llama.port,signal:ctrl.signal,
+            preference:scheduled.musicPreference,
           });
           const track=candidates.find(item=>item.id===id);
-          if(!track||ctrl.signal.aborted)throw Error('No licensed track selected.');
-          setSongbookStatus('Checking license and importing '+track.title+'…');
-          const imported=await invoke<{path:string;seconds:number}>('licensed_cover_import',pairs?{id,pairs}:{id});
+          if(!track||ctrl.signal.aborted)throw Error('No public music source selected.');
+          setSongbookStatus('Checking that '+track.title+' offers a free public audio download…');
+          const imported=await invoke<{path:string;seconds:number;name:string}>(
+            'public_music_import',{url:track.url,title:track.title});
           if(ctrl.signal.aborted||!Number.isFinite(imported.seconds)||imported.seconds<1||imported.seconds>3600)
-            throw Error('Invalid or cancelled licensed recording.');
+            throw Error('The public audio download could not be imported.');
           source=generatedAudioPath(imported.path);
-          sourceLabel=track.title;
-          title=track.title.replace(' (Single)','')+' · Mana cover';
+          sourceLabel=imported.name||track.title;
+          title=sourceLabel.slice(0,94)+' · Mana cover';
           sourceUrl=track.url;
-          reason=openings?'English vocal adaptation · CC BY 4.0':anime?'Vocal adaptation · CC BY-SA 3.0':'Vocal adaptation · CC BY 3.0';
-          attribution={ideaId:'cover-'+id,sourceTitle:track.title,sourceUrl:track.url,
-            rightsBasis:'licensed',licenseUrl:openings?'https://creativecommons.org/licenses/by/4.0/':anime?'https://creativecommons.org/licenses/by-sa/3.0/':'https://creativecommons.org/licenses/by/3.0/',reviewedAt:new Date().toISOString()};
+          reason='Free public download; fetched anonymously without an account, subscription or payment.';
         }else{
           if(japaneseFull){
             setSongbookStatus('Checking the authorized Japanese anime playlist online…');
