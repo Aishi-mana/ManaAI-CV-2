@@ -248,7 +248,8 @@ mod tests {
     #[test]
     fn extracts_public_download_anchors_but_skips_premium_links() {
         let base = tauri::Url::parse("https://music.example.org/album").unwrap();
-        let html = r#"<a href="/song.mp3">Free download MP3</a>
+        let html = r#"<a href = "/song.mp3">Free download MP3</a>
+          <a href="/artist">Artist profile</a>
           <a href="/paid.mp3">Premium download</a>
           <a href="https://pay.example.org/file.mp3">Free download · Premium download</a>"#;
         let found = downloadable_links(html, &base);
