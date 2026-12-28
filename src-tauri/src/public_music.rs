@@ -8,6 +8,7 @@ const PAGE_LIMIT: usize = 1_000_000;
 const AUDIO_LIMIT: usize = 64_000_000;
 
 fn public_https(raw: &str) -> Result<tauri::Url, String> {
+    if raw.len() > 2048 { return Err("Music source URL is too long.".into()); }
     let url = tauri::Url::parse(raw).map_err(|_| "Invalid music source URL.")?;
     if url.scheme() != "https" || url.host_str().is_none()
         || !url.username().is_empty() || url.password().is_some()
@@ -171,7 +172,7 @@ fn import_bytes(bytes: Vec<u8>, title: &str, source_url: &str, download_url: &st
     let result = crate::singing::import_track(temp.to_string_lossy().into_owned(), false);
     let _ = fs::remove_file(&temp);
     let mut audio = result?;
-    let name = title.trim().chars().take(100).collect::<String>();
+    let name = title.trim().chars().filter(|ch| !ch.is_control()).take(100).collect::<String>();
     let name = if name.is_empty() { "Public music download".to_string() } else { name };
     audio["name"] = json!(name);
     let path = Path::new(audio["path"].as_str().ok_or("Missing imported audio path.")?)
