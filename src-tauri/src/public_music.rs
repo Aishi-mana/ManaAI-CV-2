@@ -101,10 +101,7 @@ fn public_download_context(value: &str) -> bool {
     download && !paid
 }
 
-fn direct_audio_url(url: &tauri::Url) -> bool {
-    let path = url.path().to_ascii_lowercase();
-    [".mp3", ".ogg", ".flac", ".wav", ".m4a"].iter().any(|ext| path.ends_with(ext))
-}
+
 
 fn audio_signature(bytes: &[u8]) -> Option<&'static str> {
     if bytes.starts_with(b"ID3") || (bytes.len() > 1 && bytes[0] == 0xff && bytes[1] & 0xe0 == 0xe0) {
@@ -191,9 +188,9 @@ pub async fn public_music_import(url: String, title: Option<String>, evidence: O
     tauri::async_runtime::spawn_blocking(move || {
         let page_url = public_https(&url)?;
         let evidence = evidence.unwrap_or_default();
-        let page = fetch(page_url.as_str(), if direct_audio_url(&page_url) { AUDIO_LIMIT } else { PAGE_LIMIT })?;
+        let page = fetch(page_url.as_str(), AUDIO_LIMIT)?;
         if audio_signature(&page).is_some() {
-            if !direct_audio_url(&page_url) || !public_download_context(&evidence) {
+            if !public_download_context(&evidence) {
                 return Err("A direct audio URL needs a public download listing. Paid or unclear sources are skipped.".into());
             }
             let name = title.as_deref().filter(|s| !s.trim().is_empty()).unwrap_or("Public music download");
@@ -257,12 +254,9 @@ mod tests {
     }
     #[test]
     fn direct_audio_links_require_public_download_evidence() {
-        let url = tauri::Url::parse("https://music.example.org/files/song.mp3").unwrap();
-        assert!(direct_audio_url(&url));
         assert!(public_download_context("Download MP3 · 4 MB"));
         assert!(!public_download_context("Premium members · download now"));
-        let page = tauri::Url::parse("https://music.example.org/song").unwrap();
-        assert!(!direct_audio_url(&page));
+        assert!(!public_download_context("Listening page only"));
     }
     #[test]
     fn recognizes_common_audio_signatures() {
