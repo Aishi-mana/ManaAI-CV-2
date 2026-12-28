@@ -17,7 +17,7 @@ function transpile(file,requireModule){
  return exports;
 }
 const planner=transpile('src/core/sketchbookIdeas.ts',name=>{
- if(name==='./validation')return {isRecord:v=>v!==null&&typeof v==='object'&&!Array.isArray(v)};
+ if(name==='./validation')return transpile('src/core/validation.ts',require);
  throw Error('Unexpected planner import '+name);
 });
 function runtime(streamChat){
@@ -165,4 +165,17 @@ test('Runtime does not allow fabricated drawing links outside actual saved artwo
   context:{...context,revisitDrawing:{id:'genuine123',title:'Real Previous Picture',concept:'Cozy garden'}},
  }));
  assert.equal(result.idea.revisitedDrawingId,undefined);
+});
+
+test('Character day retries a mascot and renders the named humanoid with design details',async()=>{
+ const character={name:'Neri',world:'Sea',goal:'Explore',personality:'Bold',lore:'Lost at sea',signature:'Pearl earrings',form:'woman',face:'Gold eyes',hair:'Red curls',outfit:'Blue coat',accessory:'Shell brooch',designReason:'A gift from a sailor'};
+ const good={...valid,title:'Neri',concept:'Neri pilots a boat',prompt:'Neri steering a boat',character};
+ for(const bad of [{...good,character:{...character,form:'fox'}},{...good,prompt:'A flower'},{...good,character:{...character,hair:''}}]){
+  let attempts=0;
+  const api=runtime(async o=>o.onToken(JSON.stringify(++attempts===1?bad:good)));
+  const result=await api.prepareSketchbookDrawing({...session(),context:{...context,characterDay:true}});
+  assert.equal(attempts,2);
+  assert.deepEqual(plain(result.idea.character),character);
+  assert.match(result.pictureRequest.prompt,/Gold eyes.*Red curls.*Shell brooch.*Blue coat/);
+ }
 });

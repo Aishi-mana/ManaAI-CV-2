@@ -1,7 +1,7 @@
 import {streamChat} from './llm';
 import type {ChatPictureRequest} from './imageGeneration';
 import {
- readSketchbookIdea,sketchbookIdeaMessages,sketchbookImagePrompt,SKETCHBOOK_NEGATIVE_PROMPT,
+ readSketchbookIdea,sketchbookIdeaMessages,sketchbookImagePrompt,CHARACTER_NEGATIVE,SKETCHBOOK_NEGATIVE_PROMPT,
  type SketchbookIdea,type SketchbookIdeaContext,
 } from './sketchbookIdeas';
 
@@ -48,7 +48,7 @@ export async function prepareSketchbookDrawing({
    const messages=sketchbookIdeaMessages(context);
    if(attempt===1)messages.push({
     role:'user',
-    content:context.characterDay?'Retry with complete JSON including title, concept, prompt, inspiration, relatedMemoryIds and character with name, world, personality, lore, goal and signature. Keep all fields brief.':'The previous drawing idea could not be used. Please respond with ONLY a complete JSON object containing title, concept, prompt, inspiration, relatedMemoryIds. Example: {"title":"Cloud garden","concept":"An imagined flower garden on a cloud","prompt":"A tiny floating garden, lavender flowers, morning sky, soft colored pencil","inspiration":"imagination","relatedMemoryIds":[]}. You may create a different original idea. Use imagination unless an approved memory is listed; no commentary or code fences.',
+    content:context.characterDay?'Retry with complete JSON including title, concept, prompt, inspiration, relatedMemoryIds and character with name, world, personality, lore, goal, signature, form (woman, man or person), face, hair, outfit, accessory and designReason, all strings. Start concept and prompt with the exact character name and show the person in action. Keep all fields brief.':'The previous drawing idea could not be used. Please respond with ONLY a complete JSON object containing title, concept, prompt, inspiration, relatedMemoryIds. Example: {"title":"Cloud garden","concept":"An imagined flower garden on a cloud","prompt":"A tiny floating garden, lavender flowers, morning sky, soft colored pencil","inspiration":"imagination","relatedMemoryIds":[]}. You may create a different original idea. Use imagination unless an approved memory is listed; no commentary or code fences.',
    });
    await streamChat({
     port,
@@ -70,10 +70,12 @@ export async function prepareSketchbookDrawing({
    if(tooLong)throw Error('Mana returned an oversized drawing idea. No image was generated.');
    try{
     const idea=readSketchbookIdea(text,approvedIds,context.revisitDrawing?.id);
-    if(context.characterDay&&!idea.character)throw Error('Incomplete character profile. No image generated.');
+    const c=idea.character;
+    if(context.characterDay&&(!c||!['woman','man','person'].includes(c.form??'')||!c.face||!c.hair||!c.outfit||!c.accessory||!c.designReason))throw Error('Incomplete character profile. No image generated.');
+    if(context.characterDay&&c&&![idea.concept,idea.prompt].every(t=>t.toLowerCase().includes(c.name.toLowerCase())))throw Error('The drawing must feature the named protagonist.');
     if(!context.characterDay)delete idea.character;
     // Same installed image models and native job system as user-created pictures.
-    return {idea,pictureRequest:{prompt:sketchbookImagePrompt(idea,context.characterDay===false),negative:SKETCHBOOK_NEGATIVE_PROMPT}};
+    return {idea,pictureRequest:{prompt:sketchbookImagePrompt(idea,context.characterDay===false),negative:idea.character?CHARACTER_NEGATIVE:SKETCHBOOK_NEGATIVE_PROMPT}};
    }catch(error){
     if(attempt===1)throw error;
     // The initial response was syntactically complete but did not meet the

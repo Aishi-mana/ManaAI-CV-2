@@ -9,6 +9,7 @@ export function imageSession(
  const controller=new AbortController();
  const free=()=>released??(released=release?release():Promise.resolve());
  return {
+  signal:controller.signal,
   start(){return begin??(begin=(async()=>{
    release=await acquire(controller.signal);
    if(cancelled||controller.signal.aborted)return;

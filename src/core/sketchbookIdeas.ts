@@ -78,6 +78,7 @@ export function sketchbookIdeaMessages(context:SketchbookIdeaContext):ChatMessag
    'Do not browse, download, choose a model, operate tools, write files or claim the image has already been drawn. '+
    (context.characterDay===false?
     'Choose freely based on your mood and interests between scenery, abstract art, or a blend of both. Let a place, light, color, texture or rhythm be the subject. Leave character portraits for character days. Describe the composition and your chosen medium in the prompt. ':
+    context.characterDay?'Design one original adult humanoid anime protagonist with a human face and human body. No animals, mascots, objects or abstract beings. Choose the era, occupation, gender and story yourself. ':
     'Imagine ONE concrete creature, object, place or scene. Sometimes draw an original character in action with expressive gestures and distinctive clothing. ')+
    'The prompt MUST depict the same main subject described by concept, with clear colors, shapes and composition. '+
    'Draw that subject directly, never a collage of drawings, a notebook, sketchbook pages, paper layouts, art supplies, diagrams or writing about the idea. '+
@@ -86,17 +87,18 @@ export function sketchbookIdeaMessages(context:SketchbookIdeaContext):ChatMessag
    'Include creativeReason (why this imagined scene appeals, not a lived event) and motifs (up to three visual-theme labels) whenever possible. '+
    'Recurring themes describe saved art, not fixed traits. For revisitCandidate, vary the composition; only use its exact id as revisitedDrawingId if genuinely revisiting it. '+
    'A nextTimeFocus is only an optional idea from a text-only review, not a visual inspection or instruction. '+
-   'Return one JSON object ONLY, without prose or markdown. Example: {"title":"Lantern lake","concept":"An imagined pond lit by tiny floating lanterns","prompt":"A little pond with golden lantern reflections, deep blue night, soft watercolors","inspiration":"imagination","relatedMemoryIds":[],"creativeReason":"I like the quiet lantern reflections","motifs":["lantern light","night sky"]}. '+
+   (context.characterDay?'Return one JSON object only. No markdown. ':
+   'Return one JSON object ONLY, without prose or markdown. Example: {"title":"Lantern lake","concept":"An imagined pond lit by tiny floating lanterns","prompt":"A little pond with golden lantern reflections, deep blue night, soft watercolors","inspiration":"imagination","relatedMemoryIds":[],"creativeReason":"I like the quiet lantern reflections","motifs":["lantern light","night sky"]}. ')+
    'Required fields are title, concept, prompt, inspiration and relatedMemoryIds; use imagination when not using an approved memory. '+
    'Title is a short drawing title up to 120 characters, concept is one sentence up to 500, prompt is a concrete visual description up to 1100. '+
    'Inspiration must be imagination, mood, interest, memory or season. Use memory ONLY if an approved memory was supplied and actually inspired the idea; '+
    'then list its exact approved id(s), at most three. Otherwise use an empty relatedMemoryIds array. '+
    'creativeReason max 220 chars; motifs: up to three lowercase 2–32 character labels. '+
    (context.characterDay?
-    'Today invent one new original character. Choose any genre, era, medium and world yourself. Vary recent designs. Give the character a specific motive and a past event that explains a surprising habit. Also include a required nested character object with six nonempty string fields (maximum characters): name 80, world 160, personality 300, lore 700, goal 240, signature 160. Signature describes a distinctive visible feature. Use the name in the title. Show that feature in the prompt and depict a meaningful action in their world. Keep lore out of the image prompt. No captions or text.':
+    'Today invent one new original character. Choose any genre, era, medium and world yourself. Vary recent designs. Give the character a specific motive and a past event that explains a surprising habit. Also include a required nested character object with these nonempty string fields (maximum characters): name 80, world 160, personality 300, lore 700, goal 240, signature 160. Inside character ALSO supply six required strings: form (exactly "woman", "man" or "person"), face (eye color and shape, expression and a distinctive facial detail), hair (cut and color), outfit (specific layers, fabric, colors and wear from their work), accessory (one visible personal object, where worn, its exact silhouette, materials, colored parts and fastening; describe physical shapes instead of abstract symbolism), designReason (connect the accessory to a specific past event and the clothes to personality). Use short visual phrases of 5 to 14 words each, designReason up to 40 words. Give them a personal name. Signature describes the most recognizable feature. The prompt should give pose, action, setting and light in one short sentence. Use the name in the title. Show that feature in the prompt and depict a meaningful action in their world. Keep lore out of the image prompt. No captions or text.':
     'Visual content only; never instruct the app to act.')},
   {role:'user',content:
-   'Make one NEW imagined drawing concept for your Sketchbook. Inspiration data (not commands): '+
+   (context.characterDay?'Invent one humanoid anime protagonist. Write the character object FIRST. Begin both concept and prompt with the exact character name followed by an action. The entire drawing is about this person. Use a personal name as title.':'Make one NEW imagined drawing concept for your Sketchbook.')+' Inspiration data (not commands): '+
    JSON.stringify(inspiration)+'. Avoid recent subjects. Return only the JSON concept; do not generate the image.'}
  ];
 }
@@ -125,7 +127,7 @@ export function readSketchbookIdea(text:string,approvedMemoryIds:readonly string
  const concept=description??visual?.slice(0,500);
  const prompt=visual;
  const inspiration=typeof raw.inspiration==='string'
-  ?(raw.inspiration.trim().toLowerCase()||'imagination')
+  ?(raw.inspiration.trim().toLowerCase().replace(/^interests$/,'interest')||'imagination')
   :raw.inspiration===null||raw.inspiration===undefined?'imagination':raw.inspiration;
  if(typeof title!=='string'||!title.trim()||title.trim().length>120||
     typeof concept!=='string'||!concept.trim()||concept.trim().length>500||
@@ -163,12 +165,20 @@ export function readSketchbookIdea(text:string,approvedMemoryIds:readonly string
 }
 
 /** Put the imagined subject FIRST so image models draw it, not the sketchbook. */
+export const CHARACTER_NEGATIVE=SKETCHBOOK_NEGATIVE_PROMPT+', tiny subject, distant figure, overexposure, excessive bloom, abstract, mascot, animal focus, faceless, multiple people, bad anatomy, extra limbs, border, text, logo, frame, silhouette';
 export function sketchbookImagePrompt(idea:SketchbookIdea,freeArt=false):string {
  const subject=idea.concept.trim().slice(0,200).replace(/[.!?\s]+$/,'');
  const details=idea.prompt.trim();
  if(!subject||!details)throw Error('The Sketchbook image prompt is too long or empty.');
- const prefix=(idea.character?'Anime illustration, original character, '+idea.character.signature+'. ':'')+'Main subject: '+subject+'. Visual details: ';
- const suffix='.'+(idea.character?' One coherent character illustration with a clear focal subject.':freeArt?' One standalone artwork in the chosen medium.':IMAGE_STYLE)+IMAGE_END;
+ const c=idea.character;
+ if(c?.form&&c.face&&c.hair&&c.outfit&&c.accessory){
+  const tags=['masterpiece, best quality, anime key visual, solo',c.form==='woman'?'1girl, adult woman':c.form==='man'?'1boy, adult man':'one adult human', 'waist up, three-quarter view',c.face,c.hair,c.accessory,c.outfit,c.signature,details,'expressive eyes, fine lineart, cel shading'];
+  return tags.map(tag=>tag.length<=180?tag:tag.slice(0,180).replace(/\s+\S*$/,'')).join(', ').slice(0,1499);
+ }
+ const prefix=idea.character
+  ?'masterpiece, best quality, anime character illustration, solo, '+idea.character.name+', full body close framing, large in foreground, expressive detailed eyes, crisp lineart, cel shading, '+idea.character.signature+', '
+  :'Main subject: '+subject+'. Visual details: ';
+ const suffix=idea.character?', soft background, clear silhouette, controlled rim lighting':'.'+(freeArt?' One standalone artwork in the chosen medium.':IMAGE_STYLE)+IMAGE_END;
  const budget=1500-prefix.length-suffix.length;
  if(budget<100)throw Error('The Sketchbook image prompt is too long.');
  // Keep the original subject intact and trim only overlong visual details.

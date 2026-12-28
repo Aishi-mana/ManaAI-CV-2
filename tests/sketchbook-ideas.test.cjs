@@ -281,3 +281,9 @@ test('Thursday allows scenery, abstraction or both without imposing a medium',()
  assert.doesNotMatch(prompt,/watercolor/);
  assert.match(sketchbookIdeaMessages({...context,characterDay:true})[0].content,/anime illustration style/);
 });
+
+test('Local character ideas accept plural interests while rejecting unrelated labels',()=>{
+ const idea={title:'Fox',concept:'A wandering fox',prompt:'A fox under trees',inspiration:'interests',relatedMemoryIds:[]};
+ assert.equal(readSketchbookIdea(JSON.stringify(idea)).inspiration,'interest');
+ assert.throws(()=>readSketchbookIdea(JSON.stringify({...idea,inspiration:'unknown'})));
+});

@@ -91,6 +91,8 @@ import SavedImagesDrawer from './components/SavedImagesDrawer';
 import SketchbookWorkspace from './components/SketchbookWorkspace';
 import { loadSavedImages, saveSavedImages } from './core/savedImages';
 import {characterDrawingSlot,loadSketchbook,saveSketchbook,setSketchbookEnabled,dueSketchbookSlot,beginSketchbookAttempt,addSketchbookEntry,removeSketchbookEntry,canSaveScheduledSketchbook,recordSketchbookOutcome,SKETCHBOOK_LIMIT,sketchbookCreativePatterns,sketchbookRevisitCandidate,addSketchbookReflection} from './core/sketchbook';
+import {inspectCharacter} from './core/characterInspection';
+import {artNegative,gameArt} from './core/characterArt';
 import {prepareSketchbookDrawing,type PreparedSketchbookDrawing} from './core/sketchbookRuntime';
 import {prepareSketchbookReflection} from './core/sketchbookReflection';
 import {lastSuccessfulSketchbookModel} from './core/imageReliability';
@@ -1135,6 +1137,7 @@ export default function App() {
       const preferredModel=characterScene?'Illustrious-XL-v2.0.safetensors':lastSuccessfulSketchbookModel(sketchbookRef.current.entries);
       const pictureRequest={...prepared.pictureRequest,preferEfficientModel:true,
         ...(characterScene?{backend:'illustrious' as const}:{}),
+        ...(prepared.idea.character?{prompt:gameArt(prepared.idea.character),negative:artNegative}:{}),
         ...(preferredModel?{preferredModel}:{})};
       setSketchbookJob({slotId,mode,prepared:{...prepared,pictureRequest},enabledAt:reserved.settings.enabledAt});
       setShowImageGeneration(true);
@@ -1153,7 +1156,7 @@ export default function App() {
   }
   async function saveScheduledSketchbookImage(
     job:{slotId:string;mode:'scheduled'|'manual';prepared:PreparedSketchbookDrawing;enabledAt:string|null},
-    image:ImageAttachment,
+    image:ImageAttachment,review?:{note:string;prompt?:string},
   ){
     const canSave=()=>job.mode==='manual'?manualSketchbookId.current===job.slotId:
       canSaveScheduledSketchbook(sketchbookRef.current,job.slotId,job.enabledAt);
@@ -1165,7 +1168,7 @@ export default function App() {
         id:uid(),imageId,slotId:job.slotId,createdAt:new Date().toISOString(),
         ...(job.prepared.idea.character?{character:job.prepared.idea.character}:{}),
         title:job.prepared.idea.title,concept:job.prepared.idea.concept,
-        prompt:job.prepared.pictureRequest.prompt,
+        prompt:review?.prompt??job.prepared.pictureRequest.prompt,
         sourceType:job.mode==='manual'?'manual-drawing':'scheduled-drawing',imagined:true,
         inspiration:job.prepared.idea.inspiration,
         ...(job.prepared.idea.relatedMemoryIds?.length?{relatedMemoryIds:job.prepared.idea.relatedMemoryIds}:{}),
@@ -1177,7 +1180,7 @@ export default function App() {
       });
       const result=recordSketchbookOutcome(next,'saved',
         job.mode==='manual'?'Mana saved a manual test drawing in Sketchbook.':
-        'Mana saved a scheduled drawing in Sketchbook.');
+        'Mana saved a scheduled drawing in Sketchbook. '+(review?.note??''));
       sketchbookRef.current=result;setSketchbook(result);saveSketchbook(result);
       await flushPersistence();
       setSketchbookStatus(result.lastOutcome?.message??'Drawing saved.');
@@ -2957,7 +2960,7 @@ export default function App() {
         onDelete={(id)=>setGoals((prev)=>prev.filter((g)=>g.id!==id))}
         onClose={()=>{if(goalGenerating||workGenerating)abortRef.current?.abort();setShowGoals(false);}} />}
 
-      {sketchbookJob&&<div className="diary-art-job"><strong>Mana’s Sketchbook</strong><p role="status">{sketchbookStatus}</p><ImageGenerationDrawer key={sketchbookJob.slotId} inline showSave={false} initialRequest={sketchbookJob.prepared.pictureRequest} available={!busy&&!reflecting&&!storage.error} beforeGenerate={async(cpu,signal)=>cpu?async()=>{}:llama.pauseForImage(signal)} onGenerated={image=>{void saveScheduledSketchbookImage(sketchbookJob,image);}} onFailure={error=>{if(sketchbookJob.mode==='manual')manualSketchbookId.current=null;recordDrawingStatus('failed','Sketchbook drawing failed: '+error);setSketchbookJob(null);setShowImageGeneration(false);}} onStopped={()=>{if(sketchbookJob.mode==='manual')manualSketchbookId.current=null;recordDrawingStatus('cancelled','Sketchbook drawing stopped.');setSketchbookJob(null);setShowImageGeneration(false);}} onClose={()=>{if(sketchbookJob.mode==='manual')manualSketchbookId.current=null;recordDrawingStatus('cancelled','Sketchbook drawing dismissed.');setSketchbookJob(null);setShowImageGeneration(false);}} onSave={()=>{}}/></div>}
+      {sketchbookJob&&<div className="diary-art-job"><strong>Mana’s Sketchbook</strong><p role="status">{sketchbookStatus}</p><ImageGenerationDrawer key={sketchbookJob.slotId} inline showSave={false} initialRequest={sketchbookJob.prepared.pictureRequest} available={!busy&&!reflecting&&!storage.error} beforeGenerate={async(cpu,signal)=>cpu?async()=>{}:llama.pauseForImage(signal)} reviewArt={sketchbookJob.prepared.idea.character?(image,request,signal)=>inspectCharacter(sketchbookJob.prepared.idea.character!,image,request,settings.exePath,llama.port,signal,setSketchbookStatus):undefined} onGenerated={(image,review)=>{void saveScheduledSketchbookImage(sketchbookJob,image,review);}} onFailure={error=>{if(sketchbookJob.mode==='manual')manualSketchbookId.current=null;recordDrawingStatus('failed','Sketchbook drawing failed: '+error);setSketchbookJob(null);setShowImageGeneration(false);}} onStopped={()=>{if(sketchbookJob.mode==='manual')manualSketchbookId.current=null;recordDrawingStatus('cancelled','Sketchbook drawing stopped.');setSketchbookJob(null);setShowImageGeneration(false);}} onClose={()=>{if(sketchbookJob.mode==='manual')manualSketchbookId.current=null;recordDrawingStatus('cancelled','Sketchbook drawing dismissed.');setSketchbookJob(null);setShowImageGeneration(false);}} onSave={()=>{}}/></div>}
       {diaryArtId&&diaryArtRequest&&<div className="diary-art-job"><strong>Illustrating diary</strong><ImageGenerationDrawer key={diaryArtId} inline initialRequest={diaryArtRequest} prepareReference={avatar.assets?signal=>prepareAvatarReference(avatar.assets!,cfg,signal,1024):undefined} available={!busy&&!reflecting&&!storage.error} beforeGenerate={async(cpu,signal)=>cpu?async()=>{}:llama.pauseForImage(signal)} prepareReferences={avatar.assets?async signal=>prepareDiaryReferenceSet(await prepareAvatarReference(avatar.assets!,cfg,signal,1024),diaryArtRequest.referenceCast,signal):undefined} onStopped={()=>finishDiaryArt('Illustration stopped. Diary text is saved; use Add illustration to retry.')} onFailure={message=>finishDiaryArt('Diary text is safe. Picture failed: '+message)} onGenerated={image=>{void retainDiaryArtwork(diaryArtId,image);}} onClose={()=>finishDiaryArt('Illustration cancelled. Diary text is saved; use Add illustration to retry.')} onSave={()=>{}}/></div>}
       {showDiary && <DiaryDrawer name={settings.charName} entries={diary} artworkStatus={diaryArtStatus} artworkBusy={!!diaryArtId||!!diaryArtQueue.length} onIllustrate={id=>setDiaryArtQueue(q=>q.includes(id)?q:[...q,id])} onRemoveIllustration={id=>setDiary(prev=>prev.map(e=>{if(e.id!==id)return e;const {illustration,...rest}=e;return rest;}))} draft={reflectionDraft} generating={reflecting}
         onRestore={(id)=>{const entry=diary.find((e)=>e.id===id);if(entry?.journalDate&&diary.some((e)=>!e.deletedAt&&e.journalDate===entry.journalDate)){setJournalStatus("An entry for that day already exists. Move it to Recently deleted before restoring the earlier one.");return;}setDiary((prev)=>prev.map((e)=>{if(e.id!==id)return e;const {deletedAt,...restored}=e;return restored;}));}}

@@ -111,7 +111,7 @@ export default function SketchbookWorkspace({
       <h3>{active.character.name}</h3>
       <p><em>{active.character.world}</em></p>
       <p>{active.character.lore}</p>
-      <dl>{[['Personality',active.character.personality],['Goal',active.character.goal],['Signature detail',active.character.signature]].map(([label,value])=>
+      <dl>{[['Personality',active.character.personality],['Goal',active.character.goal],['Signature detail',active.character.signature],['Face',active.character.face],['Hair',active.character.hair],['Clothing',active.character.outfit],['Accessory',active.character.accessory],['Design choices',active.character.designReason]].filter(([,value])=>value).map(([label,value])=>
        <div key={label} style={{marginBottom:10}}><dt><strong>{label}</strong></dt><dd style={{margin:0}}>{value}</dd></div>)}</dl>
      </section>}
      {active.creativeReason&&<blockquote style={{margin:'10px 0',padding:'10px 14px',borderLeft:'3px solid currentColor'}}>
