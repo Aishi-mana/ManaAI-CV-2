@@ -138,7 +138,9 @@ fn downloadable_links(page: &str, base: &tauri::Url) -> Vec<(String, String)> {
         let context = &page[context_start..context_end];
         if let Some(href) = attribute(tag, "href") {
             if let Ok(link) = base.join(&href) {
-                let action = label.to_ascii_lowercase().contains("download") || direct_audio_url(&link);
+                let path = link.path().to_ascii_lowercase();
+                let action = label.to_ascii_lowercase().contains("download") || path.contains("download")
+                    || [".mp3", ".ogg", ".flac", ".wav", ".m4a"].iter().any(|ext| path.ends_with(ext));
                 if action && public_download_context(context) && public_https(link.as_str()).is_ok()
                     && !found.iter().any(|(url, _)| url == link.as_str()) {
                     found.push((link.to_string(), if label.is_empty() { "Public audio download".into() } else { label.chars().take(160).collect() }));
