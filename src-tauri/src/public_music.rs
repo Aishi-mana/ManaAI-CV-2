@@ -121,12 +121,12 @@ fn downloadable_links(page: &str, base: &tauri::Url) -> Vec<(String, String)> {
         let mut context_end = (close + 350).min(page.len());
         while !page.is_char_boundary(context_end) { context_end += 1; }
         let context = &page[context_start..context_end];
-        if public_download_context(context) {
-            if let Some(href) = attribute(tag, "href") {
-                if let Ok(link) = base.join(&href) {
-                    if public_https(link.as_str()).is_ok() && !found.iter().any(|(url, _)| url == link.as_str()) {
-                        found.push((link.to_string(), if label.is_empty() { "Free public audio download".into() } else { label.chars().take(160).collect() }));
-                    }
+        if let Some(href) = attribute(tag, "href") {
+            if let Ok(link) = base.join(&href) {
+                let action = label.to_ascii_lowercase().contains("download") || direct_audio_url(&link);
+                if action && public_download_context(context) && public_https(link.as_str()).is_ok()
+                    && !found.iter().any(|(url, _)| url == link.as_str()) {
+                    found.push((link.to_string(), if label.is_empty() { "Public audio download".into() } else { label.chars().take(160).collect() }));
                 }
             }
         }
@@ -238,7 +238,7 @@ mod tests {
         assert_eq!(found[0].0, "https://music.example.org/song.mp3");
     }
     #[test]
-    fn direct_audio_links_require_free_listing_evidence() {
+    fn direct_audio_links_require_public_download_evidence() {
         let url = tauri::Url::parse("https://music.example.org/files/song.mp3").unwrap();
         assert!(direct_audio_url(&url));
         assert!(public_download_context("Download MP3 · 4 MB"));
