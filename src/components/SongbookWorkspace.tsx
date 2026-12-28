@@ -288,7 +288,10 @@ export default function SongbookWorkspace({
         onChange={event=>onOpeningPicks(event.target.checked)}/>
       </label>
       <p className="songbook-muted">Mana has a zero-budget rule: downloads must be publicly offered and work anonymously without payment or login. No premium plans, purchases, payment pages, logins, cookies or access workarounds. A public download does not mean the source grants commercial-use rights; her covers stay personal and are not published.</p>
-      {state.weeklyCovers.web.hunt&&<p className="songbook-muted">An older opening-search task is saved. New searches use the free-public-download rule.</p>}
+      {state.weeklyCovers.web.hunt&&<div>
+       <p className="songbook-muted">Mana's public music search will retry while she is open and idle.</p>
+       <button className="btn" type="button" disabled={busy} onClick={onOpeningHunt}>Stop ongoing search</button>
+      </div>}
       {!!state.weeklyCovers.web.explored?.length&&<details><summary>Previous anime preferences</summary>
        {state.weeklyCovers.web.explored.map((a,i)=><div key={i}>
         <strong>{a.song?a.song+' · ':''}{a.show}</strong><p>{a.why}</p>
