@@ -18,7 +18,7 @@ This is not a license-verification service. A free download does not imply comme
 
 Open **More → Songbook**. **Find and sing free public music now** starts a one-off discovery without reserving Friday. Mana's local model chooses a promising page from general web-search results, then the native importer checks for a public download link that works anonymously. If the page is streaming-only, paid, login-only or offers no direct download, the attempt stops without starting singing.
 
-For recurring discovery, enable **Weekly web cover** and **Let Mana find and download free public music automatically**. The public-download option is enabled by default for new and previously unset preferences; weekly runs still require the weekly web schedule to be enabled. Queued recordings take priority. Mana works while the app is open and idle, and a failed web discovery may retry once after 30 minutes within the same week.
+For recurring discovery, enable **Weekly web cover**. Whenever the queue is empty, Mana searches for a public download link and imports it only if it works anonymously without payment or login. Queued recordings take priority. Mana works while the app is open and idle, and a failed web discovery may retry once after 30 minutes within the same week.
 
 **Prefer anime openings** only guides the search query. It does not restore the fixed three-song list or restrict which public source can be imported. Other music preferences similarly guide Mana's local choice rather than authorizing a closed catalog.
 
