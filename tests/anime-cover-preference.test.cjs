@@ -105,8 +105,8 @@ test('Manual and scheduled web exploration use English-anime search, not audio d
  });
  assert.match(discovery.coverSearchQuery('','english-anime'),/anime opening English vocal cover/);
  assert.match(discovery.coverSearchQuery('dramatic','english-anime'),/dramatic anime opening/);
- assert.match(discovery.coverSearchQuery('','english-anime'),/licensing rights/);
- assert.match(discovery.coverSearchQuery('','any'),/public domain traditional/);
+ assert.doesNotMatch(discovery.coverSearchQuery('','english-anime'),/licensing rights|public domain/);
+ assert.match(discovery.coverSearchQuery('','any'),/songs and music across genres/);
  const chosen=await discovery.pickCoverSource({
   sources:[
    {title:'Jazz collection',url:'https://example.org/jazz',snippets:['Piano pieces']},
