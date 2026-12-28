@@ -33,11 +33,12 @@ fn fetch(url: &str, limit: usize) -> Result<Vec<u8>, String> {
         use std::os::windows::process::CommandExt;
         command.creation_flags(0x08000000);
     }
+    let max_size = limit.to_string();
     let output = command.args([
         "--disable", "--fail", "--silent", "--show-error", "--location",
         "--max-redirs", "4", "--proto", "=https", "--proto-redir", "=https",
         "--connect-timeout", "8", "--max-time", "60", "--max-filesize",
-        &limit.to_string(), "--noproxy", "*", url,
+        &max_size, "--noproxy", "*", url,
     ]).stdin(Stdio::null()).output()
       .map_err(|_| "Could not start the public music download client.")?;
     if !output.status.success() || output.stdout.is_empty() || output.stdout.len() > limit {
