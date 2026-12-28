@@ -39,7 +39,6 @@ interface Props {
  onComposeAnime:()=>void;
  onDiscoverCover:(theme:string)=>void;
  onLicensedCover:()=>void;
- onLicensedImports:(enabled:boolean)=>void;
  onOpeningHunt:()=>void;
  onOpeningVote:(index:number,vote:'more'|'less')=>void;
  onOpeningPicks:(enabled:boolean)=>void;
@@ -70,7 +69,7 @@ const defaultVersion=(entry:SongbookEntry):AudioVersion=>entry.voiceMixPath?'man
 
 export default function SongbookWorkspace({
  name,state,status,busy,unavailableReason,voiceUnavailableReason,translationStatus,translationBusy,translationDraftUnavailableReason,voiceHandoffUnavailableReason,onCreateTranslation,onDraftTranslation,onEditTranslation,onSaveTranslationVersion,onRestoreTranslationVersion,onRemoveTranslation,
- onImportMelody,onEditMelody,onSeedMelody,onSyncMelody,onReviewMelody,onRemoveMelody,onExportMelody,onPrepareEnglishGuide,onCompose,onComposeAnime,onDiscoverCover,onLicensedCover,onLicensedImports,onOpeningHunt,onOpeningVote,onOpeningPicks,onRemoveCoverIdea,onPrepareCover,onQueueWebAudio,onSelectLocalCoverFolder,onApproveLocalCoverFolder,onSetWeeklyCoverEnabled,onSetCoverMusicPreference,onConvertVoice,onStop,onEnable,onCatchUp,onOpenStudio,onClose,
+ onImportMelody,onEditMelody,onSeedMelody,onSyncMelody,onReviewMelody,onRemoveMelody,onExportMelody,onPrepareEnglishGuide,onCompose,onComposeAnime,onDiscoverCover,onLicensedCover,onOpeningHunt,onOpeningVote,onOpeningPicks,onRemoveCoverIdea,onPrepareCover,onQueueWebAudio,onSelectLocalCoverFolder,onApproveLocalCoverFolder,onSetWeeklyCoverEnabled,onSetCoverMusicPreference,onConvertVoice,onStop,onEnable,onCatchUp,onOpenStudio,onClose,
 }:Props){
  const [now,setNow]=useState(()=>new Date());
  const [selectedId,setSelectedId]=useState('');
@@ -282,11 +281,6 @@ export default function SongbookWorkspace({
        <span>Weekly web cover</span>
        <input type="checkbox" checked={state.weeklyCovers.web.enabled} disabled={busy}
         onChange={event=>onSetWeeklyCoverEnabled('web',event.target.checked)}/>
-      </label>
-      <label className="songbook-toggle">
-       <span>Let Mana find and download free public music automatically</span>
-       <input type="checkbox" checked={state.weeklyCovers.web.licensedImports!==false} disabled={busy}
-        onChange={event=>onLicensedImports(event.target.checked)}/>
       </label>
       <label className="songbook-toggle">
        <span>Prefer anime openings (just a preference)</span>
