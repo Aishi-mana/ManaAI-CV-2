@@ -1,5 +1,5 @@
 import {streamChat} from './llm';
-import {coverPreferenceSearchTheme,coverPreferenceInstruction,rankCoverCandidates} from './animeCoverPreference';
+import {coverPreferenceInstruction,rankCoverCandidates} from './animeCoverPreference';
 import type {CoverMusicPreference} from './weeklyCovers';
 import {generatedAudioPath} from './musicStudio';
 import type {CoverRightsBasis} from './coverHandoff';
