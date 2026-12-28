@@ -1787,11 +1787,6 @@ export default function App() {
         const ready=songbookRef.current.coverIdeas.filter(idea=>
           !!idea.approvedAudio&&(!japaneseFull||japaneseAnimeHint(idea.title))&&!songbookRef.current.weeklyCovers.records.some(r=>
             r.kind==='web'&&r.sourceUrl===idea.url));
-        const openings=scheduled.web.openingPicks===true;
-        const anime=!openings&&scheduled.musicPreference==='english-anime';
-        const fairUrl='https://commons.wikimedia.org/wiki/File:Scarborough_Fair.ogg';
-        const used=new Set([...scheduled.records.map(r=>r.sourceUrl),
-          ...initiativeRef.current.studio.projects.map(p=>p.coverAttribution?.sourceUrl)]);
         if(manual||(!ready.length&&scheduled.web.licensedImports)){
           searching=true;
           const preferenceTheme=scheduled.web.openingPicks?'anime opening songs':
