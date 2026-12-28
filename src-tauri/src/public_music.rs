@@ -75,7 +75,7 @@ fn attribute(tag: &str, name: &str) -> Option<String> {
 }
 
 fn free_download_context(value: &str) -> bool {
-    let s = value.to_ascii_lowercase().replace(['\n', '\r', '\t'], " ");
+    let s = value.to_ascii_lowercase().replace('\n', " ").replace('\r', " ").replace('\t', " ");
     let free = ["free download", "download for free", "download free", "free mp3", "free audio"]
         .iter().any(|term| s.contains(term));
     let paid = ["premium download", "paid download", "buy now", "purchase", "subscribe",
