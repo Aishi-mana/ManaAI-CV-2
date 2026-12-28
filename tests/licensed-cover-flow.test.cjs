@@ -33,7 +33,7 @@ async function run({anime=false,openings=false,manual=false,queued=false,empty=f
   planDelivery:async()=>[],loadWhisper:()=>({}),singingChoices:()=>[],
   chooseReadyWebCover:async ({ideas})=>ideas[0].id,generatedAudioPath:p=>p,
   loadCustomVoice:()=>({singingVoiceProfile:profile,singingPython:'python',singingRepo:'repo'}),
-  singingVoiceReference:config=>config.singingVoiceProfile+'.pth',uid:()=> '123',
+  singingVoiceReference:config=>config.singingVoiceProfile+'.pth',uid:()=> '123',setTimeout:fn=>fn(),
   invoke:async(command,args)=>{
    calls.push(command);
    switch(command){
