@@ -4,7 +4,7 @@ Mana's web-cover discovery is intentionally broad. She may explore songs across 
 
 ## Zero-budget download rule
 
-The public importer accepts a source page only when it exposes a nearby download link. The link must return audio through an anonymous HTTPS request, without an account, subscription or payment. It then follows the advertised link using anonymous HTTPS requests.
+The public importer accepts a source page only when it exposes a nearby download link. The link must return audio through an anonymous HTTPS request, without an account, subscription or payment.
 
 - No cookies, saved credentials, account sessions, subscription access, payment flows or purchases are used.
 - Pages that advertise premium downloads, paid access, subscriptions, checkout or purchase requirements are rejected.
