@@ -134,7 +134,7 @@ test('UI calls remain separate from any future Japanese-to-English translation',
  assert.match(app,/composeOriginalSong\('manual-'\+uid\(\),'manual','anime-opening-original'\)/);
 });
 
-test('Japanese anime mode filters before novelty and refuses unrelated substitutions',async()=>{
+test('Japanese anime preference ranks matching tracks without filtering other music',async()=>{
  const preference='japanese-anime';
  assert.equal(weekly.validateWeeklyCovers({musicPreference:preference},'Asia/Manila').musicPreference,preference);
  const selection=load('src/core/coverSelection.ts',{
@@ -145,12 +145,13 @@ test('Japanese anime mode filters before novelty and refuses unrelated substitut
  const others=[track('Anime OP Japanese English cover.wav'),track('Japanese pop.wav'),track('JP Anime Karaoke.wav')];
  const args={preference,tracks:[...others,song],used:[song.path],signal:new AbortController().signal};
  assert.equal((await selection.chooseLocalCover(args)).track.path,song.path);
- await assert.rejects(selection.chooseLocalCover({...args,tracks:others}),/no eligible/);
+ const fallback=await selection.chooseLocalCover({...args,tracks:others});
+ assert.ok(others.some(item=>item.path===fallback.track.path));
  assert.equal(await selection.chooseReadyWebCover({...args,ideas:[{title:'Other',id:'1',reason:''},{title:'Anime OP Japanese',id:'2',reason:''}]}),'2');
  assert.match(anime.coverPreferenceSearchTheme('',preference),/Japanese anime/);
 });
 
-test('Japanese acquisition only imports an approved unused pick and checks revocation',async()=>{
+test('Japanese acquisition prefers matching tracks but keeps other public music available',async()=>{
  const events=[];
  const selection=load('src/core/coverSelection.ts',{
   './animeCoverPreference':anime,
@@ -164,7 +165,8 @@ test('Japanese acquisition only imports an approved unused pick and checks revoc
  assert.deepEqual(events,[]);
  assert.equal((await selection.acquireJapaneseTrack(args)).imported.path,'working.wav');
  assert.deepEqual(events,['list','choose',fresh.path]);
- assert.equal(await selection.acquireJapaneseTrack({...args,used:[old.path,fresh.path]}),undefined);
+ const fallback=await selection.acquireJapaneseTrack({...args,used:[old.path,fresh.path]});
+ assert.equal(fallback.track.name,'English Anime OP.wav');
  let checks=0;
  await assert.rejects(selection.acquireJapaneseTrack({...args,stillApproved:()=>++checks<3}),/approval/);
  assert.equal(events.filter(e=>e===fresh.path).length,1);
