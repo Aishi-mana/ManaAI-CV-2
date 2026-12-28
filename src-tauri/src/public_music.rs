@@ -80,7 +80,7 @@ fn attribute(tag: &str, name: &str) -> Option<String> {
         at += 1;
         while bytes.get(at).is_some_and(|b| b.is_ascii_whitespace()) { at += 1; }
         let quote = *bytes.get(at)?;
-        if quote == b'"' || quote == b'\\'' {
+        if quote == b'"' || quote == b'\'' {
             at += 1;
             let tail = tag.get(at..)?;
             let finish = tail.find(quote as char)? + at;
