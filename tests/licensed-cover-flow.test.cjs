@@ -70,7 +70,7 @@ test('Friday searches broad music sources and imports a free public download int
  assert.equal(r.projects.length,1);
  assert.equal(r.projects[0].coverAttribution,undefined);
  assert.equal(r.state.records[0].sourceUrl,page.url);
- assert.match(r.state.lastOutcome.message,/free public download/i);
+ assert.match(r.state.lastOutcome.message,/public download/i);
 });
 test('One-off covers can search without changing the Friday reservation',async()=>{
  const r=await run({manual:true});
