@@ -84,6 +84,11 @@ fn free_download_context(value: &str) -> bool {
     free && !paid
 }
 
+fn direct_audio_url(url: &tauri::Url) -> bool {
+    let path = url.path().to_ascii_lowercase();
+    [".mp3", ".ogg", ".flac", ".wav", ".m4a"].iter().any(|ext| path.ends_with(ext))
+}
+
 fn audio_signature(bytes: &[u8]) -> Option<&'static str> {
     if bytes.starts_with(b"ID3") || (bytes.len() > 1 && bytes[0] == 0xff && bytes[1] & 0xe0 == 0xe0) {
         Some("mp3")
@@ -165,10 +170,21 @@ fn import_bytes(bytes: Vec<u8>, title: &str, source_url: &str, download_url: &st
 }
 
 #[tauri::command]
-pub async fn public_music_import(url: String, title: Option<String>) -> Result<serde_json::Value, String> {
+pub async fn public_music_import(url: String, title: Option<String>, evidence: Option<String>) -> Result<serde_json::Value, String> {
     tauri::async_runtime::spawn_blocking(move || {
         let page_url = public_https(&url)?;
-        let page = fetch(page_url.as_str(), PAGE_LIMIT)?;
+        let evidence = evidence.unwrap_or_default();
+        let page = fetch(page_url.as_str(), if direct_audio_url(&page_url) { AUDIO_LIMIT } else { PAGE_LIMIT })?;
+        if audio_signature(&page).is_some() {
+            if !direct_audio_url(&page_url) || !free_download_context(&evidence) {
+                return Err("A direct audio URL needs an explicit free-download listing. Paid or unclear sources are skipped.".into());
+            }
+            let name = title.as_deref().filter(|s| !s.trim().is_empty()).unwrap_or("Public music download");
+            return import_bytes(page, name, page_url.as_str(), page_url.as_str());
+        }
+        if page.len() > PAGE_LIMIT {
+            return Err("The music source page is too large to inspect safely.".into());
+        }
         let html = String::from_utf8_lossy(&page);
         let candidates = downloadable_links(&html, &page_url);
         if candidates.is_empty() {
