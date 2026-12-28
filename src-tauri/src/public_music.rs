@@ -100,6 +100,11 @@ fn downloadable_links(page: &str, base: &tauri::Url) -> Vec<(String, String)> {
     let mut found = Vec::new();
     while let Some(relative) = lower[cursor..].find("<a") {
         let start = cursor + relative;
+        let after_name = start + 2;
+        if lower.as_bytes().get(after_name).is_some_and(|b| !b.is_ascii_whitespace() && *b != b'>') {
+            cursor = after_name;
+            continue;
+        }
         let Some(tag_end_rel) = lower[start..].find('>') else { break };
         let tag_end = start + tag_end_rel;
         let Some(close_rel) = lower[tag_end + 1..].find("</a>") else { cursor = tag_end + 1; continue };
@@ -107,8 +112,10 @@ fn downloadable_links(page: &str, base: &tauri::Url) -> Vec<(String, String)> {
         let tag = &page[start..=tag_end];
         let body = &page[tag_end + 1..close];
         let label = text_only(body).trim().to_string();
-        let context_start = start.saturating_sub(350);
-        let context_end = (close + 350).min(page.len());
+        let mut context_start = start.saturating_sub(350);
+        while !page.is_char_boundary(context_start) { context_start -= 1; }
+        let mut context_end = (close + 350).min(page.len());
+        while !page.is_char_boundary(context_end) { context_end += 1; }
         let context = &page[context_start..context_end];
         if free_download_context(context) {
             if let Some(href) = attribute(tag, "href") {
