@@ -14,7 +14,7 @@ async function run({anime=false,openings=false,manual=false,queued=false,empty=f
  const calls=[],noop=()=>{};
  const weeklyCovers={musicPreference:anime?'english-anime':'any',
   web:{...(round?{hunt:{round,next:new Date(0).toISOString()}}:{}),openingPicks:openings,
-   enabled:!manual,licensedImports:true},records:[]};
+   enabled:!manual},records:[]};
  const coverIdeas=queued?[{id:'queued',title:'Queued song',url:'https://example.org/song',reason:'Queue choice',
   approvedAudio:{path:'queued.wav',rightsBasis:'owned',name:'Queued recording'}}]:[];
  const ctx={
