@@ -324,7 +324,7 @@ export default function SongbookWorkspace({
      <div>
       <span className="songbook-eyebrow">COVER INSPIRATIONS</span>
       <h2>Let Mana find something to sing</h2>
-      <p className="songbook-muted">She can research public music pages and save a possible cover idea. You review the source and supply permitted local audio in Music Studio before making a cover.</p>
+      <p className="songbook-muted">Mana can explore music pages across genres and languages. If a page offers a free public audio download, the web-cover routine can import it for her; if it only streams or requires payment or login, she keeps the page as inspiration and skips the audio.</p>
      </div>
      <span className="songbook-small-status">Ideas · {state.coverIdeas.length}</span>
     </div>
