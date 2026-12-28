@@ -1789,6 +1789,12 @@ export default function App() {
             r.kind==='web'&&r.sourceUrl===idea.url));
         if(manual||(!ready.length&&scheduled.web.licensedImports)){
           searching=true;
+          if(scheduled.web.hunt){
+            hunting=true;
+            setSongbookState({...songbookRef.current,weeklyCovers:advanceOpeningSearch(scheduled)});
+            await flushPersistence();
+            ctrl.signal.throwIfAborted();
+          }
           const preferenceTheme=scheduled.web.openingPicks?'anime opening songs':
             scheduled.musicPreference==='english-anime'?'English anime songs':
             scheduled.musicPreference==='japanese-anime'?'Japanese anime songs':'songs from any genre, artist and language';
