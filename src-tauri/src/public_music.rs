@@ -102,7 +102,7 @@ fn audio_signature(bytes: &[u8]) -> Option<&'static str> {
 fn downloadable_links(page: &str, base: &tauri::Url) -> Vec<(String, String)> {
     let lower = page.to_ascii_lowercase();
     let mut cursor = 0usize;
-    let mut found = Vec::new();
+    let mut found: Vec<(String, String)> = Vec::new();
     while let Some(relative) = lower[cursor..].find("<a") {
         let start = cursor + relative;
         let after_name = start + 2;
@@ -236,6 +236,15 @@ mod tests {
         let found = downloadable_links(html, &base);
         assert_eq!(found.len(), 1);
         assert_eq!(found[0].0, "https://music.example.org/song.mp3");
+    }
+    #[test]
+    fn direct_audio_links_require_free_listing_evidence() {
+        let url = tauri::Url::parse("https://music.example.org/files/song.mp3").unwrap();
+        assert!(direct_audio_url(&url));
+        assert!(free_download_context("Free download MP3 · 4 MB"));
+        assert!(!free_download_context("Premium members · download now"));
+        let page = tauri::Url::parse("https://music.example.org/song").unwrap();
+        assert!(!direct_audio_url(&page));
     }
     #[test]
     fn recognizes_common_audio_signatures() {
