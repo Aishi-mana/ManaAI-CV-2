@@ -113,15 +113,16 @@ test('The UI only offers automated covers with opt-in and owner review',()=>{
  assert.match(app,/const voiceProfile=config\.singingVoiceProfile/);
  assert.match(app,/if\(!ready\.length\)/);
  assert.match(ui,/Weekly local cover/);
- assert.match(ui,/Weekly web cover or new suggestion/);
+ assert.match(ui,/Weekly web cover/);
+ assert.match(ui,/free public downloads/i);
  assert.match(ui,/Queue audio for Friday/);
  assert.match(rust,/pub fn singing_local_cover_files/);
  assert.match(rust,/pub fn singing_import_folder_track/);
 });
 
-test('Licensed search is opt-in and a failed Friday discovery can retry once after reload',()=>{
+test('Free public downloads are enabled by default and a failed Friday discovery can retry once after reload',()=>{
  const base=weekly.configureWeeklyCover(weekly.defaultWeeklyCovers('Asia/Manila'),'web',true,at('2026-11-23T00:00:00Z'));
- assert.ok(!base.web.licensedImports);
+ assert.equal(base.web.licensedImports,true);
  const slot='2026-11-22', start=at('2026-11-27T04:01:00Z');
  base.web.licensedImports=true;
  const reserved=weekly.reserveWeeklyCover(base,'web',slot,start);
