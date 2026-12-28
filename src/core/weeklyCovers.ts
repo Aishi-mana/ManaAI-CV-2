@@ -48,7 +48,7 @@ export function advanceOpeningSearch(state:WeeklyCovers,now=Date.now()):WeeklyCo
 }
 export function defaultWeeklyCovers(timeZone='Asia/Singapore'):WeeklyCovers{
  return {timeZone,musicPreference:'any',local:{enabled:false,enabledAt:null,folder:'',rightsApproved:false,used:[]},
-  web:{enabled:false,enabledAt:null},records:[]};
+  web:{enabled:false,enabledAt:null,licensedImports:true},records:[]};
 }
 export function validateWeeklyCovers(value:unknown,timeZone='Asia/Singapore'):WeeklyCovers{
  const raw=value&&typeof value==='object'&&!Array.isArray(value)?value as Record<string,unknown>:{};
@@ -67,7 +67,7 @@ export function validateWeeklyCovers(value:unknown,timeZone='Asia/Singapore'):We
   timeZone:zone,musicPreference:validCoverMusicPreference(raw.musicPreference)?raw.musicPreference:'any',
   local:{enabled:local.enabled===true&&rightsApproved&&!!atLocal,enabledAt:atLocal,
    folder,rightsApproved,used:stringSet(local.used,100),...(lastSlot(local.lastSlot)?{lastSlot:lastSlot(local.lastSlot)}:{})},
-  web:{...(web.openingPicks===true&&validHunt(web.hunt)?{hunt:web.hunt}:{}),...(explored.length?{explored}:{}),...(web.openingPicks===true?{openingPicks:true}:{}),...(web.licensedImports===true?{licensedImports:true}:{}),...(stamp(web.retryAt)&&lastSlot(web.lastSlot)?{retryAt:web.retryAt}:{}),
+  web:{...(web.openingPicks===true&&validHunt(web.hunt)?{hunt:web.hunt}:{}),...(explored.length?{explored}:{}),...(web.openingPicks===true?{openingPicks:true}:{}),licensedImports:web.licensedImports!==false,...(stamp(web.retryAt)&&lastSlot(web.lastSlot)?{retryAt:web.retryAt}:{}),
    enabled:web.enabled===true&&!!atWeb,enabledAt:atWeb,...(lastSlot(web.lastSlot)?{lastSlot:lastSlot(web.lastSlot)}:{})},
   records:[],
  };
