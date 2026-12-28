@@ -160,7 +160,7 @@ fn import_bytes(bytes: Vec<u8>, title: &str, source_url: &str, download_url: &st
         .with_file_name("credits.json");
     let credits = json!({
         "title": name, "sourcePage": source_url, "downloadUrl": download_url,
-        "downloadBasis": "Source page explicitly advertised a free public download; fetched anonymously without cookies, credentials or payment.",
+        "downloadBasis": "Source page exposed a public download link; fetched anonymously without cookies, credentials or payment.",
         "sha256": format!("{:x}", Sha256::digest(&bytes)),
         "commercialUse": "Not asserted or granted by this importer."
     });
@@ -175,8 +175,8 @@ pub async fn public_music_import(url: String, title: Option<String>, evidence: O
         let evidence = evidence.unwrap_or_default();
         let page = fetch(page_url.as_str(), if direct_audio_url(&page_url) { AUDIO_LIMIT } else { PAGE_LIMIT })?;
         if audio_signature(&page).is_some() {
-            if !direct_audio_url(&page_url) || !free_download_context(&evidence) {
-                return Err("A direct audio URL needs an explicit free-download listing. Paid or unclear sources are skipped.".into());
+            if !direct_audio_url(&page_url) || !public_download_context(&evidence) {
+                return Err("A direct audio URL needs a public download listing. Paid or unclear sources are skipped.".into());
             }
             let name = title.as_deref().filter(|s| !s.trim().is_empty()).unwrap_or("Public music download");
             return import_bytes(page, name, page_url.as_str(), page_url.as_str());
@@ -187,7 +187,7 @@ pub async fn public_music_import(url: String, title: Option<String>, evidence: O
         let html = String::from_utf8_lossy(&page);
         let candidates = downloadable_links(&html, &page_url);
         if candidates.is_empty() {
-            return Err("No clearly advertised free public audio download was found. Listening pages, paid sources and login-only downloads are skipped.".into());
+            return Err("No public audio download link was found. Listening pages, paid sources and login-only downloads are skipped.".into());
         }
         let mut last_error = "No downloadable audio was available.".to_string();
         for (download_url, label) in candidates {
@@ -212,11 +212,11 @@ mod tests {
     use super::*;
     #[test]
     fn only_explicit_free_downloads_pass_and_paid_pages_fail() {
-        assert!(free_download_context("Free download MP3"));
-        assert!(free_download_context("Download for free"));
-        assert!(!free_download_context("Download"));
-        assert!(!free_download_context("Free download · Premium download"));
-        assert!(!free_download_context("Free audio, subscribe for full download"));
+        assert!(public_download_context("Free download MP3"));
+        assert!(public_download_context("Download for free"));
+        assert!(!public_download_context("Download"));
+        assert!(!public_download_context("Free download · Premium download"));
+        assert!(!public_download_context("Free audio, subscribe for full download"));
     }
     #[test]
     fn public_url_requires_https_and_rejects_local_targets() {
@@ -240,8 +240,8 @@ mod tests {
     fn direct_audio_links_require_free_listing_evidence() {
         let url = tauri::Url::parse("https://music.example.org/files/song.mp3").unwrap();
         assert!(direct_audio_url(&url));
-        assert!(free_download_context("Free download MP3 · 4 MB"));
-        assert!(!free_download_context("Premium members · download now"));
+        assert!(public_download_context("Free download MP3 · 4 MB"));
+        assert!(!public_download_context("Premium members · download now"));
         let page = tauri::Url::parse("https://music.example.org/song").unwrap();
         assert!(!direct_audio_url(&page));
     }
