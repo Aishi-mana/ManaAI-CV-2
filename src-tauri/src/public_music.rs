@@ -193,8 +193,6 @@ pub async fn public_music_import(url: String, title: Option<String>, evidence: O
         let evidence = evidence.unwrap_or_default();
         let page = fetch(page_url.as_str(), AUDIO_LIMIT)?;
         if audio_signature(&page).is_some() {
-            let path = page_url.path().to_ascii_lowercase();
-            let direct_file = [".mp3", ".ogg", ".flac", ".wav", ".m4a"].iter().any(|ext| path.ends_with(ext));
             if !public_download_context(&format!("download {}", evidence)) {
                 return Err("A direct audio URL needs a public download listing. Paid or unclear sources are skipped.".into());
             }
