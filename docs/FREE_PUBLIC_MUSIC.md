@@ -4,13 +4,13 @@ Mana's web-cover discovery is intentionally broad. She may explore songs across 
 
 ## Zero-budget download rule
 
-The public importer accepts a source page only when it contains a nearby, public download link (for example, “Free download MP3” or “Download for free”). It then follows the advertised link using anonymous HTTPS requests.
+The public importer accepts a source page only when it exposes a nearby download link. The link must return audio through an anonymous HTTPS request, without an account, subscription or payment. It then follows the advertised link using anonymous HTTPS requests.
 
 - No cookies, saved credentials, account sessions, subscription access, payment flows or purchases are used.
 - Pages that advertise premium downloads, paid access, subscriptions, checkout or purchase requirements are rejected.
-- A listening-only page is not enough. If the page does not expose a free public download link, Mana skips it.
+- A listening-only page is not enough. If the page does not expose a public download link, or the anonymous request requires payment or login, Mana skips it.
 - The fetched response must be an actual supported audio file (MP3, OGG, FLAC, WAV or M4A), within the import size limit, before it reaches the existing singing pipeline.
-- The import writes a local provenance file beside the normalized audio, recording the source page, download URL, SHA-256 digest and the fact that the importer relied on an explicit free-download offer.
+- The import writes a local provenance file beside the normalized audio, recording the source page, download URL, SHA-256 digest and the fact that the importer fetched the public link anonymously without payment or login.
 
 The importer does not claim that a free download grants commercial-use rights or that a source's rights metadata has been independently verified. Mana's personal covers are not published by this flow. Do not use this importer to bypass DRM, access controls, paywalls, login requirements or paid plans.
 
@@ -18,7 +18,7 @@ The importer does not claim that a free download grants commercial-use rights or
 
 1. Mana searches the web for public music sources.
 2. Her local model chooses a promising source page; preferences only guide that choice.
-3. The native importer inspects the page for an explicit free-download link.
+3. The native importer inspects the page for a public download link.
 4. It downloads anonymously, verifies the audio signature and imports a working copy through the existing FFmpeg/singing pipeline.
 5. Mana's finished cover is saved in Music Studio with the source page recorded in weekly history.
 
