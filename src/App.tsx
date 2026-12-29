@@ -1883,7 +1883,9 @@ export default function App() {
         source=generatedAudioPath(imported.path);
       }else{
         const ready=songbookRef.current.coverIdeas.filter(idea=>
-          !!idea.approvedAudio&&!songbookRef.current.weeklyCovers.records.some(r=>
+          !!idea.approvedAudio&&!!idea.screeningReport&&
+          evaluateMusicScreening(idea.screeningReport).decision==='allow'&&
+          !songbookRef.current.weeklyCovers.records.some(r=>
             r.kind==='web'&&r.sourceUrl===idea.url));
         if(manual||!ready.length){
           searching=true;
