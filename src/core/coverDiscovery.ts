@@ -27,10 +27,11 @@ export function safeCoverUrl(raw:unknown):string{
 function validScreeningReport(raw:unknown):raw is MusicScreeningReport {
  if(!raw||typeof raw!=='object'||Array.isArray(raw))return false;
  const v=raw as Record<string,unknown>;
- const source=(value:unknown)=>typeof value==='string'&&value.length<=2048&&(()=>{
+ const source=(value:unknown)=>{
+  if(typeof value!=='string'||value.length>2048)return false;
   try{const url=new URL(value);return url.protocol==='https:'&&!!url.hostname&&!url.username&&!url.password&&!url.hash;}
   catch{return false;}
- })();
+ };
  return (v.rating==='general'||v.rating==='teen'||v.rating==='adult'||v.rating==='unknown')&&
   source(v.ratingSourceUrl)&&source(v.lyricsSourceUrl)&&
   typeof v.lyricsReviewed==='boolean'&&typeof v.reviewComplete==='boolean'&&
@@ -51,7 +52,8 @@ export function normalizeCoverIdea(raw:unknown):CoverIdea|undefined{
   v.approvedAudio as Record<string,unknown>:null;
  const path=generatedAudioPath(approved?.path);
  const seconds=approved?.seconds;
- const accepted=!!path&&typeof seconds==='number'&&Number.isFinite(seconds)&&seconds>0&&seconds<=3600&&
+ const accepted=validScreeningReport(v.screeningReport)&&evaluateMusicScreening(v.screeningReport).decision==='allow'&&
+  !!path&&typeof seconds==='number'&&Number.isFinite(seconds)&&seconds>0&&seconds<=3600&&
   (approved?.rightsBasis==='owned'||approved?.rightsBasis==='licensed'||approved?.rightsBasis==='public-domain')&&
   typeof approved?.approvedAt==='string'&&Number.isFinite(Date.parse(approved.approvedAt));
  return {id:v.id,createdAt:v.createdAt,query:v.query.trim(),title:v.title.trim(),
@@ -72,7 +74,8 @@ export function recordCoverScreening<T extends {coverIdeas:CoverIdea[]}>(state:T
  if(!state.coverIdeas.some(idea=>idea.id===id))throw Error('The cover idea was removed.');
  const screeningReport=validScreeningReport(raw)?raw:undefined;
  return {...state,coverIdeas:state.coverIdeas.map(idea=>idea.id===id?{
-  ...idea,...(screeningReport?{screeningReport}:{}),
+  ...idea,approvedAudio:undefined,
+  ...(screeningReport?{screeningReport}:{}),
   ...(!screeningReport?{screeningReport:undefined}:{}),
  }:idea)};
 }
