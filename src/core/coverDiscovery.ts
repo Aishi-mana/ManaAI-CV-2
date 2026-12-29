@@ -136,9 +136,12 @@ export function readCoverPick(text:string,sourceCount:number):{index:number;reas
 }
 export async function pickCoverSource(args:{
  sources:CoverSearchSource[];theme:string;name:string;port:number;signal:AbortSignal;
- preference?:CoverMusicPreference;exclude?:string[];
+ preference?:CoverMusicPreference;exclude?:string[];feedback?:Array<Pick<CoverIdea,'title'|'url'|'feedback'>>;
 }):Promise<{source:CoverSearchSource;reason:string}>{
- const sources=rankCoverCandidates(verifiedCoverSources(args.sources.filter(s=>!args.exclude?.includes(s.url))),source=>source.title,args.preference??'any');
+ const sources=rankCoverSourcesByFeedback(
+  rankCoverCandidates(verifiedCoverSources(args.sources.filter(s=>!args.exclude?.includes(s.url))),source=>source.title,args.preference??'any'),
+  args.feedback??[],
+ );
  if(!sources.length)throw Error('No new safe source pages were returned. Try another song or theme.');
  let output='';
  await streamChat({
@@ -200,4 +203,26 @@ export function recordCoverFeedback<T extends {coverIdeas:CoverIdea[]}>(state:T,
 }
 export function coverFeedbackCounts(ideas:CoverIdea[]):{liked:number;skipped:number}{
  return ideas.reduce((counts,idea)=>{if(idea.feedback==='liked')counts.liked++;if(idea.feedback==='skipped')counts.skipped++;return counts;},{liked:0,skipped:0});
+}
+
+
+/** Apply explicit saved reactions after the existing anime preference order. Exact title or URL matches only; ties retain the prior order. */
+export function rankCoverSourcesByFeedback<T extends {title:string;url:string}>(
+ sources:readonly T[],feedback:readonly Pick<CoverIdea,'title'|'url'|'feedback'>[],
+):T[]{
+ const signals=new Map<string,number>();
+ for(const idea of feedback){
+  if(idea.feedback!=='liked'&&idea.feedback!=='skipped')continue;
+  const score=idea.feedback==='liked'?2:-2;
+  const title=idea.title.trim().normalize('NFKC').toLocaleLowerCase();
+  const url=idea.url.trim().toLocaleLowerCase();
+  if(title)signals.set('title:'+title,score);
+  if(url)signals.set('url:'+url,score);
+ }
+ return sources.map((source,index)=>{
+  const title=source.title.trim().normalize('NFKC').toLocaleLowerCase();
+  const url=source.url.trim().toLocaleLowerCase();
+  const score=signals.get('url:'+url)??signals.get('title:'+title)??0;
+  return {source,index,score};
+ }).sort((a,b)=>b.score-a.score||a.index-b.index).map(item=>item.source);
 }
