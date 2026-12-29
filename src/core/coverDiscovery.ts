@@ -249,6 +249,30 @@ export function recentCoverCuriosities(ideas:readonly CoverIdea[],limit=3):strin
  return result;
 }
 
+export interface MusicDiscoveryJournalEntry{
+ id:string;createdAt:string;title:string;reason:string;intent?:string;requestedByUser:boolean;
+ feedback?:CoverFeedback;requestStatus:CoverRequestStatus;
+}
+export interface MusicDiscoveryJournalSummary{
+ total:number;requestedCount:number;likedCount:number;skippedCount:number;entries:MusicDiscoveryJournalEntry[];
+}
+/** Build a read-only journal from saved discoveries; never invent notes or create a second store. */
+export function summarizeMusicDiscoveryJournal(ideas:readonly CoverIdea[],limit=5):MusicDiscoveryJournalSummary{
+ const safeLimit=Number.isInteger(limit)?Math.max(0,Math.min(10,limit)):5;
+ const ordered=[...ideas].filter(idea=>Number.isFinite(Date.parse(idea.createdAt)))
+  .sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt));
+ return {
+  total:ideas.length,requestedCount:ideas.filter(idea=>idea.requestedByUser===true).length,
+  likedCount:ideas.filter(idea=>idea.feedback==='liked').length,
+  skippedCount:ideas.filter(idea=>idea.feedback==='skipped').length,
+  entries:ordered.slice(0,safeLimit).map(idea=>({
+   id:idea.id,createdAt:idea.createdAt,title:idea.title,reason:idea.reason,
+   ...(idea.intent?{intent:idea.intent}:{}),requestedByUser:idea.requestedByUser===true,
+   ...(idea.feedback?{feedback:idea.feedback}:{}),requestStatus:coverRequestStatus(idea),
+  })),
+ };
+}
+
 export interface CoverTasteSummary{likedCount:number;skippedCount:number;likedTitles:string[];skippedTitles:string[]}
 /** Summarize only explicit reactions; never infer genre or mood from titles. */
 export function summarizeCoverTaste(ideas:readonly CoverIdea[],limit=3):CoverTasteSummary{

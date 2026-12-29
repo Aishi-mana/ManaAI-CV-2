@@ -9,7 +9,7 @@ import type {MelodyEditField} from '../core/melodyGuide';
 import type {GuideRecordingRightsBasis} from '../core/translationHandoff';
 import type {CoverRightsBasis} from '../core/coverHandoff';
 import {evaluateMusicScreening} from '../core/musicScreening';
-import {coverRequestStatus,summarizeCoverTaste} from '../core/coverDiscovery';
+import {coverRequestStatus,summarizeCoverTaste,summarizeMusicDiscoveryJournal} from '../core/coverDiscovery';
 import {nextCoverDay,type WeeklyCoverKind,type CoverMusicPreference} from '../core/weeklyCovers';
 
 interface Props {
@@ -345,6 +345,16 @@ export default function SongbookWorkspace({
      <small className="songbook-muted">Search uses Mana's installed SearXNG. A search result isn't proof that a song or recording is free to use.</small>
     </form>
     {state.coverIdeas.some(idea=>idea.feedback)&&(()=>{const taste=summarizeCoverTaste(state.coverIdeas);return <section className="songbook-taste-summary" aria-label="Mana's saved music taste"><strong>Mana's current taste</strong><p className="songbook-muted">Based only on your explicit feedback: {taste.likedCount} liked · {taste.skippedCount} skipped.</p>{taste.likedTitles.length>0&&<p><strong>Likes:</strong> {taste.likedTitles.join(' · ')}</p>}{taste.skippedTitles.length>0&&<p><strong>Skips:</strong> {taste.skippedTitles.join(' · ')}</p>}</section>;})()}
+    {state.coverIdeas.length>0&&(()=>{const journal=summarizeMusicDiscoveryJournal(state.coverIdeas);return <section className="songbook-taste-summary" aria-label="Mana's music discovery journal">
+     <strong>Mana's discovery journal</strong>
+     <p className="songbook-muted">{journal.total} discoveries · {journal.requestedCount} requested · {journal.likedCount} liked · {journal.skippedCount} skipped</p>
+     {journal.entries.map(entry=><article key={entry.id} className="songbook-journal-entry">
+      <p><strong>{entry.title}</strong> <span className="songbook-muted">· {new Date(entry.createdAt).toLocaleDateString()}</span></p>
+      <p>{entry.reason}</p>
+      {entry.intent&&<p className="songbook-muted">Curiosity: {entry.intent}</p>}
+      <small className="songbook-muted">{entry.requestedByUser?'Your song request':'Explored by Mana'}{entry.feedback?' · '+(entry.feedback==='liked'?'Liked':'Skipped'):''}{entry.requestedByUser?' · '+entry.requestStatus.replace('-',' '):''}</small>
+     </article>)}
+    </section>;})()}
     {state.coverIdeas.length>0&&<div className="songbook-cover-shelf" aria-label="Saved cover ideas">
      {state.coverIdeas.map(idea=>{const screening=idea.screeningReport?evaluateMusicScreening(idea.screeningReport):null;
       const screeningAllowed=screening?.decision==='allow';
