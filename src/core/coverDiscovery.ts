@@ -7,7 +7,7 @@ import type {CoverRightsBasis} from './coverHandoff';
 
 export interface CoverSearchSource{url:string;title:string;snippets:string[]}
 export interface CoverIdea{
- id:string;createdAt:string;query:string;title:string;url:string;excerpt:string;reason:string;intent?:string;
+ id:string;createdAt:string;query:string;title:string;url:string;excerpt:string;reason:string;intent?:string;journalNote?:string;
  requestedByUser?:boolean;
  feedback?:'liked'|'skipped';
  approvedAudio?:{path:string;seconds:number;name:string;rightsBasis:CoverRightsBasis;approvedAt:string};
@@ -67,6 +67,7 @@ export function normalizeCoverIdea(raw:unknown):CoverIdea|undefined{
  return {id:v.id,createdAt:v.createdAt,query:v.query.trim(),title:v.title.trim(),
   url,excerpt:v.excerpt.trim(),reason:v.reason.trim(),
   ...(typeof v.intent==='string'&&v.intent.trim()?{intent:v.intent.trim().slice(0,200)}:{}),
+  ...(typeof v.journalNote==='string'&&v.journalNote.trim()?{journalNote:v.journalNote.trim().slice(0,500)}:{}),
   ...(v.requestedByUser===true?{requestedByUser:true}:{}),
   ...(v.feedback==='liked'||v.feedback==='skipped'?{feedback:v.feedback}:{}),
   ...(validScreeningReport(v.screeningReport)?{screeningReport:v.screeningReport}:{}),
@@ -207,6 +208,15 @@ export function recordCoverFeedback<T extends {coverIdeas:CoverIdea[]}>(state:T,
  if(!state.coverIdeas.some(idea=>idea.id===id))throw Error('The cover idea was removed.');
  return {...state,coverIdeas:state.coverIdeas.map(idea=>idea.id===id?{...idea,...(feedback?{feedback}:{feedback:undefined})}:idea)};
 }
+export function recordCoverJournalNote<T extends {coverIdeas:CoverIdea[]}>(state:T,id:string,note:string):T{
+ if(!state.coverIdeas.some(idea=>idea.id===id))throw Error('The cover idea was removed.');
+ if(typeof note!=='string'||note.length>2000)throw Error('Journal notes must be 500 characters or fewer.');
+ const journalNote=note.trim().slice(0,500);
+ return {...state,coverIdeas:state.coverIdeas.map(idea=>idea.id===id?{
+  ...idea,...(journalNote?{journalNote}:{journalNote:undefined}),
+ }:idea)};
+}
+
 export function coverFeedbackCounts(ideas:CoverIdea[]):{liked:number;skipped:number}{
  return ideas.reduce((counts,idea)=>{if(idea.feedback==='liked')counts.liked++;if(idea.feedback==='skipped')counts.skipped++;return counts;},{liked:0,skipped:0});
 }
@@ -250,7 +260,7 @@ export function recentCoverCuriosities(ideas:readonly CoverIdea[],limit=3):strin
 }
 
 export interface MusicDiscoveryJournalEntry{
- id:string;createdAt:string;title:string;query:string;reason:string;intent?:string;requestedByUser:boolean;
+ id:string;createdAt:string;title:string;query:string;reason:string;intent?:string;journalNote?:string;requestedByUser:boolean;
  feedback?:CoverFeedback;requestStatus:CoverRequestStatus;
 }
 export interface MusicDiscoveryJournalSummary{
@@ -261,7 +271,7 @@ export function summarizeMusicDiscoveryJournal(ideas:readonly CoverIdea[],limit=
  const safeLimit=Number.isInteger(limit)?Math.max(0,Math.min(20,limit)):5;
  const term=search.trim().normalize('NFKC').toLocaleLowerCase();
  const ordered=[...ideas].filter(idea=>Number.isFinite(Date.parse(idea.createdAt)))
-  .filter(idea=>!term||[idea.title,idea.query,idea.reason,idea.intent??''].some(value=>value.normalize('NFKC').toLocaleLowerCase().includes(term)))
+  .filter(idea=>!term||[idea.title,idea.query,idea.reason,idea.intent??'',idea.journalNote??''].some(value=>value.normalize('NFKC').toLocaleLowerCase().includes(term)))
   .sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt));
  return {
   total:ideas.length,requestedCount:ideas.filter(idea=>idea.requestedByUser===true).length,
@@ -269,7 +279,7 @@ export function summarizeMusicDiscoveryJournal(ideas:readonly CoverIdea[],limit=
   skippedCount:ideas.filter(idea=>idea.feedback==='skipped').length,
   entries:ordered.slice(0,safeLimit).map(idea=>({
    id:idea.id,createdAt:idea.createdAt,title:idea.title,query:idea.query,reason:idea.reason,
-   ...(idea.intent?{intent:idea.intent}:{}),requestedByUser:idea.requestedByUser===true,
+   ...(idea.intent?{intent:idea.intent}:{}),...(idea.journalNote?{journalNote:idea.journalNote}:{}),requestedByUser:idea.requestedByUser===true,
    ...(idea.feedback?{feedback:idea.feedback}:{}),requestStatus:coverRequestStatus(idea),
   })),
  };

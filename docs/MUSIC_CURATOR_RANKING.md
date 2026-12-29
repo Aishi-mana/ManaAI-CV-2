@@ -64,3 +64,8 @@ Songbook presents a compact, read-only discovery journal derived from the existi
 ## Searching the discovery journal
 
 The journal search matches saved song titles, original discovery themes/queries, Mana's saved selection reasons, and optional curiosity notes. Search scans all saved cover ideas (not only the five recent entries), returns matches newest-first, and is capped at twenty results. An empty search keeps the compact five-entry recent view. Search is read-only and does not change saved records or discovery behavior.
+
+
+## Personal journal notes
+
+Each saved discovery can hold one optional user-authored follow-up note of up to 500 characters. Notes are trimmed, stored on the existing cover idea record, editable in place, and included in journal search. Clearing the field removes the note. Notes are not sent to the local model, used for ranking, or treated as evidence for content screening, rights, or downloads.

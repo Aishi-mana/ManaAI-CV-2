@@ -46,6 +46,7 @@ interface Props {
  onOpeningPicks:(enabled:boolean)=>void;
  onRemoveCoverIdea:(id:string)=>void;
  onCoverFeedback:(id:string,feedback?:'liked'|'skipped')=>void;
+ onCoverJournalNote:(id:string,note:string)=>void;
  onReviewCover:(id:string,ratingUrl:string,lyricsUrl:string)=>void;
  onFindEvidence:(id:string)=>Promise<{ratingUrl:string;lyricsUrl:string}>;
  onClearCoverScreening:(id:string)=>void;
@@ -75,7 +76,7 @@ const defaultVersion=(entry:SongbookEntry):AudioVersion=>entry.voiceMixPath?'man
 
 export default function SongbookWorkspace({
  name,state,status,busy,unavailableReason,voiceUnavailableReason,translationStatus,translationBusy,translationDraftUnavailableReason,voiceHandoffUnavailableReason,onCreateTranslation,onDraftTranslation,onEditTranslation,onSaveTranslationVersion,onRestoreTranslationVersion,onRemoveTranslation,
- onImportMelody,onEditMelody,onSeedMelody,onSyncMelody,onReviewMelody,onRemoveMelody,onExportMelody,onPrepareEnglishGuide,onCompose,onComposeAnime,onDiscoverCover,onPublicMusicCover,onOpeningHunt,onOpeningVote,onOpeningPicks,onRemoveCoverIdea,onCoverFeedback,onReviewCover,onFindEvidence,onClearCoverScreening,onPrepareCover,onQueueWebAudio,onSelectLocalCoverFolder,onApproveLocalCoverFolder,onSetWeeklyCoverEnabled,onSetCoverMusicPreference,onConvertVoice,onStop,onEnable,onCatchUp,onOpenStudio,onClose,
+ onImportMelody,onEditMelody,onSeedMelody,onSyncMelody,onReviewMelody,onRemoveMelody,onExportMelody,onPrepareEnglishGuide,onCompose,onComposeAnime,onDiscoverCover,onPublicMusicCover,onOpeningHunt,onOpeningVote,onOpeningPicks,onRemoveCoverIdea,onCoverFeedback,onCoverJournalNote,onReviewCover,onFindEvidence,onClearCoverScreening,onPrepareCover,onQueueWebAudio,onSelectLocalCoverFolder,onApproveLocalCoverFolder,onSetWeeklyCoverEnabled,onSetCoverMusicPreference,onConvertVoice,onStop,onEnable,onCatchUp,onOpenStudio,onClose,
 }:Props){
  const [now,setNow]=useState(()=>new Date());
  const [selectedId,setSelectedId]=useState('');
@@ -356,6 +357,9 @@ export default function SongbookWorkspace({
       <p><strong>{entry.title}</strong> <span className="songbook-muted">· {new Date(entry.createdAt).toLocaleDateString()}</span></p>
       <p>{entry.reason}</p>
       {entry.intent&&<p className="songbook-muted">Curiosity: {entry.intent}</p>}
+       {entry.journalNote&&<p><strong>My journal note:</strong> {entry.journalNote}</p>}
+       <label htmlFor={'journal-note-'+entry.id}>Personal follow-up note</label>
+       <textarea id={'journal-note-'+entry.id} aria-label={'Personal follow-up note for '+entry.title} value={entry.journalNote??''} maxLength={500} rows={2} placeholder="Add a thought to remember about this discovery…" onChange={event=>onCoverJournalNote(entry.id,event.target.value)}/>
       <small className="songbook-muted">{entry.requestedByUser?'Your song request':'Explored by Mana'}{entry.feedback?' · '+(entry.feedback==='liked'?'Liked':'Skipped'):''}{entry.requestedByUser?' · '+entry.requestStatus.replace('-',' '):''}</small>
      </article>)}
     </section>;})()}

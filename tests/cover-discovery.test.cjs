@@ -410,3 +410,22 @@ test('Songbook journal search is wired to the saved discovery list',()=>{
  assert.match(ui,/summarizeMusicDiscoveryJournal\(state\.coverIdeas, journalSearch\.trim\(\)\?20:5, journalSearch\)/);
  assert.match(ui,/No saved discoveries match that search/);
 });
+
+
+test('Personal journal notes are trimmed, bounded, persisted, editable, and searchable',()=>{
+ const cover=load();const original=idea();const state={coverIdeas:[original]};
+ const saved=cover.recordCoverJournalNote(state,'cover-example','  I want to revisit this song later.  ');
+ assert.equal(saved.coverIdeas[0].journalNote,'I want to revisit this song later.');
+ assert.equal(state.coverIdeas[0].journalNote,undefined);
+ assert.equal(cover.normalizeCoverIdea(saved.coverIdeas[0]).journalNote,'I want to revisit this song later.');
+ assert.equal(cover.summarizeMusicDiscoveryJournal(saved.coverIdeas,20,'revisit').entries[0].journalNote,'I want to revisit this song later.');
+ const cleared=cover.recordCoverJournalNote(saved,'cover-example','   ');
+ assert.equal(cleared.coverIdeas[0].journalNote,undefined);
+ assert.throws(()=>cover.recordCoverJournalNote(state,'missing','note'),/removed/);
+ assert.throws(()=>cover.recordCoverJournalNote(state,'cover-example','x'.repeat(2001)),/500 characters/);
+ const app=fs.readFileSync('src/App.tsx','utf8');
+ const ui=fs.readFileSync('src/components/SongbookWorkspace.tsx','utf8');
+ assert.match(app,/recordCoverJournalNote\(songbookRef\.current,id,note\)/);
+ assert.match(ui,/Personal follow-up note/);
+ assert.match(ui,/onCoverJournalNote\(entry\.id,event\.target\.value\)/);
+});
