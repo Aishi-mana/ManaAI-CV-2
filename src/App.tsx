@@ -73,7 +73,7 @@ import {exportOpenUtauGuide} from './core/openUtauExport';
 import {loadSongbook,saveSongbook,setSongbookEnabled,dueWeeklySong,reserveWeeklySong,addSongDraft,completeSongAudio,completeSongVoice,markSongAudioError,markSongVoiceError,recordSongbookOutcome,SONGBOOK_LIMIT,type SongbookEntry} from './core/songbook';
 import {prepareWeeklySongIdea} from './core/songbookIdeas';
 import {songMoments,momentPrompt} from './core/songMemories';
-import {addCoverIdea,removeCoverIdea,recordCoverFeedback,approveWebCoverAudio,recordCoverScreening,safeCoverUrl,coverSearchQuery,pickCoverSource,pickMusicEvidencePage,type CoverSearchSource} from './core/coverDiscovery';
+import {addCoverIdea,removeCoverIdea,recordCoverFeedback,approveWebCoverAudio,recordCoverScreening,safeCoverUrl,coverSearchQuery,pickCoverSource,pickMusicEvidencePage,recentCoverCuriosities,type CoverSearchSource} from './core/coverDiscovery';
 import {reviewMusicEvidence,type MusicEvidencePage} from './core/musicEvidenceReview';
 import {evaluateMusicScreening} from './core/musicScreening';
 import {planDelivery} from './core/lyricDelivery';
