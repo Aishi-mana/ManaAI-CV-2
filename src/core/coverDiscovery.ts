@@ -226,3 +226,22 @@ export function rankCoverSourcesByFeedback<T extends {title:string;url:string}>(
   return {source,index,score};
  }).sort((a,b)=>b.score-a.score||a.index-b.index).map(item=>item.source);
 }
+
+
+export interface CoverTasteSummary{likedCount:number;skippedCount:number;likedTitles:string[];skippedTitles:string[]}
+/** Summarize only explicit reactions; never infer genre or mood from titles. */
+export function summarizeCoverTaste(ideas:readonly CoverIdea[],limit=3):CoverTasteSummary{
+ const safeLimit=Number.isInteger(limit)?Math.max(0,Math.min(10,limit)):3;
+ const titles=(feedback:CoverFeedback)=>{
+  const seen=new Set<string>();const result:string[]=[];
+  for(const idea of ideas){
+   if(idea.feedback!==feedback)continue;
+   const title=idea.title.trim(),key=title.normalize('NFKC').toLocaleLowerCase();
+   if(!title||seen.has(key))continue;
+   seen.add(key);if(result.length<safeLimit)result.push(title);
+  }
+  return result;
+ };
+ const counts=coverFeedbackCounts([...ideas]);
+ return {likedCount:counts.liked,skippedCount:counts.skipped,likedTitles:titles('liked'),skippedTitles:titles('skipped')};
+}

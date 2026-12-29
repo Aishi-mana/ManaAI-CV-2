@@ -244,3 +244,26 @@ test('User-requested discovery does not pass automatic taste feedback into sourc
  const app=fs.readFileSync('src/App.tsx','utf8');
  assert.match(app,/feedback:requestedByUser\?\[\]:songbookRef\.current\.coverIdeas/);
 });
+
+
+test('Mana taste summary reflects explicit likes and skips without inventing genres',()=>{
+ const cover=load();
+ const ideas=[
+  {...idea('https://example.org/a'),title:'  Blue Bird  ',feedback:'liked'},
+  {...idea('https://example.org/b'),id:'cover-b',title:'Blue Bird',feedback:'liked'},
+  {...idea('https://example.org/c'),id:'cover-c',title:'Quiet Song',feedback:'skipped'},
+  {...idea('https://example.org/d'),id:'cover-d',title:'Neutral Song'},
+ ];
+ assert.deepEqual(plain(cover.summarizeCoverTaste(ideas)),{
+  likedCount:2,skippedCount:1,likedTitles:['Blue Bird'],skippedTitles:['Quiet Song'],
+ });
+ assert.deepEqual(plain(cover.summarizeCoverTaste(ideas,0)),{
+  likedCount:2,skippedCount:1,likedTitles:[],skippedTitles:[],
+ });
+});
+test('Songbook shows a compact taste summary only after explicit feedback exists',()=>{
+ const ui=fs.readFileSync('src/components/SongbookWorkspace.tsx','utf8');
+ assert.match(ui,/summarizeCoverTaste\(state\.coverIdeas\)/);
+ assert.match(ui,/Mana's current taste/);
+ assert.match(ui,/Based only on your explicit feedback/);
+});
