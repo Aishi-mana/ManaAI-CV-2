@@ -18,6 +18,8 @@ const clock=load('src/core/clock.ts');
 const music={generatedAudioPath:path=>typeof path==='string'&&path.startsWith('C:/AI/ManaAI-CV-2/exports/singing/')&&path.endsWith('.wav')?path:''};
 const weekly=load('src/core/weeklyCovers.ts',{'./clock':clock,'./musicStudio':music});
 const anime=load('src/core/animeCoverPreference.ts');
+const policy=load('src/core/musicCuratorPolicy.ts');
+const curator=load('src/core/musicCurator.ts',{'./animeCoverPreference':anime,'./musicCuratorPolicy':policy});
 const plain=x=>JSON.parse(JSON.stringify(x));
 const track=(name)=>({name,path:'C:/ManaMusic/'+name});
 
@@ -52,6 +54,7 @@ test('Mana picks an indicated English anime recording from approved local filena
  const messages=[];
  const selection=load('src/core/coverSelection.ts',{
   './animeCoverPreference':anime,
+  './musicCurator':curator,
   './llm':{streamChat:async options=>{
    messages.push(options.messages);
    options.onToken('{"index":1,"reason":"I want a hopeful opening."}');
@@ -75,6 +78,7 @@ test('Friday selection prefers owner-approved anime discovery candidates',async(
  let prompt='';
  const selection=load('src/core/coverSelection.ts',{
   './animeCoverPreference':anime,
+  './musicCurator':curator,
   './llm':{streamChat:async options=>{
    prompt=options.messages[0].content;
    options.onToken('{"index":1}');
@@ -139,6 +143,7 @@ test('Japanese anime preference ranks matching tracks without filtering other mu
  assert.equal(weekly.validateWeeklyCovers({musicPreference:preference},'Asia/Manila').musicPreference,preference);
  const selection=load('src/core/coverSelection.ts',{
   './animeCoverPreference':anime,
+  './musicCurator':curator,
   './llm':{streamChat:async options=>options.onToken('{"index":1,"reason":"I like the atmosphere."}')},
  });
  const song=track('アニメ 主題歌 雨.wav');
@@ -155,6 +160,7 @@ test('Japanese acquisition prefers matching tracks but keeps other public music 
  const events=[];
  const selection=load('src/core/coverSelection.ts',{
   './animeCoverPreference':anime,
+  './musicCurator':curator,
   './llm':{streamChat:async opts=>{events.push('choose');opts.onToken('{"index":1,"reason":"Gentle mood"}');}},
  });
  const old=track('JP Anime OP1.wav'),fresh=track('JP Anime OP2.wav');

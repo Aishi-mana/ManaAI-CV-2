@@ -1,0 +1,21 @@
+# Mana Music Curator — M2 Ranking
+
+M2 adds a deterministic ranking layer for songs that have already been discovered.
+
+## Ranking signals
+
+- **Anime preference:** anime-related titles receive a strong preference boost. This uses the existing title-hint helper; a title is not proof of a song's origin or language.
+- **Trending signal:** an optional 0–10 popularity/trend score contributes according to the configured priority.
+- **Mood fit:** a candidate receives a boost when one of its mood tags matches Mana's current mood.
+- **Novelty:** songs with fewer prior selections receive a modest boost.
+- **Repeat penalty:** a recently selected song receives a decaying penalty, which reaches zero after 30 days.
+
+Ties preserve discovery order. Duplicate IDs and malformed candidates are skipped. Non-anime candidates remain eligible by default; the existing preference can explicitly disable them.
+
+## Scope and safety
+
+The curator ranks candidates; it does not discover songs, inspect audio or lyrics, approve content, verify rights, download files, or start the singing pipeline. M1's content assessment remains a separate gate. A high ranking must never be interpreted as content approval or download permission.
+
+The ranking function is now used by both local-folder and reviewed-web cover selection. Scheduled cover selection passes Mana's current mood and the saved cover history into the ranking layer. Mood matching is deliberately conservative: it uses clear descriptive words in song titles (for example, “soft” or “ballad”), not imagined audio analysis. History uses previously recorded source titles and timestamps.
+
+Live popularity/trend scores are supported by the ranking contract but are not yet supplied by a trend provider. The curator does not invent popularity data. The existing importer and singing pipeline remain unchanged.

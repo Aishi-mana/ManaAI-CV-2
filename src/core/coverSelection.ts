@@ -1,9 +1,22 @@
 import {streamChat} from './llm';
 import {rankCoverCandidates,coverPreferenceInstruction} from './animeCoverPreference';
+import {rankMusicCandidates,musicMoodTagsFor} from './musicCurator';
 import type {CoverMusicPreference} from './weeklyCovers';
 
 export interface LocalCoverTrack{path:string;name:string}
-export function eligibleCoverTracks(tracks:LocalCoverTrack[],used:string[],preference:CoverMusicPreference='any'):LocalCoverTrack[]{
+export interface CoverSelectionHistory{title:string;at:string}
+function curatorRank<T extends {title:string}>(items:T[],options:{mood?:string|null;history?:CoverSelectionHistory[]}={}):T[]{
+ const history=options.history??[];
+ const ranked=rankMusicCandidates(items.map((item,index)=>{
+  const matching=history.filter(entry=>entry.title.trim().toLocaleLowerCase()===item.title.trim().toLocaleLowerCase());
+  const latest=matching.map(entry=>Date.parse(entry.at)).filter(Number.isFinite).sort((a,b)=>b-a)[0];
+  return {id:'candidate-'+index,title:item.title,moodTags:musicMoodTagsFor(options.mood,item.title),selectionCount:matching.length,
+   ...(latest!==undefined?{lastSelectedAt:new Date(latest).toISOString()}:{})};
+ }),{mood:options.mood});
+ return ranked.map(item=>items[Number(item.candidate.id.slice('candidate-'.length))]).filter((item):item is T=>!!item);
+}
+export function eligibleCoverTracks(tracks:LocalCoverTrack[],used:string[],preference:CoverMusicPreference='any',
+ options:{mood?:string|null;history?:CoverSelectionHistory[]}={}):LocalCoverTrack[]{
  const seen=new Set<string>();
  const clean=tracks.filter(track=>{
   if(!track||typeof track.path!=='string'||typeof track.name!=='string'||!track.name.trim()||
@@ -12,13 +25,14 @@ export function eligibleCoverTracks(tracks:LocalCoverTrack[],used:string[],prefe
   seen.add(track.path);return true;
  }).slice(0,200);
  const fresh=rankCoverCandidates(clean,t=>t.name,preference).filter(track=>!used.includes(track.path));
- return rankCoverCandidates(fresh.length?fresh:clean,track=>track.name,preference);
+ const preferred=rankCoverCandidates(fresh.length?fresh:clean,track=>track.name,preference);
+ return curatorRank(preferred.map(track=>({title:track.name,track})),options).map(item=>item.track);
 }
 export async function chooseLocalCover(args:{
  tracks:LocalCoverTrack[];used:string[];name:string;port:number;signal:AbortSignal;
- preference?:CoverMusicPreference;
+ preference?:CoverMusicPreference;mood?:string|null;history?:CoverSelectionHistory[];
 }):Promise<{track:LocalCoverTrack;reason:string}>{
- const choices=eligibleCoverTracks(args.tracks,args.used,args.preference);
+ const choices=eligibleCoverTracks(args.tracks,args.used,args.preference,{mood:args.mood,history:args.history});
  if(!choices.length)throw Error('The approved local folder has no eligible music files.');
  let result='';
  await streamChat({
@@ -40,10 +54,11 @@ export async function chooseLocalCover(args:{
 }
 export async function chooseReadyWebCover(args:{
  ideas:{id:string;title:string;reason:string}[];name:string;port:number;signal:AbortSignal;
- preference?:CoverMusicPreference;
+ preference?:CoverMusicPreference;mood?:string|null;history?:CoverSelectionHistory[];
 }):Promise<string>{
  if(!args.ideas.length)throw Error('No reviewed web cover recordings are ready.');
- const ranked=rankCoverCandidates(args.ideas,item=>item.title,args.preference??'any');
+ const preferred=rankCoverCandidates(args.ideas,item=>item.title,args.preference??'any');
+ const ranked=curatorRank(preferred,args);
  if(!ranked.length)throw Error('No matching approved song is available.');
  let result='';
  await streamChat({
