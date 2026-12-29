@@ -1569,7 +1569,7 @@ export default function App() {
         query:theme.trim()||(preference==='japanese-anime'?'Japanese anime themes':preference==='english-anime'?'English anime openings':'traditional music'),
         title:chosen.source.title,url:chosen.source.url,
         excerpt:chosen.source.snippets.join(' ').slice(0,850),
-        reason:chosen.reason,requestedByUser,
+        reason:chosen.reason,...(chosen.intent?{intent:chosen.intent}:{}),requestedByUser,
       });
       setSongbookState(next);
       await flushPersistence();
