@@ -9,7 +9,7 @@ import type {MelodyEditField} from '../core/melodyGuide';
 import type {GuideRecordingRightsBasis} from '../core/translationHandoff';
 import type {CoverRightsBasis} from '../core/coverHandoff';
 import {evaluateMusicScreening} from '../core/musicScreening';
-import {coverRequestStatus,summarizeCoverTaste,summarizeMusicDiscoveryJournal} from '../core/coverDiscovery';
+import {coverRequestStatus,summarizeCoverTaste,summarizeMusicDiscoveryJournal,summarizeMusicMemories} from '../core/coverDiscovery';
 import {nextCoverDay,type WeeklyCoverKind,type CoverMusicPreference} from '../core/weeklyCovers';
 
 interface Props {
@@ -347,6 +347,15 @@ export default function SongbookWorkspace({
      <small className="songbook-muted">Search uses Mana's installed SearXNG. A search result isn't proof that a song or recording is free to use.</small>
     </form>
     {state.coverIdeas.some(idea=>idea.feedback)&&(()=>{const taste=summarizeCoverTaste(state.coverIdeas);return <section className="songbook-taste-summary" aria-label="Mana's saved music taste"><strong>Mana's current taste</strong><p className="songbook-muted">Based only on your explicit feedback: {taste.likedCount} liked · {taste.skippedCount} skipped.</p>{taste.likedTitles.length>0&&<p><strong>Likes:</strong> {taste.likedTitles.join(' · ')}</p>}{taste.skippedTitles.length>0&&<p><strong>Skips:</strong> {taste.skippedTitles.join(' · ')}</p>}</section>;})()}
+    {state.coverIdeas.length>0&&(()=>{const memories=summarizeMusicMemories(state.coverIdeas);return <section className="songbook-taste-summary" aria-label="Mana's music memories">
+     <strong>Mana's music memories</strong>
+     <p className="songbook-muted">A little collection of saved moments: {memories.discoveryCount} discoveries · {memories.likedCount} liked · {memories.personalNoteCount} personal notes · {memories.curiosityCount} curiosities.</p>
+     {memories.highlights.length===0?<p className="songbook-muted">As you save notes, likes, and curiosities, they’ll appear here.</p>:memories.highlights.map(memory=><article key={memory.id} className="songbook-journal-entry">
+      <p><strong>{memory.title}</strong> <span className="songbook-muted">· {new Date(memory.createdAt).toLocaleDateString()}</span></p>
+      <p className="songbook-muted">{memory.kind==='personal-note'?'Your journal note':memory.kind==='liked'?'A song you liked':'A curiosity Mana saved'}</p>
+      <p>{memory.detail}</p>
+     </article>)}
+    </section>;})()}
     {state.coverIdeas.length>0&&(()=>{const journal=summarizeMusicDiscoveryJournal(state.coverIdeas, journalSearch.trim()?20:5, journalSearch);return <section className="songbook-taste-summary" aria-label="Mana's music discovery journal">
      <strong>Mana's discovery journal</strong>
      <p className="songbook-muted">{journal.total} discoveries · {journal.requestedCount} requested · {journal.likedCount} liked · {journal.skippedCount} skipped</p>

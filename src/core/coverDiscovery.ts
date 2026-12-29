@@ -285,6 +285,40 @@ export function summarizeMusicDiscoveryJournal(ideas:readonly CoverIdea[],limit=
  };
 }
 
+
+export interface MusicMemoryHighlight{
+ id:string;createdAt:string;title:string;kind:'personal-note'|'liked'|'curiosity';detail:string;
+}
+export interface MusicMemorySummary{
+ discoveryCount:number;likedCount:number;skippedCount:number;personalNoteCount:number;curiosityCount:number;
+ highlights:MusicMemoryHighlight[];
+}
+/** Surface only explicit saved music memories; no model-generated recollections or listening claims. */
+export function summarizeMusicMemories(ideas:readonly CoverIdea[],limit=5):MusicMemorySummary{
+ const safeLimit=Number.isInteger(limit)?Math.max(0,Math.min(10,limit)):5;
+ const ordered=[...ideas].filter(idea=>Number.isFinite(Date.parse(idea.createdAt)))
+  .sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt));
+ const highlights:MusicMemoryHighlight[]=[];
+ for(const idea of ordered){
+  if(idea.journalNote?.trim())highlights.push({
+   id:idea.id,createdAt:idea.createdAt,title:idea.title,kind:'personal-note',detail:idea.journalNote.trim().slice(0,500),
+  });
+  else if(idea.feedback==='liked')highlights.push({
+   id:idea.id,createdAt:idea.createdAt,title:idea.title,kind:'liked',detail:'You marked this discovery as liked.',
+  });
+  else if(idea.intent?.trim())highlights.push({
+   id:idea.id,createdAt:idea.createdAt,title:idea.title,kind:'curiosity',detail:idea.intent.trim().slice(0,200),
+  });
+ }
+ return {
+  discoveryCount:ideas.length,likedCount:ideas.filter(idea=>idea.feedback==='liked').length,
+  skippedCount:ideas.filter(idea=>idea.feedback==='skipped').length,
+  personalNoteCount:ideas.filter(idea=>!!idea.journalNote?.trim()).length,
+  curiosityCount:ideas.filter(idea=>!!idea.intent?.trim()).length,
+  highlights:highlights.slice(0,safeLimit),
+ };
+}
+
 export interface CoverTasteSummary{likedCount:number;skippedCount:number;likedTitles:string[];skippedTitles:string[]}
 /** Summarize only explicit reactions; never infer genre or mood from titles. */
 export function summarizeCoverTaste(ideas:readonly CoverIdea[],limit=3):CoverTasteSummary{
