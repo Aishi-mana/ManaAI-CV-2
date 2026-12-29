@@ -361,3 +361,28 @@ test('Mana discovery intent is saved only when supplied and displayed separately
  assert.match(ui,/What I hope to discover:/);
  assert.match(ui,/idea\.intent/);
 });
+
+
+test('Music discovery journal is a read-only chronological summary of saved discoveries',()=>{
+ const cover=load();
+ const older={...idea('https://example.org/older'),id:'cover-older',title:'Older Song',createdAt:'2026-11-01T00:00:00.000Z',requestedByUser:true,feedback:'liked',intent:'I wonder about its story.'};
+ const newer={...idea('https://example.org/newer'),id:'cover-newer',title:'Newer Song',createdAt:'2026-12-20T00:00:00.000Z',feedback:'skipped'};
+ const newest={...idea('https://example.org/newest'),id:'cover-newest',title:'Newest Song',createdAt:'2026-12-28T00:00:00.000Z'};
+ const ideas=[older,newer,newest];
+ const journal=cover.summarizeMusicDiscoveryJournal(ideas);
+ assert.deepEqual(plain({total:journal.total,requestedCount:journal.requestedCount,likedCount:journal.likedCount,skippedCount:journal.skippedCount}),
+  {total:3,requestedCount:1,likedCount:1,skippedCount:1});
+ assert.deepEqual(plain(journal.entries.map(entry=>entry.title)),['Newest Song','Newer Song','Older Song']);
+ assert.equal(journal.entries[2].intent,'I wonder about its story.');
+ assert.equal(journal.entries[2].requestStatus,'found');
+ assert.deepEqual(plain(cover.summarizeMusicDiscoveryJournal(ideas,1).entries.map(entry=>entry.title)),['Newest Song']);
+ assert.deepEqual(plain(cover.summarizeMusicDiscoveryJournal(ideas,0).entries),[]);
+ assert.equal(ideas[0].title,'Older Song');
+});
+test('Songbook displays the discovery journal from existing saved cover ideas',()=>{
+ const ui=fs.readFileSync('src/components/SongbookWorkspace.tsx','utf8');
+ assert.match(ui,/summarizeMusicDiscoveryJournal\(state\.coverIdeas\)/);
+ assert.match(ui,/Mana's discovery journal/);
+ assert.match(ui,/entry\.reason/);
+ assert.match(ui,/entry\.intent/);
+});
