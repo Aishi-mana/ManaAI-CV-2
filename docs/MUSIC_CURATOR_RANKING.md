@@ -34,3 +34,8 @@ Songbook now displays a compact summary after at least one saved Like or Skip. I
 ## Taste-aware selection explanations
 
 For general Explore music, Mana receives a small context containing only explicit liked/skipped titles. She may mention that preference in her first-person source-selection reason only when a candidate title exactly matches one of those saved titles. Otherwise she must explain the candidate from its page information without inferring musical traits or claiming the user likes its style. Explicit song requests pass no taste context, preserving request priority. This affects explanation only; ranking, screening, rights, and download rules remain unchanged.
+
+
+## Mana's source-pick voice
+
+Mana's source-selection reason uses a warm, playful, curious, energetic voice and stays to one concise first-person sentence. Wording should feel natural rather than use a fixed catchphrase. She must be truthful about the limited evidence: the choice is based on the public page title and excerpt, not listening to the audio or confirming its quality. This changes presentation only, not candidate ranking or safety gates.
