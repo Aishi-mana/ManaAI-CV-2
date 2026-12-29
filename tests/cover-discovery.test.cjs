@@ -133,3 +133,30 @@ test('Cover UI and app require a clean review before either manual or scheduled 
  assert.match(ui,/Fetch evidence &amp; review/);
  assert.equal((ui.match(/!screeningAllowed/g)||[]).length,2);
 });
+
+test('Evidence page selection only accepts an indexed public search result',async()=>{
+ const cover=load(async options=>options.onToken('{"index":1,"reason":"This appears to be the song lyrics page."}'));
+ const sources=[
+  {url:'https://example.org/lyrics',title:'Song lyrics',snippets:['Lyrics for this song']},
+  {url:'https://example.org/other',title:'Other song',snippets:['Unrelated']},
+ ];
+ assert.equal(cover.readEvidencePagePick('{"index":1,"reason":"Relevant."}',2).index,1);
+ for(const raw of ['{"index":3,"reason":"Bad"}','{"index":-1,"reason":"Bad"}',
+  '{"index":1,"reason":""}','{"index":"1","reason":"Bad"}','not json']){
+  assert.throws(()=>cover.readEvidencePagePick(raw,2));
+ }
+ const picked=await cover.pickMusicEvidencePage({
+  sources,songTitle:'Example Song',kind:'lyrics',port:8080,signal:new AbortController().signal,
+ });
+ assert.equal(picked.url,'https://example.org/lyrics');
+});
+test('Evidence discovery is optional and never bypasses fetched-page review',()=>{
+ const app=fs.readFileSync('src/App.tsx','utf8');
+ const ui=fs.readFileSync('src/components/SongbookWorkspace.tsx','utf8');
+ assert.match(app,/search_web',\{\s*query:subject\+' song age rating parental guide content advisory'/);
+ assert.match(app,/search_web',\{query:subject\+' song lyrics'/);
+ assert.match(app,/pickMusicEvidencePage\(/);
+ assert.match(app,/reviewCoverEvidence\(id,found\.ratingUrl,found\.lyricsUrl\)/);
+ assert.match(ui,/Find pages &amp; review/);
+ assert.match(ui,/Fetch evidence &amp; review/);
+});
