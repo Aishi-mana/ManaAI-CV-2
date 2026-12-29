@@ -65,6 +65,9 @@ test('Mana picks only a web-provided source, not imaginary audio or a guessed ti
  assert.match(messages[0].content,/not verifying a song/);
  assert.match(messages[0].content,/Never claim that audio is downloaded/);
  assert.equal(cover.readCoverPick('{"index":1,"reason":"Good fit."}',1).index,1);
+ const withIntent=cover.readCoverPick('{"index":1,"reason":"A promising page.","intent":"I wonder what story this opening hints at."}',1);
+ assert.equal(withIntent.intent,'I wonder what story this opening hints at.');
+ assert.throws(()=>cover.readCoverPick('{"index":1,"reason":"Good fit.","intent":"'+('x'.repeat(201))+'"}',1),/invalid cover source choice/);
  for(const text of ['{"index":2,"reason":"Bad"}','{"index":-1,"reason":"Bad"}',
   '{"index":1,"reason":""}','{"index":"1","reason":"Bad"}','not json']){
   assert.throws(()=>cover.readCoverPick(text,1));
@@ -309,4 +312,20 @@ test('Mana source-pick explanations use a warm expressive voice without claiming
  assert.match(messages[0].content,/directly stated in the candidate title or excerpt/);
  assert.match(messages[0].content,/If the source gives no such detail, skip the curiosity/);
  assert.match(messages[0].content,/Never invent personal listening experiences, artist\/song facts, genres, instruments, history, or musical qualities/);
+ assert.match(messages[0].content,/one short first-person thought about what I hope to discover/);
+ assert.match(messages[0].content,/intent must be a modest hope or question grounded in that candidate's title or excerpt/);
+});
+
+ 
+test('Mana discovery intent is saved only when supplied and displayed separately from her pick reason',()=>{
+ const cover=load();
+ const withIntent=cover.normalizeCoverIdea({...idea(),intent:'I wonder what story this opening hints at.'});
+ assert.equal(withIntent.intent,'I wonder what story this opening hints at.');
+ assert.equal(cover.normalizeCoverIdea(idea()).intent,undefined);
+ assert.equal(cover.normalizeCoverIdea({...idea(),intent:'x'.repeat(240)}).intent.length,200);
+ const app=fs.readFileSync('src/App.tsx','utf8');
+ const ui=fs.readFileSync('src/components/SongbookWorkspace.tsx','utf8');
+ assert.match(app,/\.\.\.\(chosen\.intent\?\{intent:chosen\.intent\}:\{\}\)/);
+ assert.match(ui,/What I hope to discover:/);
+ assert.match(ui,/idea\.intent/);
 });

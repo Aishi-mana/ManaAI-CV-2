@@ -359,6 +359,7 @@ export default function SongbookWorkspace({
        }[coverRequestStatus(idea)]):"Source to review"}</span>
       <h3>{idea.title}</h3>
       <p className="songbook-cover-reason"><strong>Mana's thought:</strong> {idea.reason}</p>
+      {idea.intent&&<p className="songbook-cover-intent"><strong>What I hope to discover:</strong> {idea.intent}</p>}
       <div className="songbook-cover-actions" aria-label="Music taste feedback">
        <button className={"btn"+(idea.feedback==='liked'?" primary":"")} type="button" disabled={busy} aria-pressed={idea.feedback==='liked'} onClick={()=>onCoverFeedback(idea.id,idea.feedback==='liked'?undefined:'liked')}>♥ Like</button>
        <button className={"btn"+(idea.feedback==='skipped'?" primary":"")} type="button" disabled={busy} aria-pressed={idea.feedback==='skipped'} onClick={()=>onCoverFeedback(idea.id,idea.feedback==='skipped'?undefined:'skipped')}>Skip</button>
