@@ -69,3 +69,8 @@ The journal search matches saved song titles, original discovery themes/queries,
 ## Personal journal notes
 
 Each saved discovery can hold one optional user-authored follow-up note of up to 500 characters. Notes are trimmed, stored on the existing cover idea record, editable in place, and included in journal search. Clearing the field removes the note. Notes are not sent to the local model, used for ranking, or treated as evidence for content screening, rights, or downloads.
+
+
+## Mana's music memories
+
+Songbook shows a small read-only memory panel derived from saved cover discoveries. It counts discoveries, explicit likes/skips, personal journal notes, and discovery curiosities, then surfaces up to five recent highlights. A highlight is selected only from a user-authored journal note, an explicit Like reaction, or Mana's saved discovery-intent field. No listening experience or unrecorded event is invented. The panel reads the existing cover-idea records and creates no second store; it does not send personal notes to the local model or affect ranking, screening, rights, downloads, imports, or singing.
