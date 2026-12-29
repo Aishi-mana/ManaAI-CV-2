@@ -1766,9 +1766,11 @@ export default function App() {
         setSongbookStatus('Mana is browsing titles in her approved local song folder…');
         const tracks=await invoke<LocalCoverTrack[]>('singing_local_cover_files',{folder});
         if(ctrl.signal.aborted)throw Error('Local cover stopped.');
+        const history=scheduled.records.map(record=>({title:record.sourceLabel,at:record.at}));
         const choice=await chooseLocalCover({
           tracks,used:scheduled.local.used,name:settings.charName,
-          port:llama.port,signal:ctrl.signal,preference:'any',
+          port:llama.port,signal:ctrl.signal,preference:scheduled.musicPreference,
+          mood:stateMood(companion.state),history,
         });
         if(ctrl.signal.aborted)throw Error('Local cover stopped.');
         selectedTrack=choice.track.path;sourceLabel=choice.track.name;
@@ -1804,10 +1806,11 @@ export default function App() {
             reason:item.snippets.join(' ').slice(0,400)||'Public music source page',
           }));
           if(!candidates.length)throw Error('No public music source pages were found. Nothing was downloaded.');
+          const history=scheduled.records.map(record=>({title:record.sourceLabel,at:record.at}));
           const id=await chooseReadyWebCover({
             ideas:candidates.map(item=>({id:item.id,title:item.title,reason:item.reason})),
             name:settings.charName,port:llama.port,signal:ctrl.signal,
-            preference:scheduled.musicPreference,
+            preference:scheduled.musicPreference,mood:stateMood(companion.state),history,
           });
           const track=candidates.find(item=>item.id===id);
           if(!track||ctrl.signal.aborted)throw Error('No public music source selected.');
