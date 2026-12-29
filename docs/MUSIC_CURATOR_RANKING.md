@@ -54,3 +54,8 @@ Each new cover idea may include a short optional first-person thought describing
 ## Curiosity continuity
 
 General Explore music may pass up to three distinct, recent saved discovery-intent notes to Mana as lightweight continuity context. Mana may refer back to one only when the current candidate title or excerpt clearly supports the same subject; otherwise she ignores the history. Explicit song requests receive no prior curiosity context. The history is derived only from saved optional intent fields, is bounded, and does not affect candidate ranking, screening, rights, or download eligibility.
+
+
+## Mana's music discovery journal
+
+Songbook presents a compact, read-only discovery journal derived from the existing saved cover ideas. It summarizes the number of discoveries, user requests, and explicit Like/Skip reactions, then shows the five most recent entries in timestamp order with Mana's saved source-selection reason and optional discovery intent. Request and feedback labels are shown only when those fields were explicitly saved. No second journal store is created, and the journal does not affect ranking, screening, rights, imports, or singing.
