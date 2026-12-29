@@ -429,3 +429,34 @@ test('Personal journal notes are trimmed, bounded, persisted, editable, and sear
  assert.match(ui,/Personal follow-up note/);
  assert.match(ui,/onCoverJournalNote\(entry\.id,event\.target\.value\)/);
 });
+
+
+test('Mana music memories use only explicit saved notes, likes, and curiosities',()=>{
+ const cover=load();
+ const ideas=[
+  {...idea('https://example.org/a'),id:'cover-a',title:'Newest Note',createdAt:'2026-12-28T00:00:00.000Z',journalNote:'I want to remember this discovery.'},
+  {...idea('https://example.org/b'),id:'cover-b',title:'Liked Song',createdAt:'2026-12-20T00:00:00.000Z',feedback:'liked'},
+  {...idea('https://example.org/c'),id:'cover-c',title:'Curious Song',createdAt:'2026-12-10T00:00:00.000Z',intent:'I wonder what story this opening hints at.'},
+  {...idea('https://example.org/d'),id:'cover-d',title:'Skipped Song',createdAt:'2026-12-01T00:00:00.000Z',feedback:'skipped'},
+  {...idea('https://example.org/e'),id:'cover-e',title:'No Extra Memory',createdAt:'2026-11-01T00:00:00.000Z'},
+ ];
+ const memories=cover.summarizeMusicMemories(ideas);
+ assert.deepEqual(plain({
+  discoveryCount:memories.discoveryCount,likedCount:memories.likedCount,skippedCount:memories.skippedCount,
+  personalNoteCount:memories.personalNoteCount,curiosityCount:memories.curiosityCount,
+ }),{discoveryCount:5,likedCount:1,skippedCount:1,personalNoteCount:1,curiosityCount:1});
+ assert.deepEqual(plain(memories.highlights.map(item=>({title:item.title,kind:item.kind,detail:item.detail}))),[
+  {title:'Newest Note',kind:'personal-note',detail:'I want to remember this discovery.'},
+  {title:'Liked Song',kind:'liked',detail:'You marked this discovery as liked.'},
+  {title:'Curious Song',kind:'curiosity',detail:'I wonder what story this opening hints at.'},
+ ]);
+ assert.deepEqual(plain(cover.summarizeMusicMemories(ideas,1).highlights.map(item=>item.title)),['Newest Note']);
+ assert.deepEqual(plain(cover.summarizeMusicMemories(ideas,0).highlights),[]);
+});
+test('Songbook displays read-only music memories from saved cover ideas',()=>{
+ const ui=fs.readFileSync('src/components/SongbookWorkspace.tsx','utf8');
+ assert.match(ui,/summarizeMusicMemories\(state\.coverIdeas\)/);
+ assert.match(ui,/Mana's music memories/);
+ assert.match(ui,/memory\.kind==='personal-note'/);
+ assert.match(ui,/memory\.detail/);
+});
