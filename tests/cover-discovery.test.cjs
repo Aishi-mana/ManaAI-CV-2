@@ -156,7 +156,7 @@ test('Evidence discovery is optional and never bypasses fetched-page review',()=
  assert.match(app,/search_web',\{\s*query:subject\+' song age rating parental guide content advisory'/);
  assert.match(app,/search_web',\{query:subject\+' song lyrics'/);
  assert.match(app,/pickMusicEvidencePage\(/);
- assert.match(app,/reviewCoverEvidence\(id,found\.ratingUrl,found\.lyricsUrl\)/);
+ assert.match(ui,/onReviewCover\(idea\.id,found\.ratingUrl,found\.lyricsUrl\)/);
  assert.match(ui,/Find pages &amp; review/);
  assert.match(ui,/Fetch evidence &amp; review/);
 });
