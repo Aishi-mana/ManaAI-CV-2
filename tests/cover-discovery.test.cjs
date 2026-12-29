@@ -202,3 +202,23 @@ test('Songbook displays distinct lifecycle labels for user requests',()=>{
  assert.match(ui,/Request · Blocked/);
  assert.match(ui,/coverRequestStatus\(idea\)/);
 });
+
+
+test('Like and skip feedback persists, toggles off, and produces stable counts',()=>{
+ const cover=load();const first=idea('https://example.org/first');
+ const second={...idea('https://example.org/second'),id:'cover-second',title:'Second song'};
+ const state={coverIdeas:[first,second]};const liked=cover.recordCoverFeedback(state,'cover-example','liked');
+ assert.equal(liked.coverIdeas[0].feedback,'liked');assert.equal(state.coverIdeas[0].feedback,undefined);
+ const skipped=cover.recordCoverFeedback(liked,'cover-second','skipped');
+ assert.deepEqual(plain(cover.coverFeedbackCounts(skipped.coverIdeas)),{liked:1,skipped:1});
+ const cleared=cover.recordCoverFeedback(skipped,'cover-example');assert.equal(cleared.coverIdeas[0].feedback,undefined);
+ assert.deepEqual(plain(cover.coverFeedbackCounts(cleared.coverIdeas)),{liked:0,skipped:1});
+ assert.equal(cover.normalizeCoverIdea({...first,feedback:'liked'}).feedback,'liked');
+ assert.equal(cover.normalizeCoverIdea({...first,feedback:'invalid'}).feedback,undefined);
+ assert.throws(()=>cover.recordCoverFeedback(state,'missing','liked'),/removed/);
+});
+test('Songbook exposes explicit Like and Skip feedback controls',()=>{
+ const ui=fs.readFileSync('src/components/SongbookWorkspace.tsx','utf8');const app=fs.readFileSync('src/App.tsx','utf8');
+ assert.match(ui,/aria-label="Music taste feedback"/);assert.match(ui,/♥ Like/);assert.match(ui,/>Skip</);
+ assert.match(app,/recordCoverFeedback\(songbookRef\.current,id,feedback\)/);
+});
