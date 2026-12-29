@@ -6,7 +6,7 @@ const vm=require('node:vm');
 
 const app=fs.readFileSync('src/App.tsx','utf8');
 const code=ts.transpileModule(app.slice(app.indexOf('async function runScheduledCover('),
- app.indexOf('// Local songs on Tuesday')), {compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText);
+ app.indexOf('// Local songs on Tuesday')), {compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText;
 const page={url:'https://music.example.org/song-page',title:'A song with a free download',snippets:['Free download MP3']};
 
 async function run({anime=false,openings=false,manual=false,queued=false,empty=false,stop=false,fail=false,
