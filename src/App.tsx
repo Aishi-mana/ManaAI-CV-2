@@ -1883,7 +1883,9 @@ export default function App() {
         source=generatedAudioPath(imported.path);
       }else{
         const ready=songbookRef.current.coverIdeas.filter(idea=>
-          !!idea.approvedAudio&&!songbookRef.current.weeklyCovers.records.some(r=>
+          !!idea.approvedAudio&&!!idea.screeningReport&&
+          evaluateMusicScreening(idea.screeningReport).decision==='allow'&&
+          !songbookRef.current.weeklyCovers.records.some(r=>
             r.kind==='web'&&r.sourceUrl===idea.url));
         if(manual||!ready.length){
           searching=true;
@@ -1901,11 +1903,13 @@ export default function App() {
             query:'music and songs across genres artists and languages free public audio download MP3 OGG FLAC '+preferenceTheme,
           });
           if(ctrl.signal.aborted)throw Error('Public music search stopped.');
-          const candidates=sources.map((item,index)=>({
-            id:'cover-'+uid()+'-'+index,url:item.url,title:item.title,
-            reason:item.snippets.join(' ').slice(0,400)||'Public music source page',
-          }));
-          if(!candidates.length)throw Error('No public music source pages were found. Nothing was downloaded.');
+          const existingUrls=new Set(songbookRef.current.coverIdeas.map(idea=>idea.url));
+          const candidates=sources.filter(item=>safeCoverUrl(item.url)&&!existingUrls.has(safeCoverUrl(item.url)))
+            .map((item,index)=>({
+              id:'cover-'+uid()+'-'+index,url:safeCoverUrl(item.url),title:item.title,
+              reason:item.snippets.join(' ').slice(0,300)||'Public music source page',
+            }));
+          if(!candidates.length)throw Error('No new public music source pages were found. Nothing was downloaded.');
           const history=scheduled.records.map(record=>({title:record.sourceLabel,at:record.at}));
           const id=await chooseReadyWebCover({
             ideas:candidates.map(item=>({id:item.id,title:item.title,reason:item.reason})),
@@ -1914,7 +1918,48 @@ export default function App() {
           });
           const track=candidates.find(item=>item.id===id);
           if(!track||ctrl.signal.aborted)throw Error('No public music source selected.');
-          setSongbookStatus('Checking that '+track.title+' offers a free public audio download…');
+
+          // Scheduled downloads must pass the same fetched-page content review as Songbook.
+          const subject=track.title.trim();
+          setSongbookStatus('Finding age-rating and lyrics evidence for '+subject+'…');
+          const ratingSources=await invoke<CoverSearchSource[]>('search_web',{
+            query:subject+' song age rating parental guide content advisory',
+          });
+          if(ctrl.signal.aborted)throw Error('Scheduled music screening stopped.');
+          const ratingSource=await pickMusicEvidencePage({
+            sources:ratingSources,songTitle:subject,kind:'rating',port:llama.port,signal:ctrl.signal,
+          });
+          const lyricsSources=await invoke<CoverSearchSource[]>('search_web',{
+            query:subject+' song lyrics',
+          });
+          if(ctrl.signal.aborted)throw Error('Scheduled music screening stopped.');
+          const lyricsSource=await pickMusicEvidencePage({
+            sources:lyricsSources,songTitle:subject,kind:'lyrics',port:llama.port,signal:ctrl.signal,
+          });
+          setSongbookStatus('Fetching public age-rating and lyrics evidence…');
+          const ratingPage=await invoke<MusicEvidencePage>('fetch_music_evidence',{url:ratingSource.url});
+          if(ctrl.signal.aborted)throw Error('Scheduled music screening stopped.');
+          const lyricsPage=await invoke<MusicEvidencePage>('fetch_music_evidence',{url:lyricsSource.url});
+          if(ctrl.signal.aborted)throw Error('Scheduled music screening stopped.');
+          setSongbookStatus('Mana is reviewing the scheduled song with her local model…');
+          const screening=await reviewMusicEvidence({
+            ratingPage,lyricsPage,port:llama.port,signal:ctrl.signal,
+          });
+          if(ctrl.signal.aborted)throw Error('Scheduled music screening stopped.');
+          if(!screening.report)throw Error('Music screening returned no valid evidence report.');
+          const ideaId='cover-'+uid();
+          const idea=addCoverIdea(songbookRef.current,{
+            id:ideaId,createdAt:new Date().toISOString(),
+            query:preferenceTheme,title:track.title,url:track.url,
+            excerpt:track.reason.slice(0,850),reason:'Selected for Friday discovery; content review completed before download.',
+          });
+          const reviewed=recordCoverScreening(idea,ideaId,screening.report);
+          setSongbookState(reviewed);
+          await flushPersistence();
+          if(screening.decision!=='allow')
+            throw Error('Scheduled song did not pass content screening ('+screening.decision+'). No audio was downloaded.');
+
+          setSongbookStatus('Content review passed. Checking that '+track.title+' offers a free public audio download…');
           const imported=await invoke<{path:string;seconds:number;name:string}>(
             'public_music_import',{url:track.url,title:track.title,evidence:track.reason+' '+track.title});
           if(ctrl.signal.aborted||!Number.isFinite(imported.seconds)||imported.seconds<1||imported.seconds>3600)
@@ -1923,7 +1968,7 @@ export default function App() {
           sourceLabel=imported.name||track.title;
           title=sourceLabel.slice(0,94)+' · Mana cover';
           sourceUrl=track.url;
-          reason='Public download; fetched anonymously without an account, subscription or payment.';
+          reason='Content screening passed; public download fetched anonymously without an account, subscription or payment.';
         }else{
           if(!source){
           if(!ready.length){
