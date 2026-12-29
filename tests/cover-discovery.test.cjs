@@ -305,4 +305,8 @@ test('Mana source-pick explanations use a warm expressive voice without claiming
  assert.match(messages[0].content,/warm, playful, curious, energetic voice/);
  assert.match(messages[0].content,/not claiming you listened to the song/);
  assert.match(messages[0].content,/one concise, natural first-person reason/);
+ assert.match(messages[0].content,/Occasionally share one small musical curiosity/);
+ assert.match(messages[0].content,/directly stated in the candidate title or excerpt/);
+ assert.match(messages[0].content,/If the source gives no such detail, skip the curiosity/);
+ assert.match(messages[0].content,/Never invent personal listening experiences, artist\/song facts, genres, instruments, history, or musical qualities/);
 });
