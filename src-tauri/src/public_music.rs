@@ -285,7 +285,7 @@ mod tests {
         assert_eq!(audio_signature(b"OggSxxxx"), Some("ogg"));
         assert_eq!(audio_signature(b"fLaCxxxx"), Some("flac"));
         assert_eq!(audio_signature(b"RIFFxxxxWAVE"), Some("wav"));
-        assert_eq!(audio_signature(b"xxxxftypM4A "), Some("m4a"));
+        assert_eq!(audio_signature(b"xxxxftypM4A  "), Some("m4a"));
         assert_eq!(audio_signature(b"<!doctype html>"), None);
     }
 }
