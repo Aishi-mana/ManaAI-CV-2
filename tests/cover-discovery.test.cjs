@@ -460,3 +460,17 @@ test('Songbook displays read-only music memories from saved cover ideas',()=>{
  assert.match(ui,/memory\.kind==='personal-note'/);
  assert.match(ui,/memory\.detail/);
 });
+
+
+test('Friday automatic public downloads fetch and pass local screening before import',()=>{
+ const app=fs.readFileSync('src/App.tsx','utf8');
+ const start=app.indexOf("const ratingSources=await invoke<CoverSearchSource[]>('search_web'");
+ const review=app.indexOf('const screening=await reviewMusicEvidence',start);
+ const persist=app.indexOf('recordCoverScreening(idea,ideaId,screening.report)',review);
+ const gate=app.indexOf("if(screening.decision!=='allow')",persist);
+ const download=app.indexOf("'public_music_import'",gate);
+ assert.ok(start>=0&&review>start&&persist>review&&gate>persist&&download>gate,
+  'scheduled download must follow evidence retrieval, local review, report persistence, and ALLOW gate');
+ assert.match(app,/evaluateMusicScreening\(idea\.screeningReport\)\.decision==='allow'/);
+ assert.match(app,/No audio was downloaded/);
+});
