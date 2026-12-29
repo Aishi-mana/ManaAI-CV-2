@@ -21,6 +21,6 @@ This is a local-model-assisted assessment, not a guarantee of perfect classifica
 
 In Songbook, open a saved cover idea and provide two public HTTPS page URLs: one page that states the content/age rating, and one page with lyrics or a sufficiently clear content description. The original discovery page is prefilled as the rating/metadata source; supply the lyrics page separately.
 
-Mana fetches both pages through the native bounded public-page fetcher, then asks the local model for a structured review. The report is saved with the cover idea. Editing either URL clears the old report so a previous approval cannot carry over to different evidence.
+Mana fetches both pages through the native bounded public-page fetcher, then asks the local model for a structured review. The report is saved with the cover idea. Editing either URL clears the old report so a previous approval cannot carry over to different evidence. Re-running or clearing a review also revokes any queued recording approval; older saved queue entries without a clean report are normalized as ineligible.
 
 Only an `allow` result unlocks **Make cover now** and **Queue audio for Friday**. The application checks the decision again at the handoff boundary. A block result stays blocked; a review result, failed fetch, cancellation, or model error stays ineligible. The owner must still choose a local recording and confirm the separate composition/recording rights basis. A clean content review is not a copyright or license determination.
