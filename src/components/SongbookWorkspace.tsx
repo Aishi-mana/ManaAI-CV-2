@@ -9,6 +9,7 @@ import type {MelodyEditField} from '../core/melodyGuide';
 import type {GuideRecordingRightsBasis} from '../core/translationHandoff';
 import type {CoverRightsBasis} from '../core/coverHandoff';
 import {evaluateMusicScreening} from '../core/musicScreening';
+import {coverRequestStatus} from '../core/coverDiscovery';
 import {nextCoverDay,type WeeklyCoverKind,type CoverMusicPreference} from '../core/weeklyCovers';
 
 interface Props {
@@ -348,7 +349,12 @@ export default function SongbookWorkspace({
       const ratingUrl=screeningRatingUrl[idea.id]??idea.screeningReport?.ratingSourceUrl??idea.url;
       const lyricsUrl=screeningLyricsUrl[idea.id]??idea.screeningReport?.lyricsSourceUrl??'';
       return <article key={idea.id} className="songbook-cover-idea">
-      <span className={"songbook-tag"+(idea.approvedAudio?" is-sung":"")}>{idea.approvedAudio?"Approved recording queued":idea.requestedByUser?"Your request · Source to review":"Source to review"}</span>
+      <span className={"songbook-tag"+(idea.approvedAudio?" is-sung":"")}>{idea.approvedAudio?"Approved recording queued":idea.requestedByUser?({
+        found:'Request · Found — awaiting review',
+        'needs-review':'Request · Needs review',
+        approved:'Request · Approved',
+        blocked:'Request · Blocked',
+       }[coverRequestStatus(idea)]):"Source to review"}</span>
       <h3>{idea.title}</h3>
       <p className="songbook-cover-reason"><strong>Mana's thought:</strong> {idea.reason}</p>
       {idea.excerpt&&<p className="songbook-cover-excerpt">{idea.excerpt}</p>}
