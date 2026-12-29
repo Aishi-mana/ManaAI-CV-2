@@ -179,3 +179,26 @@ test('Songbook exposes a distinct user-request action and routes it as a request
  assert.match(ui,/Request this song/);
  assert.match(ui,/onDiscoverCover\(coverTheme,true\)/);
 });
+
+test('User request status follows screening evidence and fails closed',()=>{
+ const cover=load();
+ const requested=cover.normalizeCoverIdea({...idea(),requestedByUser:true});
+ assert.equal(cover.coverRequestStatus(requested),'found');
+ const report={
+  rating:'general',ratingSourceUrl:'https://example.org/rating',
+  lyricsSourceUrl:'https://example.org/lyrics',lyricsReviewed:true,reviewComplete:true,
+  explicitSexualContent:false,hateContent:false,extremeViolence:false,
+  checkedAt:'2026-12-29T00:00:00.000Z',
+ };
+ assert.equal(cover.coverRequestStatus({...requested,screeningReport:{...report,reviewComplete:false}}),'needs-review');
+ assert.equal(cover.coverRequestStatus({...requested,screeningReport:report}),'approved');
+ assert.equal(cover.coverRequestStatus({...requested,screeningReport:{...report,rating:'adult'}}),'blocked');
+});
+test('Songbook displays distinct lifecycle labels for user requests',()=>{
+ const ui=fs.readFileSync('src/components/SongbookWorkspace.tsx','utf8');
+ assert.match(ui,/Request · Found — awaiting review/);
+ assert.match(ui,/Request · Needs review/);
+ assert.match(ui,/Request · Approved/);
+ assert.match(ui,/Request · Blocked/);
+ assert.match(ui,/coverRequestStatus\(idea\)/);
+});
