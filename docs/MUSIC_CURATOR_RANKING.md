@@ -19,3 +19,8 @@ The curator ranks candidates; it does not discover songs, inspect audio or lyric
 The ranking function is now used by both local-folder and reviewed-web cover selection. Scheduled cover selection passes Mana's current mood and the saved cover history into the ranking layer. Mood matching is deliberately conservative: it uses clear descriptive words in song titles (for example, “soft” or “ballad”), not imagined audio analysis. History uses previously recorded source titles and timestamps.
 
 Live popularity/trend scores are supported by the ranking contract but are not yet supplied by a trend provider. The curator does not invent popularity data. The existing importer and singing pipeline remain unchanged.
+
+
+## Saved taste feedback in discovery
+
+General **Explore music** discovery now applies explicit saved Like/Skip reactions to candidate source pages after the existing anime-preference ordering. Exact normalized title or URL matches are used: liked matches move up, skipped matches move down, and neutral candidates retain their previous relative order. No reaction is inferred from silence. **Request this song** deliberately bypasses these automatic taste signals so an explicit request is not suppressed by earlier feedback. Feedback affects discovery ranking only; it never changes content screening, rights checks, or download eligibility.
