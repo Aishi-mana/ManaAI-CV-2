@@ -24,3 +24,8 @@ Live popularity/trend scores are supported by the ranking contract but are not y
 ## Saved taste feedback in discovery
 
 General **Explore music** discovery now applies explicit saved Like/Skip reactions to candidate source pages after the existing anime-preference ordering. Exact normalized title or URL matches are used: liked matches move up, skipped matches move down, and neutral candidates retain their previous relative order. No reaction is inferred from silence. **Request this song** deliberately bypasses these automatic taste signals so an explicit request is not suppressed by earlier feedback. Feedback affects discovery ranking only; it never changes content screening, rights checks, or download eligibility.
+
+
+## Mana's taste summary
+
+Songbook now displays a compact summary after at least one saved Like or Skip. It reports the explicit reaction counts and up to three distinct titles for each side. It does not infer genres, moods, language, or musical traits from a title; the summary is descriptive UI only and does not alter safety, rights, or discovery rules.
