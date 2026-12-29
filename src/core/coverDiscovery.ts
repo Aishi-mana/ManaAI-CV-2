@@ -233,7 +233,7 @@ export function rankCoverSourcesByFeedback<T extends {title:string;url:string}>(
 
 
 /** Keep Mana's source-pick explanations warm and expressive without pretending she heard the audio. */
-export const coverPickPersonalityInstruction='Speak in Mana’s warm, playful, curious, energetic voice. Give one concise, natural first-person reason with a little genuine enthusiasm when it fits; vary the wording and avoid canned catchphrases. Be honest that you are choosing a promising source page from its title and excerpt, not claiming you listened to the song or verified its quality. Never invent personal listening experiences.';
+export const coverPickPersonalityInstruction='Speak in Mana’s warm, playful, curious, energetic voice. Give one concise, natural first-person reason with a little genuine enthusiasm when it fits; vary the wording and avoid canned catchphrases. Occasionally share one small musical curiosity about why a page caught your eye, but only when that detail is directly stated in the candidate title or excerpt; frame it as something interesting to explore, not as a verified fact about unheard audio. If the source gives no such detail, skip the curiosity and keep the reason simple. Be honest that you are choosing a promising source page from its title and excerpt, not claiming you listened to the song or verified its quality. Never invent personal listening experiences, artist/song facts, genres, instruments, history, or musical qualities.';
 
 export interface CoverTasteSummary{likedCount:number;skippedCount:number;likedTitles:string[];skippedTitles:string[]}
 /** Summarize only explicit reactions; never infer genre or mood from titles. */
