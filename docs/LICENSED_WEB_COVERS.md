@@ -1,32 +1,28 @@
-# Mana’s licensed web covers
+# Mana's web music covers
 
-Open **More → Songbook** and find the Friday web cover controls. **Find and cover a licensed song now** searches the catalog, asks Mana’s local chat model to choose an unused recording, imports it, and runs her selected singing voice with the original backing. The result goes into Music Studio. Running it now does not reserve Friday or change either schedule.
+Songbook's web-cover flow now searches broadly across artists, genres, languages and music sources. The anime setting is only a search preference; it is not an approved-song whitelist.
 
-For recurring covers, enable **Weekly web cover or new suggestion** and **Import a CC BY song when the Friday queue is empty**. Existing profiles keep their current schedule and must opt in to the new import option. Leave Mana open, idle and model-ready after Friday noon in the journal time zone. The scheduler checks once a minute. Queued local recordings for reviewed ideas have priority. Turning off licensed imports restores the source-page suggestion workflow.
+## Zero-budget public download rule
 
-- General source-page discovery uses local SearXNG. See [web search setup](WEB_SEARCH.md). A page cannot authorize an audio download.
-- Licensed search sends a fixed public artist/catalog query to Internet Archive. The selected item ID and file request go to the archive. No chat, lyrics, library contents or model-generated URLs are sent. This path works without Docker.
-- The initial [catalog](../src-tauri/src/licensed_singles.json) covers 15 Josh Woodward vocal singles from the Jamendo collection. The importer rechecks album identity, creator, title, original track, Jamendo source, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) declaration and the reviewed MP3’s SHA-256 before local conversion. A changed file or license stops the import. Preserve artist, work, source URL, license link and the description of the vocal adaptation when sharing. The app does not publish audio.
-- The scheduler can retry a failed discovery once after 30 minutes within the same week. It does not retry a cancelled job, a conversion or an import automatically. Stop prevents the next stage from starting. An in-flight archive request may finish and leave a local import.
-- Music Studio skips previously covered catalog URLs still in the library or weekly history. Exhaustion is reported without silently using an unrelated page or repeating a song. Manual source-page discovery remains available for other artists.
+Mana imports a web recording only when its source page exposes a public audio download link that works anonymously without payment or login. The native importer follows the advertised link using anonymous HTTPS requests and accepts only supported audio files. It does not send cookies, saved credentials or account sessions.
 
-## Anime and English vocal covers
+- Public download links that work anonymously may be imported without a manual per-song catalog approval.
+- Listening-only pages are not treated as download sources. Mana does not capture streams or extract audio from web players.
+- Premium, paid, subscription, checkout, purchase and login-required sources are skipped. The importer never starts a payment flow or uses an account.
+- The downloaded response must be actual audio (MP3, OGG, FLAC, WAV or M4A), between 2 KB and 64 MB, before it reaches the existing FFmpeg and singing pipeline.
+- A credits.json file is stored beside the normalized audio with the source page, download URL, SHA-256 digest and the download basis.
 
-Choose **English anime-opening covers** in Songbook to prioritize English versions in approved folders and queues. With licensed imports enabled and the queue empty, the first available online selection is the traditional English song Scarborough Fair, also heard in WorldEnd. The source is [Makemi’s rendition](https://commons.wikimedia.org/wiki/File:Scarborough_Fair.ogg). Mana checks its attribution, license link and pinned Ogg digest before importing it. Release adaptations of this recording under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) with the source credit and vocal conversion identified. Once this source is in the library or weekly history, Friday returns to searching for ideas to review. Existing English versions provide their own sung words. No translation is generated.
+This is not a license-verification service. A free download does not imply commercial-use rights. The Songbook flow is for Mana's personal covers and does not publish them. It does not bypass DRM, paywalls, access controls or paid plans.
 
-## Let Mana explore English anime openings
+## Discovery and scheduling
 
-**More → Songbook → Let Mana explore English anime openings** enables the existing Friday web schedule and targets The Day (My Hero Academia), Guren no Yumiya (Attack on Titan) and ADAMAS (Sword Art Online). The separate **Keep searching until Mana sings one** action starts immediately without reserving a weekly slot. An empty Friday opening search also continues. **Stop ongoing search** cancels the pending search. Use Stop during a running attempt. The weekly schedule is independent. Disable opening mode to clear pending opening searches and return to regular web covers. Disabling the targeted option returns to the previous web mode. Disable the weekly web schedule to stop Friday runs.
+Open **More → Songbook**. **Find and sing free public music now** starts a one-off discovery without reserving Friday. Mana's local model chooses a promising page from general web-search results, then the native importer checks for a public download link that works anonymously. If the page is streaming-only, paid, login-only or offers no direct download, the attempt stops without starting singing.
 
-The app checks after local noon on Friday while Mana is visible, idle for five minutes, the model is ready, the main workspace is clear and Music Studio has space. Preapproved queued songs keep priority. Keep this build running with the main chat idle and Songbook closed. The first five waits are 5, 10, 20, 40 and 60 minutes, then hourly until a credited render is saved or you stop the search. The clock starts at the beginning of each attempt. A busy app waits. Pending searches resume after reopening this build. A failed render also leaves the search pending. The original three titles are checked initially and every 24 rounds.
+For recurring discovery, enable **Weekly web cover**. Whenever the queue is empty, Mana searches for a public download link and imports it only if it works anonymously without payment or login. Queued recordings take priority. Mana works while the app is open and idle, and a failed web discovery may retry once after 30 minutes within the same week.
 
-Mana checks Internet Archive and Wikimedia Commons. She also looks up Commons recordings indexed by Openverse and checks the original file page. General web queries rotate through unrestricted search and site filters for SoundCloud, Bandcamp, Internet Archive and Commons. Streaming titles are discovery leads only. If one is unavailable she uses the other. If both fail she reports a search error. When no fresh recording qualifies, her local model suggests up to five series. Local SearXNG searches the general web and YouTube titles for English covers of their openings. Only series names and music search terms go to search engines. The model can choose up to three song and series pairs from matching titles. A title is a lead and may misidentify a song. Only the two recording catalogs can supply audio. One eligible recording can be selected per run. Nothing is posted.
+**Prefer anime openings** only guides the search query. It does not restore the fixed three-song list or restrict which public source can be imported. Other music preferences similarly guide Mana's local choice rather than authorizing a closed catalog.
 
-Open **Mana’s recent choices** to read her reasons and vote **More like this** or **Less like this**. The last 36 suggestions and votes persist locally. The model receives the history each run. Mana skips the last eight series suggestions, less-rated shows and songs in recent attempts or cover history. This changes future choices without changing model weights. Empty results can also reflect search engine throttling.
-
-The importer currently recognizes a narrow subset of declarations. It requires the item title to name the series, song and English cover, a CC BY 4.0 tag, a written claim of authority over the composition, English lyrics and recording, and an explicit grant covering all three. It accepts a limited set of phrasings in the Archive rights field or plain text Commons image description. Other licenses, unclear terms, alternate wording and recordings on other services may be missed. A declaration cannot prove that the uploader controls the rights. This is a metadata filter, not independent legal clearance.
-
-The importer rechecks the listing, original MP3 name, size, rights declaration and checksum before conversion. The file must be one to ten minutes long and at most 24 MB. Source details and a SHA-256 digest are stored in credits.json alongside the imported WAV. The archive entry, artist and license link are retained in Studio. Existing streaming pages serve as listening links only.
+See [Free Public Music](FREE_PUBLIC_MUSIC.md) for the native importer rules and technical flow. General search uses local SearXNG; see [web search setup](WEB_SEARCH.md).
 
 ## Singing register
 

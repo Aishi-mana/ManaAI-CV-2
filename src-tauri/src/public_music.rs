@@ -1,0 +1,291 @@
+//! Import audio only from public download links that work anonymously without payment or login.
+//! Requests are anonymous: no cookies, credentials, subscriptions or payment flows.
+use serde_json::json;
+use sha2::{Digest, Sha256};
+use std::{net::IpAddr, process::{Command, Stdio}, fs, io::Write, path::Path};
+
+const PAGE_LIMIT: usize = 1_000_000;
+const AUDIO_LIMIT: usize = 64_000_000;
+
+fn public_https(raw: &str) -> Result<tauri::Url, String> {
+    if raw.len() > 2048 { return Err("Music source URL is too long.".into()); }
+    let url = tauri::Url::parse(raw).map_err(|_| "Invalid music source URL.")?;
+    if url.scheme() != "https" || url.host_str().is_none()
+        || !url.username().is_empty() || url.password().is_some()
+        || url.fragment().is_some()
+    {
+        return Err("Only public HTTPS music pages are supported.".into());
+    }
+    let host = url.host_str().unwrap_or_default().trim_end_matches('.').to_ascii_lowercase();
+    let ip_host = host.trim_start_matches('[').trim_end_matches(']');
+    if host == "localhost" || host.ends_with(".localhost") || host.ends_with(".local")
+        || host.ends_with(".lan") || host.ends_with(".home.arpa")
+        || host.ends_with(".internal") || host == "metadata.google.internal"
+        || ip_host.parse::<IpAddr>().is_ok()
+    {
+        return Err("This is not a public music source.".into());
+    }
+    Ok(url)
+}
+
+fn fetch(url: &str, limit: usize) -> Result<Vec<u8>, String> {
+    let mut command = Command::new("curl.exe");
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        command.creation_flags(0x08000000);
+    }
+    let max_size = limit.to_string();
+    let output = command.args([
+        "--disable", "--fail", "--silent", "--show-error",
+        "--proto", "=https",
+        "--connect-timeout", "8", "--max-time", "60", "--max-filesize",
+        &max_size, "--noproxy", "*", url,
+    ]).stdin(Stdio::null()).output()
+      .map_err(|_| "Could not start the public music download client.")?;
+    if !output.status.success() || output.stdout.is_empty() || output.stdout.len() > limit {
+        return Err("The source did not provide an accessible public download. Paid, login-only and unavailable files are skipped.".into());
+    }
+    Ok(output.stdout)
+}
+
+fn text_only(html: &str) -> String {
+    let mut out = String::with_capacity(html.len());
+    let mut inside = false;
+    for ch in html.chars() {
+        match ch {
+            '<' => inside = true,
+            '>' => { inside = false; out.push(' '); },
+            _ if !inside => out.push(ch),
+            _ => {}
+        }
+    }
+    out.replace("&nbsp;", " ").replace("&#39;", "'")
+        .replace("&#36;", "$").replace("&#x24;", "$").replace("&dollar;", "$")
+        .replace("&euro;", "€").replace("&pound;", "£")
+        .replace("&amp;", "&").replace("&quot;", "\"")
+}
+
+fn attribute(tag: &str, name: &str) -> Option<String> {
+    let lower = tag.to_ascii_lowercase();
+    let bytes = lower.as_bytes();
+    let mut cursor = 0usize;
+    while let Some(relative) = lower[cursor..].find(name) {
+        let start = cursor + relative;
+        let boundary = start == 0 || bytes[start - 1].is_ascii_whitespace() || bytes[start - 1] == b'<';
+        let mut at = start + name.len();
+        if !boundary {
+            cursor = at;
+            continue;
+        }
+        while bytes.get(at).is_some_and(|b| b.is_ascii_whitespace()) { at += 1; }
+        if bytes.get(at) != Some(&b'=') {
+            cursor = at;
+            continue;
+        }
+        at += 1;
+        while bytes.get(at).is_some_and(|b| b.is_ascii_whitespace()) { at += 1; }
+        let quote = *bytes.get(at)?;
+        if quote == b'"' || quote == b'\'' {
+            at += 1;
+            let tail = tag.get(at..)?;
+            let finish = tail.find(quote as char)? + at;
+            return Some(tag[at..finish].replace("&amp;", "&"));
+        }
+        let finish = tag.get(at..)?.find(|ch: char| ch.is_whitespace() || ch == '>')? + at;
+        return Some(tag[at..finish].replace("&amp;", "&"));
+    }
+    None
+}
+
+fn public_download_context(value: &str) -> bool {
+    let s = text_only(value).to_ascii_lowercase().replace('\n', " ").replace('\r', " ").replace('\t', " ");
+    let download = s.contains("download");
+    let paid = ["premium", "paid", "buy now", "purchase", "subscribe",
+        "subscription", "members only", "member-only", "checkout", "paywall", "payment required",
+        "price:", "usd", "php", "eur", "gbp", "$", "€", "£", "₱"].iter().any(|term| s.contains(term));
+    download && !paid
+}
+
+
+
+fn direct_audio_path(url: &tauri::Url) -> bool {
+    let path = url.path().to_ascii_lowercase();
+    [".mp3", ".ogg", ".flac", ".wav", ".m4a"].iter().any(|ext| path.ends_with(ext))
+}
+
+fn audio_signature(bytes: &[u8]) -> Option<&'static str> {
+    if bytes.starts_with(b"ID3") || (bytes.len() > 1 && bytes[0] == 0xff && bytes[1] & 0xe0 == 0xe0) {
+        Some("mp3")
+    } else if bytes.starts_with(b"OggS") { Some("ogg") }
+    else if bytes.starts_with(b"fLaC") { Some("flac") }
+    else if bytes.len() >= 12 && &bytes[..4] == b"RIFF" && &bytes[8..12] == b"WAVE" { Some("wav") }
+    else if bytes.len() > 12 && &bytes[4..8] == b"ftyp" { Some("m4a") }
+    else { None }
+}
+
+fn downloadable_links(page: &str, base: &tauri::Url) -> Vec<(String, String)> {
+    let lower = page.to_ascii_lowercase();
+    let mut cursor = 0usize;
+    let mut found: Vec<(String, String)> = Vec::new();
+    while let Some(relative) = lower[cursor..].find("<a") {
+        let start = cursor + relative;
+        let after_name = start + 2;
+        if lower.as_bytes().get(after_name).is_some_and(|b| !b.is_ascii_whitespace() && *b != b'>') {
+            cursor = after_name;
+            continue;
+        }
+        let Some(tag_end_rel) = lower[start..].find('>') else { break };
+        let tag_end = start + tag_end_rel;
+        let Some(close_rel) = lower[tag_end + 1..].find("</a>") else { cursor = tag_end + 1; continue };
+        let close = tag_end + 1 + close_rel;
+        let tag = &page[start..=tag_end];
+        let body = &page[tag_end + 1..close];
+        let label = text_only(body).trim().to_string();
+        
+        if let Some(href) = attribute(tag, "href") {
+            if let Ok(link) = base.join(&href) {
+                let path = link.path().to_ascii_lowercase();
+                let action = label.to_ascii_lowercase().contains("download") || path.contains("download")
+                    || direct_audio_path(&link);
+                let evidence = format!("download {} {}", label, path);
+                if action && public_download_context(&evidence) && public_https(link.as_str()).is_ok()
+                    && !found.iter().any(|(url, _)| url == link.as_str()) {
+                    found.push((link.to_string(), if label.is_empty() { "Public audio download".into() } else { label.chars().take(160).collect() }));
+                }
+            }
+        }
+        cursor = close + 4;
+        if found.len() >= 12 { break; }
+    }
+    found
+}
+
+fn import_bytes(bytes: Vec<u8>, title: &str, source_url: &str, download_url: &str) -> Result<serde_json::Value, String> {
+    let extension = audio_signature(&bytes).ok_or("The public download was not a supported audio file.")?;
+    if bytes.len() < 2048 || bytes.len() > AUDIO_LIMIT {
+        return Err("Choose a public audio file between 2 KB and 64 MB.".into());
+    }
+    let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)
+        .map_err(|e| e.to_string())?.as_nanos();
+    let id = format!("public-{stamp}");
+    let temp = std::env::temp_dir().join(format!("mana-{id}.{extension}"));
+    let mut file = fs::OpenOptions::new().write(true).create_new(true).open(&temp)
+        .map_err(|e| e.to_string())?;
+    let write_result = file.write_all(&bytes);
+    drop(file);
+    write_result.map_err(|e| e.to_string())?;
+    let result = crate::singing::import_track(temp.to_string_lossy().into_owned(), false);
+    let _ = fs::remove_file(&temp);
+    let mut audio = result?;
+    let name = title.trim().chars().filter(|ch| !ch.is_control()).take(100).collect::<String>();
+    let name = if name.is_empty() { "Public music download".to_string() } else { name };
+    audio["name"] = json!(name);
+    let path = Path::new(audio["path"].as_str().ok_or("Missing imported audio path.")?)
+        .with_file_name("credits.json");
+    let credits = json!({
+        "title": name, "sourcePage": source_url, "downloadUrl": download_url,
+        "downloadBasis": "Source page exposed a public download link; fetched anonymously without cookies, credentials or payment.",
+        "sha256": format!("{:x}", Sha256::digest(&bytes)),
+        "commercialUse": "Not asserted or granted by this importer."
+    });
+    fs::write(path, credits.to_string()).map_err(|e| e.to_string())?;
+    Ok(audio)
+}
+
+#[tauri::command]
+pub async fn public_music_import(url: String, title: Option<String>, evidence: Option<String>) -> Result<serde_json::Value, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let page_url = public_https(&url)?;
+        let evidence = evidence.unwrap_or_default();
+        let page = fetch(page_url.as_str(), AUDIO_LIMIT)?;
+        if audio_signature(&page).is_some() {
+            let direct_file = direct_audio_path(&page_url);
+            let listed = public_download_context(&evidence);
+            let no_paid_requirement = public_download_context(&format!("download {}", evidence));
+            if !no_paid_requirement || (!direct_file && !listed) {
+                return Err("A direct audio URL needs a public download listing. Paid or unclear sources are skipped.".into());
+            }
+            let name = title.as_deref().filter(|s| !s.trim().is_empty()).unwrap_or("Public music download");
+            return import_bytes(page, name, page_url.as_str(), page_url.as_str());
+        }
+        if page.len() > PAGE_LIMIT {
+            return Err("The music source page is too large to inspect safely.".into());
+        }
+        let html = String::from_utf8_lossy(&page);
+        let candidates = downloadable_links(&html, &page_url);
+        if candidates.is_empty() {
+            return Err("No public audio download link was found. Listening pages, paid sources and login-only downloads are skipped.".into());
+        }
+        let mut last_error = "No downloadable audio was available.".to_string();
+        for (download_url, label) in candidates {
+            match fetch(&download_url, AUDIO_LIMIT) {
+                Ok(bytes) => {
+                    if audio_signature(&bytes).is_none() {
+                        last_error = "The advertised download did not return an audio file.".into();
+                        continue;
+                    }
+                    let name = title.as_deref().filter(|s| !s.trim().is_empty()).unwrap_or(&label);
+                    return import_bytes(bytes, name, page_url.as_str(), &download_url);
+                }
+                Err(error) => last_error = error,
+            }
+        }
+        Err(last_error)
+    }).await.map_err(|e| e.to_string())?
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn public_downloads_pass_but_paid_pages_fail() {
+        assert!(public_download_context("Free download MP3"));
+        assert!(public_download_context("Download for free"));
+        assert!(public_download_context("Download MP3"));
+        assert!(!public_download_context("Listening page only"));
+        assert!(!public_download_context("Free download · Premium download"));
+        assert!(!public_download_context("Free audio, subscribe for full download"));
+        assert!(!public_download_context("Download MP3 · PHP 150"));
+        assert!(!public_download_context("Download MP3 · &#36;5"));
+    }
+    #[test]
+    fn public_url_requires_https_and_rejects_local_targets() {
+        assert!(public_https("https://example.org/music").is_ok());
+        assert!(public_https("http://example.org/music").is_err());
+        assert!(public_https("https://localhost/music").is_err());
+        assert!(public_https("https://127.0.0.1/music").is_err());
+        assert!(public_https("https://[::1]/music").is_err());
+        assert!(public_https("https://user@example.org/music").is_err());
+    }
+    #[test]
+    fn extracts_public_download_anchors_but_skips_premium_links() {
+        let base = tauri::Url::parse("https://music.example.org/album").unwrap();
+        let html = r#"<a href = "/song.mp3">Free download MP3</a>
+          <a href="/artist">Artist profile</a>
+          <a href="/paid.mp3">Premium download</a>
+          <a href="https://pay.example.org/file.mp3">Free download · Premium download</a>"#;
+        let found = downloadable_links(html, &base);
+        assert_eq!(found.len(), 1);
+        assert_eq!(found[0].0, "https://music.example.org/song.mp3");
+    }
+    #[test]
+    fn direct_audio_links_require_public_download_evidence() {
+        let url = tauri::Url::parse("https://music.example.org/files/song.mp3").unwrap();
+        assert!(direct_audio_path(&url));
+        let page = tauri::Url::parse("https://music.example.org/song").unwrap();
+        assert!(!direct_audio_path(&page));
+        assert!(public_download_context("Download MP3 · 4 MB"));
+        assert!(!public_download_context("Premium members · download now"));
+        assert!(!public_download_context("Listening page only"));
+    }
+    #[test]
+    fn recognizes_common_audio_signatures() {
+        assert_eq!(audio_signature(b"ID3\x04\x00\x00"), Some("mp3"));
+        assert_eq!(audio_signature(b"OggSxxxx"), Some("ogg"));
+        assert_eq!(audio_signature(b"fLaCxxxx"), Some("flac"));
+        assert_eq!(audio_signature(b"RIFFxxxxWAVE"), Some("wav"));
+        assert_eq!(audio_signature(b"xxxxftypM4A  "), Some("m4a"));
+        assert_eq!(audio_signature(b"<!doctype html>"), None);
+    }
+}

@@ -25,6 +25,9 @@ test('Two cover slots are separate, default off and require owner permission',()
  let state=weekly.defaultWeeklyCovers('Asia/Manila');
  assert.equal(state.local.enabled,false);
  assert.equal(state.web.enabled,false);
+ assert.equal('licensedImports' in state.web,false);
+ const migrated=weekly.validateWeeklyCovers({web:{licensedImports:false}},'Asia/Manila');
+ assert.equal('licensedImports' in migrated.web,false);
  assert.equal(weekly.dueWeeklyCover(state,'local',at('2026-11-24T04:30:00Z')),null);
  assert.throws(()=>weekly.configureWeeklyCover(state,'local',true),/Choose and approve/);
  state=weekly.setLocalCoverFolder(state,folder);
@@ -113,20 +116,18 @@ test('The UI only offers automated covers with opt-in and owner review',()=>{
  assert.match(app,/const voiceProfile=config\.singingVoiceProfile/);
  assert.match(app,/if\(!ready\.length\)/);
  assert.match(ui,/Weekly local cover/);
- assert.match(ui,/Weekly web cover or new suggestion/);
+ assert.match(ui,/Weekly web cover/);
+ assert.match(ui,/public download link/i);
  assert.match(ui,/Queue audio for Friday/);
  assert.match(rust,/pub fn singing_local_cover_files/);
  assert.match(rust,/pub fn singing_import_folder_track/);
 });
 
-test('Licensed search is opt-in and a failed Friday discovery can retry once after reload',()=>{
+test('Weekly web discovery retries once after a failed public download lookup',()=>{
  const base=weekly.configureWeeklyCover(weekly.defaultWeeklyCovers('Asia/Manila'),'web',true,at('2026-11-23T00:00:00Z'));
- assert.ok(!base.web.licensedImports);
  const slot='2026-11-22', start=at('2026-11-27T04:01:00Z');
- base.web.licensedImports=true;
  const reserved=weekly.reserveWeeklyCover(base,'web',slot,start);
  const pending=weekly.validateWeeklyCovers(plain(weekly.retryWebDiscovery(reserved,slot,start)));
- assert.equal(pending.web.licensedImports,true);
  assert.equal(weekly.dueWeeklyCover(pending,'web',at('2026-11-27T04:30:00Z')),null);
  const later=at('2026-11-27T04:31:00Z');
  assert.equal(weekly.dueWeeklyCover(pending,'web',later),slot);

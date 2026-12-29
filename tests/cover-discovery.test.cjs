@@ -20,10 +20,11 @@ const idea=(url='https://example.org/old-music')=>({
  title:'Historical music archive',url,excerpt:'A description of songs',reason:'I enjoy this mood.',
 });
 
-test('Discovery query is bounded and prefers documented public-domain works',()=>{
+test('Discovery query is bounded and explores music beyond a public-domain catalog',()=>{
  const cover=load();
- assert.match(cover.coverSearchQuery(''),/public domain/);
- assert.match(cover.coverSearchQuery('gentle piano'),/gentle piano song public domain/);
+ assert.match(cover.coverSearchQuery(''),/songs and music across genres artists and languages/);
+ assert.match(cover.coverSearchQuery('gentle piano'),/gentle piano/);
+ assert.doesNotMatch(cover.coverSearchQuery('gentle piano'),/public domain|licensing rights/);
  assert.throws(()=>cover.coverSearchQuery('x'.repeat(121)),/up to 120/);
 });
 test('Untrusted and duplicate web URLs cannot enter the idea shelf',()=>{

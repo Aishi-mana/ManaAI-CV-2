@@ -1,5 +1,5 @@
 import {streamChat} from './llm';
-import {coverPreferenceSearchTheme,coverPreferenceInstruction,rankCoverCandidates} from './animeCoverPreference';
+import {coverPreferenceInstruction,rankCoverCandidates} from './animeCoverPreference';
 import type {CoverMusicPreference} from './weeklyCovers';
 import {generatedAudioPath} from './musicStudio';
 import type {CoverRightsBasis} from './coverHandoff';
@@ -68,9 +68,9 @@ export function removeCoverIdea<T extends {coverIdeas:CoverIdea[]}>(state:T,id:s
 export function coverSearchQuery(theme:string,preference:CoverMusicPreference='any'):string{
  const value=theme.trim().replace(/\s+/g,' ');
  if(value.length>120)throw Error('Use a theme of up to 120 characters.');
- if(preference!=='any')return coverPreferenceSearchTheme(value,preference);
- return value?value+' song public domain composition sheet music recording rights':
-  'public domain traditional songs music history sheet music';
+ const preferenceHint=preference==='english-anime'?'anime opening English vocal cover':
+  preference==='japanese-anime'?'Japanese anime song':'';
+ return [value||'songs and music across genres artists and languages',preferenceHint].filter(Boolean).join(' ');
 }
 export function verifiedCoverSources(sources:CoverSearchSource[]):CoverSearchSource[]{
  const urls=new Set<string>();
