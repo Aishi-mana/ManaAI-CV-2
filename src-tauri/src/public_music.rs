@@ -37,8 +37,8 @@ fn fetch(url: &str, limit: usize) -> Result<Vec<u8>, String> {
     }
     let max_size = limit.to_string();
     let output = command.args([
-        "--disable", "--fail", "--silent", "--show-error", "--location",
-        "--max-redirs", "4", "--proto", "=https", "--proto-redir", "=https",
+        "--disable", "--fail", "--silent", "--show-error",
+        "--proto", "=https",
         "--connect-timeout", "8", "--max-time", "60", "--max-filesize",
         &max_size, "--noproxy", "*", url,
     ]).stdin(Stdio::null()).output()
@@ -119,7 +119,7 @@ fn audio_signature(bytes: &[u8]) -> Option<&'static str> {
         Some("mp3")
     } else if bytes.starts_with(b"OggS") { Some("ogg") }
     else if bytes.starts_with(b"fLaC") { Some("flac") }
-    else if bytes.len() > 12 && &bytes[..4] == b"RIFF" && &bytes[8..12] == b"WAVE" { Some("wav") }
+    else if bytes.len() >= 12 && &bytes[..4] == b"RIFF" && &bytes[8..12] == b"WAVE" { Some("wav") }
     else if bytes.len() > 12 && &bytes[4..8] == b"ftyp" { Some("m4a") }
     else { None }
 }
@@ -142,17 +142,13 @@ fn downloadable_links(page: &str, base: &tauri::Url) -> Vec<(String, String)> {
         let tag = &page[start..=tag_end];
         let body = &page[tag_end + 1..close];
         let label = text_only(body).trim().to_string();
-        let mut context_start = start.saturating_sub(350);
-        while !page.is_char_boundary(context_start) { context_start -= 1; }
-        let mut context_end = (close + 350).min(page.len());
-        while !page.is_char_boundary(context_end) { context_end += 1; }
-        let context = &page[context_start..context_end];
+        
         if let Some(href) = attribute(tag, "href") {
             if let Ok(link) = base.join(&href) {
                 let path = link.path().to_ascii_lowercase();
                 let action = label.to_ascii_lowercase().contains("download") || path.contains("download")
                     || direct_audio_path(&link);
-                let evidence = format!("download {} {}", context, path);
+                let evidence = format!("download {} {}", label, path);
                 if action && public_download_context(&evidence) && public_https(link.as_str()).is_ok()
                     && !found.iter().any(|(url, _)| url == link.as_str()) {
                     found.push((link.to_string(), if label.is_empty() { "Public audio download".into() } else { label.chars().take(160).collect() }));
