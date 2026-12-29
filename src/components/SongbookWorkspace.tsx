@@ -361,7 +361,7 @@ export default function SongbookWorkspace({
        <label className="songbook-cover-rights">Lyrics page
         <input type="url" value={lyricsUrl} disabled={busy} placeholder="https://…" onChange={event=>{
          setScreeningLyricsUrl(prev=>({...prev,[idea.id]:event.target.value}));
-         onClearCoverScreening(idea.id);
+         if(idea.screeningReport)onClearCoverScreening(idea.id);
         }}/>
        </label>
        <button className="btn" type="button" disabled={busy||!ratingUrl.trim()||!lyricsUrl.trim()}
