@@ -73,7 +73,7 @@ import {exportOpenUtauGuide} from './core/openUtauExport';
 import {loadSongbook,saveSongbook,setSongbookEnabled,dueWeeklySong,reserveWeeklySong,addSongDraft,completeSongAudio,completeSongVoice,markSongAudioError,markSongVoiceError,recordSongbookOutcome,SONGBOOK_LIMIT,type SongbookEntry} from './core/songbook';
 import {prepareWeeklySongIdea} from './core/songbookIdeas';
 import {songMoments,momentPrompt} from './core/songMemories';
-import {addCoverIdea,removeCoverIdea,approveWebCoverAudio,recordCoverScreening,safeCoverUrl,coverSearchQuery,pickCoverSource,type CoverSearchSource} from './core/coverDiscovery';
+import {addCoverIdea,removeCoverIdea,approveWebCoverAudio,recordCoverScreening,safeCoverUrl,coverSearchQuery,pickCoverSource,pickMusicEvidencePage,type CoverSearchSource} from './core/coverDiscovery';
 import {reviewMusicEvidence,type MusicEvidencePage} from './core/musicEvidenceReview';
 import {evaluateMusicScreening} from './core/musicScreening';
 import {planDelivery} from './core/lyricDelivery';
@@ -1357,6 +1357,46 @@ export default function App() {
       if(abortRef.current===ctrl)abortRef.current=null;
       songbookRunning.current=false;songbookRunningMode.current=null;
       setSongbookBusy(false);
+    }
+  }
+
+  async function findCoverEvidence(ideaId:string):Promise<{ratingUrl:string;lyricsUrl:string}>{
+    if(!inTauri||!showSongbook||songbookRunning.current||songbookBusy||abortRef.current||
+      busy||reflecting||mediaOccupied()||showSinging||storage.error||llama.status!=='ready'){
+      throw Error('Start Mana’s local model and finish other activities before finding music evidence.');
+    }
+    const idea=songbookRef.current.coverIdeas.find(item=>item.id===ideaId);
+    if(!idea)throw Error('The cover idea was removed.');
+    const ctrl=new AbortController();
+    songbookController.current=ctrl;songbookRunning.current=true;
+    songbookRunningMode.current='manual';abortRef.current=ctrl;
+    setSongbookBusy(true);setReflecting(true);
+    setSongbookState(recordCoverScreening(songbookRef.current,ideaId));
+    try{
+      const subject=[idea.title,idea.query].filter(Boolean).join(' ').slice(0,180);
+      setSongbookStatus('Mana is searching for a public age-rating or content-advisory page…');
+      const ratingResults=await invoke<CoverSearchSource[]>('search_web',{
+        query:subject+' song age rating parental guide content advisory',
+      });
+      if(ctrl.signal.aborted)throw Error('Evidence page discovery cancelled.');
+      const rating=await pickMusicEvidencePage({
+        sources:ratingResults,songTitle:subject,kind:'rating',port:llama.port,signal:ctrl.signal,
+      });
+      setSongbookStatus('Mana is searching for a public lyrics page…');
+      const lyricsResults=await invoke<CoverSearchSource[]>('search_web',{query:subject+' song lyrics'});
+      if(ctrl.signal.aborted)throw Error('Evidence page discovery cancelled.');
+      const lyrics=await pickMusicEvidencePage({
+        sources:lyricsResults.filter(source=>source.url!==rating.url),
+        songTitle:subject,kind:'lyrics',port:llama.port,signal:ctrl.signal,
+      });
+      if(ctrl.signal.aborted)throw Error('Evidence page discovery cancelled.');
+      setSongbookStatus('Found candidate pages. Fetching and reviewing them now…');
+      return {ratingUrl:rating.url,lyricsUrl:lyrics.url};
+    }finally{
+      if(songbookController.current===ctrl)songbookController.current=null;
+      if(abortRef.current===ctrl)abortRef.current=null;
+      songbookRunning.current=false;songbookRunningMode.current=null;
+      setSongbookBusy(false);setReflecting(false);
     }
   }
 
@@ -2828,6 +2868,7 @@ export default function App() {
         onDiscoverCover={theme=>{lastActivityAt.current=Date.now();void discoverCoverIdea(theme);}}
         onRemoveCoverIdea={id=>{lastActivityAt.current=Date.now();setSongbookState(removeCoverIdea(songbookRef.current,id));}}
         onReviewCover={(id,ratingUrl,lyricsUrl)=>{lastActivityAt.current=Date.now();void reviewCoverEvidence(id,ratingUrl,lyricsUrl);}}
+        onFindEvidence={id=>{lastActivityAt.current=Date.now();return findCoverEvidence(id);}}
         onClearCoverScreening={id=>{lastActivityAt.current=Date.now();setSongbookState(recordCoverScreening(songbookRef.current,id));}}
         onPrepareCover={(id,rights,acknowledged)=>{lastActivityAt.current=Date.now();void prepareReviewedCover(id,rights,acknowledged);}}
         onQueueWebAudio={(id,rights,acknowledged)=>{lastActivityAt.current=Date.now();void queueWeeklyWebAudio(id,rights,acknowledged);}}
