@@ -1561,6 +1561,7 @@ export default function App() {
       const chosen=await pickCoverSource({
         sources,exclude:songbookRef.current.coverIdeas.map(i=>i.url),theme:request,
         name:settings.charName,port:llama.port,signal:ctrl.signal,preference,
+        feedback:requestedByUser?[]:songbookRef.current.coverIdeas,
       });
       if(ctrl.signal.aborted)throw Error('Cover exploration stopped.');
       const next=addCoverIdea(songbookRef.current,{
