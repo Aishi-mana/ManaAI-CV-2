@@ -73,7 +73,7 @@ import {exportOpenUtauGuide} from './core/openUtauExport';
 import {loadSongbook,saveSongbook,setSongbookEnabled,dueWeeklySong,reserveWeeklySong,addSongDraft,completeSongAudio,completeSongVoice,markSongAudioError,markSongVoiceError,recordSongbookOutcome,SONGBOOK_LIMIT,type SongbookEntry} from './core/songbook';
 import {prepareWeeklySongIdea} from './core/songbookIdeas';
 import {songMoments,momentPrompt} from './core/songMemories';
-import {addCoverIdea,removeCoverIdea,recordCoverFeedback,approveWebCoverAudio,recordCoverScreening,safeCoverUrl,coverSearchQuery,pickCoverSource,pickMusicEvidencePage,recentCoverCuriosities,type CoverSearchSource} from './core/coverDiscovery';
+import {addCoverIdea,removeCoverIdea,recordCoverFeedback,recordCoverJournalNote,approveWebCoverAudio,recordCoverScreening,safeCoverUrl,coverSearchQuery,pickCoverSource,pickMusicEvidencePage,recentCoverCuriosities,type CoverSearchSource} from './core/coverDiscovery';
 import {reviewMusicEvidence,type MusicEvidencePage} from './core/musicEvidenceReview';
 import {evaluateMusicScreening} from './core/musicScreening';
 import {planDelivery} from './core/lyricDelivery';
@@ -2872,6 +2872,7 @@ export default function App() {
         onDiscoverCover={(theme,requested)=>{lastActivityAt.current=Date.now();void discoverCoverIdea(theme,requested===true);}}
         onRemoveCoverIdea={id=>{lastActivityAt.current=Date.now();setSongbookState(removeCoverIdea(songbookRef.current,id));}}
         onCoverFeedback={(id,feedback)=>{lastActivityAt.current=Date.now();try{setSongbookState(recordCoverFeedback(songbookRef.current,id,feedback));}catch(error){setSongbookStatus('Could not save music feedback: '+String(error));}}}
+        onCoverJournalNote={(id,note)=>{lastActivityAt.current=Date.now();try{setSongbookState(recordCoverJournalNote(songbookRef.current,id,note));}catch(error){setSongbookStatus('Could not save journal note: '+String(error));}}}
         onReviewCover={(id,ratingUrl,lyricsUrl)=>{lastActivityAt.current=Date.now();void reviewCoverEvidence(id,ratingUrl,lyricsUrl);}}
         onFindEvidence={id=>{lastActivityAt.current=Date.now();return findCoverEvidence(id);}}
         onClearCoverScreening={id=>{lastActivityAt.current=Date.now();setSongbookState(recordCoverScreening(songbookRef.current,id));}}
