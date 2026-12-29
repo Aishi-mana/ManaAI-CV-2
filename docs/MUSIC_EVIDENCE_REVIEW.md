@@ -34,3 +34,7 @@ Automatic page selection is best-effort: search results may be incomplete or wro
 ## User song requests
 
 The cover inspiration form has a separate **Request this song** action. It searches using the entered song, artist, or mood as the request and does not apply Mana's automatic anime/non-anime preference ranking to that request. The resulting source is marked as a user request in the saved idea shelf. Requests still go through public-page discovery, fetched-page content screening, and the separate local-recording and rights checks before a cover can proceed. A request does not authorize paid downloads, login-only sources, DRM bypass, or automatic use of a recording.
+
+## User request status
+
+Saved user requests now show a lifecycle label in the Songbook shelf: **Found — awaiting review** before content evidence exists, **Needs review** when evidence is incomplete or uncertain, **Approved** only when the existing screening gate returns allow, and **Blocked** when the report identifies adult or disallowed content. These labels reflect the current screening report; they do not grant recording or composition rights. A search that finds no usable public source is still reported as a discovery failure rather than being saved as a fabricated request entry.

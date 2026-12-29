@@ -12,6 +12,12 @@ export interface CoverIdea{
  approvedAudio?:{path:string;seconds:number;name:string;rightsBasis:CoverRightsBasis;approvedAt:string};
  screeningReport?:MusicScreeningReport;
 }
+export type CoverRequestStatus='found'|'needs-review'|'approved'|'blocked';
+export function coverRequestStatus(idea:Pick<CoverIdea,'screeningReport'>):CoverRequestStatus{
+ if(!idea.screeningReport)return 'found';
+ const decision=evaluateMusicScreening(idea.screeningReport).decision;
+ return decision==='allow'?'approved':decision==='block'?'blocked':'needs-review';
+}
 export const COVER_IDEA_LIMIT=20;
 const coverId=/^cover-[a-zA-Z0-9_-]{1,80}$/;
 
