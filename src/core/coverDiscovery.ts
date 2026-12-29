@@ -8,6 +8,7 @@ import type {CoverRightsBasis} from './coverHandoff';
 export interface CoverSearchSource{url:string;title:string;snippets:string[]}
 export interface CoverIdea{
  id:string;createdAt:string;query:string;title:string;url:string;excerpt:string;reason:string;
+ requestedByUser?:boolean;
  approvedAudio?:{path:string;seconds:number;name:string;rightsBasis:CoverRightsBasis;approvedAt:string};
  screeningReport?:MusicScreeningReport;
 }
@@ -58,6 +59,7 @@ export function normalizeCoverIdea(raw:unknown):CoverIdea|undefined{
   typeof approved?.approvedAt==='string'&&Number.isFinite(Date.parse(approved.approvedAt));
  return {id:v.id,createdAt:v.createdAt,query:v.query.trim(),title:v.title.trim(),
   url,excerpt:v.excerpt.trim(),reason:v.reason.trim(),
+  ...(v.requestedByUser===true?{requestedByUser:true}:{}),
   ...(validScreeningReport(v.screeningReport)?{screeningReport:v.screeningReport}:{}),
   ...(accepted?{approvedAudio:{path,seconds:seconds as number,
    name:typeof approved!.name==='string'?approved!.name.slice(0,100):'Approved local audio',

@@ -38,7 +38,7 @@ interface Props {
  onPrepareEnglishGuide:(id:string,guideRights:GuideRecordingRightsBasis,guideAcknowledged:boolean,withBacking:boolean,backingRights?:GuideRecordingRightsBasis,backingAcknowledged?:boolean)=>void;
  onCompose:()=>void;
  onComposeAnime:()=>void;
- onDiscoverCover:(theme:string)=>void;
+ onDiscoverCover:(theme:string,requested?:boolean)=>void;
  onPublicMusicCover:()=>void;
  onOpeningHunt:()=>void;
  onOpeningVote:(index:number,vote:'more'|'less')=>void;
@@ -332,11 +332,13 @@ export default function SongbookWorkspace({
      <span className="songbook-small-status">Ideas · {state.coverIdeas.length}</span>
     </div>
     <form className="songbook-cover-form" onSubmit={event=>{event.preventDefault();setCoverSourceError('');onDiscoverCover(coverTheme);}}>
-     <label htmlFor="songbook-cover-theme">Music or mood to explore</label>
+     <label htmlFor="songbook-cover-theme">Song, artist, or music mood</label>
      <div className="songbook-cover-input-row">
       <input id="songbook-cover-theme" value={coverTheme} maxLength={120}
-       onChange={event=>setCoverTheme(event.target.value)} placeholder={state.weeklyCovers.musicPreference==='english-anime'?'Anime openings, English covers, uplifting rock…':'Dreamy old songs, piano ballads, jazz…'}/>
-      <button className="btn primary" type="submit" disabled={busy||!!voiceUnavailableReason}>Find a cover idea</button>
+       onChange={event=>setCoverTheme(event.target.value)} placeholder={state.weeklyCovers.musicPreference==='english-anime'?'Song title, artist, anime opening…':'Song title, artist, or music mood…'}/>
+      <button className="btn" type="submit" disabled={busy||!!voiceUnavailableReason}>Explore music</button>
+      <button className="btn primary" type="button" disabled={busy||!!voiceUnavailableReason||!coverTheme.trim()}
+       onClick={()=>{setCoverSourceError('');onDiscoverCover(coverTheme,true);}}>Request this song</button>
      </div>
      <small className="songbook-muted">Search uses Mana's installed SearXNG. A search result isn't proof that a song or recording is free to use.</small>
     </form>
@@ -346,7 +348,7 @@ export default function SongbookWorkspace({
       const ratingUrl=screeningRatingUrl[idea.id]??idea.screeningReport?.ratingSourceUrl??idea.url;
       const lyricsUrl=screeningLyricsUrl[idea.id]??idea.screeningReport?.lyricsSourceUrl??'';
       return <article key={idea.id} className="songbook-cover-idea">
-      <span className={"songbook-tag"+(idea.approvedAudio?" is-sung":"")}>{idea.approvedAudio?"Approved recording queued":"Source to review"}</span>
+      <span className={"songbook-tag"+(idea.approvedAudio?" is-sung":"")}>{idea.approvedAudio?"Approved recording queued":idea.requestedByUser?"Your request · Source to review":"Source to review"}</span>
       <h3>{idea.title}</h3>
       <p className="songbook-cover-reason"><strong>Mana's thought:</strong> {idea.reason}</p>
       {idea.excerpt&&<p className="songbook-cover-excerpt">{idea.excerpt}</p>}

@@ -1538,7 +1538,7 @@ export default function App() {
 
   // Cover exploration stops at a public source suggestion; it never downloads
   // recordings, imports third-party media, or starts a conversion job.
-  async function discoverCoverIdea(theme:string){
+  async function discoverCoverIdea(theme:string,requestedByUser=false){
     if(!inTauri||songbookRunning.current||abortRef.current||
        busy||reflecting||mediaOccupied()||showSinging||
        sketchbookPlanning.current||sketchbookJob||storage.error||
@@ -1550,14 +1550,16 @@ export default function App() {
     abortRef.current=ctrl;
     setSongbookBusy(true);setReflecting(true);
     try{
-      const preference=songbookRef.current.weeklyCovers.musicPreference;
-      const query=coverSearchQuery(theme,preference);
-      setSongbookStatus('Mana is looking through public music sources…');
+      const request=theme.trim().replace(/\s+/g,' ');
+      if(!request||request.length>120)throw Error('Enter a song, artist, or mood of up to 120 characters.');
+      const preference=requestedByUser?'any':songbookRef.current.weeklyCovers.musicPreference;
+      const query=coverSearchQuery(request,preference);
+      setSongbookStatus(requestedByUser?'Mana is searching for your requested song…':'Mana is looking through public music sources…');
       const sources=await invoke<CoverSearchSource[]>('search_web',{query});
       if(ctrl.signal.aborted)throw Error('Cover exploration stopped.');
       setSongbookStatus('Mana is choosing a song source to explore…');
       const chosen=await pickCoverSource({
-        sources,exclude:songbookRef.current.coverIdeas.map(i=>i.url),theme:theme.trim()||'traditional music',
+        sources,exclude:songbookRef.current.coverIdeas.map(i=>i.url),theme:request,
         name:settings.charName,port:llama.port,signal:ctrl.signal,preference,
       });
       if(ctrl.signal.aborted)throw Error('Cover exploration stopped.');
@@ -1566,11 +1568,11 @@ export default function App() {
         query:theme.trim()||(preference==='japanese-anime'?'Japanese anime themes':preference==='english-anime'?'English anime openings':'traditional music'),
         title:chosen.source.title,url:chosen.source.url,
         excerpt:chosen.source.snippets.join(' ').slice(0,850),
-        reason:chosen.reason,
+        reason:chosen.reason,requestedByUser,
       });
       setSongbookState(next);
       await flushPersistence();
-      setSongbookStatus('Mana saved a cover idea for review. No song audio was downloaded or converted.');
+      setSongbookStatus(requestedByUser?'Mana saved your song request for review. No song audio was downloaded or converted.':'Mana saved a cover idea for review. No song audio was downloaded or converted.');
     }catch(error){
       setSongbookStatus(ctrl.signal.aborted?'Cover exploration stopped. Nothing new was saved.':
         'Cover discovery unavailable: '+String(error));
@@ -2865,7 +2867,7 @@ export default function App() {
           const weekly=enabled?configureWeeklyCover({...current.weeklyCovers,timeZone:journalRef.current.timeZone},'web',true):current.weeklyCovers;
           setSongbookState({...current,weeklyCovers:{...weekly,web:{...weekly.web,openingPicks:enabled,...(!enabled?{hunt:undefined}:{})}}});
         }}
-        onDiscoverCover={theme=>{lastActivityAt.current=Date.now();void discoverCoverIdea(theme);}}
+        onDiscoverCover={(theme,requested)=>{lastActivityAt.current=Date.now();void discoverCoverIdea(theme,requested===true);}}
         onRemoveCoverIdea={id=>{lastActivityAt.current=Date.now();setSongbookState(removeCoverIdea(songbookRef.current,id));}}
         onReviewCover={(id,ratingUrl,lyricsUrl)=>{lastActivityAt.current=Date.now();void reviewCoverEvidence(id,ratingUrl,lyricsUrl);}}
         onFindEvidence={id=>{lastActivityAt.current=Date.now();return findCoverEvidence(id);}}
