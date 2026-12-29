@@ -10,7 +10,7 @@ function load(streamChat=async()=>{}){
  }).outputText;
  vm.runInNewContext(source,{
   exports,JSON,Date,Math,Map,Set,Array,Object,Number,String,Error,URL,
-  require:id=>id==='./animeCoverPreference'?{rankCoverCandidates:items=>items,coverPreferenceInstruction:()=>'',coverPreferenceSearchTheme:theme=>theme}:id==='./llm'?{streamChat}:id==='./musicStudio'?{generatedAudioPath:path=>typeof path==='string'&&path.startsWith('C:/AI/ManaAI-CV-2/exports/singing/')&&path.endsWith('.wav')?path:''}:(()=>{throw Error('Unexpected '+id);})(),
+  require:id=>id==='./animeCoverPreference'?{rankCoverCandidates:items=>items,coverPreferenceInstruction:()=>'',coverPreferenceSearchTheme:theme=>theme}:id==='./llm'?{streamChat}:id==='./musicScreening'?{evaluateMusicScreening:report=>report.rating==='adult'||report.explicitSexualContent||report.hateContent||report.extremeViolence?{decision:'block'}:report.rating!=='unknown'&&report.reviewComplete&&report.lyricsReviewed?{decision:'allow'}:{decision:'review'}}:id==='./musicStudio'?{generatedAudioPath:path=>typeof path==='string'&&path.startsWith('C:/AI/ManaAI-CV-2/exports/singing/')&&path.endsWith('.wav')?path:''}:(()=>{throw Error('Unexpected '+id);})(),
  },{filename:'src/core/coverDiscovery.ts'});
  return exports;
 }
@@ -95,4 +95,39 @@ test('Previously saved pages are excluded before numbering choices',async()=>{
  const args={sources,exclude:[sources[0].url],theme:'folk',name:'Mana',port:8080,signal:new AbortController().signal};
  assert.equal((await cover.pickCoverSource(args)).source.title,'new');
  await assert.rejects(()=>cover.pickCoverSource({...args,exclude:sources.map(x=>x.url)}),/No new/);
+});
+
+test('Content screening evidence is persisted, recomputed, and required before queueing audio',()=>{
+ const cover=load();
+ const report={
+  rating:'teen',ratingSourceUrl:'https://ratings.example.org/song',
+  lyricsSourceUrl:'https://lyrics.example.org/song',lyricsReviewed:true,reviewComplete:true,
+  explicitSexualContent:false,hateContent:false,extremeViolence:false,
+  checkedAt:'2026-12-29T05:00:00.000Z',
+ };
+ const state={coverIdeas:[idea()]};
+ const reviewed=cover.recordCoverScreening(state,'cover-example',report);
+ assert.equal(reviewed.coverIdeas[0].screeningReport.rating,'teen');
+ assert.equal(cover.normalizeCoverIdea(reviewed.coverIdeas[0]).screeningReport.ratingSourceUrl,report.ratingSourceUrl);
+ assert.equal(cover.recordCoverScreening(reviewed,'cover-example').coverIdeas[0].screeningReport,undefined);
+ assert.throws(()=>cover.approveWebCoverAudio(state,'cover-example',{
+  path:'C:/AI/ManaAI-CV-2/exports/singing/guide.wav',seconds:20,name:'Guide',
+ },'owned'),/content review/);
+ const approved=cover.approveWebCoverAudio(reviewed,'cover-example',{
+  path:'C:/AI/ManaAI-CV-2/exports/singing/guide.wav',seconds:20,name:'Guide',
+ },'owned');
+ assert.equal(approved.coverIdeas[0].approvedAudio.name,'Guide');
+ assert.equal(cover.recordCoverScreening({...reviewed,coverIdeas:[{...reviewed.coverIdeas[0],screeningReport:report}]},
+  'cover-example',{...report,rating:'unknown'}).coverIdeas[0].screeningReport.rating,'unknown');
+});
+
+test('Cover UI and app require a clean review before either manual or scheduled handoff',()=>{
+ const app=fs.readFileSync('src/App.tsx','utf8');
+ const ui=fs.readFileSync('src/components/SongbookWorkspace.tsx','utf8');
+ assert.match(app,/invoke<MusicEvidencePage>\('fetch_music_evidence'/);
+ assert.match(app,/reviewMusicEvidence\(/);
+ assert.match(app,/evaluateMusicScreening\(idea\.screeningReport\)\.decision!==\x27allow\x27/);
+ assert.match(app,/onReviewCover=\{/);
+ assert.match(ui,/Fetch evidence &amp; review/);
+ assert.equal((ui.match(/!screeningAllowed/g)||[]).length,2);
 });
