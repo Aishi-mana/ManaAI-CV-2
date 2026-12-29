@@ -24,3 +24,9 @@ In Songbook, open a saved cover idea and provide two public HTTPS page URLs: one
 Mana fetches both pages through the native bounded public-page fetcher, then asks the local model for a structured review. The report is saved with the cover idea. Editing either URL clears the old report so a previous approval cannot carry over to different evidence. Re-running or clearing a review also revokes any queued recording approval; older saved queue entries without a clean report are normalized as ineligible.
 
 Only an `allow` result unlocks **Make cover now** and **Queue audio for Friday**. The application checks the decision again at the handoff boundary. A block result stays blocked; a review result, failed fetch, cancellation, or model error stays ineligible. The owner must still choose a local recording and confirm the separate composition/recording rights basis. A clean content review is not a copyright or license determination.
+
+## Automatic evidence-page discovery
+
+The Songbook also offers **Find pages & review**. It runs separate local SearXNG searches for an age-rating/content-advisory page and a lyrics page, then asks Mana's local model to select candidate URLs from the returned results. Candidate snippets are used only to choose URLs; they are not screening evidence. The app fetches both selected pages through the bounded native fetcher and sends the fetched page text through the existing local review gate. If a suitable page cannot be selected or fetched, the review does not pass. The URLs remain visible in the editable fields so the owner can replace them and retry.
+
+Automatic page selection is best-effort: search results may be incomplete or wrong. A selected page is not considered evidence until the native fetch succeeds and the local content review completes. This feature does not infer ratings from search snippets, bypass paywalls, download audio, or grant music rights.
