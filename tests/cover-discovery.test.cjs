@@ -160,3 +160,22 @@ test('Evidence discovery is optional and never bypasses fetched-page review',()=
  assert.match(ui,/Find pages &amp; review/);
  assert.match(ui,/Fetch evidence &amp; review/);
 });
+
+test('User-requested cover ideas are marked and survive normalization',()=>{
+ const cover=load();
+ const requested=cover.normalizeCoverIdea({...idea(),requestedByUser:true});
+ assert.equal(requested.requestedByUser,true);
+ const ordinary=cover.normalizeCoverIdea(idea());
+ assert.equal(ordinary.requestedByUser,undefined);
+ const state=cover.addCoverIdea({coverIdeas:[]},{...idea(),requestedByUser:true});
+ assert.equal(state.coverIdeas[0].requestedByUser,true);
+});
+test('Songbook exposes a distinct user-request action and routes it as a request',()=>{
+ const app=fs.readFileSync('src/App.tsx','utf8');
+ const ui=fs.readFileSync('src/components/SongbookWorkspace.tsx','utf8');
+ assert.match(app,/async function discoverCoverIdea\(theme:string,requestedByUser=false\)/);
+ assert.match(app,/requestedByUser\?'any'/);
+ assert.match(app,/requestedByUser,\s*\}\);/);
+ assert.match(ui,/Request this song/);
+ assert.match(ui,/onDiscoverCover\(coverTheme,true\)/);
+});
