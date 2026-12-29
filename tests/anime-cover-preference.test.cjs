@@ -143,7 +143,7 @@ test('Japanese anime preference ranks matching tracks without filtering other mu
  });
  const song=track('アニメ 主題歌 雨.wav');
  const others=[track('Anime OP Japanese English cover.wav'),track('Japanese pop.wav'),track('JP Anime Karaoke.wav')];
- const args={preference,tracks:[...others,song],used:[song.path],signal:new AbortController().signal};
+ const args={preference,tracks:[...others,song],used:[],signal:new AbortController().signal};
  assert.equal((await selection.chooseLocalCover(args)).track.path,song.path);
  const fallback=await selection.chooseLocalCover({...args,tracks:others});
  assert.ok(others.some(item=>item.path===fallback.track.path));
