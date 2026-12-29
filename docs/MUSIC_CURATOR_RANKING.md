@@ -59,3 +59,8 @@ General Explore music may pass up to three distinct, recent saved discovery-inte
 ## Mana's music discovery journal
 
 Songbook presents a compact, read-only discovery journal derived from the existing saved cover ideas. It summarizes the number of discoveries, user requests, and explicit Like/Skip reactions, then shows the five most recent entries in timestamp order with Mana's saved source-selection reason and optional discovery intent. Request and feedback labels are shown only when those fields were explicitly saved. No second journal store is created, and the journal does not affect ranking, screening, rights, imports, or singing.
+
+
+## Searching the discovery journal
+
+The journal search matches saved song titles, original discovery themes/queries, Mana's saved selection reasons, and optional curiosity notes. Search scans all saved cover ideas (not only the five recent entries), returns matches newest-first, and is capped at twenty results. An empty search keeps the compact five-entry recent view. Search is read-only and does not change saved records or discovery behavior.

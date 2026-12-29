@@ -81,6 +81,7 @@ export default function SongbookWorkspace({
  const [selectedId,setSelectedId]=useState('');
  const [search,setSearch]=useState('');
  const [coverTheme,setCoverTheme]=useState('');
+ const [journalSearch,setJournalSearch]=useState('');
  const [coverSourceError,setCoverSourceError]=useState('');
  const [coverRights,setCoverRights]=useState<Record<string,CoverRightsBasis|''>>({});
  const [coverAcknowledged,setCoverAcknowledged]=useState<Record<string,boolean>>({});
@@ -345,10 +346,13 @@ export default function SongbookWorkspace({
      <small className="songbook-muted">Search uses Mana's installed SearXNG. A search result isn't proof that a song or recording is free to use.</small>
     </form>
     {state.coverIdeas.some(idea=>idea.feedback)&&(()=>{const taste=summarizeCoverTaste(state.coverIdeas);return <section className="songbook-taste-summary" aria-label="Mana's saved music taste"><strong>Mana's current taste</strong><p className="songbook-muted">Based only on your explicit feedback: {taste.likedCount} liked · {taste.skippedCount} skipped.</p>{taste.likedTitles.length>0&&<p><strong>Likes:</strong> {taste.likedTitles.join(' · ')}</p>}{taste.skippedTitles.length>0&&<p><strong>Skips:</strong> {taste.skippedTitles.join(' · ')}</p>}</section>;})()}
-    {state.coverIdeas.length>0&&(()=>{const journal=summarizeMusicDiscoveryJournal(state.coverIdeas);return <section className="songbook-taste-summary" aria-label="Mana's music discovery journal">
+    {state.coverIdeas.length>0&&(()=>{const journal=summarizeMusicDiscoveryJournal(state.coverIdeas, journalSearch.trim()?20:5, journalSearch);return <section className="songbook-taste-summary" aria-label="Mana's music discovery journal">
      <strong>Mana's discovery journal</strong>
      <p className="songbook-muted">{journal.total} discoveries · {journal.requestedCount} requested · {journal.likedCount} liked · {journal.skippedCount} skipped</p>
-     {journal.entries.map(entry=><article key={entry.id} className="songbook-journal-entry">
+     <label htmlFor="songbook-journal-search">Search saved discoveries</label>
+     <input id="songbook-journal-search" type="search" value={journalSearch} maxLength={120} placeholder="Song title, theme, or Mana's note…" onChange={event=>setJournalSearch(event.target.value)}/>
+     {journalSearch.trim()&&<p className="songbook-muted">{journal.entries.length} matching {journal.entries.length===1?'discovery':'discoveries'} shown</p>}
+     {journal.entries.length===0?<p className="songbook-muted">No saved discoveries match that search.</p>:journal.entries.map(entry=><article key={entry.id} className="songbook-journal-entry">
       <p><strong>{entry.title}</strong> <span className="songbook-muted">· {new Date(entry.createdAt).toLocaleDateString()}</span></p>
       <p>{entry.reason}</p>
       {entry.intent&&<p className="songbook-muted">Curiosity: {entry.intent}</p>}
