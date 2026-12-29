@@ -292,3 +292,17 @@ test('No-feedback and explicit-request discovery do not invent a taste explanati
  });
  assert.equal(payload.explicitTaste,null);
 });
+
+
+test('Mana source-pick explanations use a warm expressive voice without claiming she heard audio',async()=>{
+ let messages;
+ const cover=load(async options=>{messages=options.messages;options.onToken('{"index":1,"reason":"Ooh, this page looks like a fun one to explore!"}');});
+ const picked=await cover.pickCoverSource({
+  sources:[{url:'https://example.org/song',title:'A song page',snippets:['A music release']}],
+  theme:'anime music',name:'Mana',port:8080,signal:new AbortController().signal,
+ });
+ assert.equal(picked.reason,'Ooh, this page looks like a fun one to explore!');
+ assert.match(messages[0].content,/warm, playful, curious, energetic voice/);
+ assert.match(messages[0].content,/not claiming you listened to the song/);
+ assert.match(messages[0].content,/one concise, natural first-person reason/);
+});
