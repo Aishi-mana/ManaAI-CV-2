@@ -8,6 +8,7 @@ import type {MidiPhraseFile,MelodyRightsBasis} from '../core/midiMelody';
 import type {MelodyEditField} from '../core/melodyGuide';
 import type {GuideRecordingRightsBasis} from '../core/translationHandoff';
 import type {CoverRightsBasis} from '../core/coverHandoff';
+import {evaluateMusicScreening} from '../core/musicScreening';
 import {nextCoverDay,type WeeklyCoverKind,type CoverMusicPreference} from '../core/weeklyCovers';
 
 interface Props {
@@ -43,6 +44,8 @@ interface Props {
  onOpeningVote:(index:number,vote:'more'|'less')=>void;
  onOpeningPicks:(enabled:boolean)=>void;
  onRemoveCoverIdea:(id:string)=>void;
+ onReviewCover:(id:string,ratingUrl:string,lyricsUrl:string)=>void;
+ onClearCoverScreening:(id:string)=>void;
  onPrepareCover:(id:string,rightsBasis:CoverRightsBasis,acknowledged:boolean)=>void;
  onQueueWebAudio:(id:string,rightsBasis:CoverRightsBasis,acknowledged:boolean)=>void;
  onSelectLocalCoverFolder:()=>void;
@@ -69,7 +72,7 @@ const defaultVersion=(entry:SongbookEntry):AudioVersion=>entry.voiceMixPath?'man
 
 export default function SongbookWorkspace({
  name,state,status,busy,unavailableReason,voiceUnavailableReason,translationStatus,translationBusy,translationDraftUnavailableReason,voiceHandoffUnavailableReason,onCreateTranslation,onDraftTranslation,onEditTranslation,onSaveTranslationVersion,onRestoreTranslationVersion,onRemoveTranslation,
- onImportMelody,onEditMelody,onSeedMelody,onSyncMelody,onReviewMelody,onRemoveMelody,onExportMelody,onPrepareEnglishGuide,onCompose,onComposeAnime,onDiscoverCover,onPublicMusicCover,onOpeningHunt,onOpeningVote,onOpeningPicks,onRemoveCoverIdea,onPrepareCover,onQueueWebAudio,onSelectLocalCoverFolder,onApproveLocalCoverFolder,onSetWeeklyCoverEnabled,onSetCoverMusicPreference,onConvertVoice,onStop,onEnable,onCatchUp,onOpenStudio,onClose,
+ onImportMelody,onEditMelody,onSeedMelody,onSyncMelody,onReviewMelody,onRemoveMelody,onExportMelody,onPrepareEnglishGuide,onCompose,onComposeAnime,onDiscoverCover,onPublicMusicCover,onOpeningHunt,onOpeningVote,onOpeningPicks,onRemoveCoverIdea,onReviewCover,onClearCoverScreening,onPrepareCover,onQueueWebAudio,onSelectLocalCoverFolder,onApproveLocalCoverFolder,onSetWeeklyCoverEnabled,onSetCoverMusicPreference,onConvertVoice,onStop,onEnable,onCatchUp,onOpenStudio,onClose,
 }:Props){
  const [now,setNow]=useState(()=>new Date());
  const [selectedId,setSelectedId]=useState('');
@@ -78,6 +81,8 @@ export default function SongbookWorkspace({
  const [coverSourceError,setCoverSourceError]=useState('');
  const [coverRights,setCoverRights]=useState<Record<string,CoverRightsBasis|''>>({});
  const [coverAcknowledged,setCoverAcknowledged]=useState<Record<string,boolean>>({});
+ const [screeningRatingUrl,setScreeningRatingUrl]=useState<Record<string,string>>({});
+ const [screeningLyricsUrl,setScreeningLyricsUrl]=useState<Record<string,string>>({});
  const [versionSelection,setVersionSelection]=useState<{id:string;version:AudioVersion}|null>(null);
  const [audioUrl,setAudioUrl]=useState('');
  const [loadedAudio,setLoadedAudio]=useState<{id:string;version:AudioVersion}|null>(null);
@@ -335,11 +340,38 @@ export default function SongbookWorkspace({
      <small className="songbook-muted">Search uses Mana's installed SearXNG. A search result isn't proof that a song or recording is free to use.</small>
     </form>
     {state.coverIdeas.length>0&&<div className="songbook-cover-shelf" aria-label="Saved cover ideas">
-     {state.coverIdeas.map(idea=><article key={idea.id} className="songbook-cover-idea">
+     {state.coverIdeas.map(idea=>{const screening=idea.screeningReport?evaluateMusicScreening(idea.screeningReport):null;
+      const screeningAllowed=screening?.decision==='allow';
+      const ratingUrl=screeningRatingUrl[idea.id]??idea.screeningReport?.ratingSourceUrl??idea.url;
+      const lyricsUrl=screeningLyricsUrl[idea.id]??idea.screeningReport?.lyricsSourceUrl??'';
+      return <article key={idea.id} className="songbook-cover-idea">
       <span className={"songbook-tag"+(idea.approvedAudio?" is-sung":"")}>{idea.approvedAudio?"Approved recording queued":"Source to review"}</span>
       <h3>{idea.title}</h3>
       <p className="songbook-cover-reason"><strong>Mana's thought:</strong> {idea.reason}</p>
       {idea.excerpt&&<p className="songbook-cover-excerpt">{idea.excerpt}</p>}
+      <div className="songbook-cover-screening">
+       <strong>Content safety review</strong>
+       <p className="songbook-muted">Provide public rating/metadata and lyrics page URLs. Mana fetches both pages and reviews their text locally. Unknown or incomplete evidence stays in review.</p>
+       <label className="songbook-cover-rights">Rating / metadata page
+        <input type="url" value={ratingUrl} disabled={busy} placeholder="https://…" onChange={event=>{
+         setScreeningRatingUrl(prev=>({...prev,[idea.id]:event.target.value}));
+         if(idea.screeningReport)onClearCoverScreening(idea.id);
+        }}/>
+       </label>
+       <label className="songbook-cover-rights">Lyrics page
+        <input type="url" value={lyricsUrl} disabled={busy} placeholder="https://…" onChange={event=>{
+         setScreeningLyricsUrl(prev=>({...prev,[idea.id]:event.target.value}));
+         if(idea.screeningReport)onClearCoverScreening(idea.id);
+        }}/>
+       </label>
+       <button className="btn" type="button" disabled={busy||!ratingUrl.trim()||!lyricsUrl.trim()}
+        onClick={()=>onReviewCover(idea.id,ratingUrl,lyricsUrl)}>Fetch evidence &amp; review</button>
+       {screening&&<div className="songbook-screening-result" role="status">
+        <strong>Content review: {screening.decision.toUpperCase()}</strong>
+        <p>{screening.reason}</p>
+        {idea.screeningReport&&<small className="songbook-muted">Rating: {idea.screeningReport.rating} · Checked {dateLabel(idea.screeningReport.checkedAt)}</small>}
+       </div>}
+      </div>
       <div className="songbook-cover-review">
        <label className="songbook-cover-rights">
         Rights to the composition and recording
@@ -361,19 +393,19 @@ export default function SongbookWorkspace({
        </label>
        <div className="songbook-cover-review-actions">
         <button className="btn primary" type="button"
-         disabled={busy||!!voiceUnavailableReason||!coverRights[idea.id]||!coverAcknowledged[idea.id]}
+         disabled={busy||!!voiceUnavailableReason||!screeningAllowed||!coverRights[idea.id]||!coverAcknowledged[idea.id]}
          onClick={()=>{const rights=coverRights[idea.id];if(rights&&coverAcknowledged[idea.id])
           onPrepareCover(idea.id,rights,true);}}>
          Make cover now
         </button>
         <button className="btn" type="button"
-         disabled={busy||!!voiceUnavailableReason||!coverRights[idea.id]||!coverAcknowledged[idea.id]}
+         disabled={busy||!!voiceUnavailableReason||!screeningAllowed||!coverRights[idea.id]||!coverAcknowledged[idea.id]}
          onClick={()=>{const rights=coverRights[idea.id];if(rights&&coverAcknowledged[idea.id])
           onQueueWebAudio(idea.id,rights,true);}}>
          Queue audio for Friday
         </button>
        </div>
-       <p className="songbook-muted">You choose the file for this idea. Automatic imports use only the separate licensed catalog. Use Make cover now to preview in Studio, or queue the approved local recording for an automatic Friday cover.</p>
+       <p className="songbook-muted">Only a clean content review unlocks the next step. You still choose the local recording and confirm rights; this review does not verify copyright or download permission.</p>
       </div>
       <div className="songbook-cover-actions">
        <button className="btn" type="button" onClick={()=>{setCoverSourceError('');void invoke('open_web_source',{url:idea.url}).catch(error=>setCoverSourceError('Could not open the source: '+String(error)));}}>Review source</button>

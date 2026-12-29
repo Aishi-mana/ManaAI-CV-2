@@ -2,12 +2,14 @@ import {streamChat} from './llm';
 import {coverPreferenceInstruction,rankCoverCandidates} from './animeCoverPreference';
 import type {CoverMusicPreference} from './weeklyCovers';
 import {generatedAudioPath} from './musicStudio';
+import {evaluateMusicScreening,type MusicScreeningReport} from './musicScreening';
 import type {CoverRightsBasis} from './coverHandoff';
 
 export interface CoverSearchSource{url:string;title:string;snippets:string[]}
 export interface CoverIdea{
  id:string;createdAt:string;query:string;title:string;url:string;excerpt:string;reason:string;
  approvedAudio?:{path:string;seconds:number;name:string;rightsBasis:CoverRightsBasis;approvedAt:string};
+ screeningReport?:MusicScreeningReport;
 }
 export const COVER_IDEA_LIMIT=20;
 const coverId=/^cover-[a-zA-Z0-9_-]{1,80}$/;
@@ -22,6 +24,21 @@ export function safeCoverUrl(raw:unknown):string{
   return u.toString();
  }catch{return '';}
 }
+function validScreeningReport(raw:unknown):raw is MusicScreeningReport {
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))return false;
+ const v=raw as Record<string,unknown>;
+ const source=(value:unknown)=>{
+  if(typeof value!=='string'||value.length>2048)return false;
+  try{const url=new URL(value);return url.protocol==='https:'&&!!url.hostname&&!url.username&&!url.password&&!url.hash;}
+  catch{return false;}
+ };
+ return (v.rating==='general'||v.rating==='teen'||v.rating==='adult'||v.rating==='unknown')&&
+  source(v.ratingSourceUrl)&&source(v.lyricsSourceUrl)&&
+  typeof v.lyricsReviewed==='boolean'&&typeof v.reviewComplete==='boolean'&&
+  typeof v.explicitSexualContent==='boolean'&&typeof v.hateContent==='boolean'&&
+  typeof v.extremeViolence==='boolean'&&typeof v.checkedAt==='string'&&
+  Number.isFinite(Date.parse(v.checkedAt))&&new Date(v.checkedAt).toISOString()===v.checkedAt;
+}
 export function normalizeCoverIdea(raw:unknown):CoverIdea|undefined{
  if(!raw||typeof raw!=='object'||Array.isArray(raw))return;
  const v=raw as Record<string,unknown>,url=safeCoverUrl(v.url);
@@ -35,11 +52,13 @@ export function normalizeCoverIdea(raw:unknown):CoverIdea|undefined{
   v.approvedAudio as Record<string,unknown>:null;
  const path=generatedAudioPath(approved?.path);
  const seconds=approved?.seconds;
- const accepted=!!path&&typeof seconds==='number'&&Number.isFinite(seconds)&&seconds>0&&seconds<=3600&&
+ const accepted=validScreeningReport(v.screeningReport)&&evaluateMusicScreening(v.screeningReport).decision==='allow'&&
+  !!path&&typeof seconds==='number'&&Number.isFinite(seconds)&&seconds>0&&seconds<=3600&&
   (approved?.rightsBasis==='owned'||approved?.rightsBasis==='licensed'||approved?.rightsBasis==='public-domain')&&
   typeof approved?.approvedAt==='string'&&Number.isFinite(Date.parse(approved.approvedAt));
  return {id:v.id,createdAt:v.createdAt,query:v.query.trim(),title:v.title.trim(),
   url,excerpt:v.excerpt.trim(),reason:v.reason.trim(),
+  ...(validScreeningReport(v.screeningReport)?{screeningReport:v.screeningReport}:{}),
   ...(accepted?{approvedAudio:{path,seconds:seconds as number,
    name:typeof approved!.name==='string'?approved!.name.slice(0,100):'Approved local audio',
    rightsBasis:approved!.rightsBasis as CoverRightsBasis,approvedAt:approved!.approvedAt as string}}:{})};
@@ -51,13 +70,25 @@ export function addCoverIdea<T extends {coverIdeas:CoverIdea[]}>(state:T,raw:Cov
  if(state.coverIdeas.length>=COVER_IDEA_LIMIT)throw Error('Mana’s cover idea shelf is full.');
  return {...state,coverIdeas:[idea,...state.coverIdeas]};
 }
+export function recordCoverScreening<T extends {coverIdeas:CoverIdea[]}>(state:T,id:string,raw?:unknown):T {
+ if(!state.coverIdeas.some(idea=>idea.id===id))throw Error('The cover idea was removed.');
+ const screeningReport=validScreeningReport(raw)?raw:undefined;
+ return {...state,coverIdeas:state.coverIdeas.map(idea=>idea.id===id?{
+  ...idea,approvedAudio:undefined,
+  ...(screeningReport?{screeningReport}:{}),
+  ...(!screeningReport?{screeningReport:undefined}:{}),
+ }:idea)};
+}
 export function approveWebCoverAudio<T extends {coverIdeas:CoverIdea[]}>(state:T,id:string,
  imported:{path:string;seconds:number;name:string},rightsBasis:CoverRightsBasis,now=new Date()):T{
  const path=generatedAudioPath(imported.path);
  if(!path||!Number.isFinite(imported.seconds)||imported.seconds<=0||imported.seconds>3600||
   !['owned','licensed','public-domain'].includes(rightsBasis)||!Number.isFinite(now.getTime()))
   throw Error('A validated local recording and reviewed rights are required.');
- if(!state.coverIdeas.some(idea=>idea.id===id))throw Error('The cover idea was removed.');
+ const target=state.coverIdeas.find(idea=>idea.id===id);
+ if(!target)throw Error('The cover idea was removed.');
+ if(!target.screeningReport||evaluateMusicScreening(target.screeningReport).decision!=='allow')
+  throw Error('Complete a clean music content review before queueing this cover.');
  return {...state,coverIdeas:state.coverIdeas.map(idea=>idea.id===id?{
   ...idea,approvedAudio:{path,seconds:imported.seconds,name:imported.name.slice(0,100),rightsBasis,approvedAt:now.toISOString()},
  }:idea)};

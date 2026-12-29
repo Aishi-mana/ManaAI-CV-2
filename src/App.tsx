@@ -73,7 +73,9 @@ import {exportOpenUtauGuide} from './core/openUtauExport';
 import {loadSongbook,saveSongbook,setSongbookEnabled,dueWeeklySong,reserveWeeklySong,addSongDraft,completeSongAudio,completeSongVoice,markSongAudioError,markSongVoiceError,recordSongbookOutcome,SONGBOOK_LIMIT,type SongbookEntry} from './core/songbook';
 import {prepareWeeklySongIdea} from './core/songbookIdeas';
 import {songMoments,momentPrompt} from './core/songMemories';
-import {addCoverIdea,removeCoverIdea,approveWebCoverAudio,coverSearchQuery,pickCoverSource,type CoverSearchSource} from './core/coverDiscovery';
+import {addCoverIdea,removeCoverIdea,approveWebCoverAudio,recordCoverScreening,safeCoverUrl,coverSearchQuery,pickCoverSource,type CoverSearchSource} from './core/coverDiscovery';
+import {reviewMusicEvidence,type MusicEvidencePage} from './core/musicEvidenceReview';
+import {evaluateMusicScreening} from './core/musicScreening';
 import {planDelivery} from './core/lyricDelivery';
 import {loadWhisper} from './core/whisper';
 import {chooseLocalCover,chooseReadyWebCover,type LocalCoverTrack} from './core/coverSelection';
@@ -1358,13 +1360,64 @@ export default function App() {
     }
   }
 
+  async function reviewCoverEvidence(ideaId:string,ratingUrl:string,lyricsUrl:string){
+    if(!inTauri||!showSongbook||songbookRunning.current||songbookBusy||abortRef.current||
+      busy||reflecting||mediaOccupied()||showSinging||storage.error||llama.status!=='ready'){
+      setSongbookStatus('Start Mana’s local model and finish other activities before reviewing music evidence.');return;
+    }
+    const idea=songbookRef.current.coverIdeas.find(item=>item.id===ideaId);
+    if(!idea)return;
+    const ratingSource=safeCoverUrl(ratingUrl),lyricsSource=safeCoverUrl(lyricsUrl);
+    if(!ratingSource||!lyricsSource){
+      setSongbookStatus('Use two public HTTPS page URLs without credentials or fragments.');return;
+    }
+    const ctrl=new AbortController();
+    songbookController.current=ctrl;songbookRunning.current=true;
+    songbookRunningMode.current='manual';abortRef.current=ctrl;
+    setSongbookBusy(true);setReflecting(true);
+    setSongbookState(recordCoverScreening(songbookRef.current,ideaId));
+    try{
+      setSongbookStatus('Mana is fetching the public rating and metadata page…');
+      const ratingPage=await invoke<MusicEvidencePage>('fetch_music_evidence',{url:ratingSource});
+      if(ctrl.signal.aborted)throw Error('Music evidence review cancelled.');
+      setSongbookStatus('Mana is fetching the public lyrics page…');
+      const lyricsPage=await invoke<MusicEvidencePage>('fetch_music_evidence',{url:lyricsSource});
+      if(ctrl.signal.aborted)throw Error('Music evidence review cancelled.');
+      setSongbookStatus('Mana is reviewing the retrieved evidence with her local model…');
+      const result=await reviewMusicEvidence({ratingPage,lyricsPage,port:llama.port,signal:ctrl.signal});
+      if(ctrl.signal.aborted)throw Error('Music evidence review cancelled.');
+      if(result.report){
+        const current=songbookRef.current.coverIdeas.find(item=>item.id===ideaId);
+        if(!current||current.url!==idea.url)throw Error('The cover idea changed during review.');
+        setSongbookState(recordCoverScreening(songbookRef.current,ideaId,result.report));
+        await flushPersistence();
+      }
+      setSongbookStatus(result.decision==='allow'?
+        'Content review: ALLOW. This source can proceed to your separate rights and local-recording checks.':
+        result.decision==='block'?
+        'Content review: BLOCK. This source cannot proceed to a cover.':
+        'Content review: REVIEW. Evidence was incomplete or uncertain, so this source remains ineligible.');
+    }catch(error){
+      setSongbookStatus(ctrl.signal.aborted?'Music evidence review cancelled. No approval was saved.':
+        'Music evidence review unavailable: '+String(error)+'. This source remains ineligible.');
+    }finally{
+      if(songbookController.current===ctrl)songbookController.current=null;
+      if(abortRef.current===ctrl)abortRef.current=null;
+      songbookRunning.current=false;songbookRunningMode.current=null;
+      setSongbookBusy(false);setReflecting(false);
+    }
+  }
+
   /** Queue only a user-selected, imported, rights-reviewed recording for Friday.
    * The web source page is never treated as an audio download or a license. */
   async function queueWeeklyWebAudio(ideaId:string,rightsBasis:CoverRightsBasis,acknowledged:boolean){
     if(!inTauri||!showSongbook||songbookRunning.current||abortRef.current||
       songbookBusy||storage.error||busy||reflecting||mediaOccupied())return;
     const idea=songbookRef.current.coverIdeas.find(item=>item.id===ideaId);
-    if(!idea||!acknowledged||!['owned','licensed','public-domain'].includes(rightsBasis)){
+    if(!idea||!idea.screeningReport||evaluateMusicScreening(idea.screeningReport).decision!=='allow'){
+      setSongbookStatus('A clean content safety review is required before queueing this cover.');return;
+    }
+    if(!acknowledged||!['owned','licensed','public-domain'].includes(rightsBasis)){
       setSongbookStatus('Review rights for both the composition and the recording first.');return;
     }
     const ctrl=new AbortController();
@@ -1402,6 +1455,9 @@ export default function App() {
       busy||reflecting||mediaOccupied()||showSinging||storage.error)return;
     const idea=songbookRef.current.coverIdeas.find(entry=>entry.id===ideaId);
     if(!idea)return;
+    if(!idea.screeningReport||evaluateMusicScreening(idea.screeningReport).decision!=='allow'){
+      setSongbookStatus('A clean content safety review is required before preparing this cover.');return;
+    }
     if(!acknowledged||!['owned','licensed','public-domain'].includes(rightsBasis)){
       setSongbookStatus('Review rights for both the composition and the recording first.');
       return;
@@ -2771,6 +2827,8 @@ export default function App() {
         }}
         onDiscoverCover={theme=>{lastActivityAt.current=Date.now();void discoverCoverIdea(theme);}}
         onRemoveCoverIdea={id=>{lastActivityAt.current=Date.now();setSongbookState(removeCoverIdea(songbookRef.current,id));}}
+        onReviewCover={(id,ratingUrl,lyricsUrl)=>{lastActivityAt.current=Date.now();void reviewCoverEvidence(id,ratingUrl,lyricsUrl);}}
+        onClearCoverScreening={id=>{lastActivityAt.current=Date.now();setSongbookState(recordCoverScreening(songbookRef.current,id));}}
         onPrepareCover={(id,rights,acknowledged)=>{lastActivityAt.current=Date.now();void prepareReviewedCover(id,rights,acknowledged);}}
         onQueueWebAudio={(id,rights,acknowledged)=>{lastActivityAt.current=Date.now();void queueWeeklyWebAudio(id,rights,acknowledged);}}
         onSelectLocalCoverFolder={()=>{lastActivityAt.current=Date.now();void chooseWeeklyLocalCoverFolder();}}
