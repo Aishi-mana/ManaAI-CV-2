@@ -222,3 +222,25 @@ test('Songbook exposes explicit Like and Skip feedback controls',()=>{
  assert.match(ui,/aria-label="Music taste feedback"/);assert.match(ui,/♥ Like/);assert.match(ui,/>Skip</);
  assert.match(app,/recordCoverFeedback\(songbookRef\.current,id,feedback\)/);
 });
+
+
+test('Saved likes and skips reorder matching discovery candidates without disturbing neutral ties',()=>{
+ const cover=load();
+ const sources=[
+  {title:'Neutral Song',url:'https://example.org/neutral',snippets:[]},
+  {title:'Skipped Song',url:'https://example.org/skipped',snippets:[]},
+  {title:'Liked Song',url:'https://example.org/liked',snippets:[]},
+  {title:'Another Neutral',url:'https://example.org/other',snippets:[]},
+ ];
+ const feedback=[
+  {title:'Skipped Song',url:'https://example.org/skipped',feedback:'skipped'},
+  {title:'Liked Song',url:'https://example.org/liked',feedback:'liked'},
+ ];
+ const ranked=cover.rankCoverSourcesByFeedback(sources,feedback);
+ assert.deepEqual(plain(ranked.map(item=>item.title)),['Liked Song','Neutral Song','Another Neutral','Skipped Song']);
+ assert.deepEqual(plain(cover.rankCoverSourcesByFeedback(sources,[]).map(item=>item.title)),sources.map(item=>item.title));
+});
+test('User-requested discovery does not pass automatic taste feedback into source selection',()=>{
+ const app=fs.readFileSync('src/App.tsx','utf8');
+ assert.match(app,/feedback:requestedByUser\?\[\]:songbookRef\.current\.coverIdeas/);
+});
