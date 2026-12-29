@@ -117,6 +117,8 @@ test('Content screening evidence is persisted, recomputed, and required before q
   path:'C:/AI/ManaAI-CV-2/exports/singing/guide.wav',seconds:20,name:'Guide',
  },'owned');
  assert.equal(approved.coverIdeas[0].approvedAudio.name,'Guide');
+ assert.equal(cover.normalizeCoverIdea({...idea(),approvedAudio:approved.coverIdeas[0].approvedAudio}).approvedAudio,undefined);
+ assert.equal(cover.recordCoverScreening(approved,'cover-example',report).coverIdeas[0].approvedAudio,undefined);
  assert.equal(cover.recordCoverScreening({...reviewed,coverIdeas:[{...reviewed.coverIdeas[0],screeningReport:report}]},
   'cover-example',{...report,rating:'unknown'}).coverIdeas[0].screeningReport.rating,'unknown');
 });
