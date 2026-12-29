@@ -386,3 +386,27 @@ test('Songbook displays the discovery journal from existing saved cover ideas',(
  assert.match(ui,/entry\.reason/);
  assert.match(ui,/entry\.intent/);
 });
+
+
+test('Music journal search finds older discoveries by title, theme, reason, or curiosity',()=>{
+ const cover=load();
+ const ideas=[
+  {...idea('https://example.org/a'),id:'cover-a',title:'Newest Pop Song',query:'summer pop',createdAt:'2026-12-28T00:00:00.000Z'},
+  {...idea('https://example.org/b'),id:'cover-b',title:'Old Anime Opening',query:'classic anime',createdAt:'2026-10-01T00:00:00.000Z',reason:'I want to explore its story.',intent:'I wonder how this opening connects to the series.'},
+  {...idea('https://example.org/c'),id:'cover-c',title:'Quiet Piano',query:'calm mood',createdAt:'2026-11-01T00:00:00.000Z'},
+ ];
+ const title=cover.summarizeMusicDiscoveryJournal(ideas,20,'anime');
+ assert.deepEqual(plain(title.entries.map(entry=>entry.title)),['Old Anime Opening']);
+ assert.equal(cover.summarizeMusicDiscoveryJournal(ideas,20,'story').entries[0].title,'Old Anime Opening');
+ assert.equal(cover.summarizeMusicDiscoveryJournal(ideas,20,'series').entries[0].title,'Old Anime Opening');
+ assert.equal(cover.summarizeMusicDiscoveryJournal(ideas,20,'summer').entries[0].title,'Newest Pop Song');
+ assert.equal(cover.summarizeMusicDiscoveryJournal(ideas,20,'not found').entries.length,0);
+ assert.equal(cover.summarizeMusicDiscoveryJournal(ideas,5,'').entries.length,3);
+});
+test('Songbook journal search is wired to the saved discovery list',()=>{
+ const ui=fs.readFileSync('src/components/SongbookWorkspace.tsx','utf8');
+ assert.match(ui,/journalSearch/);
+ assert.match(ui,/type="search"/);
+ assert.match(ui,/summarizeMusicDiscoveryJournal\(state\.coverIdeas, journalSearch\.trim\(\)\?20:5, journalSearch\)/);
+ assert.match(ui,/No saved discoveries match that search/);
+});
