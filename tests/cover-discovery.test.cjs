@@ -317,6 +317,38 @@ test('Mana source-pick explanations use a warm expressive voice without claiming
 });
 
  
+test('Saved curiosity history is bounded, distinct, and uses only explicit saved intent',()=>{
+ const cover=load();
+ const ideas=[
+  {...idea('https://example.org/a'),intent:'I wonder what story this opening hints at.'},
+  {...idea('https://example.org/b'),id:'cover-b',intent:'I wonder what story this opening hints at.'},
+  {...idea('https://example.org/c'),id:'cover-c',intent:'I hope to explore the folk instruments mentioned here.'},
+  {...idea('https://example.org/d'),id:'cover-d'},
+ ];
+ assert.deepEqual(plain(cover.recentCoverCuriosities(ideas)),[
+  'I wonder what story this opening hints at.',
+  'I hope to explore the folk instruments mentioned here.',
+ ]);
+ assert.deepEqual(plain(cover.recentCoverCuriosities(ideas,1)),['I wonder what story this opening hints at.']);
+ assert.deepEqual(plain(cover.recentCoverCuriosities(ideas,0)),[]);
+});
+test('General discovery receives saved curiosity history but explicit requests do not',async()=>{
+ let payload;
+ const cover=load(async options=>{payload=JSON.parse(options.messages[1].content);options.onToken('{"index":1,"reason":"This page looks interesting."}');});
+ const base={
+  sources:[{url:'https://example.org/new',title:'New Song',snippets:['A song page']}],
+  theme:'new music',name:'Mana',port:8080,signal:new AbortController().signal,
+ };
+ await cover.pickCoverSource({...base,curiosityHistory:['I wonder what story this opening hints at.']});
+ assert.deepEqual(plain(payload.curiosityHistory),['I wonder what story this opening hints at.']);
+ assert.match((await Promise.resolve(cover.coverPickPersonalityInstruction)),/directly stated in the candidate title or excerpt/);
+ await cover.pickCoverSource({...base,curiosityHistory:[]});
+ assert.deepEqual(plain(payload.curiosityHistory),[]);
+});
+test('App passes curiosity history only to general Explore music',()=>{
+ const app=fs.readFileSync('src/App.tsx','utf8');
+ assert.match(app,/curiosityHistory:requestedByUser\?\[\]:recentCoverCuriosities\(songbookRef\.current\.coverIdeas\)/);
+});
 test('Mana discovery intent is saved only when supplied and displayed separately from her pick reason',()=>{
  const cover=load();
  const withIntent=cover.normalizeCoverIdea({...idea(),intent:'I wonder what story this opening hints at.'});

@@ -49,3 +49,8 @@ Mana may occasionally add one small curiosity to a source-pick reason when the c
 ## Mana's discovery intent
 
 Each new cover idea may include a short optional first-person thought describing what Mana hopes to discover about the candidate. The thought must be a modest hope or question grounded in the candidate page title or excerpt, never a factual claim about unheard audio. If the page offers too little context, the field is omitted. Songbook displays this separately from Mana's source-selection reason. Existing saved ideas without the field remain valid. Discovery intent is explanatory only and does not affect ranking, screening, rights, or downloads.
+
+
+## Curiosity continuity
+
+General Explore music may pass up to three distinct, recent saved discovery-intent notes to Mana as lightweight continuity context. Mana may refer back to one only when the current candidate title or excerpt clearly supports the same subject; otherwise she ignores the history. Explicit song requests receive no prior curiosity context. The history is derived only from saved optional intent fields, is bounded, and does not affect candidate ranking, screening, rights, or download eligibility.
