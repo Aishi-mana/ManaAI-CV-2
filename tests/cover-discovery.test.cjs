@@ -267,3 +267,28 @@ test('Songbook shows a compact taste summary only after explicit feedback exists
  assert.match(ui,/Mana's current taste/);
  assert.match(ui,/Based only on your explicit feedback/);
 });
+
+
+test('General discovery gives Mana explicit taste only as exact-match context for her explanation',async()=>{
+ let messages;
+ const cover=load(async options=>{messages=options.messages;options.onToken('{"index":1,"reason":"This matches a song you liked."}');});
+ await cover.pickCoverSource({
+  sources:[{url:'https://example.org/liked',title:'Blue Bird',snippets:['A song page']}],
+  theme:'anime songs',name:'Mana',port:8080,signal:new AbortController().signal,
+  feedback:[{title:'Blue Bird',url:'https://example.org/liked',feedback:'liked'},
+   {title:'Quiet Song',url:'https://example.org/skip',feedback:'skipped'}],
+ });
+ assert.match(messages[0].content,/exactly matches a listed liked or skipped title/);
+ const payload=JSON.parse(messages[1].content);
+ assert.deepEqual(plain(payload.explicitTaste),{likedTitles:['Blue Bird'],skippedTitles:['Quiet Song']});
+ assert.equal(payload.sources[0].title,'Blue Bird');
+});
+test('No-feedback and explicit-request discovery do not invent a taste explanation',async()=>{
+ let payload;
+ const cover=load(async options=>{payload=JSON.parse(options.messages[1].content);options.onToken('{"index":1,"reason":"This page looks interesting."}');});
+ await cover.pickCoverSource({
+  sources:[{url:'https://example.org/new',title:'New Song',snippets:['A song page']}],
+  theme:'new music',name:'Mana',port:8080,signal:new AbortController().signal,feedback:[],
+ });
+ assert.equal(payload.explicitTaste,null);
+});

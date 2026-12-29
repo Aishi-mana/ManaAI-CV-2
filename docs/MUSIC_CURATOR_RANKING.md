@@ -29,3 +29,8 @@ General **Explore music** discovery now applies explicit saved Like/Skip reactio
 ## Mana's taste summary
 
 Songbook now displays a compact summary after at least one saved Like or Skip. It reports the explicit reaction counts and up to three distinct titles for each side. It does not infer genres, moods, language, or musical traits from a title; the summary is descriptive UI only and does not alter safety, rights, or discovery rules.
+
+
+## Taste-aware selection explanations
+
+For general Explore music, Mana receives a small context containing only explicit liked/skipped titles. She may mention that preference in her first-person source-selection reason only when a candidate title exactly matches one of those saved titles. Otherwise she must explain the candidate from its page information without inferring musical traits or claiming the user likes its style. Explicit song requests pass no taste context, preserving request priority. This affects explanation only; ranking, screening, rights, and download rules remain unchanged.
