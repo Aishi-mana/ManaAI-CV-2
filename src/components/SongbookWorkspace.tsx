@@ -355,7 +355,7 @@ export default function SongbookWorkspace({
        <label className="songbook-cover-rights">Rating / metadata page
         <input type="url" value={ratingUrl} disabled={busy} placeholder="https://…" onChange={event=>{
          setScreeningRatingUrl(prev=>({...prev,[idea.id]:event.target.value}));
-         onClearCoverScreening(idea.id);
+         if(idea.screeningReport)onClearCoverScreening(idea.id);
         }}/>
        </label>
        <label className="songbook-cover-rights">Lyrics page
@@ -399,7 +399,7 @@ export default function SongbookWorkspace({
          Make cover now
         </button>
         <button className="btn" type="button"
-         disabled={busy||!!voiceUnavailableReason||!coverRights[idea.id]||!coverAcknowledged[idea.id]}
+         disabled={busy||!!voiceUnavailableReason||!screeningAllowed||!coverRights[idea.id]||!coverAcknowledged[idea.id]}
          onClick={()=>{const rights=coverRights[idea.id];if(rights&&coverAcknowledged[idea.id])
           onQueueWebAudio(idea.id,rights,true);}}>
          Queue audio for Friday
