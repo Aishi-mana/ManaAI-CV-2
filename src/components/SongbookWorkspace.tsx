@@ -45,6 +45,7 @@ interface Props {
  onOpeningPicks:(enabled:boolean)=>void;
  onRemoveCoverIdea:(id:string)=>void;
  onReviewCover:(id:string,ratingUrl:string,lyricsUrl:string)=>void;
+ onFindEvidence:(id:string)=>Promise<{ratingUrl:string;lyricsUrl:string}>;
  onClearCoverScreening:(id:string)=>void;
  onPrepareCover:(id:string,rightsBasis:CoverRightsBasis,acknowledged:boolean)=>void;
  onQueueWebAudio:(id:string,rightsBasis:CoverRightsBasis,acknowledged:boolean)=>void;
@@ -72,7 +73,7 @@ const defaultVersion=(entry:SongbookEntry):AudioVersion=>entry.voiceMixPath?'man
 
 export default function SongbookWorkspace({
  name,state,status,busy,unavailableReason,voiceUnavailableReason,translationStatus,translationBusy,translationDraftUnavailableReason,voiceHandoffUnavailableReason,onCreateTranslation,onDraftTranslation,onEditTranslation,onSaveTranslationVersion,onRestoreTranslationVersion,onRemoveTranslation,
- onImportMelody,onEditMelody,onSeedMelody,onSyncMelody,onReviewMelody,onRemoveMelody,onExportMelody,onPrepareEnglishGuide,onCompose,onComposeAnime,onDiscoverCover,onPublicMusicCover,onOpeningHunt,onOpeningVote,onOpeningPicks,onRemoveCoverIdea,onReviewCover,onClearCoverScreening,onPrepareCover,onQueueWebAudio,onSelectLocalCoverFolder,onApproveLocalCoverFolder,onSetWeeklyCoverEnabled,onSetCoverMusicPreference,onConvertVoice,onStop,onEnable,onCatchUp,onOpenStudio,onClose,
+ onImportMelody,onEditMelody,onSeedMelody,onSyncMelody,onReviewMelody,onRemoveMelody,onExportMelody,onPrepareEnglishGuide,onCompose,onComposeAnime,onDiscoverCover,onPublicMusicCover,onOpeningHunt,onOpeningVote,onOpeningPicks,onRemoveCoverIdea,onReviewCover,onFindEvidence,onClearCoverScreening,onPrepareCover,onQueueWebAudio,onSelectLocalCoverFolder,onApproveLocalCoverFolder,onSetWeeklyCoverEnabled,onSetCoverMusicPreference,onConvertVoice,onStop,onEnable,onCatchUp,onOpenStudio,onClose,
 }:Props){
  const [now,setNow]=useState(()=>new Date());
  const [selectedId,setSelectedId]=useState('');
@@ -364,8 +365,19 @@ export default function SongbookWorkspace({
          if(idea.screeningReport)onClearCoverScreening(idea.id);
         }}/>
        </label>
-       <button className="btn" type="button" disabled={busy||!ratingUrl.trim()||!lyricsUrl.trim()}
-        onClick={()=>onReviewCover(idea.id,ratingUrl,lyricsUrl)}>Fetch evidence &amp; review</button>
+       <div className="songbook-cover-review-actions">
+        <button className="btn" type="button" disabled={busy}
+         onClick={async()=>{setCoverSourceError('');try{
+          const found=await onFindEvidence(idea.id);
+          setScreeningRatingUrl(prev=>({...prev,[idea.id]:found.ratingUrl}));
+          setScreeningLyricsUrl(prev=>({...prev,[idea.id]:found.lyricsUrl}));
+          onReviewCover(idea.id,found.ratingUrl,found.lyricsUrl);
+         }catch(error){setCoverSourceError('Could not find evidence pages: '+String(error));}}}>
+         Find pages &amp; review
+        </button>
+        <button className="btn" type="button" disabled={busy||!ratingUrl.trim()||!lyricsUrl.trim()}
+         onClick={()=>onReviewCover(idea.id,ratingUrl,lyricsUrl)}>Fetch evidence &amp; review</button>
+       </div>
        {screening&&<div className="songbook-screening-result" role="status">
         <strong>Content review: {screening.decision.toUpperCase()}</strong>
         <p>{screening.reason}</p>
