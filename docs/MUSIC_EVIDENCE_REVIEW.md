@@ -38,3 +38,8 @@ The cover inspiration form has a separate **Request this song** action. It searc
 ## User request status
 
 Saved user requests now show a lifecycle label in the Songbook shelf: **Found — awaiting review** before content evidence exists, **Needs review** when evidence is incomplete or uncertain, **Approved** only when the existing screening gate returns allow, and **Blocked** when the report identifies adult or disallowed content. These labels reflect the current screening report; they do not grant recording or composition rights. A search that finds no usable public source is still reported as a discovery failure rather than being saved as a fabricated request entry.
+
+
+## Mana's music taste feedback
+
+Each saved cover idea now has explicit **Like** and **Skip** feedback controls. The selected reaction is stored with that idea in the existing Songbook persistence, can be toggled off by pressing it again, and can be changed to the opposite reaction. The shelf shows aggregate liked/skipped counts. Feedback is a user signal only: it does not change content-safety decisions, rights checks, or automatically approve a recording. Future ranking can use these saved signals to shape discovery without treating silence as dislike.

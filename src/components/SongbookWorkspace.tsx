@@ -45,6 +45,7 @@ interface Props {
  onOpeningVote:(index:number,vote:'more'|'less')=>void;
  onOpeningPicks:(enabled:boolean)=>void;
  onRemoveCoverIdea:(id:string)=>void;
+ onCoverFeedback:(id:string,feedback?:'liked'|'skipped')=>void;
  onReviewCover:(id:string,ratingUrl:string,lyricsUrl:string)=>void;
  onFindEvidence:(id:string)=>Promise<{ratingUrl:string;lyricsUrl:string}>;
  onClearCoverScreening:(id:string)=>void;
@@ -74,7 +75,7 @@ const defaultVersion=(entry:SongbookEntry):AudioVersion=>entry.voiceMixPath?'man
 
 export default function SongbookWorkspace({
  name,state,status,busy,unavailableReason,voiceUnavailableReason,translationStatus,translationBusy,translationDraftUnavailableReason,voiceHandoffUnavailableReason,onCreateTranslation,onDraftTranslation,onEditTranslation,onSaveTranslationVersion,onRestoreTranslationVersion,onRemoveTranslation,
- onImportMelody,onEditMelody,onSeedMelody,onSyncMelody,onReviewMelody,onRemoveMelody,onExportMelody,onPrepareEnglishGuide,onCompose,onComposeAnime,onDiscoverCover,onPublicMusicCover,onOpeningHunt,onOpeningVote,onOpeningPicks,onRemoveCoverIdea,onReviewCover,onFindEvidence,onClearCoverScreening,onPrepareCover,onQueueWebAudio,onSelectLocalCoverFolder,onApproveLocalCoverFolder,onSetWeeklyCoverEnabled,onSetCoverMusicPreference,onConvertVoice,onStop,onEnable,onCatchUp,onOpenStudio,onClose,
+ onImportMelody,onEditMelody,onSeedMelody,onSyncMelody,onReviewMelody,onRemoveMelody,onExportMelody,onPrepareEnglishGuide,onCompose,onComposeAnime,onDiscoverCover,onPublicMusicCover,onOpeningHunt,onOpeningVote,onOpeningPicks,onRemoveCoverIdea,onCoverFeedback,onReviewCover,onFindEvidence,onClearCoverScreening,onPrepareCover,onQueueWebAudio,onSelectLocalCoverFolder,onApproveLocalCoverFolder,onSetWeeklyCoverEnabled,onSetCoverMusicPreference,onConvertVoice,onStop,onEnable,onCatchUp,onOpenStudio,onClose,
 }:Props){
  const [now,setNow]=useState(()=>new Date());
  const [selectedId,setSelectedId]=useState('');
@@ -330,7 +331,7 @@ export default function SongbookWorkspace({
       <h2>Let Mana find something to sing</h2>
       <p className="songbook-muted">Mana can explore music pages across genres and languages. If a page offers a public audio download that works anonymously, the web-cover routine can import it for her; if it only streams or requires payment or login, she keeps the page as inspiration and skips the audio.</p>
      </div>
-     <span className="songbook-small-status">Ideas · {state.coverIdeas.length}</span>
+     <span className="songbook-small-status">Ideas · {state.coverIdeas.length} · Liked {state.coverIdeas.filter(idea=>idea.feedback==='liked').length} · Skipped {state.coverIdeas.filter(idea=>idea.feedback==='skipped').length}</span>
     </div>
     <form className="songbook-cover-form" onSubmit={event=>{event.preventDefault();setCoverSourceError('');onDiscoverCover(coverTheme);}}>
      <label htmlFor="songbook-cover-theme">Song, artist, or music mood</label>
@@ -357,6 +358,10 @@ export default function SongbookWorkspace({
        }[coverRequestStatus(idea)]):"Source to review"}</span>
       <h3>{idea.title}</h3>
       <p className="songbook-cover-reason"><strong>Mana's thought:</strong> {idea.reason}</p>
+      <div className="songbook-cover-actions" aria-label="Music taste feedback">
+       <button className={"btn"+(idea.feedback==='liked'?" primary":"")} type="button" disabled={busy} aria-pressed={idea.feedback==='liked'} onClick={()=>onCoverFeedback(idea.id,idea.feedback==='liked'?undefined:'liked')}>♥ Like</button>
+       <button className={"btn"+(idea.feedback==='skipped'?" primary":"")} type="button" disabled={busy} aria-pressed={idea.feedback==='skipped'} onClick={()=>onCoverFeedback(idea.id,idea.feedback==='skipped'?undefined:'skipped')}>Skip</button>
+      </div>
       {idea.excerpt&&<p className="songbook-cover-excerpt">{idea.excerpt}</p>}
       <div className="songbook-cover-screening">
        <strong>Content safety review</strong>

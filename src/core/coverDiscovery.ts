@@ -9,6 +9,7 @@ export interface CoverSearchSource{url:string;title:string;snippets:string[]}
 export interface CoverIdea{
  id:string;createdAt:string;query:string;title:string;url:string;excerpt:string;reason:string;
  requestedByUser?:boolean;
+ feedback?:'liked'|'skipped';
  approvedAudio?:{path:string;seconds:number;name:string;rightsBasis:CoverRightsBasis;approvedAt:string};
  screeningReport?:MusicScreeningReport;
 }
@@ -66,6 +67,7 @@ export function normalizeCoverIdea(raw:unknown):CoverIdea|undefined{
  return {id:v.id,createdAt:v.createdAt,query:v.query.trim(),title:v.title.trim(),
   url,excerpt:v.excerpt.trim(),reason:v.reason.trim(),
   ...(v.requestedByUser===true?{requestedByUser:true}:{}),
+  ...(v.feedback==='liked'||v.feedback==='skipped'?{feedback:v.feedback}:{}),
   ...(validScreeningReport(v.screeningReport)?{screeningReport:v.screeningReport}:{}),
   ...(accepted?{approvedAudio:{path,seconds:seconds as number,
    name:typeof approved!.name==='string'?approved!.name.slice(0,100):'Approved local audio',
@@ -188,4 +190,14 @@ export async function pickMusicEvidencePage(args:{
  const choice=readEvidencePagePick(output,sources.length);
  if(choice.index===0)throw Error('Mana could not identify a suitable '+args.kind+' evidence page.');
  return sources[choice.index-1];
+}
+
+
+export type CoverFeedback='liked'|'skipped';
+export function recordCoverFeedback<T extends {coverIdeas:CoverIdea[]}>(state:T,id:string,feedback?:CoverFeedback):T{
+ if(!state.coverIdeas.some(idea=>idea.id===id))throw Error('The cover idea was removed.');
+ return {...state,coverIdeas:state.coverIdeas.map(idea=>idea.id===id?{...idea,...(feedback?{feedback}:{feedback:undefined})}:idea)};
+}
+export function coverFeedbackCounts(ideas:CoverIdea[]):{liked:number;skipped:number}{
+ return ideas.reduce((counts,idea)=>{if(idea.feedback==='liked')counts.liked++;if(idea.feedback==='skipped')counts.skipped++;return counts;},{liked:0,skipped:0});
 }
