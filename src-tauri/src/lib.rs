@@ -647,6 +647,7 @@ pub fn run_with_context(context: tauri::Context<tauri::Wry>) {
             public_music::public_music_import,
             music_evidence::fetch_music_evidence,
             web_search::search_web,
+            web_search::search_public_music,
             web_search::open_web_source,
             pause_llama_for_image,
             llama_running,
