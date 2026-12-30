@@ -466,7 +466,7 @@ export default function SongbookWorkspace({
        <button className="btn" type="button" onClick={onOpenStudio} disabled={busy}>Music Studio</button>
        <button className="btn" type="button" onClick={()=>onRemoveCoverIdea(idea.id)} disabled={busy}>Remove idea</button>
       </div>
-      <small className="songbook-muted">Saved {dateLabel(idea.createdAt)} · Source only; no audio imported</small>
+      <small className="songbook-muted">Saved {dateLabel(idea.createdAt)} · public downloads are kept in public/downloaded-songs</small>
      </article>;})}
     </div>}
     {coverSourceError&&<p className="msg-error" role="alert">{coverSourceError}</p>}
