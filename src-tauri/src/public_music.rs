@@ -3,6 +3,7 @@
 use serde_json::json;
 use sha2::{Digest, Sha256};
 use std::{net::IpAddr, process::{Command, Stdio}, fs, io::{Cursor, Read, Write}, path::Path};
+use tauri::Manager;
 use zip::ZipArchive;
 
 const PAGE_LIMIT: usize = 8_000_000;
@@ -311,6 +312,77 @@ pub async fn public_music_import(url: String, title: Option<String>, evidence: O
             }
         }
         Err(last_error)
+    }).await.map_err(|e| e.to_string())?
+}
+
+
+/// Download audio from a public YouTube video for a user-directed personal cover workflow.
+/// yt-dlp is fetched from its official release endpoint on first use; FFmpeg is Mana's
+/// existing local installation. Playlists are deliberately disabled.
+#[tauri::command]
+pub async fn youtube_audio_import(app: tauri::AppHandle, url: String, title: Option<String>) -> Result<serde_json::Value, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let parsed = tauri::Url::parse(&url).map_err(|_| "Enter a valid YouTube video URL.")?;
+        let host = parsed.host_str().unwrap_or_default().trim_start_matches("www.").to_ascii_lowercase();
+        if parsed.scheme() != "https" || !matches!(host.as_str(), "youtube.com" | "m.youtube.com" | "music.youtube.com" | "youtu.be")
+            || parsed.username() != "" || parsed.password().is_some()
+        {
+            return Err("Only public YouTube video URLs are supported.".into());
+        }
+        let app_dir = app.path().app_data_dir().map_err(|e| e.to_string())?.join("tools");
+        fs::create_dir_all(&app_dir).map_err(|e| format!("Cannot prepare the YouTube audio helper: {e}"))?;
+        let extractor = app_dir.join("yt-dlp.exe");
+        if !extractor.is_file() {
+            let mut download = Command::new("curl.exe");
+            #[cfg(windows)] { use std::os::windows::process::CommandExt; download.creation_flags(0x08000000); }
+            let result = download.args(["--disable", "--fail", "--location", "--silent", "--show-error",
+                "--connect-timeout", "10", "--max-time", "120", "--max-filesize", "30000000",
+                "--noproxy", "*", "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe",
+                "--output"]).arg(&extractor).stdin(Stdio::null()).output()
+                .map_err(|e| format!("Could not start the YouTube helper download: {e}"))?;
+            if !result.status.success() || !extractor.is_file() {
+                let _ = fs::remove_file(&extractor);
+                return Err("Could not install yt-dlp from its official GitHub release. Check internet access and retry.".into());
+            }
+        }
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().ok_or("Could not locate Mana's project folder.")?;
+        let folder = root.join("public").join("downloaded-songs");
+        fs::create_dir_all(&folder).map_err(|e| format!("Could not create public\\downloaded-songs: {e}"))?;
+        let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)
+            .map_err(|e| e.to_string())?.as_nanos();
+        let stem = safe_download_stem(title.as_deref().unwrap_or("YouTube song"));
+        let output_template = folder.join(format!("{stem}-{stamp}.%(ext)s"));
+        let ffmpeg = Path::new(r"C:\AI\Applio\ffmpeg.exe");
+        if !ffmpeg.is_file() { return Err("Mana's local FFmpeg is missing at C:\\AI\\Applio\\ffmpeg.exe.".into()); }
+        let mut command = Command::new(&extractor);
+        command.args(["--no-playlist", "--extract-audio", "--audio-format", "mp3",
+            "--audio-quality", "0", "--ffmpeg-location"])
+            .arg(ffmpeg)
+            .args(["--no-progress", "--no-warnings", "--no-call-home", "--print", "after_move:filepath", "--output"])
+            .arg(&output_template).arg(parsed.as_str())
+            .stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
+        #[cfg(windows)] { use std::os::windows::process::CommandExt; command.creation_flags(0x08000000); }
+        let output = command.output().map_err(|e| format!("Could not start YouTube audio extraction: {e}"))?;
+        if !output.status.success() {
+            let detail = String::from_utf8_lossy(&output.stderr).chars().take(700).collect::<String>();
+            return Err(format!("YouTube audio extraction failed: {detail}"));
+        }
+        let printed = String::from_utf8_lossy(&output.stdout);
+        let downloaded = printed.lines().rev().map(str::trim).find(|line| !line.is_empty())
+            .map(Path::new).ok_or("yt-dlp did not report the downloaded audio file.")?.to_path_buf();
+        if !downloaded.is_file() || downloaded.extension().and_then(|v| v.to_str()) != Some("mp3") {
+            return Err("YouTube extraction did not produce the expected MP3 file.".into());
+        }
+        let meta = downloaded.metadata().map_err(|e| e.to_string())?;
+        if meta.len() < 2048 || meta.len() > AUDIO_LIMIT as u64 {
+            let _ = fs::remove_file(&downloaded);
+            return Err("The extracted YouTube audio must be between 2 KB and 64 MB.".into());
+        }
+        let imported = crate::singing::import_track(downloaded.to_string_lossy().into_owned(), false)?;
+        let mut result = imported;
+        result["downloadedPath"] = json!(downloaded.to_string_lossy().to_string());
+        result["name"] = json!(title.unwrap_or_else(|| downloaded.file_stem().and_then(|s| s.to_str()).unwrap_or("YouTube song").to_string()));
+        Ok(result)
     }).await.map_err(|e| e.to_string())?
 }
 
