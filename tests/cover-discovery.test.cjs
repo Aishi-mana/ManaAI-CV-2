@@ -80,18 +80,20 @@ test('No relevant source fails without saving a fabricated cover',async()=>{
   theme:'piano',name:'Mana',port:8080,signal:new AbortController().signal,
  }),/did not find/);
 });
-test('Cover discovery uses existing local search and stores source only',()=>{
+test('Manual cover discovery searches for and invokes the public audio downloader',()=>{
  const app=fs.readFileSync('src/App.tsx','utf8');
- assert.match(app,/invoke<CoverSearchSource\[\]>\('search_web',\{query\}\)/);
- assert.match(app,/pickCoverSource\(/);
- assert.match(app,/setSongbookState\(next\)/);
- assert.doesNotMatch(app.slice(app.indexOf('async function discoverCoverIdea'),app.indexOf('async function convertRecordedSongToManaVoice')),/invoke\('singing_start'|invoke\('original_song_start'/);
+ const discover=app.slice(app.indexOf('async function discoverCoverIdea'),app.indexOf('async function convertRecordedSongToManaVoice'));
+ assert.match(discover,/invoke<CoverSearchSource\\[\\]>\\('search_web',\\{query\\}\\)/);
+ assert.match(discover,/free public audio download MP3 OGG FLAC WAV M4A/);
+ assert.match(discover,/pickCoverSource\\(/);
+ assert.match(discover,/public_music_import/);
+ assert.match(discover,/public\\/downloaded-songs/);
+ assert.match(discover,/content and rights review/);
+ assert.doesNotMatch(discover,/invoke\\('singing_start'|invoke\\('original_song_start'/);
  const ui=fs.readFileSync('src/components/SongbookWorkspace.tsx','utf8');
  assert.match(ui,/open_web_source/);
  assert.match(ui,/Find a cover idea/);
- assert.match(ui,/Source only; no audio imported/);
 });
-
 test('Previously saved pages are excluded before numbering choices',async()=>{
  const cover=load(async options=>options.onToken('{"index":1,"reason":"New song"}'));
  const sources=['old','new'].map(title=>({title,url:'https://example.org/'+title,snippets:[title]}));
