@@ -46,3 +46,7 @@ Weekly discovery now searches several public music catalogs and preference-aware
 Weekly public music discovery uses a dedicated SearXNG parser rather than the shared general web-search parser. It accepts title-only HTTPS music results (search engines frequently omit snippets), deduplicates them, and returns up to 20 candidates per query. Other web-search features retain their existing stricter parser and result limits.
 
 The dedicated public-music SearXNG query is not restricted to the general category, allowing configured music/catalog engines in other categories to contribute results. Other app web searches retain their original category restriction.
+
+## Anime opening and ending discovery
+
+When anime openings are enabled or an anime preference is selected, Mana can ask her local model to suggest a real anime title and one of its opening/ending songs, then search the web using the anime title, song and artist together. This is only a discovery lead: search results and fetched rating/lyrics pages must still verify the song context and pass the existing screening checks. Search also includes public ZIP/OST archive queries. The importer already supports publicly linked ZIP files: it safely extracts only supported audio entries, ignores paths and non-audio files, enforces entry and expanded-size limits, and saves each extracted track under `public/downloaded-songs/`. A public ZIP still must be anonymously downloadable without payment or login.
