@@ -62,3 +62,7 @@ Weekly discovery now checks these five catalogs in strict priority order before 
 ## Downloading versus singing clearance
 
 The Friday routine now saves an eligible public audio/ZIP download to `public/downloaded-songs/` and persists its discovery record before attempting rating and lyrics evidence searches. Missing evidence therefore no longer prevents the requested download from being kept. It does still prevent automatic singing: a track must pass the existing fetched-page content screening and explicit rights approval before it can be queued for a cover. An unreviewed download remains an ordinary local file and is not automatically played or sung.
+
+## Large catalog page handling
+
+The native importer now scans at most the first 8 MB of a non-audio catalog page for ordinary public download anchors rather than rejecting the entire page when it exceeds the HTML inspection limit. This accommodates large catalog pages while keeping HTML parsing bounded; it does not execute page scripts or bypass login/payment restrictions. Audio and ZIP files continue to be detected by signature before HTML parsing.
