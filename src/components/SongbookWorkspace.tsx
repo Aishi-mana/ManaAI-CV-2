@@ -467,7 +467,7 @@ export default function SongbookWorkspace({
        <button className="btn" type="button" onClick={()=>onRemoveCoverIdea(idea.id)} disabled={busy}>Remove idea</button>
       </div>
       <small className="songbook-muted">Saved {dateLabel(idea.createdAt)} · Source only; no audio imported</small>
-     </article>)}
+     </article>;})}
     </div>}
     {coverSourceError&&<p className="msg-error" role="alert">{coverSourceError}</p>}
    </section>
