@@ -165,7 +165,10 @@ test('Evidence discovery is optional and never bypasses fetched-page review',()=
  assert.match(app,/parental advisory explicit clean version/);
  assert.match(app,/album content advisory age rating parental guide/);
  assert.match(app,/ratingBatches\.flat\(\)/);
- assert.match(app,/search_web',\{query:subject\+' song lyrics'/);
+ assert.match(app,/const lyricsQueries=\[/);
+ assert.match(app,/official lyrics/);
+ assert.match(app,/song lyrics full text/);
+ assert.match(app,/lyricsBatches\.flat\(\)/);
  assert.match(app,/pickMusicEvidencePage\(/);
  assert.match(ui,/onReviewCover\(idea\.id,found\.ratingUrl,found\.lyricsUrl\)/);
  assert.match(ui,/Find pages &amp; review/);
@@ -533,4 +536,16 @@ test('Rating evidence selection keeps merged results from all targeted searches'
  sources[10]={url:'https://example.org/advisory',title:'Album parental advisory',snippets:['Explicit content advisory']};
  assert.equal(cover.verifiedCoverSources(sources).length,5);
  assert.equal(cover.verifiedCoverSources(sources,15).length,12);
+});
+
+test('Lyrics evidence selection falls back to a relevant public lyrics candidate',async()=>{
+ const cover=load(async options=>options.onToken('{"index":0,"reason":"No confident model pick."}'));
+ const sources=[
+  {url:'https://example.org/other',title:'Artist biography',snippets:['About the artist']},
+  {url:'https://example.org/lyrics',title:'Example Song lyrics',snippets:['Full song lyrics and translation']},
+ ];
+ const picked=await cover.pickMusicEvidencePage({
+  sources,songTitle:'Example Song',kind:'lyrics',port:8080,signal:new AbortController().signal,
+ });
+ assert.equal(picked.url,'https://example.org/lyrics');
 });
