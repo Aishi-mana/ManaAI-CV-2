@@ -249,8 +249,8 @@ export default function SongbookWorkspace({
     <div className="songbook-cover-heading">
      <div>
       <span className="songbook-eyebrow">MANA'S WEEKLY COVERS</span>
-      <h2>Two little stages each week</h2>
-      <p className="songbook-muted">One local song on Tuesday, one web-discovered song on Friday. Both are optional, at noon in {state.weeklyCovers.timeZone}; Mana works only while open and idle.</p>
+      <h2>Four download days and three singing days</h2>
+      <p className="songbook-muted">Mana searches and downloads on Monday, Wednesday, Friday and Sunday. She chooses and sings from your selected folder on Tuesday, Thursday and Saturday. Both schedules are optional, at noon in {state.weeklyCovers.timeZone}; Mana works only while open and idle.</p>
      </div>
      <span className="songbook-small-status">Off by default</span>
     </div>
@@ -283,21 +283,21 @@ export default function SongbookWorkspace({
         Selected: {state.weeklyCovers.local.folder}
        </p>}
       <label className="songbook-toggle">
-       <span>Weekly local cover</span>
+       <span>Three weekly singing sessions</span>
        <input type="checkbox" checked={state.weeklyCovers.local.enabled}
         disabled={busy||!state.weeklyCovers.local.folder} onChange={event=>onSetWeeklyCoverEnabled('local',event.target.checked)}/>
       </label>
-      <p className="songbook-muted">Next Tuesday: {scheduleDateLabel(nextCoverDay(state.weeklyCovers,'local',now))} · 12:00</p>
+      <p className="songbook-muted">Next singing session: {scheduleDateLabel(nextCoverDay(state.weeklyCovers,'local',now))} · 12:00</p>
      </article>
      <article className="songbook-weekly-card">
-      <span className="songbook-eyebrow">FRIDAY · WEB</span>
+      <span className="songbook-eyebrow">MON · WED · FRI · SUN · DOWNLOAD</span>
       <h3>From her discoveries</h3>
       <p className="songbook-muted">Queued recordings come first. When the queue is empty, Mana can search across the web for music she likes. She imports only audio files offered through a public download link that works without payment or login; listening-only pages, paid or premium sources, and login-required downloads are skipped.</p>
       <span className="songbook-tag is-sung">{
        state.coverIdeas.filter(idea=>!!idea.approvedAudio&&!state.weeklyCovers.records.some(record=>record.sourceUrl===idea.url)).length
       } queued recordings</span>
       <label className="songbook-toggle">
-       <span>Weekly web cover</span>
+       <span>Four weekly download sessions</span>
        <input type="checkbox" checked={state.weeklyCovers.web.enabled} disabled={busy}
         onChange={event=>onSetWeeklyCoverEnabled('web',event.target.checked)}/>
       </label>
@@ -318,8 +318,8 @@ export default function SongbookWorkspace({
          aria-pressed={a.vote===v} onClick={()=>onOpeningVote(i,v)}>{a.vote===v?'✓ ':''}{v==='more'?'More like this':'Less like this'}</button>)}
        </div>)}
       </details>}
-      <button className="btn" disabled={busy} onClick={onPublicMusicCover} type="button">Find and sing free public music now</button>
-      <p className="songbook-muted">Next Friday: {scheduleDateLabel(nextCoverDay(state.weeklyCovers,'web',now))} · 12:00</p>
+      <button className="btn" disabled={busy} onClick={onPublicMusicCover} type="button">Search and download free public music</button>
+      <p className="songbook-muted">Next download session: {scheduleDateLabel(nextCoverDay(state.weeklyCovers,'web',now))} · 12:00</p>
      </article>
     </div>
     {(status||state.weeklyCovers.lastOutcome)&&<section className="songbook-cover-progress" aria-live="polite" aria-label="Public music search progress">
