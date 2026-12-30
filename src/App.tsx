@@ -1993,7 +1993,7 @@ export default function App() {
           const usedUrls=new Set([
             ...scheduled.records.filter(record=>record.kind==='web')
               .map(record=>record.sourceUrl).filter((url):url is string=>!!url),
-            ...songbookRef.current.coverIdeas.map(idea=>idea.url),
+            ...songbookRef.current.coverIdeas.filter(idea=>!!idea.approvedAudio||idea.reason.includes('Public audio downloaded anonymously')).map(idea=>idea.url),
           ]);
           const candidates:Array<{id:string;url:string;title:string;reason:string}>=[];
           const normalized=(value:string)=>value.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -2014,7 +2014,8 @@ export default function App() {
           };
           discoveryBatches.flat().forEach(addCandidate);
           songbookRef.current.coverIdeas.forEach(idea=>{
-            if(!idea.approvedAudio)addCandidate({url:idea.url,title:idea.title,snippets:[idea.excerpt,idea.reason]});
+            if(!idea.approvedAudio&&!idea.reason.includes('Public audio downloaded anonymously'))
+              addCandidate({url:idea.url,title:idea.title,snippets:[idea.excerpt,idea.reason]});
           });
           if(!candidates.length){
             reportSongbook('Catalog searches returned no usable candidates. Trying two broad general-index searches…');
@@ -2070,7 +2071,10 @@ export default function App() {
           if(existingIdea){
             setSongbookStatus('Download succeeded. Attaching the new audio to the existing discovery…');
           }else{
-            const idea=addCoverIdea(songbookRef.current,{
+            const currentBook=songbookRef.current;
+            const availableBook=currentBook.coverIdeas.length>=20
+              ?{...currentBook,coverIdeas:currentBook.coverIdeas.slice(0,19)}:currentBook;
+            const idea=addCoverIdea(availableBook,{
               id:ideaId,createdAt:new Date().toISOString(),
               query:preferenceTheme,title:track.title,url:track.url,
               excerpt:track.reason.slice(0,850),
