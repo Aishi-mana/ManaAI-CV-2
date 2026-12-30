@@ -575,3 +575,8 @@ test('Weekly music discovery uses the dedicated expanded SearXNG command',()=>{
  assert.match(rust,/snippet\.is_empty\(\) \{ vec!\[\] \}/);
  assert.match(lib,/web_search::search_public_music/);
 });
+
+test('Dedicated public music search is not restricted to general SearXNG category',()=>{
+ const rust=fs.readFileSync('src-tauri/src/web_search.rs','utf8');
+ assert.match(rust,/else if !music \{\s*args\.extend\(\["--data-urlencode"\.into\(\), "categories=general"\.into\(\)\]\);/);
+});
