@@ -259,12 +259,14 @@ fn import_bytes(bytes: Vec<u8>, title: &str, source_url: &str, download_url: &st
 }
 
 #[tauri::command]
-pub async fn public_music_import(url: String, title: Option<String>, evidence: Option<String>) -> Result<serde_json::Value, String> {
+pub async fn public_music_import(url: String, title: Option<String>, evidence: Option<String>, allow_archive: Option<bool>) -> Result<serde_json::Value, String> {
     tauri::async_runtime::spawn_blocking(move || {
         let page_url = public_https(&url)?;
         let evidence = evidence.unwrap_or_default();
+        let allow_archive = allow_archive.unwrap_or(false);
         let page = fetch(page_url.as_str(), AUDIO_LIMIT)?;
         if zip_signature(&page) {
+            if !allow_archive { return Err("This result is an audio archive, not a verified single song. Archives are skipped to avoid unrelated or instrumental tracks.".into()); }
             let name = title.as_deref().filter(|s| !s.trim().is_empty()).unwrap_or("Public music archive");
             if !public_download_context(&format!("download {}", evidence)) {
                 return Err("A ZIP archive needs a public download listing. Paid or unclear sources are skipped.".into());
@@ -296,6 +298,7 @@ pub async fn public_music_import(url: String, title: Option<String>, evidence: O
                 Ok(bytes) => {
                     let name = title.as_deref().filter(|s| !s.trim().is_empty()).unwrap_or(&label);
                     if zip_signature(&bytes) {
+                        if !allow_archive { last_error = "The download is a multi-track archive, not a verified single song. Archives are skipped.".into(); continue; }
                         return import_audio_zip(bytes, name, page_url.as_str(), &download_url);
                     }
                     if audio_signature(&bytes).is_none() {
