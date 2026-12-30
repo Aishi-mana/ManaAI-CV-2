@@ -40,3 +40,5 @@ Public web discovery is available even when the selected singing voice is not re
 If the first content-rating search is inconclusive, weekly discovery now runs several targeted searches for parental advisories, explicit/clean labels, and album-level content metadata. Candidate selection may use a conservative keyword fallback, but every selected page is still fetched and independently reviewed; this does not bypass the content-safety gate.
 
 Evidence fetching now allows public HTML pages up to 5 MB while extracting at most 12,000 visible characters. Rating and lyrics discovery each combine multiple targeted searches and retain up to 15 candidates; conservative keyword fallback can select a candidate page, but the fetched page must still pass the independent content review before any download is allowed.
+
+Weekly discovery now searches several public music catalogs and preference-aware download queries in parallel, then merges and deduplicates their results. Saved discoveries that have not yet been approved or used can be retried on later runs; only sources already used in a completed weekly cover are excluded from reuse.
