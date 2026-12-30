@@ -3769,3 +3769,10 @@ Two complete-sheet attempts used only Soren’s approved standing sprite and Lun
 - Added three targeted lyrics searches (official lyrics, full-text lyrics, and song/artist lyrics) and combined their results. Evidence candidate selection now retains up to 15 results for both rating and lyrics.
 - Added conservative metadata-keyword fallback for lyrics candidates, alongside the rating fallback. This only selects a candidate for subsequent fetch; the actual page content must still pass Mana's existing fetched-page review. No safety gate is bypassed.
 - Added regression tests for lyrics fallback and expanded search variants. Runtime/build verification is pending; successful audio download is not yet established.
+
+## 2026-12-30 — Broaden the first-stage weekly music source search
+
+- User reported repeated weekly discovery failures ending with `No new public music source pages were found. Nothing was downloaded.` This occurs before content-rating/lyrics evidence selection and before the public audio importer.
+- Replaced the single generic source query with four parallel targeted searches: preference-aware free public audio, Free Music Archive, Pixabay music, and Musopen public-domain recordings. Results are merged and URL-deduplicated.
+- Fixed an overly strict exclusion rule: previously every URL already present in the cover-idea shelf was discarded, even if that saved discovery had never been used or downloaded. The candidate pool now excludes only URLs already used in a completed weekly web-cover record, and re-adds saved discoveries that have no approved audio so a prior failed evidence attempt can be retried.
+- Added regression coverage for multi-source discovery, saved-unused retry candidates, and used-record exclusion. Runtime/build verification remains pending; no successful audio download is claimed.
