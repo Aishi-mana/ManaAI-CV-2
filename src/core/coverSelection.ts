@@ -118,7 +118,7 @@ export async function suggestAnimeSongSearch(args:{
  let value:unknown;
  try{value=JSON.parse(result.trim());}catch{throw Error('Mana could not suggest a verifiable anime song search.');}
  const item=value&&typeof value==='object'&&!Array.isArray(value)?value as Record<string,unknown>:{};
- const clean=(v:unknown,max:number)=>typeof v==='string'?v.trim().replace(/\\s+/g,' ').slice(0,max):'';
+ const clean=(v:unknown,max:number)=>typeof v==='string'?v.trim().replace(/\s+/g,' ').slice(0,max):'';
  const anime=clean(item.anime,100),song=clean(item.song,120),artist=clean(item.artist,100),reason=clean(item.reason,220);
  if(!anime||!song||!artist||!reason)throw Error('Mana returned an incomplete anime song search idea.');
  return {anime,song,artist,reason};
