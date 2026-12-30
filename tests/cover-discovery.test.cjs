@@ -561,7 +561,7 @@ test('Weekly public music discovery searches multiple sources and retries saved 
  assert.match(body,/site:musopen\.org\/music\//);
  assert.match(body,/site:jamendo\.com\/track/);
  assert.match(body,/site:archive\.org\/details\/audio/);
- assert.match(body,/site:soundcloud\.com/);
+ assert.doesNotMatch(body,/site:soundcloud\.com/);
  assert.match(body,/for\(const query of \[\.\.\.priorityQueries/);
  assert.match(body,/discoveryBatches\.flat\(\)\.forEach\(addCandidate\)/);
  assert.match(body,/songbookRef\.current\.coverIdeas\.forEach/);
