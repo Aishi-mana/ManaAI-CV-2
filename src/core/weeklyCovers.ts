@@ -16,7 +16,7 @@ export interface OpeningAttempt{
 export interface WeeklyCovers{
  timeZone:string;
  musicPreference:CoverMusicPreference;
- local:{enabled:boolean;enabledAt:string|null;folder:string;rightsApproved:boolean;used:string[];lastSlot?:{week:string;at:string}};
+ local:{enabled:boolean;enabledAt:string|null;folder:string;used:string[];lastSlot?:{week:string;at:string}};
  web:{hunt?:{round:number;next:string};explored?:OpeningAttempt[];openingPicks?:boolean;retryAt?:string;enabled:boolean;enabledAt:string|null;lastSlot?:{week:string;at:string}};
  records:WeeklyCoverRecord[];
  lastOutcome?:{at:string;message:string};
@@ -47,7 +47,7 @@ export function advanceOpeningSearch(state:WeeklyCovers,now=Date.now()):WeeklyCo
  return {...state,web:{...state.web,hunt:{round,next:new Date(now+delay*60000).toISOString()}}};
 }
 export function defaultWeeklyCovers(timeZone='Asia/Singapore'):WeeklyCovers{
- return {timeZone,musicPreference:'any',local:{enabled:false,enabledAt:null,folder:'',rightsApproved:false,used:[]},
+ return {timeZone,musicPreference:'any',local:{enabled:false,enabledAt:null,folder:'',used:[]},
   web:{enabled:false,enabledAt:null},records:[]};
 }
 export function validateWeeklyCovers(value:unknown,timeZone='Asia/Singapore'):WeeklyCovers{
@@ -60,13 +60,12 @@ export function validateWeeklyCovers(value:unknown,timeZone='Asia/Singapore'):We
   typeof x.why==='string'&&['unconfirmed','eligible','miss'].includes(x.result)?
    [{song:x.song,show:x.show,why:x.why.slice(0,140),result:x.result,...(x.vote==='more'||x.vote==='less'?{vote:x.vote}:{})}]:[]):[];
  const folder=folderName(local.folder)?local.folder:'';
- const rightsApproved=!!folder&&local.rightsApproved===true;
  const atLocal=stamp(local.enabledAt)?local.enabledAt:null;
  const atWeb=stamp(web.enabledAt)?web.enabledAt:null;
  const state:WeeklyCovers={
   timeZone:zone,musicPreference:validCoverMusicPreference(raw.musicPreference)?raw.musicPreference:'any',
-  local:{enabled:local.enabled===true&&rightsApproved&&!!atLocal,enabledAt:atLocal,
-   folder,rightsApproved,used:stringSet(local.used,100),...(lastSlot(local.lastSlot)?{lastSlot:lastSlot(local.lastSlot)}:{})},
+  local:{enabled:local.enabled===true&&!!folder&&!!atLocal,enabledAt:atLocal,
+   folder,used:stringSet(local.used,100),...(lastSlot(local.lastSlot)?{lastSlot:lastSlot(local.lastSlot)}:{})},
   web:{...(web.openingPicks===true&&validHunt(web.hunt)?{hunt:web.hunt}:{}),...(explored.length?{explored}:{}),...(web.openingPicks===true?{openingPicks:true}:{}),...(stamp(web.retryAt)&&lastSlot(web.lastSlot)?{retryAt:web.retryAt}:{}),
    enabled:web.enabled===true&&!!atWeb,enabledAt:atWeb,...(lastSlot(web.lastSlot)?{lastSlot:lastSlot(web.lastSlot)}:{})},
   records:[],
@@ -102,24 +101,19 @@ export function setCoverMusicPreference(state:WeeklyCovers,preference:CoverMusic
 }
 export function configureWeeklyCover(state:WeeklyCovers,kind:WeeklyCoverKind,enabled:boolean,now=new Date()):WeeklyCovers{
  if(!Number.isFinite(now.getTime()))throw Error('Invalid cover schedule time.');
- if(kind==='local'&&enabled&&(!state.local.folder||!state.local.rightsApproved))
-  throw Error('Choose and approve a local folder before scheduling covers.');
+ if(kind==='local'&&enabled&&!state.local.folder)
+  throw Error('Choose a local music folder before scheduling covers.');
  if(state[kind].enabled===enabled)return state;
  return {...state,[kind]:{...state[kind],enabled,enabledAt:enabled?now.toISOString():null}};
 }
 export function setLocalCoverFolder(state:WeeklyCovers,folder:string):WeeklyCovers{
  if(!folderName(folder))throw Error('Choose a valid Windows music folder.');
- return {...state,local:{...state.local,folder,rightsApproved:false,enabled:false,enabledAt:null,used:[]}};
-}
-export function approveLocalCoverFolder(state:WeeklyCovers,approved:boolean):WeeklyCovers{
- if(!state.local.folder)throw Error('Choose a local music folder first.');
- return {...state,local:{...state.local,rightsApproved:approved,enabled:approved?state.local.enabled:false,
-  enabledAt:approved?state.local.enabledAt:null}};
+ return {...state,local:{...state.local,folder,enabled:false,enabledAt:null,used:[]}};
 }
 export function dueWeeklyCover(state:WeeklyCovers,kind:WeeklyCoverKind,now=new Date()):string|null{
  const cfg=state[kind];
  if(!cfg.enabled||!cfg.enabledAt||!Number.isFinite(now.getTime())||
-   (kind==='local'&&(!state.local.folder||!state.local.rightsApproved)))return null;
+   (kind==='local'&&!state.local.folder))return null;
  const local=journalClock(now,state.timeZone);
  const today=new Date(local.date+'T12:00:00Z');
  const week=new Date(today);week.setUTCDate(week.getUTCDate()-week.getUTCDay());
