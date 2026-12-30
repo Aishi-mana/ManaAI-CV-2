@@ -624,6 +624,9 @@ test('Weekly anime preference asks Mana for a real OP or ED search lead and sear
  assert.match(body,/opening ending vocal song MP3 public download/);
  assert.match(body,/allowArchive:false/);
  assert.match(body,/recentSongs:recentSongNames/);
+ assert.match(body,/The exact-song searches returned no usable pages/);
+ assert.match(body,/free music download MP3 public vocal songs/);
+ assert.match(body,/after broad fallback searches/);
  assert.match(body,/No repeat was downloaded/);
  assert.match(body,/downloadedPath/);
 });
