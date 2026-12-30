@@ -105,3 +105,8 @@ The local folder setup no longer asks for an extra rights checkbox in this perso
 - Optional local singing sessions are scheduled for Tuesday, Thursday and Saturday at noon. They choose an unused supported audio file from the selected folder and create the cover separately.
 - Both schedules remain opt-in and run only while Mana is open and idle. Each scheduled day is reserved independently so a missed day does not block the other days in the same week, and a task does not repeat on the same day after it has been reserved.
 - The download workflow still requires a publicly offered audio download. It does not rip arbitrary YouTube streams; creator-authorized downloads or other public download links are the supported path.
+
+
+### Search reliability update (2026-12-31)
+
+Music searches now explicitly use SearXNG's `general` category, the same index category used by Mana's working ordinary web search. The previous music-only request omitted the category parameter, which could leave a customized SearXNG instance searching an empty default category. Scheduled downloads now use broad catalog queries instead of generated exact-song/artist queries with restrictive vocal and negative-term filters. Every scheduled web slot performs a fresh download search even when a cleared recording is already queued; it never switches into singing. Previously saved source URLs are excluded to reduce repeats. A successful file download is reported immediately and is left in the selected music folder for a separate local singing day.
