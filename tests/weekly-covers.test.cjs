@@ -197,3 +197,19 @@ test('Scheduled web sessions always search and download fresh music instead of s
  assert.match(app,/const usedUrls=new Set\(\[/);
  assert.match(rust,/categories=general/);
 });
+
+
+test('Public music discovery uses default SearXNG engines and supports YouTube audio extraction',()=>{
+ const app=fs.readFileSync('src/App.tsx','utf8');
+ const search=fs.readFileSync('src-tauri/src/web_search.rs','utf8');
+ const importer=fs.readFileSync('src-tauri/src/public_music.rs','utf8');
+ const lib=fs.readFileSync('src-tauri/src/lib.rs','utf8');
+ assert.match(search,/else if !music/);
+ assert.match(search,/Music search intentionally leaves categories and engines unset/);
+ assert.match(app,/search_web',\{query:youtubeQuery,videos:true\}/);
+ assert.match(app,/isYouTube\?'youtube_audio_import':'public_music_import'/);
+ assert.match(importer,/yt-dlp\/yt-dlp\/releases\/latest\/download\/yt-dlp\.exe/);
+ assert.match(importer,/--no-playlist/);
+ assert.match(importer,/public.*downloaded-songs/);
+ assert.match(lib,/public_music::youtube_audio_import/);
+});
