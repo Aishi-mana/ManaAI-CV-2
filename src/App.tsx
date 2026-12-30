@@ -78,7 +78,7 @@ import {reviewMusicEvidence,type MusicEvidencePage} from './core/musicEvidenceRe
 import {evaluateMusicScreening} from './core/musicScreening';
 import {planDelivery} from './core/lyricDelivery';
 import {loadWhisper} from './core/whisper';
-import {chooseLocalCover,chooseReadyWebCover,type LocalCoverTrack} from './core/coverSelection';
+import {chooseLocalCover,chooseReadyWebCover,suggestAnimeSongSearch,type LocalCoverTrack} from './core/coverSelection';
 import {advanceOpeningSearch,configureWeeklyCover,setCoverMusicPreference,setLocalCoverFolder,approveLocalCoverFolder,dueWeeklyCover,reserveWeeklyCover,retryWebDiscovery,recordWeeklyCover,recordCoverOutcome,type WeeklyCoverKind} from './core/weeklyCovers';
 import {prepareCoverHandoff,type CoverHandoff,type CoverRightsBasis} from './core/coverHandoff';
 import {loadCustomVoice,singingVoiceReference} from './core/customVoice';
@@ -1949,11 +1949,28 @@ export default function App() {
             scheduled.musicPreference==='english-anime'?'English anime songs':
             scheduled.musicPreference==='japanese-anime'?'Japanese anime songs':'songs from any genre, artist and language';
           setSongbookStatus('Mana is exploring '+preferenceTheme+' and looking for free public downloads…');
+          let animeIdea:Awaited<ReturnType<typeof suggestAnimeSongSearch>>|undefined;
+          if(scheduled.web.openingPicks||scheduled.musicPreference!=='any'){
+            try{
+              animeIdea=await suggestAnimeSongSearch({
+                name:settings.charName,port:llama.port,signal:ctrl.signal,
+                preference:scheduled.musicPreference,mood:stateMood(companion.state),
+              });
+            }catch(error){
+              if(ctrl.signal.aborted)throw error;
+              reportSongbook('Anime-song suggestion was unavailable; continuing broad music discovery.');
+            }
+          }
           const discoveryQueries=[
             'free public music download MP3 OGG FLAC '+preferenceTheme,
             'free music archive free download songs MP3',
             'Pixabay music free download audio songs',
             'Musopen public domain music download recordings',
+            'anime opening ending OST ZIP MP3 public download',
+            ...(animeIdea?[
+              '"'+animeIdea.song+'" "'+animeIdea.anime+'" "'+animeIdea.artist+'" download',
+              '"'+animeIdea.anime+'" opening ending song OST ZIP download',
+            ]:[]),
           ];
           const discoveryBatches=await Promise.all(discoveryQueries.map(query=>
             invoke<CoverSearchSource[]>('search_public_music',{query})));
@@ -1987,7 +2004,9 @@ export default function App() {
           if(!track||ctrl.signal.aborted)throw Error('No public music source selected.');
 
           // Scheduled downloads must pass the same fetched-page content review as Songbook.
-          const subject=track.title.trim();
+          const subject=animeIdea
+            ?animeIdea.song+' — '+animeIdea.anime+' ('+animeIdea.artist+')'
+            :track.title.trim();
           setSongbookStatus('Finding age-rating and lyrics evidence for '+subject+'…');
           const ratingQueries=[
             subject+' song parental advisory explicit clean version',
@@ -2027,8 +2046,8 @@ export default function App() {
           const ideaId='cover-'+uid();
           const idea=addCoverIdea(songbookRef.current,{
             id:ideaId,createdAt:new Date().toISOString(),
-            query:preferenceTheme,title:track.title,url:track.url,
-            excerpt:track.reason.slice(0,850),reason:'Selected for Friday discovery; content review completed before download.',
+            query:preferenceTheme,title:animeIdea?subject:track.title,url:track.url,
+            excerpt:track.reason.slice(0,850),reason:'Selected for Friday discovery; '+(animeIdea?animeIdea.reason+' ':'')+'content review completed before download.',
           });
           const reviewed=recordCoverScreening(idea,ideaId,screening.report);
           setSongbookState(reviewed);
@@ -2037,12 +2056,16 @@ export default function App() {
             throw Error('Scheduled song did not pass content screening ('+screening.decision+'). No audio was downloaded.');
 
           setSongbookStatus('Content review passed. Checking that '+track.title+' offers a free public audio download…');
-          const imported=await invoke<{path:string;seconds:number;name:string}>(
-            'public_music_import',{url:track.url,title:track.title,evidence:track.reason+' '+track.title});
+          const imported=await invoke<{path:string;seconds:number;name:string;downloadedPath?:string;archiveSongs?:number;archiveAdditionalSongs?:number;archiveNote?:string}>(
+            'public_music_import',{url:track.url,title:animeIdea?subject:track.title,
+              evidence:track.reason+' '+track.title+' '+(animeIdea?animeIdea.anime+' '+animeIdea.song+' '+animeIdea.artist:'')+' public download ZIP audio'});
           if(ctrl.signal.aborted||!Number.isFinite(imported.seconds)||imported.seconds<1||imported.seconds>3600)
             throw Error('The public audio download could not be imported.');
+          if(!imported.downloadedPath)throw Error('The importer did not confirm a saved file in public/downloaded-songs.');
           source=generatedAudioPath(imported.path);
-          sourceLabel=imported.name||track.title;
+          sourceLabel=imported.name||subject;
+          if(imported.archiveSongs&&imported.archiveSongs>1)
+            setSongbookStatus('Extracted '+imported.archiveSongs+' audio tracks from the public ZIP; saved them in public/downloaded-songs. Preparing '+sourceLabel+' first…');
           title=sourceLabel.slice(0,94)+' · Mana cover';
           sourceUrl=track.url;
           reason='Content screening passed; public download fetched anonymously without an account, subscription or payment.';
