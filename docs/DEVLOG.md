@@ -3852,3 +3852,8 @@ Two complete-sheet attempts used only Soren’s approved standing sprite and Lun
 
 - The visible activity trace showed the weekly web-cover path reaching `public_music_import`, then reporting `That cover source is already saved.` Inspection confirmed the duplicate exception came later, when `addCoverIdea` tried to create a second discovery for a URL already in the Songbook. The native importer runs before that exception, so the downloaded audio may already have been written to `public/downloaded-songs`; the final UI error was misleading and did not prove the download failed.
 - Updated the handoff to reuse the existing discovery ID when the source URL is already saved, preserve the successful download, and continue the content-evidence workflow. Added a regression test. Runtime verification requires rebuilding the desktop app.
+
+## 2026-12-30 — Hotfix URL normalization syntax
+
+- The first duplicate-discovery fix introduced an invalid JavaScript regular-expression literal while trimming trailing URL slashes. Vite reported `Invalid regular expression flag` at `src/App.tsx` before the app could load.
+- Replaced that expression with straightforward string-based URL normalization (remove fragment, then trim trailing slashes), avoiding regex escaping entirely. The duplicate-record reuse behavior is unchanged. Rebuild/HMR should now parse the file; runtime download verification remains pending.
