@@ -309,7 +309,7 @@ export default function SongbookWorkspace({
          aria-pressed={a.vote===v} onClick={()=>onOpeningVote(i,v)}>{a.vote===v?'✓ ':''}{v==='more'?'More like this':'Less like this'}</button>)}
        </div>)}
       </details>}
-      <button className="btn" disabled={busy||!!voiceUnavailableReason} onClick={onPublicMusicCover} type="button">Find and sing free public music now</button>
+      <button className="btn" disabled={busy} onClick={onPublicMusicCover} type="button">Find and sing free public music now</button>
       <p className="songbook-muted">Next Friday: {scheduleDateLabel(nextCoverDay(state.weeklyCovers,'web',now))} · 12:00</p>
      </article>
     </div>
