@@ -485,6 +485,9 @@ test('Friday automatic downloads persist audio before optional evidence screenin
  assert.ok(download>=0&&persist>download&&rating>persist&&review>rating&&screeningPersist>review&&gate>screeningPersist,
   'public audio must be saved before evidence lookup; screening remains required before singing');
  assert.match(app,/Evidence lookup is a singing-clearance gate, not a download gate/);
+ const subjectDeclaration=app.indexOf('const subject=animeIdea',download);
+ const subjectUse=app.indexOf("for '+subject",subjectDeclaration);
+ assert.ok(subjectDeclaration>download&&subjectUse>subjectDeclaration,'selected song subject must be defined before status and import use');
  assert.match(app,/Downloaded audio was retained, but content screening returned/);
  assert.match(app,/evaluateMusicScreening\(idea\.screeningReport\)\.decision==='allow'/);
 });
