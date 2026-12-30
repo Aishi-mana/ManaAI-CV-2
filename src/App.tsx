@@ -1561,8 +1561,9 @@ export default function App() {
       setSongbookStatus('Searching public music downloads for '+request+'…');
       const sources=await invoke<CoverSearchSource[]>('search_public_music',{query});
       if(ctrl.signal.aborted)throw Error('Cover exploration stopped.');
+      setSongbookStatus('Search completed: SearXNG returned '+sources.length+' result(s).');
       if(!sources.length)throw Error('SearXNG returned no music results for this search.');
-      setSongbookStatus('Mana is choosing a source and checking its public download…');
+      setSongbookStatus('Asking Mana to rank '+sources.length+' result(s) and select promising public music pages…');
       const chosen=await pickCoverSource({
         sources,exclude:songbookRef.current.coverIdeas.map(i=>i.url),theme:request,
         name:settings.charName,port:llama.port,signal:ctrl.signal,preference,
@@ -1571,6 +1572,7 @@ export default function App() {
       });
       if(ctrl.signal.aborted)throw Error('Cover exploration stopped.');
       const normalizeSourceUrl=(value:string)=>safeCoverUrl(value)?.replace(/#.*$/,'').replace(/\/$/,'')??'';
+      setSongbookStatus('Mana selected: '+chosen.source.title+'. Preparing fresh download candidates…');
       const existing=new Set(songbookRef.current.coverIdeas.map(i=>normalizeSourceUrl(i.url)).filter(Boolean));
       const seen=new Set<string>();
       const candidates=[...sources,...[chosen.source]]
@@ -1581,6 +1583,7 @@ export default function App() {
           if(!key||existing.has(key)||seen.has(key))return false;
           seen.add(key);return true;
         }).slice(0,10);
+      setSongbookStatus('Prepared '+candidates.length+' fresh candidate(s). Starting anonymous HTTPS download checks…');
       let imported:{path:string;seconds:number;name:string;downloadedPath?:string}|undefined;
       let downloadedSource=chosen.source;
       let downloadError='No search result offered a usable public audio download.';
@@ -1600,9 +1603,11 @@ export default function App() {
         }catch(error){
           if(ctrl.signal.aborted)throw error;
           downloadError=String(error);
+          setSongbookStatus('Candidate '+(index+1)+' failed: '+candidate.title+' — '+downloadError);
         }
       }
       if(imported){
+        setSongbookStatus('Download validated: '+(imported.name||downloadedSource.title)+'. Saving the audio and discovery record…');
         const next=addCoverIdea(songbookRef.current,{
           id:'cover-'+uid(),createdAt:new Date().toISOString(),
           query:request,title:downloadedSource.title,url:downloadedSource.url,
