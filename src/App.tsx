@@ -1559,9 +1559,13 @@ export default function App() {
       const preference=requestedByUser?'any':songbookRef.current.weeklyCovers.musicPreference;
       const query=coverSearchQuery(request,preference)+' free public audio download MP3 OGG FLAC WAV M4A';
       setSongbookStatus('Searching public music downloads for '+request+'…');
-      const sources=await invoke<CoverSearchSource[]>('search_public_music',{query});
+      const [catalogSources,youtubeSources]=await Promise.all([
+        invoke<CoverSearchSource[]>('search_public_music',{query}),
+        invoke<CoverSearchSource[]>('search_web',{query:request+' full song audio',videos:true}),
+      ]);
       if(ctrl.signal.aborted)throw Error('Cover exploration stopped.');
-      setSongbookStatus('Search completed: SearXNG returned '+sources.length+' result(s).');
+      const sources=[...catalogSources,...youtubeSources];
+      setSongbookStatus('Search completed: '+catalogSources.length+' public music page(s) and '+youtubeSources.length+' YouTube video(s).');
       if(!sources.length)throw Error('SearXNG returned no music results for this search.');
       setSongbookStatus('Asking Mana to rank '+sources.length+' result(s) and select promising public music pages…');
       const chosen=await pickCoverSource({
@@ -1592,8 +1596,10 @@ export default function App() {
         const candidate=candidates[index];
         setSongbookStatus('Checking public download '+(index+1)+' of '+candidates.length+': '+candidate.title+'…');
         try{
+          const isYouTube=/^https:\/\/(?:www\.)?(?:youtube\.com|youtu\.be|music\.youtube\.com)\//i.test(candidate.url);
           const result=await invoke<{path:string;seconds:number;name:string;downloadedPath?:string}>(
-            'public_music_import',{
+            isYouTube?'youtube_audio_import':'public_music_import',
+            isYouTube?{url:candidate.url,title:candidate.title}:{
               url:candidate.url,title:candidate.title,
               evidence:[candidate.title,...candidate.snippets,'public download'].join(' ').slice(0,1800),
             });
