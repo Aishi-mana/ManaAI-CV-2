@@ -74,3 +74,7 @@ Public download buttons often redirect to a CDN or object-storage URL. The impor
 ## Duplicate discovery handling
 
 Manual discovery normalizes saved and candidate URLs before duplicate filtering and checks up to ten fresh candidates. It only creates a new discovery record after the native importer confirms a validated saved audio file. Failed download attempts no longer try to save an already-known source, so the actual importer failure remains visible.
+
+## Visible search and download progress
+
+The Songbook displays a live current status and an expandable timestamped history of public music search steps. It reports SearXNG result counts, Mana's source selection, fresh candidate counts, each download attempt and failure reason, validated audio, and save completion. The history retains the latest 30 status changes.
