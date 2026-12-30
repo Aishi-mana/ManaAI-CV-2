@@ -186,7 +186,7 @@ export async function pickMusicEvidencePage(args:{
  if(!sources.length)throw Error('No safe public evidence pages were found. Try another search.');
  let output='';
  const purpose=args.kind==='rating'?
-  'a page that explicitly states an age/content rating or parental content advisory for this specific song or its release':
+  'a page likely to contain a verifiable content advisory, explicit/clean label, age rating, or parental guidance for this specific song or its release':
   'a page containing the lyrics for this specific song (not a search page, video, or unrelated song)';
  await streamChat({
   port:args.port,signal:args.signal,temperature:.1,maxTokens:120,rejectTruncated:true,
@@ -198,8 +198,20 @@ export async function pickMusicEvidencePage(args:{
  });
  if(args.signal.aborted)throw Error('Evidence page discovery cancelled.');
  const choice=readEvidencePagePick(output,sources.length);
- if(choice.index===0)throw Error('Mana could not identify a suitable '+args.kind+' evidence page.');
- return sources[choice.index-1];
+ if(choice.index>0)return sources[choice.index-1];
+ // Search snippets often omit the rating badge itself. If Mana cannot rank a
+ // candidate, use conservative metadata keywords to choose a page for the
+ // fetched-page reviewer; the reviewer still must verify the actual evidence.
+ if(args.kind==='rating'){
+  const terms=/\\b(parental advisory|parental guide|content advisory|age rating|content rating|explicit|clean version|explicit lyrics|rated)\\b/i;
+  const ranked=sources.map((source,index)=>({
+   source,index,
+   score:(terms.test(source.title+' '+source.snippets.join(' '))?2:0)+
+    (/\\b(album|single|track|song)\\b/i.test(source.title)?1:0),
+  })).filter(item=>item.score>=2).sort((a,b)=>b.score-a.score);
+  if(ranked.length)return ranked[0].source;
+ }
+ throw Error('Mana could not identify a suitable '+args.kind+' evidence page after checking '+sources.length+' search results.');
 }
 
 
