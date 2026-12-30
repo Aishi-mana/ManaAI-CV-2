@@ -1874,11 +1874,21 @@ export default function App() {
   }
 
   async function runCover(kind:WeeklyCoverKind,week:string,manual:boolean){
-    if(!inTauri||songbookRunning.current||abortRef.current||llama.status!=='ready'||
-      busy||reflecting||mediaOccupied()||storage.error||sketchbookPlanning.current||
-      sketchbookJob||showSinging||!initiativeRef.current.studio||
-      initiativeRef.current.studio.projects.length>=STUDIO_PROJECT_LIMIT){
-      if(manual)setSongbookStatus('Music Studio is full or busy. Check the model and available space.');
+    const manualBlock=!inTauri?'This action requires the Mana desktop app.':
+      songbookRunning.current||abortRef.current?'Another Songbook task is already running.':
+      llama.status!=='ready'?'Mana’s local chat model is not ready.':
+      busy||reflecting||mediaOccupied()?'Mana is busy with another activity.':
+      storage.error?'Songbook storage is unavailable.':
+      sketchbookPlanning.current||sketchbookJob?'Sketchbook is currently working.':
+      showSinging?'Close Music Studio singing before starting a web cover.':
+      !initiativeRef.current.studio?'Music Studio has not finished initializing.':
+      initiativeRef.current.studio.projects.length>=STUDIO_PROJECT_LIMIT?'Music Studio project storage is full.':'';
+    if(manual)setSongbookStatus(manualBlock||'Starting public music search…');
+    if(manualBlock){
+      if(manual){
+        const book=songbookRef.current;
+        setSongbookState({...book,weeklyCovers:recordCoverOutcome(book.weeklyCovers,manualBlock)});
+      }
       return;
     }
     let scheduled=songbookRef.current.weeklyCovers;
@@ -2148,7 +2158,10 @@ export default function App() {
         return;
       }
       if(manual){
-        setSongbookStatus(ctrl.signal.aborted?'Public music cover stopped.':'Public music cover unavailable: '+String(error));
+        const msg=ctrl.signal.aborted?'Public music cover stopped.':'Public music cover unavailable: '+String(error);
+        const book=songbookRef.current;
+        setSongbookState({...book,weeklyCovers:recordCoverOutcome(book.weeklyCovers,msg)});
+        setSongbookStatus(msg);
         return;
       }
       const current=songbookRef.current.weeklyCovers;
