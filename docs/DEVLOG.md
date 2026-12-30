@@ -3878,3 +3878,11 @@ Two complete-sheet attempts used only Soren’s approved standing sprite and Lun
 - Scheduled web discovery now asks Mana to avoid recent Songbook/download titles, rejects repeated suggestions, requires search-result text to match the selected song and its anime or artist, and filters instrumental/karaoke/backing-track/off-vocal/score/cover listings.
 - Scheduled imports now reject ZIP/multi-track archives and require a single audio file, avoiding bulk extraction of unrelated or instrumental album tracks. The native importer retains opt-in archive support for callers that explicitly pass allowArchive: true; default is false.
 - Updated regression tests for the folder flow, relevance filters and archive rejection. Desktop build and runtime verification remain pending.
+
+
+## 2026-12-31 — Broad fallback for empty public music searches
+
+- The latest desktop screenshot showed every strict catalog/anime query returning zero SearXNG results. The search service was not proven broken; the query strategy was too narrow and had no final broad retry.
+- Added a final fallback pass with four ordinary-language public music queries covering free vocal MP3 downloads, anime openings, Creative Commons vocal songs and independent artists. If exact-song queries return no usable candidate, Mana now broadens discovery instead of immediately ending the task.
+- The final failure message now distinguishes a genuinely empty set after broad fallback from an importer/download failure. No download is claimed unless the native importer confirms it.
+- Added a regression assertion for the broad fallback. Desktop runtime verification remains pending.
