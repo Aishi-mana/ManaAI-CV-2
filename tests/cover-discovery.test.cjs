@@ -550,23 +550,22 @@ test('Lyrics evidence selection falls back to a relevant public lyrics candidate
  assert.equal(picked.url,'https://example.org/lyrics');
 });
 
-test('Weekly public music discovery searches multiple sources and retries saved unused pages',()=>{
+test('Weekly public music discovery checks five preferred catalogs before broad fallback',()=>{
  const app=fs.readFileSync('src/App.tsx','utf8');
  const start=app.indexOf('async function runCover(');
  const end=app.indexOf('// Local songs on Tuesday',start);
  const body=app.slice(start,end);
- assert.match(body,/const priorityQueries=\[/);
- assert.match(body,/site:freemusicarchive\.org music free download MP3/);
- assert.match(body,/site:pixabay\.com\/music\//);
- assert.match(body,/site:musopen\.org\/music\//);
- assert.match(body,/site:jamendo\.com\/track/);
- assert.match(body,/site:archive\.org\/details\/audio/);
- assert.doesNotMatch(body,/site:soundcloud\.com/);
- assert.match(body,/for\(const query of \[\.\.\.priorityQueries/);
- assert.match(body,/discoveryBatches\.flat\(\)\.forEach\(addCandidate\)/);
- assert.match(body,/songbookRef\.current\.coverIdeas\.forEach/);
- assert.match(body,/usedUrls\.has\(url\)/);
- assert.doesNotMatch(body,/existingUrls\.has\(safeCoverUrl\(item\.url\)\)/);
+ assert.match(body,/const prioritySites=\[/);
+ for(const site of ['Free Music Archive','Pixabay Music','Internet Archive Audio','Bandcamp','SoundClick']){
+  assert.ok(body.includes("name:'"+site+"'"),'missing preferred source '+site);
+ }
+ assert.match(body,/for\(const site of prioritySites\)await runMusicQuery/);
+ assert.ok(body.indexOf('for(const site of prioritySites)')<body.indexOf('for(const \[index,query\] of specialtyQueries'));
+ assert.ok(body.indexOf('for(const \[index,query\] of specialtyQueries')<body.indexOf('for(const \[index,query\] of animeQueries'));
+ assert.match(body,/queryDiagnostics/);
+ assert.match(body,/No new usable public music pages were found/);
+ assert.doesNotMatch(body,/site:freemusicarchive/);
+ assert.doesNotMatch(body,/site:pixabay/);
 });
 
 test('Weekly music discovery uses the dedicated expanded SearXNG command',()=>{
