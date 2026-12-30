@@ -3908,3 +3908,12 @@ Two complete-sheet attempts used only Soren’s approved standing sprite and Lun
 - Windows desktop build and test suite have not been run here. Rebuild and run one manual search first; the next diagnostic should now show non-zero results from the general index if its engines are available.
 
 - Follow-up hardening: each scheduled search now tries up to five distinct candidate pages if an earlier result is listening-only or has no accessible audio; it reports the per-candidate reason. Previously downloaded source URLs are excluded without blocking ordinary saved inspirations, and the 20-item idea shelf rotates its oldest entry rather than turning a successful file save into an error.
+
+
+## 2026-12-31 — Restore default music search and add YouTube audio extraction
+
+- The latest user run still showed zero results after the previous change. Rechecked the exact SearXNG request path: the music query was still being forced into `categories=general`, while the user's known-working direct SearXNG request used the default engine/category selection. Removed that forced category from music searches; normal non-music web search retains its existing general-category behavior.
+- Added a dedicated YouTube video-engine query to scheduled music discovery using the existing `search_web` command with `videos=true`. YouTube results now join the same candidate ranking and repeat-avoidance flow as other public music sources.
+- Added `youtube_audio_import`: on first use it retrieves the official yt-dlp Windows executable from its official GitHub release URL into the app data tools directory, uses Mana's existing local FFmpeg executable to extract a single MP3 (playlists disabled), saves it under `public/downloaded-songs`, and imports it through the existing singing pipeline. Registered the command in Tauri and routed YouTube candidate URLs to it; other public music pages retain the existing importer.
+- Added a regression test for default SearXNG music search, YouTube video-engine discovery, yt-dlp extraction and command registration. Updated the public music guide.
+- Build and runtime validation are still pending; this environment does not have the user's Windows app/runtime or local FFmpeg installation. The next local test should show nonzero YouTube candidates if the configured SearXNG YouTube engine is enabled, then report a specific yt-dlp/FFmpeg extraction error if the helper cannot complete.
