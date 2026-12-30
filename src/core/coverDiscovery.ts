@@ -202,15 +202,18 @@ export async function pickMusicEvidencePage(args:{
  // Search snippets often omit the rating badge itself. If Mana cannot rank a
  // candidate, use conservative metadata keywords to choose a page for the
  // fetched-page reviewer; the reviewer still must verify the actual evidence.
- if(args.kind==='rating'){
-  const terms=/\\b(parental advisory|parental guide|content advisory|age rating|content rating|explicit|clean version|explicit lyrics|rated)\\b/i;
-  const ranked=sources.map((source,index)=>({
-   source,index,
-   score:(terms.test(source.title+' '+source.snippets.join(' '))?2:0)+
-    (/\\b(album|single|track|song)\\b/i.test(source.title)?1:0),
-  })).filter(item=>item.score>=2).sort((a,b)=>b.score-a.score);
-  if(ranked.length)return ranked[0].source;
- }
+ const ranked=sources.map((source,index)=>{
+  const text=source.title+' '+source.snippets.join(' ');
+  const songTerms=args.songTitle.toLocaleLowerCase().split(/\\s+/).filter(term=>term.length>2);
+  const titleMatches=songTerms.filter(term=>text.toLocaleLowerCase().includes(term)).length;
+  const ratingTerms=/\\b(parental advisory|parental guide|content advisory|age rating|content rating|explicit|clean version|explicit lyrics|rated)\\b/i;
+  const lyricTerms=/\\b(lyrics|lyric|songtext|歌詞|letra)\\b/i;
+  const score=args.kind==='rating'?
+   (ratingTerms.test(text)?3:0)+(/\\b(album|single|track|song)\\b/i.test(source.title)?1:0)+titleMatches:
+   (lyricTerms.test(text)?3:0)+titleMatches;
+  return {source,index,score};
+ }).filter(item=>item.score>=(args.kind==='rating'?2:3)).sort((a,b)=>b.score-a.score);
+ if(ranked.length)return ranked[0].source;
  throw Error('Mana could not identify a suitable '+args.kind+' evidence page after checking '+sources.length+' search results.');
 }
 
