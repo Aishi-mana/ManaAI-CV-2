@@ -185,7 +185,9 @@ fn parse_music_sources(body: &[u8]) -> Result<Vec<WebSource>, String> {
         .map_err(|_| "Unexpected local SearXNG response during music discovery.")?;
     let mut seen = std::collections::HashSet::new();
     Ok(response.results.into_iter().filter_map(|result| {
-        let url = web_url(&result.url).ok()?;
+        let mut url = web_url(&result.url).ok()?;
+        // Some SearXNG engines still publish legacy HTTP result URLs. Try the equivalent HTTPS endpoint.
+        if url.scheme() == "http" && url.set_scheme("https").is_err() { return None; }
         if url.scheme() != "https" || url.as_str().len() > 2048 || !seen.insert(url.to_string()) {
             return None;
         }
