@@ -36,3 +36,5 @@ The manual search controls also show an immediate inline acknowledgement and dis
 The weekly Find and sing free public music now action uses a separate web-cover path from the manual cover-inspiration search. Its manual path persists exact prerequisite blockers and search/download failures as the latest cover activity, preventing an earlier SearXNG error from remaining visible after a later attempt.
 
 Public web discovery is available even when the selected singing voice is not ready; search and anonymous download do not depend on voice configuration. The weekly button stays disabled only while another Songbook task is busy, and its starting/failure status is persisted to the visible latest-cover activity.
+
+If the first content-rating search is inconclusive, weekly discovery now runs several targeted searches for parental advisories, explicit/clean labels, and album-level content metadata. Candidate selection may use a conservative keyword fallback, but every selected page is still fetched and independently reviewed; this does not bypass the content-safety gate.
