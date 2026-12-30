@@ -89,4 +89,11 @@ The Songbook clears the search/download step history when a new operation starts
 
 ## Scheduled downloads and local-cover setup
 
-A scheduled web-cover task reports a confirmed file saved in `public/downloaded-songs` as a successful download even if later content screening cannot be completed. That does not clear the track for singing: screening and rights review remain separate gates. A completed download is not retried automatically, avoiding duplicate archive files. The Tuesday local-cover toggle requires selecting a folder and explicitly confirming permission to use both its compositions and recordings.
+A scheduled web-cover task reports a confirmed file saved in `public/downloaded-songs` as a successful download even if later content screening cannot be completed. That does not clear the track for singing: screening and rights review remain separate gates. A completed download is not retried automatically, avoiding duplicate archive files. The Tuesday local-cover toggle requires only selecting a folder; no additional checkbox is required.
+
+
+## Avoiding unrelated or instrumental downloads
+
+Scheduled anime-opening discovery now includes recent Songbook/download titles in Mana's selection prompt and rejects an exact repeat. Search results must mention the selected song plus its anime or artist, and listings labeled instrumental, karaoke, backing track, off-vocal, background music, score, or cover are skipped. Scheduled imports accept a verified single audio file only; ZIP/multi-track archives are rejected because their contents can be unrelated instrumentals even when the search result title looks relevant. The download filename must not be treated as proof of the embedded track metadata.
+
+The local folder setup no longer asks for an extra rights checkbox in this personal project. Selecting the folder is sufficient to enable Tuesday's schedule.
