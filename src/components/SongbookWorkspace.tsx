@@ -80,6 +80,13 @@ export default function SongbookWorkspace({
 }:Props){
  const [now,setNow]=useState(()=>new Date());
  const [selectedId,setSelectedId]=useState('');
+ const [coverProgress,setCoverProgress]=useState<string[]>([]);
+ const lastCoverStatus=useRef('');
+ useEffect(()=>{
+  if(!status||status===lastCoverStatus.current)return;
+  lastCoverStatus.current=status;
+  setCoverProgress(items=>[...items,{at:new Date().toLocaleTimeString(),message:status}].slice(-30));
+ },[status]);
  const [search,setSearch]=useState('');
  const [coverTheme,setCoverTheme]=useState('');
  const [journalSearch,setJournalSearch]=useState('');
@@ -313,7 +320,13 @@ export default function SongbookWorkspace({
       <p className="songbook-muted">Next Friday: {scheduleDateLabel(nextCoverDay(state.weeklyCovers,'web',now))} · 12:00</p>
      </article>
     </div>
-    {state.weeklyCovers.lastOutcome&&<p className="songbook-muted" role="status">Latest cover activity: {state.weeklyCovers.lastOutcome.message}</p>}
+    {(status||state.weeklyCovers.lastOutcome)&&<section className="songbook-cover-progress" aria-live="polite" aria-label="Public music search progress">
+     <p className="songbook-muted" role="status"><strong>{busy?'Mana is working: ':'Latest cover activity: '}</strong>{status||state.weeklyCovers.lastOutcome?.message}</p>
+     {coverProgress.length>0&&<details open={busy}>
+      <summary>Search and download steps ({coverProgress.length})</summary>
+      <ol>{coverProgress.map((step,index)=><li key={index}><time>{step.at}</time> — {step.message}</li>)}</ol>
+     </details>}
+    </section>}
     {state.weeklyCovers.records.length>0&&<details className="songbook-cover-history">
      <summary>Mana's finished weekly covers ({state.weeklyCovers.records.length})</summary>
      <div className="songbook-cover-history-list">{state.weeklyCovers.records.map(record=>
