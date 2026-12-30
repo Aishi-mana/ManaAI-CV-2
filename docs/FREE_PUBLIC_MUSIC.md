@@ -44,3 +44,5 @@ Evidence fetching now allows public HTML pages up to 5 MB while extracting at mo
 Weekly discovery now searches several public music catalogs and preference-aware download queries in parallel, then merges and deduplicates their results. Saved discoveries that have not yet been approved or used can be retried on later runs; only sources already used in a completed weekly cover are excluded from reuse.
 
 Weekly public music discovery uses a dedicated SearXNG parser rather than the shared general web-search parser. It accepts title-only HTTPS music results (search engines frequently omit snippets), deduplicates them, and returns up to 20 candidates per query. Other web-search features retain their existing stricter parser and result limits.
+
+The dedicated public-music SearXNG query is not restricted to the general category, allowing configured music/catalog engines in other categories to contribute results. Other app web searches retain their original category restriction.
