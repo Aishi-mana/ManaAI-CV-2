@@ -294,6 +294,10 @@ export default function SongbookWorkspace({
        <input type="checkbox" checked={state.weeklyCovers.local.enabled}
         disabled={busy||!state.weeklyCovers.local.rightsApproved} onChange={event=>onSetWeeklyCoverEnabled('local',event.target.checked)}/>
       </label>
+      {!state.weeklyCovers.local.folder?
+       <p className="songbook-muted">Choose a music folder first, then confirm you have permission to use its recordings and compositions. The weekly switch unlocks after both steps.</p>:
+       !state.weeklyCovers.local.rightsApproved?
+       <p className="songbook-muted">Confirm the permission checkbox above to enable Tuesday's local cover schedule.</p>:null}
       <p className="songbook-muted">Next Tuesday: {scheduleDateLabel(nextCoverDay(state.weeklyCovers,'local',now))} · 12:00</p>
      </article>
      <article className="songbook-weekly-card">
