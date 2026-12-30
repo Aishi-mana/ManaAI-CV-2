@@ -79,7 +79,7 @@ import {evaluateMusicScreening} from './core/musicScreening';
 import {planDelivery} from './core/lyricDelivery';
 import {loadWhisper} from './core/whisper';
 import {chooseLocalCover,chooseReadyWebCover,suggestAnimeSongSearch,type LocalCoverTrack} from './core/coverSelection';
-import {advanceOpeningSearch,configureWeeklyCover,setCoverMusicPreference,setLocalCoverFolder,approveLocalCoverFolder,dueWeeklyCover,reserveWeeklyCover,retryWebDiscovery,recordWeeklyCover,recordCoverOutcome,type WeeklyCoverKind} from './core/weeklyCovers';
+import {advanceOpeningSearch,configureWeeklyCover,setCoverMusicPreference,setLocalCoverFolder,dueWeeklyCover,reserveWeeklyCover,retryWebDiscovery,recordWeeklyCover,recordCoverOutcome,type WeeklyCoverKind} from './core/weeklyCovers';
 import {prepareCoverHandoff,type CoverHandoff,type CoverRightsBasis} from './core/coverHandoff';
 import {loadCustomVoice,singingVoiceReference} from './core/customVoice';
 import {artisticFeedback,singingChoices,STUDIO_PROJECT_LIMIT,generatedAudioPath,type StudioProject} from './core/musicStudio';
@@ -1349,7 +1349,7 @@ export default function App() {
       const state=setLocalCoverFolder(songbookRef.current.weeklyCovers,chosen);
       setSongbookState({...songbookRef.current,weeklyCovers:state});
       setSongbookStatus('Mana found '+tracks.length+
-        ' local music files. Approve composition and recording rights before enabling Tuesdays.');
+        ' local music files. Tuesday scheduling is ready to enable.');
     }catch(error){
       setSongbookStatus('Local cover folder unavailable: '+String(error));
     }finally{
@@ -3105,15 +3105,6 @@ export default function App() {
         onPrepareCover={(id,rights,acknowledged)=>{lastActivityAt.current=Date.now();void prepareReviewedCover(id,rights,acknowledged);}}
         onQueueWebAudio={(id,rights,acknowledged)=>{lastActivityAt.current=Date.now();void queueWeeklyWebAudio(id,rights,acknowledged);}}
         onSelectLocalCoverFolder={()=>{lastActivityAt.current=Date.now();void chooseWeeklyLocalCoverFolder();}}
-        onApproveLocalCoverFolder={approved=>{
-          lastActivityAt.current=Date.now();
-          const current=songbookRef.current;
-          const weeklyCovers=approveLocalCoverFolder(current.weeklyCovers,approved);
-          setSongbookState({...current,weeklyCovers});
-          if(!approved&&songbookRunningMode.current==='cover-local')songbookController.current?.abort();
-          setSongbookStatus(approved?'Local folder rights acknowledged. Tuesdays can now be enabled.':
-            'Local cover scheduling disabled. Saved recordings remain.');
-        }}
         onSetCoverMusicPreference={preference=>{
           lastActivityAt.current=Date.now();
           const current=songbookRef.current;
