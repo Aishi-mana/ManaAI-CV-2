@@ -1963,50 +1963,21 @@ export default function App() {
             ...scheduled.records.map(record=>record.sourceLabel||record.title),
             ...songbookRef.current.coverIdeas.map(idea=>idea.title),
           ].filter(Boolean).slice(0,24);
-          let animeIdea:Awaited<ReturnType<typeof suggestAnimeSongSearch>>|undefined;
-          if(scheduled.web.openingPicks||scheduled.musicPreference!=='any'){
-            try{
-              animeIdea=await suggestAnimeSongSearch({
-                name:settings.charName,port:llama.port,signal:ctrl.signal,
-                preference:scheduled.musicPreference,mood:stateMood(companion.state),
-                recentSongs:recentSongNames,
-              });
-              const normalizedSong=(value:string)=>value.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-              const suggested=normalizedSong(animeIdea.song);
-              if(recentSongNames.some(value=>normalizedSong(value).includes(suggested)||suggested.includes(normalizedSong(value))&&normalizedSong(value).length>5))
-                throw Error('Mana suggested a song that is already in her recent music history. No repeat was downloaded.');
-            }catch(error){
-              if(ctrl.signal.aborted)throw error;
-              animeIdea=undefined;
-              reportSongbook('Anime-song suggestion was repeated or unavailable; continuing with fresh broad music discovery.');
-            }
-          }
-          // Search known public-download catalogs first, then creator-enabled SoundCloud
-          // downloads, and only then broaden to the rest of the web.
-          const songSearch=animeIdea
-            ?'"'+animeIdea.song+'" "'+animeIdea.anime+'" '+animeIdea.artist
-            :preferenceTheme;
-          // Do not use site: operators here: the local SearXNG engines often return
-          // zero matches for those restrictive queries. Search each catalog by name,
-          // in a fixed order, and finish all five before trying general web discovery.
-          const prioritySites=[
-            {name:'Free Music Archive',query:'Free Music Archive "'+songSearch+'" vocal song free download MP3 -instrumental -karaoke'},
-            {name:'Pixabay Music',query:'Pixabay Music "'+songSearch+'" vocal song free download -instrumental -karaoke'},
-            {name:'Internet Archive Audio',query:'Internet Archive audio "'+songSearch+'" vocal song MP3 download -instrumental -karaoke'},
-            {name:'Bandcamp',query:'Bandcamp "'+songSearch+'" vocal song free download -instrumental -karaoke'},
-            {name:'SoundClick',query:'SoundClick "'+songSearch+'" vocal song free MP3 download -instrumental -karaoke'},
+          // Search the known-working general SearXNG index with broad, ordinary-language
+          // catalog queries. Do not ask the model to invent one exact song/artist first:
+          // that over-constrained every query and filtered out every unrelated-but-valid result.
+          const animeMode=scheduled.web.openingPicks||
+            scheduled.musicPreference==='english-anime'||scheduled.musicPreference==='japanese-anime';
+          const priorityQueries=[
+            {name:'Free Music Archive',query:'Free Music Archive free vocal songs MP3 download'},
+            {name:'Pixabay Music',query:'Pixabay Music vocal songs free download'},
+            {name:'Internet Archive Audio',query:'Internet Archive free vocal music MP3 download'},
+            {name:'Jamendo Music',query:'Jamendo free vocal songs download'},
+            ...(animeMode?[{name:'Anime openings',query:'anime opening vocal songs MP3 download'}]:[]),
           ];
-          const specialtyQueries=[
-            'Musopen "'+songSearch+'" free music download',
-            'Jamendo Music "'+songSearch+'" free download',
-          ];
-          const animeQueries=animeIdea?[
-            '"'+animeIdea.song+'" "'+animeIdea.anime+'" "'+animeIdea.artist+'" download',
-            '"'+animeIdea.anime+'" opening ending song OST ZIP download',
-          ]:[];
           const fallbackQueries=[
-            'anime opening ending vocal song MP3 public download '+songSearch,
-            'free public vocal song download MP3 OGG FLAC '+songSearch,
+            {name:'Broad fallback 1',query:'free music MP3 download vocal songs'},
+            {name:'Broad fallback 2',query:'creative commons vocal music free download'},
           ];
           const discoveryBatches:CoverSearchSource[][]=[];
           const queryDiagnostics:Array<{name:string;results:number;usable:number}>=[];
@@ -2015,50 +1986,91 @@ export default function App() {
             const batch=await invoke<CoverSearchSource[]>('search_public_music',{query});
             discoveryBatches.push(batch);
             queryDiagnostics.push({name,results:batch.length,usable:batch.filter(item=>!!safeCoverUrl(item.url)&&!!item.title.trim()).length});
+            setSongbookStatus(name+': '+batch.length+' result(s) found; '+queryDiagnostics.reduce((sum,item)=>sum+item.usable,0)+' usable candidate(s) so far.');
           };
-          // Strict priority: always finish checking every preferred catalog first.
-          for(const site of prioritySites)await runMusicQuery(site.name,site.query);
-          for(const [index,query] of specialtyQueries.entries())await runMusicQuery(index===0?'Musopen':'Jamendo Music',query);
-          for(const [index,query] of animeQueries.entries())await runMusicQuery('Anime search '+(index+1),query);
-          for(const [index,query] of fallbackQueries.entries())await runMusicQuery('General web '+(index+1),query);
-          if(ctrl.signal.aborted)throw Error('Public music search stopped.');
+          for(const item of priorityQueries)await runMusicQuery(item.name,item.query);
           const seenUrls=new Set<string>();
           const usedUrls=new Set(scheduled.records.filter(record=>record.kind==='web')
             .map(record=>record.sourceUrl).filter((url):url is string=>!!url));
-          const candidates: Array<{id:string;url:string;title:string;reason:string}>=[];
+          const candidates:Array<{id:string;url:string;title:string;reason:string}>=[];
+          const normalized=(value:string)=>value.toLocaleLowerCase().replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();
           const addCandidate=(item:CoverSearchSource)=>{
             const url=safeCoverUrl(item.url);
             if(!url||seenUrls.has(url)||usedUrls.has(url)||!item.title.trim())return;
             const searchable=(item.title+' '+item.snippets.join(' ')).toLocaleLowerCase();
-            const normalizedText=searchable.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-            const normalized=(value:string)=>value.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+            const normalizedText=normalized(searchable);
             if(recentSongNames.some(value=>{
               const previous=normalized(value);
-              return previous.length>5&&(normalizedText.includes(previous)||previous.includes(normalizedText));
+              return previous.length>8&&normalizedText.includes(previous);
             }))return;
-            // Do not mistake generic soundtrack/score/instrumental pages for a vocal song.
-            if(/\b(instrumental|karaoke|backing track|off vocal|no vocals|background music|\bbgm\b|soundtrack score|piano cover|guitar cover)\b/i.test(searchable))return;
-            if(animeIdea){
-              const normalized=(value:string)=>value.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-              const text=normalized(searchable);
-              const phrase=normalized(animeIdea.song);
-              const tokens=phrase.split(/\s+/).filter(token=>token.length>2);
-              const matched=tokens.filter(token=>text.split(/\s+/).includes(token)).length;
-              const related=normalized(animeIdea.anime).split(/\s+/).some(token=>token.length>3&&text.includes(token))||
-                normalized(animeIdea.artist).split(/\s+/).some(token=>token.length>3&&text.includes(token));
-              if(!text.includes(phrase)&&(tokens.length?matched<Math.min(2,tokens.length):true)||!related)return;
-            }
+            if(/\\b(instrumental|karaoke|backing track|off vocal|no vocals|background music|bgm|soundtrack score|piano cover|guitar cover)\\b/i.test(searchable))return;
             seenUrls.add(url);
             candidates.push({id:'cover-'+uid()+'-'+candidates.length,url,
               title:item.title.trim().slice(0,200),
               reason:item.snippets.join(' ').slice(0,300)||'Public music source page'});
           };
-          // Search results are supplemented with previously saved, unused discoveries.
-          // A failed evidence attempt must not permanently discard a potentially usable page.
           discoveryBatches.flat().forEach(addCandidate);
           songbookRef.current.coverIdeas.forEach(idea=>{
             if(!idea.approvedAudio)addCandidate({url:idea.url,title:idea.title,snippets:[idea.excerpt,idea.reason]});
           });
+          if(!candidates.length){
+            reportSongbook('Catalog searches returned no usable candidates. Trying two broad general-index searches…');
+            for(const item of fallbackQueries)await runMusicQuery(item.name,item.query);
+            discoveryBatches.flat().forEach(addCandidate);
+          }
+          if(!candidates.length){
+            const summary=queryDiagnostics.map(item=>item.name+': '+item.results+' results ('+item.usable+' usable)').join('; ');
+            throw Error('SearXNG returned no usable public music candidates. Search checks: '+summary+'. The general index may be unavailable or its engines may be disabled; no download was attempted.');
+          }
+          setSongbookStatus('Found '+candidates.length+' distinct public music page(s). Mana is selecting one to verify and download…');
+          const history=scheduled.records.map(record=>({title:record.sourceLabel,at:record.at}));
+          const id=await chooseReadyWebCover({
+            ideas:candidates.map(item=>({id:item.id,title:item.title,reason:item.reason})),
+            name:settings.charName,port:llama.port,signal:ctrl.signal,
+            preference:scheduled.musicPreference,mood:stateMood(companion.state),history,
+          });
+          const track=candidates.find(item=>item.id===id);
+          if(!track||ctrl.signal.aborted)throw Error('No public music source selected.');
+          const subject=track.title.trim();
+
+          // Save the download before any optional metadata screening. A successful file
+          // must never be reported as a failed search merely because evidence lookup fails.
+          setSongbookStatus('Checking the selected public audio download for '+subject+'…');
+          const imported=await invoke<{path:string;seconds:number;name:string;downloadedPath?:string;archiveSongs?:number;archiveAdditionalSongs?:number;archiveNote?:string}>(
+            'public_music_import',{url:track.url,title:track.title,allowArchive:false,
+              evidence:track.reason+' '+track.title+' public single-song vocal download'});
+          if(ctrl.signal.aborted||!Number.isFinite(imported.seconds)||imported.seconds<1||imported.seconds>3600)
+            throw Error('The public audio download could not be imported.');
+          if(!imported.downloadedPath)throw Error('The importer did not confirm a saved file in public/downloaded-songs.');
+          downloadedArchive={name:imported.name||subject,path:imported.downloadedPath,songs:imported.archiveSongs??1};
+          const normalizeCoverSourceUrl=(value:string)=>{
+            const safe=safeCoverUrl(value);
+            if(!safe)return '';
+            let normalizedUrl=safe.split('#')[0];
+            while(normalizedUrl.endsWith('/'))normalizedUrl=normalizedUrl.slice(0,-1);
+            return normalizedUrl;
+          };
+          const selectedSourceUrl=normalizeCoverSourceUrl(track.url);
+          const existingIdea=songbookRef.current.coverIdeas.find(idea=>
+            normalizeCoverSourceUrl(idea.url)===selectedSourceUrl);
+          const ideaId=existingIdea?.id??'cover-'+uid();
+          if(existingIdea){
+            setSongbookStatus('Download succeeded. Attaching the new audio to the existing discovery…');
+          }else{
+            const idea=addCoverIdea(songbookRef.current,{
+              id:ideaId,createdAt:new Date().toISOString(),
+              query:preferenceTheme,title:track.title,url:track.url,
+              excerpt:track.reason.slice(0,850),
+              reason:'Public audio downloaded anonymously to public/downloaded-songs. Content and rights screening is still required before singing.',
+            });
+            setSongbookState(idea);
+          }
+          await flushPersistence();
+          const msg='Download succeeded: '+(imported.name||subject)+' saved in public/downloaded-songs. Singing is a separate scheduled task.';
+          setSongbookState({...songbookRef.current,weeklyCovers:recordCoverOutcome(songbookRef.current.weeklyCovers,msg)});
+          await flushPersistence();
+          setSongbookStatus(msg);
+          return;
           if(!candidates.length){
             // Strict song/catalog queries can be empty even while SearXNG itself is healthy.
             // Retry with broad, ordinary-language queries before declaring discovery failed.
