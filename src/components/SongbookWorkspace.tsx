@@ -274,7 +274,7 @@ export default function SongbookWorkspace({
      <article className="songbook-weekly-card">
       <span className="songbook-eyebrow">TUESDAY · LOCAL</span>
       <h3>From her music folder</h3>
-      <p className="songbook-muted">Mana looks only at filenames in the folder you choose and selects one to sing. No recursive browsing.{state.weeklyCovers.musicPreference==='english-anime'?' She favors anime-opening and English-version titles when available.':''}</p>
+      <p className="songbook-muted">Mana selects from supported audio files directly inside the folder you choose. No recursive browsing.{state.weeklyCovers.musicPreference==='english-anime'?' She favors anime-opening and English-version titles when available.':''}</p>
       <button className="btn" type="button" disabled={busy} onClick={onSelectLocalCoverFolder}>
        {state.weeklyCovers.local.folder?'Change music folder':'Choose music folder'}
       </button>
