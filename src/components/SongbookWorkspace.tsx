@@ -53,7 +53,6 @@ interface Props {
  onPrepareCover:(id:string,rightsBasis:CoverRightsBasis,acknowledged:boolean)=>void;
  onQueueWebAudio:(id:string,rightsBasis:CoverRightsBasis,acknowledged:boolean)=>void;
  onSelectLocalCoverFolder:()=>void;
- onApproveLocalCoverFolder:(approved:boolean)=>void;
  onSetWeeklyCoverEnabled:(kind:WeeklyCoverKind,enabled:boolean)=>void;
  onSetCoverMusicPreference:(preference:CoverMusicPreference)=>void;
  onConvertVoice:(id:string)=>void;
@@ -76,7 +75,7 @@ const defaultVersion=(entry:SongbookEntry):AudioVersion=>entry.voiceMixPath?'man
 
 export default function SongbookWorkspace({
  name,state,status,busy,unavailableReason,voiceUnavailableReason,translationStatus,translationBusy,translationDraftUnavailableReason,voiceHandoffUnavailableReason,onCreateTranslation,onDraftTranslation,onEditTranslation,onSaveTranslationVersion,onRestoreTranslationVersion,onRemoveTranslation,
- onImportMelody,onEditMelody,onSeedMelody,onSyncMelody,onReviewMelody,onRemoveMelody,onExportMelody,onPrepareEnglishGuide,onCompose,onComposeAnime,onDiscoverCover,onPublicMusicCover,onOpeningHunt,onOpeningVote,onOpeningPicks,onRemoveCoverIdea,onCoverFeedback,onCoverJournalNote,onReviewCover,onFindEvidence,onClearCoverScreening,onPrepareCover,onQueueWebAudio,onSelectLocalCoverFolder,onApproveLocalCoverFolder,onSetWeeklyCoverEnabled,onSetCoverMusicPreference,onConvertVoice,onStop,onEnable,onCatchUp,onOpenStudio,onClose,
+ onImportMelody,onEditMelody,onSeedMelody,onSyncMelody,onReviewMelody,onRemoveMelody,onExportMelody,onPrepareEnglishGuide,onCompose,onComposeAnime,onDiscoverCover,onPublicMusicCover,onOpeningHunt,onOpeningVote,onOpeningPicks,onRemoveCoverIdea,onCoverFeedback,onCoverJournalNote,onReviewCover,onFindEvidence,onClearCoverScreening,onPrepareCover,onQueueWebAudio,onSelectLocalCoverFolder,onSetWeeklyCoverEnabled,onSetCoverMusicPreference,onConvertVoice,onStop,onEnable,onCatchUp,onOpenStudio,onClose,
 }:Props){
  const [now,setNow]=useState(()=>new Date());
  const [selectedId,setSelectedId]=useState('');
@@ -279,25 +278,15 @@ export default function SongbookWorkspace({
       <button className="btn" type="button" disabled={busy} onClick={onSelectLocalCoverFolder}>
        {state.weeklyCovers.local.folder?'Change music folder':'Choose music folder'}
       </button>
-      {state.weeklyCovers.local.folder&&<>
+      {state.weeklyCovers.local.folder&&
        <p className="songbook-muted songbook-folder-path" title={state.weeklyCovers.local.folder}>
         Selected: {state.weeklyCovers.local.folder}
-       </p>
-       <label className="songbook-cover-ack">
-        <input type="checkbox" checked={state.weeklyCovers.local.rightsApproved} disabled={busy}
-         onChange={event=>onApproveLocalCoverFolder(event.target.checked)}/>
-        I have rights or permission to use both the compositions and recordings in this folder for covers.
-       </label>
-      </>}
+       </p>}
       <label className="songbook-toggle">
        <span>Weekly local cover</span>
        <input type="checkbox" checked={state.weeklyCovers.local.enabled}
-        disabled={busy||!state.weeklyCovers.local.rightsApproved} onChange={event=>onSetWeeklyCoverEnabled('local',event.target.checked)}/>
+        disabled={busy||!state.weeklyCovers.local.folder} onChange={event=>onSetWeeklyCoverEnabled('local',event.target.checked)}/>
       </label>
-      {!state.weeklyCovers.local.folder?
-       <p className="songbook-muted">Choose a music folder first, then confirm you have permission to use its recordings and compositions. The weekly switch unlocks after both steps.</p>:
-       !state.weeklyCovers.local.rightsApproved?
-       <p className="songbook-muted">Confirm the permission checkbox above to enable Tuesday's local cover schedule.</p>:null}
       <p className="songbook-muted">Next Tuesday: {scheduleDateLabel(nextCoverDay(state.weeklyCovers,'local',now))} · 12:00</p>
      </article>
      <article className="songbook-weekly-card">
