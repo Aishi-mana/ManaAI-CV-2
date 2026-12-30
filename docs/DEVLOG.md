@@ -3831,3 +3831,8 @@ Two complete-sheet attempts used only Soren’s approved standing sprite and Lun
 - Latest Songbook screenshot showed `The music source page is too large to inspect safely.` The native importer fetched up to the audio payload limit, then rejected any non-audio page larger than its small HTML inspection cap. Catalog pages with large scripts/embedded metadata therefore failed before their public download anchors could be examined.
 - Increased the bounded HTML inspection prefix to 8 MB and parse only that prefix for download anchors rather than rejecting the whole page. Audio and ZIP signature handling remains ahead of this branch and the 64 MB audio/archive cap is unchanged. No scripts are executed and no login/payment flows are used.
 - Added a regression assertion for bounded-prefix parsing. Runtime download still requires confirmation in the rebuilt desktop app.
+
+## 2026-12-30 — Follow HTTPS redirects for public download links
+
+- The latest Songbook status is the native fetcher's generic inaccessible-download error. Inspection found `curl.exe` did not follow redirects at all. Many public catalog download buttons redirect to CDN/object-storage URLs, so the importer was rejecting those before seeing the audio/ZIP payload.
+- Updated the fetcher to follow at most five redirects, with both the initial protocol and redirect protocol restricted to HTTPS. This preserves anonymous access and existing size/time limits. Added a regression assertion for the redirect flags. Runtime confirmation remains outstanding.
