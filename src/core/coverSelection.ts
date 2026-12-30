@@ -100,3 +100,26 @@ export async function acquireJapaneseTrack(args:{
  check();
  return {...choice,imported};
 }
+
+export interface AnimeSongSearchIdea{anime:string;song:string;artist:string;reason:string}
+export async function suggestAnimeSongSearch(args:{
+ name:string;port:number;signal:AbortSignal;preference?:CoverMusicPreference;mood?:string|null;
+}):Promise<AnimeSongSearchIdea>{
+ let result='';
+ await streamChat({
+  port:args.port,signal:args.signal,temperature:.65,maxTokens:180,rejectTruncated:true,
+  messages:[
+   {role:'system',content:'You are choosing an anime song to explore for a personal cover. Pick one real, well-known anime series and one real opening or ending vocal song associated with it. Prefer a song you think would suit your musical interests and current mood. Do not invent titles, artists, anime associations, lyrics, or download sources. This is only a search lead; web results must verify the association and the download must independently pass all existing safety checks. '+coverPreferenceInstruction(args.preference??'any')+' Reply only JSON: {"anime":"anime title","song":"opening or ending song title","artist":"artist","reason":"short first-person reason"}. Each field must be concise.'},
+   {role:'user',content:JSON.stringify({companion:args.name,mood:args.mood??'open to music',preference:args.preference??'any',request:'Choose an anime and its opening or ending song to search for.'})},
+  ],
+  onToken:token=>{result+=token;if(result.length>1200)throw Error('Anime song search idea was too long.');},
+ });
+ if(args.signal.aborted)throw Error('Anime song search stopped.');
+ let value:unknown;
+ try{value=JSON.parse(result.trim());}catch{throw Error('Mana could not suggest a verifiable anime song search.');}
+ const item=value&&typeof value==='object'&&!Array.isArray(value)?value as Record<string,unknown>:{};
+ const clean=(v:unknown,max:number)=>typeof v==='string'?v.trim().replace(/\\s+/g,' ').slice(0,max):'';
+ const anime=clean(item.anime,100),song=clean(item.song,120),artist=clean(item.artist,100),reason=clean(item.reason,220);
+ if(!anime||!song||!artist||!reason)throw Error('Mana returned an incomplete anime song search idea.');
+ return {anime,song,artist,reason};
+}
