@@ -645,6 +645,7 @@ pub fn run_with_context(context: tauri::Context<tauri::Wry>) {
             memory_embeddings::memory_embeddings,
             opening_search_requested,
             public_music::public_music_import,
+            public_music::youtube_audio_import,
             music_evidence::fetch_music_evidence,
             web_search::search_web,
             web_search::search_public_music,
