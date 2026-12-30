@@ -3739,3 +3739,10 @@ Two complete-sheet attempts used only Soren’s approved standing sprite and Lun
 - Updated the Explore music form to validate an empty request locally, show an immediate live status beside the controls, and then invoke the existing discovery callback. The Request this song control now does the same while preserving the requested-song flag.
 - The inline status prefers the native discovery status once it arrives, so blocker, search, and download messages appear in the same location as the controls.
 - No search, downloader, rights-review, singing, or unrelated functionality was changed. Runtime validation still requires rebuilding and testing the desktop app.
+
+## 2026-12-30 — Persist manual weekly web-cover blockers and failures
+
+- User reported that the weekly Find and sing free public music now action still showed the previous Local SearXNG is stopped result after manually starting Docker and verifying 127.0.0.1:8879 returned valid JSON.
+- Traced this specific button to runCover('web','',true), which is separate from the manual cover-inspiration search. Its early guard collapsed every condition into a generic busy message and returned without updating the persisted latest cover outcome; its manual catch also updated only transient status. This allowed the old persisted SearXNG failure to remain displayed and made the click appear to do nothing.
+- Changed only the weekly web-cover manual path: it now reports the exact blocking prerequisite, immediately sets a starting status, persists precondition failures, and persists search/download/conversion failures as the latest cover outcome. Existing SearXNG and public audio importer behavior are unchanged.
+- Added a regression test for exact blocker and failure persistence. Desktop runtime/build verification is still pending; do not claim that the music download now succeeds until the rebuilt desktop app confirms it.
