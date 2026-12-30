@@ -564,3 +564,14 @@ test('Weekly public music discovery searches multiple sources and retries saved 
  assert.match(body,/usedUrls\.has\(url\)/);
  assert.doesNotMatch(body,/existingUrls\.has\(safeCoverUrl\(item\.url\)\)/);
 });
+
+test('Weekly music discovery uses the dedicated expanded SearXNG command',()=>{
+ const app=fs.readFileSync('src/App.tsx','utf8');
+ const rust=fs.readFileSync('src-tauri/src/web_search.rs','utf8');
+ const lib=fs.readFileSync('src-tauri/src/lib.rs','utf8');
+ assert.match(app,/search_public_music/);
+ assert.match(rust,/fn parse_music_sources/);
+ assert.match(rust,/\.take\(20\)/);
+ assert.match(rust,/snippet\.is_empty\(\) \{ vec!\[\] \}/);
+ assert.match(lib,/web_search::search_public_music/);
+});
