@@ -52,7 +52,6 @@ fn plain_text(input: &str) -> String {
     let mut tag = String::new();
     let mut hidden: Option<String> = None;
     let mut cursor = 0usize;
-    let lower = input.to_ascii_lowercase();
     while cursor < input.len() && output.chars().count() < TEXT_LIMIT {
         let ch = input[cursor..].chars().next().unwrap();
         let next = cursor + ch.len_utf8();
@@ -65,7 +64,7 @@ fn plain_text(input: &str) -> String {
             let closing = tag.trim_start().starts_with('/');
             if closing && hidden.as_deref() == Some(name.as_str()) { hidden = None; }
             if !closing && (name == "script" || name == "style" || name == "noscript" || name == "svg") {
-                hidden = Some(name);
+                hidden = Some(name.clone());
             }
             if matches!(name.as_str(), "p" | "div" | "br" | "li" | "tr" | "h1" | "h2" | "h3" | "section") && hidden.is_none() {
                 output.push('\n');
