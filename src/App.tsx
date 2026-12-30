@@ -1883,14 +1883,13 @@ export default function App() {
       showSinging?'Close Music Studio singing before starting a web cover.':
       !initiativeRef.current.studio?'Music Studio has not finished initializing.':
       initiativeRef.current.studio.projects.length>=STUDIO_PROJECT_LIMIT?'Music Studio project storage is full.':'';
-    if(manual)setSongbookStatus(manualBlock||'Starting public music search…');
-    if(manualBlock){
-      if(manual){
-        const book=songbookRef.current;
-        setSongbookState({...book,weeklyCovers:recordCoverOutcome(book.weeklyCovers,manualBlock)});
-      }
-      return;
+    if(manual){
+      const message=manualBlock||'Starting public music search…';
+      setSongbookStatus(message);
+      const book=songbookRef.current;
+      setSongbookState({...book,weeklyCovers:recordCoverOutcome(book.weeklyCovers,message)});
     }
+    if(manualBlock)return;
     let scheduled=songbookRef.current.weeklyCovers;
     let hunting=false;
     const canRetry=!manual&&kind==='web'&&scheduled.web.lastSlot?.week!==week;
