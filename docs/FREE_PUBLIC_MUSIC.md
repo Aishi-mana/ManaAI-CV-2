@@ -82,3 +82,7 @@ The Songbook displays a live current status and an expandable timestamped histor
 ## Duplicate discovery after a successful download
 
 If a source URL is already in the Songbook, Mana now reuses that discovery record after the importer confirms the audio file was saved. A duplicate metadata record can no longer turn a completed download into a false failure. Content and rights review remains a separate gate before singing.
+
+## Per-task activity history and download status
+
+The Songbook clears the search/download step history when a new operation starts, retaining only the current or most recently completed task. The `queued recordings` count refers to the singing queue, not files downloaded to `public/downloaded-songs`. A download can succeed while later content-evidence screening prevents the track from being cleared for singing.
