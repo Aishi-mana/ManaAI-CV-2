@@ -479,3 +479,11 @@ test('Friday automatic public downloads fetch and pass local screening before im
  assert.match(app,/evaluateMusicScreening\(idea\.screeningReport\)\.decision==='allow'/);
  assert.match(app,/No audio was downloaded/);
 });
+
+test('Manual music search acknowledges the click beside the search controls',()=>{
+ const ui=fs.readFileSync('src/components/SongbookWorkspace.tsx','utf8');
+ assert.match(ui,/Search request sent for/);
+ assert.match(ui,/Song request sent for/);
+ assert.match(ui,/role="status" aria-live="polite">{status||coverSourceError}/);
+ assert.match(ui,/onDiscoverCover(request,true)/);
+});
