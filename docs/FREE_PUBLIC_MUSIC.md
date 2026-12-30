@@ -38,3 +38,5 @@ The weekly Find and sing free public music now action uses a separate web-cover 
 Public web discovery is available even when the selected singing voice is not ready; search and anonymous download do not depend on voice configuration. The weekly button stays disabled only while another Songbook task is busy, and its starting/failure status is persisted to the visible latest-cover activity.
 
 If the first content-rating search is inconclusive, weekly discovery now runs several targeted searches for parental advisories, explicit/clean labels, and album-level content metadata. Candidate selection may use a conservative keyword fallback, but every selected page is still fetched and independently reviewed; this does not bypass the content-safety gate.
+
+Evidence fetching now allows public HTML pages up to 5 MB while extracting at most 12,000 visible characters. Rating and lyrics discovery each combine multiple targeted searches and retain up to 15 candidates; conservative keyword fallback can select a candidate page, but the fetched page must still pass the independent content review before any download is allowed.
