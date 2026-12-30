@@ -3857,3 +3857,8 @@ Two complete-sheet attempts used only Soren’s approved standing sprite and Lun
 
 - The first duplicate-discovery fix introduced an invalid JavaScript regular-expression literal while trimming trailing URL slashes. Vite reported `Invalid regular expression flag` at `src/App.tsx` before the app could load.
 - Replaced that expression with straightforward string-based URL normalization (remove fragment, then trim trailing slashes), avoiding regex escaping entirely. The duplicate-record reuse behavior is unchanged. Rebuild/HMR should now parse the file; runtime download verification remains pending.
+
+## 2026-12-30 — Reset search trace per operation
+
+- Screenshot confirms the native importer reported `Downloaded Breathe — Fullmetal Alchemist: Brotherhood (Luna Lotus) to public/downloaded-songs` at 7:46:28 PM. The later `No safe public evidence pages were found` is a content-clearance failure after download, not a failed download. The `0 queued recordings` badge is the singing queue count, not the downloaded-file count.
+- Changed Songbook progress history to clear when a new cover operation starts, while retaining the finished operation's trace until the next task. Added a regression test and documented the distinction between downloaded archive files and queued/cleared singing tracks.
