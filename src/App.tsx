@@ -1963,29 +1963,44 @@ export default function App() {
           }
           // Search known public-download catalogs first, then creator-enabled SoundCloud
           // downloads, and only then broaden to the rest of the web.
-          const priorityQueries=[
-            'site:freemusicarchive.org music free download MP3 '+preferenceTheme,
-            'site:pixabay.com/music/ free music download MP3 '+preferenceTheme,
-            'site:musopen.org/music/ free public domain music download',
-            'site:jamendo.com/track free download music '+preferenceTheme,
-            'site:archive.org/details/audio music download MP3 '+preferenceTheme,
+          const songSearch=animeIdea
+            ?'"'+animeIdea.song+'" "'+animeIdea.anime+'" '+animeIdea.artist
+            :preferenceTheme;
+          // Do not use site: operators here: the local SearXNG engines often return
+          // zero matches for those restrictive queries. Search each catalog by name,
+          // in a fixed order, and finish all five before trying general web discovery.
+          const prioritySites=[
+            {name:'Free Music Archive',query:'Free Music Archive "'+songSearch+'" free download MP3'},
+            {name:'Pixabay Music',query:'Pixabay Music "'+songSearch+'" free download'},
+            {name:'Internet Archive Audio',query:'Internet Archive audio "'+songSearch+'" MP3 download'},
+            {name:'Bandcamp',query:'Bandcamp "'+songSearch+'" free download name your price'},
+            {name:'SoundClick',query:'SoundClick "'+songSearch+'" free MP3 download'},
+          ];
+          const specialtyQueries=[
+            'Musopen "'+songSearch+'" free music download',
+            'Jamendo Music "'+songSearch+'" free download',
           ];
           const animeQueries=animeIdea?[
             '"'+animeIdea.song+'" "'+animeIdea.anime+'" "'+animeIdea.artist+'" download',
             '"'+animeIdea.anime+'" opening ending song OST ZIP download',
           ]:[];
           const fallbackQueries=[
-            'anime opening ending OST ZIP MP3 public download',
-            'free public music download MP3 OGG FLAC '+preferenceTheme,
+            'anime opening ending OST ZIP MP3 public download '+songSearch,
+            'free public music download MP3 OGG FLAC '+songSearch,
           ];
           const discoveryBatches:CoverSearchSource[][]=[];
-          // Keep priority order so the model sees established download catalogs first.
-          for(const query of [...priorityQueries,...animeQueries,...fallbackQueries]){
+          const queryDiagnostics:Array<{name:string;results:number;usable:number}>=[];
+          const runMusicQuery=async(name:string,query:string)=>{
             if(ctrl.signal.aborted)throw Error('Public music search stopped.');
             const batch=await invoke<CoverSearchSource[]>('search_public_music',{query});
             discoveryBatches.push(batch);
-            if(discoveryBatches.reduce((count,items)=>count+items.length,0)>=80)break;
-          }
+            queryDiagnostics.push({name,results:batch.length,usable:batch.filter(item=>!!safeCoverUrl(item.url)&&!!item.title.trim()).length});
+          };
+          // Strict priority: always finish checking every preferred catalog first.
+          for(const site of prioritySites)await runMusicQuery(site.name,site.query);
+          for(const [index,query] of specialtyQueries.entries())await runMusicQuery(index===0?'Musopen':'Jamendo Music',query);
+          for(const [index,query] of animeQueries.entries())await runMusicQuery('Anime search '+(index+1),query);
+          for(const [index,query] of fallbackQueries.entries())await runMusicQuery('General web '+(index+1),query);
           if(ctrl.signal.aborted)throw Error('Public music search stopped.');
           const seenUrls=new Set<string>();
           const usedUrls=new Set(scheduled.records.filter(record=>record.kind==='web')
@@ -2005,7 +2020,10 @@ export default function App() {
           songbookRef.current.coverIdeas.forEach(idea=>{
             if(!idea.approvedAudio)addCandidate({url:idea.url,title:idea.title,snippets:[idea.excerpt,idea.reason]});
           });
-          if(!candidates.length)throw Error('SearXNG returned no new usable public music pages across four searches, and there are no unused saved discoveries.');
+          if(!candidates.length){
+            const summary=queryDiagnostics.map(item=>item.name+': '+item.results+' results ('+item.usable+' usable)').join('; ');
+            throw Error('No new usable public music pages were found. Priority and fallback checks: '+summary+'. There are no unused saved discoveries.');
+          }
           const history=scheduled.records.map(record=>({title:record.sourceLabel,at:record.at}));
           const id=await chooseReadyWebCover({
             ideas:candidates.map(item=>({id:item.id,title:item.title,reason:item.reason})),
