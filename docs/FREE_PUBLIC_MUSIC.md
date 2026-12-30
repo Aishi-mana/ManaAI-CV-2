@@ -78,3 +78,7 @@ Manual discovery normalizes saved and candidate URLs before duplicate filtering 
 ## Visible search and download progress
 
 The Songbook displays a live current status and an expandable timestamped history of public music search steps. It reports SearXNG result counts, Mana's source selection, fresh candidate counts, each download attempt and failure reason, validated audio, and save completion. The history retains the latest 30 status changes.
+
+## Duplicate discovery after a successful download
+
+If a source URL is already in the Songbook, Mana now reuses that discovery record after the importer confirms the audio file was saved. A duplicate metadata record can no longer turn a completed download into a false failure. Content and rights review remains a separate gate before singing.
