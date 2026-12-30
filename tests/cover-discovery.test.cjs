@@ -487,3 +487,15 @@ test('Manual music search acknowledges the click beside the search controls',()=
  assert.match(ui,/role="status" aria-live="polite">{status||coverSourceError}/);
  assert.match(ui,/onDiscoverCover(request,true)/);
 });
+
+test('Manual weekly web cover persists exact blocker and failure messages',()=>{
+ const app=fs.readFileSync('src/App.tsx','utf8');
+ const start=app.indexOf('async function runCover(');
+ const end=app.indexOf('// Local songs on Tuesday',start);
+ const body=app.slice(start,end);
+ assert.match(body,/const manualBlock=/);
+ assert.match(body,/Starting public music search/);
+ assert.match(body,/recordCoverOutcome\(book\.weeklyCovers,manualBlock\)/);
+ assert.match(body,/recordCoverOutcome\(book\.weeklyCovers,msg\)/);
+ assert.match(body,/Public music cover unavailable:/);
+});
