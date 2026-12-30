@@ -22,7 +22,7 @@ fn web_url(raw: &str) -> Result<tauri::Url, String> {
     Ok(url)
 }
 
-fn search_once(query: &str, videos: bool) -> Result<Vec<WebSource>, String> {
+fn search_once(query: &str, videos: bool, music: bool) -> Result<Vec<WebSource>, String> {
     let mut command = Command::new("curl.exe");
     #[cfg(windows)]
     {
@@ -65,7 +65,7 @@ fn search_once(query: &str, videos: bool) -> Result<Vec<WebSource>, String> {
     if !output.status.success() {
         return Err("Local SearXNG could not return search results. Check that it is running with JSON search enabled.".into());
     }
-    parse_sources(&output.stdout, videos)
+    if music { parse_music_sources(&output.stdout) } else { parse_sources(&output.stdout, videos) }
 }
 
 
@@ -92,11 +92,11 @@ fn start_local_search() -> Result<(), String> {
 }
 
 fn search(query: &str, videos: bool) -> Result<Vec<WebSource>, String> {
-    match search_once(query, videos) {
+    match search_once(query, videos, false) {
         Err(error) if error == "Local SearXNG is stopped." => {
             start_local_search()?;
             for attempt in 0..15 {
-                match search_once(query, videos) {
+                match search_once(query, videos, false) {
                     Ok(results) => return Ok(results),
                     Err(error) if error == "Local SearXNG is stopped." && attempt < 14 => {
                         thread::sleep(Duration::from_secs(1));
@@ -165,6 +165,65 @@ fn parse_sources(body: &[u8], videos: bool) -> Result<Vec<WebSource>, String> {
         })
         .take(if videos { 10 } else { 5 })
         .collect())
+}
+
+
+/// Music discovery accepts title-only SearXNG results and returns a wider pool.
+/// The existing general search parser remains unchanged for other app features.
+fn parse_music_sources(body: &[u8]) -> Result<Vec<WebSource>, String> {
+    #[derive(Deserialize)]
+    struct SearchResult {
+        url: String,
+        #[serde(default)]
+        title: Option<String>,
+        #[serde(default)]
+        content: Option<String>,
+    }
+    #[derive(Deserialize)]
+    struct Response { results: Vec<SearchResult> }
+    let response: Response = serde_json::from_slice(body)
+        .map_err(|_| "Unexpected local SearXNG response during music discovery.")?;
+    let mut seen = std::collections::HashSet::new();
+    Ok(response.results.into_iter().filter_map(|result| {
+        let url = web_url(&result.url).ok()?;
+        if url.scheme() != "https" || url.as_str().len() > 2048 || !seen.insert(url.to_string()) {
+            return None;
+        }
+        let title = result.title.as_deref().map(str::trim).filter(|s| !s.is_empty())
+            .unwrap_or(url.host_str()?).chars().take(200).collect::<String>();
+        let snippet = result.content.unwrap_or_default().trim().chars().take(850).collect::<String>();
+        Some(WebSource { url: url.to_string(), title,
+            snippets: if snippet.is_empty() { vec![] } else { vec![snippet] } })
+    }).take(20).collect())
+}
+
+fn search_music(query: &str) -> Result<Vec<WebSource>, String> {
+    match search_once(query, false, true) {
+        Err(error) if error == "Local SearXNG is stopped." => {
+            start_local_search()?;
+            for attempt in 0..15 {
+                match search_once(query, false, true) {
+                    Ok(results) => return Ok(results),
+                    Err(error) if error == "Local SearXNG is stopped." && attempt < 14 =>
+                        thread::sleep(Duration::from_secs(1)),
+                    Err(error) => return Err(error),
+                }
+            }
+            Err("Mana's local search service did not become ready. Check Docker Desktop.".into())
+        }
+        result => result,
+    }
+}
+
+#[tauri::command]
+pub async fn search_public_music(query: String) -> Result<Vec<WebSource>, String> {
+    let query = query.trim();
+    if query.is_empty() || query.chars().count() > 600 || query.split_whitespace().count() > 75 {
+        return Err("Enter a music search of up to 600 characters and 75 words.".into());
+    }
+    let query = query.to_owned();
+    tauri::async_runtime::spawn_blocking(move || search_music(&query))
+        .await.map_err(|_| "Public music search was interrupted.")?
 }
 
 #[tauri::command]
