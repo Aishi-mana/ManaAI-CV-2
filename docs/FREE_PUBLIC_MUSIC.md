@@ -70,3 +70,7 @@ The native importer now scans at most the first 8 MB of a non-audio catalog page
 ## HTTPS download redirects
 
 Public download buttons often redirect to a CDN or object-storage URL. The importer now follows up to five redirects while requiring HTTPS for both the initial request and every redirect. It still uses anonymous requests and retains existing size and time limits.
+
+## Duplicate discovery handling
+
+Manual discovery normalizes saved and candidate URLs before duplicate filtering and checks up to ten fresh candidates. It only creates a new discovery record after the native importer confirms a validated saved audio file. Failed download attempts no longer try to save an already-known source, so the actual importer failure remains visible.
