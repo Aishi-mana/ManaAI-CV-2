@@ -369,7 +369,7 @@ pub async fn youtube_audio_import(app: tauri::AppHandle, url: String, title: Opt
         }
         let printed = String::from_utf8_lossy(&output.stdout);
         let downloaded = printed.lines().rev().map(str::trim).find(|line| !line.is_empty())
-            .map(Path::new).ok_or("yt-dlp did not report the downloaded audio file.")?.to_path_buf();
+            .map(|line| Path::new(line)).ok_or("yt-dlp did not report the downloaded audio file.")?.to_path_buf();
         if !downloaded.is_file() || downloaded.extension().and_then(|v| v.to_str()) != Some("mp3") {
             return Err("YouTube extraction did not produce the expected MP3 file.".into());
         }
