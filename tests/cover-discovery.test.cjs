@@ -499,3 +499,15 @@ test('Manual weekly web cover persists exact blocker and failure messages',()=>{
  assert.match(body,/recordCoverOutcome\(book\.weeklyCovers,msg\)/);
  assert.match(body,/Public music cover unavailable:/);
 });
+
+test('Weekly public music search remains clickable without a configured singing voice and immediately persists status',()=>{
+ const ui=fs.readFileSync('src/components/SongbookWorkspace.tsx','utf8');
+ const app=fs.readFileSync('src/App.tsx','utf8');
+ assert.match(ui,/disabled=\{busy\} onClick=\{onPublicMusicCover\}/);
+ assert.doesNotMatch(ui,/disabled=\{busy\|\|!!voiceUnavailableReason\} onClick=\{onPublicMusicCover\}/);
+ const start=app.indexOf('async function runCover(');
+ const end=app.indexOf('// Local songs on Tuesday',start);
+ const body=app.slice(start,end);
+ assert.match(body,/Starting public music search/);
+ assert.match(body,/recordCoverOutcome\(book\.weeklyCovers,message\)/);
+});
