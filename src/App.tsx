@@ -1972,10 +1972,15 @@ export default function App() {
           // Scheduled downloads must pass the same fetched-page content review as Songbook.
           const subject=track.title.trim();
           setSongbookStatus('Finding age-rating and lyrics evidence for '+subject+'…');
-          const ratingSources=await invoke<CoverSearchSource[]>('search_web',{
-            query:subject+' song age rating parental guide content advisory',
-          });
+          const ratingQueries=[
+            subject+' song parental advisory explicit clean version',
+            subject+' album content advisory age rating parental guide',
+            subject+' song explicit lyrics rating official music',
+          ];
+          const ratingBatches=await Promise.all(ratingQueries.map(query=>
+            invoke<CoverSearchSource[]>('search_web',{query})));
           if(ctrl.signal.aborted)throw Error('Scheduled music screening stopped.');
+          const ratingSources=ratingBatches.flat();
           const ratingSource=await pickMusicEvidencePage({
             sources:ratingSources,songTitle:subject,kind:'rating',port:llama.port,signal:ctrl.signal,
           });
