@@ -1572,11 +1572,13 @@ export default function App() {
       if(ctrl.signal.aborted)throw Error('Cover exploration stopped.');
       const existing=new Set(songbookRef.current.coverIdeas.map(i=>i.url));
       const seen=new Set<string>();
-      const candidates=[chosen.source,...sources].filter(source=>{
-        const url=safeCoverUrl(source.url);
-        if(!url||existing.has(url)||seen.has(url))return false;
-        seen.add(url);return true;
-      }).slice(0,5);
+      const candidates=[chosen.source,...sources]
+        .map(source=>({...source,url:safeCoverUrl(source.url)}))
+        .filter(source=>{
+          const url=source.url;
+          if(!url||existing.has(url)||seen.has(url))return false;
+          seen.add(url);return true;
+        }).slice(0,5);
       let imported:{path:string;seconds:number;name:string;downloadedPath?:string}|undefined;
       let downloadedSource=chosen.source;
       let downloadError='No search result offered a usable public audio download.';
