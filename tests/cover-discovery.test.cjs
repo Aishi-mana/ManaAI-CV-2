@@ -80,19 +80,22 @@ test('No relevant source fails without saving a fabricated cover',async()=>{
   theme:'piano',name:'Mana',port:8080,signal:new AbortController().signal,
  }),/did not find/);
 });
-test('Manual cover discovery searches for and invokes the public audio downloader',()=>{
+test('Manual cover discovery searches multiple public download candidates and reports blocked states',()=>{
  const app=fs.readFileSync('src/App.tsx','utf8');
  const discover=app.slice(app.indexOf('async function discoverCoverIdea'),app.indexOf('async function convertRecordedSongToManaVoice'));
  assert.match(discover,/invoke<CoverSearchSource\[\]>\('search_web',\{query\}\)/);
  assert.match(discover,/free public audio download MP3 OGG FLAC WAV M4A/);
  assert.match(discover,/pickCoverSource\(/);
  assert.match(discover,/public_music_import/);
+ assert.match(discover,/for\(let index=0;index<candidates.length;index\+\+\)/);
  assert.match(discover,/public\/downloaded-songs/);
  assert.match(discover,/content and rights review/);
+ assert.match(discover,/if\(blocked\)\{setSongbookStatus\(blocked\);return;\}/);
  assert.doesNotMatch(discover,/invoke\('singing_start'|invoke\('original_song_start'/);
  const ui=fs.readFileSync('src/components/SongbookWorkspace.tsx','utf8');
  assert.match(ui,/open_web_source/);
  assert.match(ui,/Find a cover idea/);
+ assert.match(ui,/type="submit" disabled=\{busy\}>Explore music/);
 });
 test('Previously saved pages are excluded before numbering choices',async()=>{
  const cover=load(async options=>options.onToken('{"index":1,"reason":"New song"}'));
