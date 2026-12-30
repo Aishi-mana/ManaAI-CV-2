@@ -1989,6 +1989,13 @@ export default function App() {
             setSongbookStatus(name+': '+batch.length+' result(s) found; '+queryDiagnostics.reduce((sum,item)=>sum+item.usable,0)+' usable candidate(s) so far.');
           };
           for(const item of priorityQueries)await runMusicQuery(item.name,item.query);
+          // Use SearXNG's dedicated YouTube engine as a first-class source, rather
+          // than hoping general web results happen to contain a downloadable video.
+          const youtubeQuery=animeMode?'anime opening song full audio':'free music full song audio';
+          const youtubeResults=await invoke<CoverSearchSource[]>('search_web',{query:youtubeQuery,videos:true});
+          discoveryBatches.push(youtubeResults);
+          queryDiagnostics.push({name:'YouTube videos',results:youtubeResults.length,usable:youtubeResults.filter(item=>!!safeCoverUrl(item.url)&&!!item.title.trim()).length});
+          setSongbookStatus('YouTube: '+youtubeResults.length+' video(s) found; '+queryDiagnostics.reduce((sum,item)=>sum+item.usable,0)+' usable candidate(s) so far.');
           const seenUrls=new Set<string>();
           const usedUrls=new Set([
             ...scheduled.records.filter(record=>record.kind==='web')
@@ -2041,9 +2048,12 @@ export default function App() {
             if(ctrl.signal.aborted)throw Error('Public music download stopped.');
             setSongbookStatus('Trying public download candidate '+(index+1)+' of up to 5: '+candidate.title+'…');
             try{
+              const isYouTube=/^https:\/\/(?:www\.)?(?:youtube\.com|youtu\.be|music\.youtube\.com)\//i.test(candidate.url);
               const result=await invoke<{path:string;seconds:number;name:string;downloadedPath?:string;archiveSongs?:number;archiveAdditionalSongs?:number;archiveNote?:string}>(
-                'public_music_import',{url:candidate.url,title:candidate.title,allowArchive:false,
-                  evidence:candidate.reason+' '+candidate.title+' public single-song vocal download'});
+                isYouTube?'youtube_audio_import':'public_music_import',
+                isYouTube?{url:candidate.url,title:candidate.title}:
+                  {url:candidate.url,title:candidate.title,allowArchive:false,
+                    evidence:candidate.reason+' '+candidate.title+' public single-song vocal download'});
               if(!Number.isFinite(result.seconds)||result.seconds<1||result.seconds>3600||!result.downloadedPath)
                 throw Error('The importer did not confirm a valid saved audio file.');
               imported=result;track=candidate;break;
