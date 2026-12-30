@@ -340,7 +340,7 @@ export default function SongbookWorkspace({
      <div className="songbook-cover-input-row">
       <input id="songbook-cover-theme" value={coverTheme} maxLength={120}
        onChange={event=>setCoverTheme(event.target.value)} placeholder={state.weeklyCovers.musicPreference==='english-anime'?'Song title, artist, anime opening…':'Song title, artist, or music mood…'}/>
-      <button className="btn" type="submit" disabled={busy||!!voiceUnavailableReason}>Explore music</button>
+      <button className="btn" type="submit" disabled={busy}>Explore music</button>
       <button className="btn primary" type="button" disabled={busy||!!voiceUnavailableReason||!coverTheme.trim()}
        onClick={()=>{setCoverSourceError('');onDiscoverCover(coverTheme,true);}}>Request this song</button>
      </div>
