@@ -1959,13 +1959,13 @@ export default function App() {
             scheduled.musicPreference==='english-anime'?'English anime songs':
             scheduled.musicPreference==='japanese-anime'?'Japanese anime songs':'songs from any genre, artist and language';
           setSongbookStatus('Mana is exploring '+preferenceTheme+' and looking for free public downloads…');
+          const recentSongNames=[
+            ...scheduled.records.map(record=>record.sourceLabel||record.title),
+            ...songbookRef.current.coverIdeas.map(idea=>idea.title),
+          ].filter(Boolean).slice(0,24);
           let animeIdea:Awaited<ReturnType<typeof suggestAnimeSongSearch>>|undefined;
           if(scheduled.web.openingPicks||scheduled.musicPreference!=='any'){
             try{
-              const recentSongNames=[
-                ...scheduled.records.map(record=>record.sourceLabel||record.title),
-                ...songbookRef.current.coverIdeas.map(idea=>idea.title),
-              ].filter(Boolean).slice(0,24);
               animeIdea=await suggestAnimeSongSearch({
                 name:settings.charName,port:llama.port,signal:ctrl.signal,
                 preference:scheduled.musicPreference,mood:stateMood(companion.state),
@@ -1977,7 +1977,8 @@ export default function App() {
                 throw Error('Mana suggested a song that is already in her recent music history. No repeat was downloaded.');
             }catch(error){
               if(ctrl.signal.aborted)throw error;
-              reportSongbook('Anime-song suggestion was unavailable; continuing broad music discovery.');
+              animeIdea=undefined;
+              reportSongbook('Anime-song suggestion was repeated or unavailable; continuing with fresh broad music discovery.');
             }
           }
           // Search known public-download catalogs first, then creator-enabled SoundCloud
@@ -2029,6 +2030,12 @@ export default function App() {
             const url=safeCoverUrl(item.url);
             if(!url||seenUrls.has(url)||usedUrls.has(url)||!item.title.trim())return;
             const searchable=(item.title+' '+item.snippets.join(' ')).toLocaleLowerCase();
+            const normalizedText=searchable.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+            const normalized=(value:string)=>value.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+            if(recentSongNames.some(value=>{
+              const previous=normalized(value);
+              return previous.length>5&&(normalizedText.includes(previous)||previous.includes(normalizedText));
+            }))return;
             // Do not mistake generic soundtrack/score/instrumental pages for a vocal song.
             if(/\b(instrumental|karaoke|backing track|off vocal|no vocals|background music|\bbgm\b|soundtrack score|piano cover|guitar cover)\b/i.test(searchable))return;
             if(animeIdea){
