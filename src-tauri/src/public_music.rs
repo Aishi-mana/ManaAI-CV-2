@@ -2,7 +2,8 @@
 //! Requests are anonymous: no cookies, credentials, subscriptions or payment flows.
 use serde_json::json;
 use sha2::{Digest, Sha256};
-use std::{net::IpAddr, process::{Command, Stdio}, fs, io::Write, path::Path};
+use std::{net::IpAddr, process::{Command, Stdio}, fs, io::{Cursor, Read, Write}, path::Path};
+use zip::ZipArchive;
 
 const PAGE_LIMIT: usize = 1_000_000;
 const AUDIO_LIMIT: usize = 64_000_000;
@@ -161,6 +162,51 @@ fn downloadable_links(page: &str, base: &tauri::Url) -> Vec<(String, String)> {
     found
 }
 
+fn zip_signature(bytes: &[u8]) -> bool {
+    bytes.starts_with(b"PK\\x03\\x04") || bytes.starts_with(b"PK\\x05\\x06") || bytes.starts_with(b"PK\\x07\\x08")
+}
+
+/// Extract only validated audio entries. Never writes archive paths to disk.
+fn import_audio_zip(bytes: Vec<u8>, title: &str, source_url: &str, download_url: &str) -> Result<serde_json::Value, String> {
+    const MAX_ENTRIES: usize = 40;
+    const MAX_TOTAL_AUDIO: usize = 128_000_000;
+    if bytes.len() > AUDIO_LIMIT { return Err("The public ZIP archive exceeds the 64 MB download limit.".into()); }
+    let mut archive = ZipArchive::new(Cursor::new(bytes))
+        .map_err(|_| "The public download was not a readable ZIP archive.")?;
+    if archive.len() == 0 || archive.len() > MAX_ENTRIES {
+        return Err("The ZIP archive must contain between 1 and 40 entries.".into());
+    }
+    let mut total = 0usize;
+    let mut imported: Vec<serde_json::Value> = Vec::new();
+    for index in 0..archive.len() {
+        let mut entry = archive.by_index(index)
+            .map_err(|_| "A ZIP entry could not be read safely.")?;
+        if entry.is_dir() || entry.enclosed_name().is_none() { continue; }
+        let entry_name = entry.name().rsplit('/').next().unwrap_or("Song").trim();
+        if entry_name.is_empty() { continue; }
+        let mut audio = Vec::new();
+        entry.by_ref().take((AUDIO_LIMIT + 1) as u64).read_to_end(&mut audio)
+            .map_err(|_| "A ZIP audio entry could not be extracted.")?;
+        if audio.len() > AUDIO_LIMIT || total.saturating_add(audio.len()) > MAX_TOTAL_AUDIO {
+            return Err("The ZIP archive's extracted audio exceeds the safety limit.".into());
+        }
+        let Some(_) = audio_signature(&audio) else { continue; };
+        if audio.len() < 2048 { continue; }
+        total += audio.len();
+        let label = Path::new(entry_name).file_stem().and_then(|s| s.to_str()).unwrap_or("Song");
+        let song_title = format!("{} - {}", title.trim(), label).chars().take(180).collect::<String>();
+        imported.push(import_bytes(audio, &song_title, source_url, download_url)?);
+    }
+    if imported.is_empty() {
+        return Err("The ZIP archive contained no supported audio tracks (MP3, OGG, FLAC, WAV or M4A).".into());
+    }
+    let mut first = imported.remove(0);
+    first["archiveSongs"] = json!(imported.len() + 1);
+    first["archiveAdditionalSongs"] = json!(imported.len());
+    first["archiveNote"] = json!("Only audio entries were extracted; archive paths and non-audio files were ignored.");
+    Ok(first)
+}
+
 fn safe_download_stem(title: &str) -> String {
     let stem: String = title.trim().chars()
         .filter(|ch| ch.is_alphanumeric() || matches!(ch, ' ' | '-' | '_' | '(' | ')'))
@@ -215,6 +261,13 @@ pub async fn public_music_import(url: String, title: Option<String>, evidence: O
         let page_url = public_https(&url)?;
         let evidence = evidence.unwrap_or_default();
         let page = fetch(page_url.as_str(), AUDIO_LIMIT)?;
+        if zip_signature(&page) {
+            let name = title.as_deref().filter(|s| !s.trim().is_empty()).unwrap_or("Public music archive");
+            if !public_download_context(&format!("download {}", evidence)) {
+                return Err("A ZIP archive needs a public download listing. Paid or unclear sources are skipped.".into());
+            }
+            return import_audio_zip(page, name, page_url.as_str(), page_url.as_str());
+        }
         if audio_signature(&page).is_some() {
             let direct_file = direct_audio_path(&page_url);
             let listed = public_download_context(&evidence);
@@ -237,11 +290,14 @@ pub async fn public_music_import(url: String, title: Option<String>, evidence: O
         for (download_url, label) in candidates {
             match fetch(&download_url, AUDIO_LIMIT) {
                 Ok(bytes) => {
+                    let name = title.as_deref().filter(|s| !s.trim().is_empty()).unwrap_or(&label);
+                    if zip_signature(&bytes) {
+                        return import_audio_zip(bytes, name, page_url.as_str(), &download_url);
+                    }
                     if audio_signature(&bytes).is_none() {
-                        last_error = "The advertised download did not return an audio file.".into();
+                        last_error = "The advertised download did not return audio or a supported ZIP archive.".into();
                         continue;
                     }
-                    let name = title.as_deref().filter(|s| !s.trim().is_empty()).unwrap_or(&label);
                     return import_bytes(bytes, name, page_url.as_str(), &download_url);
                 }
                 Err(error) => last_error = error,
