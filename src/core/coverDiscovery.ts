@@ -183,7 +183,13 @@ export async function pickMusicEvidencePage(args:{
  sources:CoverSearchSource[];songTitle:string;kind:MusicEvidenceKind;port:number;signal:AbortSignal;
 }):Promise<CoverSearchSource>{
  const sources=verifiedCoverSources(args.sources,15);
- if(!sources.length)throw Error('No safe public evidence pages were found. Try another search.');
+ if(!sources.length){
+  const received=Array.isArray(args.sources)?args.sources.length:0;
+  const validHttps=Array.isArray(args.sources)?args.sources.filter(source=>
+   !!safeCoverUrl(source?.url)&&typeof source?.title==='string'&&!!source.title.trim()).length:0;
+  throw Error('No safe public evidence pages were found. Search returned '+received+
+   ' results; '+validHttps+' had a usable HTTPS URL and title. Try another search.');
+ }
  let output='';
  const purpose=args.kind==='rating'?
   'a page likely to contain a verifiable content advisory, explicit/clean label, age rating, or parental guidance for this specific song or its release':
