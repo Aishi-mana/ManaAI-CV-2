@@ -1559,10 +1559,10 @@ export default function App() {
       const preference=requestedByUser?'any':songbookRef.current.weeklyCovers.musicPreference;
       const query=coverSearchQuery(request,preference)+' free public audio download MP3 OGG FLAC WAV M4A';
       setSongbookStatus('Searching public music downloads for '+request+'…');
-      const [catalogSources,youtubeSources]=await Promise.all([
-        invoke<CoverSearchSource[]>('search_public_music',{query}),
-        invoke<CoverSearchSource[]>('search_web',{query:request+' full song audio',videos:true}),
-      ]);
+      const catalogSources=await invoke<CoverSearchSource[]>('search_public_music',{query});
+      let youtubeSources:CoverSearchSource[]=[];
+      try{youtubeSources=await invoke<CoverSearchSource[]>('search_web',{query:request+' full song audio',videos:true});}
+      catch(error){setSongbookStatus('YouTube search is unavailable; continuing with public music catalogs. '+String(error));}
       if(ctrl.signal.aborted)throw Error('Cover exploration stopped.');
       const sources=[...catalogSources,...youtubeSources];
       setSongbookStatus('Search completed: '+catalogSources.length+' public music page(s) and '+youtubeSources.length+' YouTube video(s).');
@@ -1998,7 +1998,9 @@ export default function App() {
           // Use SearXNG's dedicated YouTube engine as a first-class source, rather
           // than hoping general web results happen to contain a downloadable video.
           const youtubeQuery=animeMode?'anime opening song full audio':'free music full song audio';
-          const youtubeResults=await invoke<CoverSearchSource[]>('search_web',{query:youtubeQuery,videos:true});
+          let youtubeResults:CoverSearchSource[]=[];
+          try{youtubeResults=await invoke<CoverSearchSource[]>('search_web',{query:youtubeQuery,videos:true});}
+          catch(error){setSongbookStatus('YouTube search is unavailable; continuing with public music catalogs. '+String(error));}
           discoveryBatches.push(youtubeResults);
           queryDiagnostics.push({name:'YouTube videos',results:youtubeResults.length,usable:youtubeResults.filter(item=>!!safeCoverUrl(item.url)&&!!item.title.trim()).length});
           setSongbookStatus('YouTube: '+youtubeResults.length+' video(s) found; '+queryDiagnostics.reduce((sum,item)=>sum+item.usable,0)+' usable candidate(s) so far.');
