@@ -310,7 +310,6 @@ mod tests {
         assert_eq!(safe_download_stem(""), "Mana song");
         let safe = safe_download_stem("../secret\\song");
         assert!(!safe.chars().any(|ch| ch == '/' || ch == '\\'));
-        assert!(!safe.contains('\\\\'));
     }
 
 }
