@@ -86,3 +86,7 @@ If a source URL is already in the Songbook, Mana now reuses that discovery recor
 ## Per-task activity history and download status
 
 The Songbook clears the search/download step history when a new operation starts, retaining only the current or most recently completed task. The `queued recordings` count refers to the singing queue, not files downloaded to `public/downloaded-songs`. A download can succeed while later content-evidence screening prevents the track from being cleared for singing.
+
+## Scheduled downloads and local-cover setup
+
+A scheduled web-cover task reports a confirmed file saved in `public/downloaded-songs` as a successful download even if later content screening cannot be completed. That does not clear the track for singing: screening and rights review remain separate gates. A completed download is not retried automatically, avoiding duplicate archive files. The Tuesday local-cover toggle requires selecting a folder and explicitly confirming permission to use both its compositions and recordings.
