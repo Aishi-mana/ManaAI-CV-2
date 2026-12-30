@@ -341,7 +341,7 @@ export default function SongbookWorkspace({
       <input id="songbook-cover-theme" value={coverTheme} maxLength={120}
        onChange={event=>setCoverTheme(event.target.value)} placeholder={state.weeklyCovers.musicPreference==='english-anime'?'Song title, artist, anime opening…':'Song title, artist, or music mood…'}/>
       <button className="btn" type="submit" disabled={busy}>Explore music</button>
-      <button className="btn primary" type="button" disabled={busy||!!voiceUnavailableReason||!coverTheme.trim()}
+      <button className="btn primary" type="button" disabled={busy||!coverTheme.trim()}
        onClick={()=>{setCoverSourceError('');onDiscoverCover(coverTheme,true);}}>Request this song</button>
      </div>
      <small className="songbook-muted">Search uses Mana's installed SearXNG. A search result isn't proof that a song or recording is free to use.</small>
