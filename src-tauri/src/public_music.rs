@@ -304,4 +304,11 @@ mod tests {
         assert_eq!(audio_signature(b"xxxxftypM4A  "), Some("m4a"));
         assert_eq!(audio_signature(b"<!doctype html>"), None);
     }
+    #[test]
+    fn downloaded_song_names_are_safe_for_local_filenames() {
+        assert_eq!(safe_download_stem("Artist / Song: Title"), "Artist  Song Title");
+        assert_eq!(safe_download_stem(""), "Mana song");
+        assert!(!safe_download_stem("../secret\\song").contains(['/', '\\\\']));
+    }
+
 }
