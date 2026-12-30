@@ -308,7 +308,9 @@ mod tests {
     fn downloaded_song_names_are_safe_for_local_filenames() {
         assert_eq!(safe_download_stem("Artist / Song: Title"), "Artist  Song Title");
         assert_eq!(safe_download_stem(""), "Mana song");
-        assert!(!safe_download_stem("../secret\\song").contains(['/', '\\\\']));
+        let safe = safe_download_stem("../secret\\song");
+        assert!(!safe.contains('/'));
+        assert!(!safe.contains('\\\\'));
     }
 
 }
