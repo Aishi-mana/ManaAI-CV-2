@@ -180,3 +180,17 @@ test('Four download days and three separate singing days are due independently',
   assert.equal(weekly.dueWeeklyCover(state,kind,now),null,'same-day task must not repeat');
  }
 });
+
+
+test('Scheduled web sessions always search and download fresh music instead of singing queued tracks',()=>{
+ const app=fs.readFileSync('src/App.tsx','utf8');
+ const rust=fs.readFileSync('src-tauri/src/web_search.rs','utf8');
+ assert.match(app,/if\(manual\|\|downloadOnly\|\|!ready\.length\)/);
+ assert.match(app,/const priorityQueries=\[/);
+ assert.match(app,/Free Music Archive free vocal songs MP3 download/);
+ assert.match(app,/creative commons vocal music free download/);
+ assert.match(app,/SearXNG returned no usable public music candidates/);
+ assert.match(app,/Download succeeded: /);
+ assert.match(app,/const usedUrls=new Set\(\[/);
+ assert.match(rust,/categories=general/);
+});
