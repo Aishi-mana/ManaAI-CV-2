@@ -1947,7 +1947,7 @@ export default function App() {
           evaluateMusicScreening(idea.screeningReport).decision==='allow'&&
           !songbookRef.current.weeklyCovers.records.some(r=>
             r.kind==='web'&&r.sourceUrl===idea.url));
-        if(manual||!ready.length){
+        if(manual||downloadOnly||!ready.length){
           searching=true;
           if(scheduled.web.hunt){
             hunting=true;
@@ -1990,8 +1990,11 @@ export default function App() {
           };
           for(const item of priorityQueries)await runMusicQuery(item.name,item.query);
           const seenUrls=new Set<string>();
-          const usedUrls=new Set(scheduled.records.filter(record=>record.kind==='web')
-            .map(record=>record.sourceUrl).filter((url):url is string=>!!url));
+          const usedUrls=new Set([
+            ...scheduled.records.filter(record=>record.kind==='web')
+              .map(record=>record.sourceUrl).filter((url):url is string=>!!url),
+            ...songbookRef.current.coverIdeas.map(idea=>idea.url),
+          ]);
           const candidates:Array<{id:string;url:string;title:string;reason:string}>=[];
           const normalized=(value:string)=>value.toLocaleLowerCase().replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();
           const addCandidate=(item:CoverSearchSource)=>{
