@@ -643,3 +643,9 @@ test('native importer scans a bounded prefix of large catalog pages instead of r
  assert.match(native,/String::from_utf8_lossy\(&page\[\.\.page\.len\(\)\.min\(PAGE_LIMIT\)\]\)/);
  assert.doesNotMatch(native,/The music source page is too large to inspect safely/);
 });
+
+
+test('public music fetch follows HTTPS-only CDN redirects',()=>{
+ const native=fs.readFileSync('src-tauri/src/public_music.rs','utf8');
+ assert.match(native,/"--location", "--max-redirs", "5", "--proto", "=https", "--proto-redir", "=https"/);
+});
