@@ -677,3 +677,11 @@ test('manual public music search exposes each discovery and download stage',()=>
  assert.match(ui,/Search and download steps/);
  assert.match(ui,/aria-live="polite"/);
 });
+
+
+test('successful weekly downloads reuse an existing discovery instead of failing as duplicate',()=>{
+ const app=fs.readFileSync('src/App.tsx','utf8');
+ assert.match(app,/const existingIdea=songbookRef\.current\.coverIdeas\.find/);
+ assert.match(app,/Audio download succeeded\. This source was already in Mana’s discoveries/);
+ assert.match(app,/existingIdea\?\.id\?\?'cover-'/);
+});
