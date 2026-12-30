@@ -621,8 +621,10 @@ test('Weekly anime preference asks Mana for a real OP or ED search lead and sear
  assert.match(selector,/real, well-known anime series and one real opening or ending vocal song/);
  assert.match(body,/animeIdea\.song/);
  assert.match(body,/animeIdea\.anime/);
- assert.match(body,/opening ending song OST ZIP MP3 public download/);
- assert.match(body,/archiveSongs/);
+ assert.match(body,/opening ending vocal song MP3 public download/);
+ assert.match(body,/allowArchive:false/);
+ assert.match(body,/recentSongs:recentSongNames/);
+ assert.match(body,/No repeat was downloaded/);
  assert.match(body,/downloadedPath/);
 });
 
@@ -705,8 +707,22 @@ test('scheduled web cover reports a confirmed archive download as success when l
  assert.match(app,/Not yet cleared for singing\./);
 });
 
-test('local weekly cover explains folder and rights prerequisites',()=>{
+test('local weekly cover needs only a selected folder and has no agreement checkbox',()=>{
  const ui=fs.readFileSync('src/components/SongbookWorkspace.tsx','utf8');
- assert.match(ui,/Choose a music folder first, then confirm you have permission/);
- assert.match(ui,/Confirm the permission checkbox above to enable Tuesday's local cover schedule/);
+ const core=fs.readFileSync('src/core/weeklyCovers.ts','utf8');
+ assert.match(ui,/disabled=\{busy\|\|!state\.weeklyCovers\.local\.folder\}/);
+ assert.doesNotMatch(ui,/rightsApproved|onApproveLocalCoverFolder|songbook-cover-ack/);
+ assert.doesNotMatch(core,/rightsApproved|approveLocalCoverFolder/);
+});
+
+
+test('scheduled discovery rejects irrelevant, instrumental and archive music results',()=>{
+ const app=fs.readFileSync('src/App.tsx','utf8');
+ const rust=fs.readFileSync('src-tauri/src/public_music.rs','utf8');
+ assert.match(app,/instrumental\|karaoke\|backing track\|off vocal/);
+ assert.match(app,/const related=/);
+ assert.match(app,/matched<Math\.min\(2,tokens\.length\)/);
+ assert.match(app,/allowArchive:false/);
+ assert.match(rust,/let allow_archive = allow_archive\.unwrap_or\(false\)/);
+ assert.match(rust,/Archives are skipped to avoid unrelated or instrumental tracks/);
 });
