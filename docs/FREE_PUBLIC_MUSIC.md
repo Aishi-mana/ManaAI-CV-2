@@ -66,3 +66,7 @@ The Friday routine now saves an eligible public audio/ZIP download to `public/do
 ## Large catalog page handling
 
 The native importer now scans at most the first 8 MB of a non-audio catalog page for ordinary public download anchors rather than rejecting the entire page when it exceeds the HTML inspection limit. This accommodates large catalog pages while keeping HTML parsing bounded; it does not execute page scripts or bypass login/payment restrictions. Audio and ZIP files continue to be detected by signature before HTML parsing.
+
+## HTTPS download redirects
+
+Public download buttons often redirect to a CDN or object-storage URL. The importer now follows up to five redirects while requiring HTTPS for both the initial request and every redirect. It still uses anonymous requests and retains existing size and time limits.
