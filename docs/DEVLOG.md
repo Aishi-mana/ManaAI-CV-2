@@ -3906,3 +3906,5 @@ Two complete-sheet attempts used only Soren’s approved standing sprite and Lun
 - Successful scheduled downloads are reported immediately and remain in public/downloaded-songs for the separate local singing days. Optional content evidence no longer blocks the separate download routine.
 - Added regression assertions for general-category search, broad query flow, fresh download-only scheduled slots, and visible success reporting.
 - Windows desktop build and test suite have not been run here. Rebuild and run one manual search first; the next diagnostic should now show non-zero results from the general index if its engines are available.
+
+- Follow-up hardening: each scheduled search now tries up to five distinct candidate pages if an earlier result is listening-only or has no accessible audio; it reports the per-candidate reason. Previously downloaded source URLs are excluded without blocking ordinary saved inspirations, and the 20-item idea shelf rotates its oldest entry rather than turning a successful file save into an error.
