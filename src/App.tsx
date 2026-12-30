@@ -1996,7 +1996,7 @@ export default function App() {
             ...songbookRef.current.coverIdeas.map(idea=>idea.url),
           ]);
           const candidates:Array<{id:string;url:string;title:string;reason:string}>=[];
-          const normalized=(value:string)=>value.toLocaleLowerCase().replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();
+          const normalized=(value:string)=>value.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
           const addCandidate=(item:CoverSearchSource)=>{
             const url=safeCoverUrl(item.url);
             if(!url||seenUrls.has(url)||usedUrls.has(url)||!item.title.trim())return;
@@ -2006,7 +2006,7 @@ export default function App() {
               const previous=normalized(value);
               return previous.length>8&&normalizedText.includes(previous);
             }))return;
-            if(/\\b(instrumental|karaoke|backing track|off vocal|no vocals|background music|bgm|soundtrack score|piano cover|guitar cover)\\b/i.test(searchable))return;
+            if(/\b(instrumental|karaoke|backing track|off vocal|no vocals|background music|bgm|soundtrack score|piano cover|guitar cover)\b/i.test(searchable))return;
             seenUrls.add(url);
             candidates.push({id:'cover-'+uid()+'-'+candidates.length,url,
               title:item.title.trim().slice(0,200),
@@ -2032,20 +2032,30 @@ export default function App() {
             name:settings.charName,port:llama.port,signal:ctrl.signal,
             preference:scheduled.musicPreference,mood:stateMood(companion.state),history,
           });
-          const track=candidates.find(item=>item.id===id);
+          let track=candidates.find(item=>item.id===id);
           if(!track||ctrl.signal.aborted)throw Error('No public music source selected.');
+          let imported:{path:string;seconds:number;name:string;downloadedPath?:string;archiveSongs?:number;archiveAdditionalSongs?:number;archiveNote?:string}|undefined;
+          let lastDownloadError='No candidate exposed a usable public audio download.';
+          for(const candidate of [track,...candidates.filter(item=>item.id!==track!.id)].slice(0,5)){
+            if(ctrl.signal.aborted)throw Error('Public music download stopped.');
+            setSongbookStatus('Trying public download candidate '+(imported?2:1)+' of up to 5: '+candidate.title+'…');
+            try{
+              const result=await invoke<{path:string;seconds:number;name:string;downloadedPath?:string;archiveSongs?:number;archiveAdditionalSongs?:number;archiveNote?:string}>(
+                'public_music_import',{url:candidate.url,title:candidate.title,allowArchive:false,
+                  evidence:candidate.reason+' '+candidate.title+' public single-song vocal download'});
+              if(!Number.isFinite(result.seconds)||result.seconds<1||result.seconds>3600||!result.downloadedPath)
+                throw Error('The importer did not confirm a valid saved audio file.');
+              imported=result;track=candidate;break;
+            }catch(error){
+              if(ctrl.signal.aborted)throw error;
+              lastDownloadError=String(error);
+              setSongbookStatus('Skipped '+candidate.title+': '+lastDownloadError);
+            }
+          }
+          if(!imported)throw Error('No download succeeded after checking up to 5 public music pages. Last reason: '+lastDownloadError);
           const subject=track.title.trim();
+          downloadedArchive={name:imported.name||subject,path:imported.downloadedPath!,songs:imported.archiveSongs??1};
 
-          // Save the download before any optional metadata screening. A successful file
-          // must never be reported as a failed search merely because evidence lookup fails.
-          setSongbookStatus('Checking the selected public audio download for '+subject+'…');
-          const imported=await invoke<{path:string;seconds:number;name:string;downloadedPath?:string;archiveSongs?:number;archiveAdditionalSongs?:number;archiveNote?:string}>(
-            'public_music_import',{url:track.url,title:track.title,allowArchive:false,
-              evidence:track.reason+' '+track.title+' public single-song vocal download'});
-          if(ctrl.signal.aborted||!Number.isFinite(imported.seconds)||imported.seconds<1||imported.seconds>3600)
-            throw Error('The public audio download could not be imported.');
-          if(!imported.downloadedPath)throw Error('The importer did not confirm a saved file in public/downloaded-songs.');
-          downloadedArchive={name:imported.name||subject,path:imported.downloadedPath,songs:imported.archiveSongs??1};
           const normalizeCoverSourceUrl=(value:string)=>{
             const safe=safeCoverUrl(value);
             if(!safe)return '';
