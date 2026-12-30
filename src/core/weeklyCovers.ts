@@ -21,7 +21,7 @@ export interface WeeklyCovers{
  records:WeeklyCoverRecord[];
  lastOutcome?:{at:string;message:string};
 }
-export const COVER_WEEKDAY:Record<WeeklyCoverKind,number>={local:2,web:5}; // Tuesday and Friday
+export const COVER_WEEKDAYS:Record<WeeklyCoverKind,readonly number[]>={local:[2,4,6],web:[1,3,5,0]}; // sing Tue/Thu/Sat; download Mon/Wed/Fri/Sun
 export const COVER_TIME='12:00';
 export const COVER_RECORD_LIMIT=40;
 const stamp=(x:unknown):x is string=>typeof x==='string'&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x;
@@ -75,14 +75,14 @@ export function validateWeeklyCovers(value:unknown,timeZone='Asia/Singapore'):We
   if(!item||typeof item!=='object'||Array.isArray(item))continue;
   const r=item as Record<string,unknown>;
   if(typeof r.id!=='string'||!/^cover-record-[a-zA-Z0-9_-]{1,80}$/.test(r.id)||ids.has(r.id)||
-   (r.kind!=='local'&&r.kind!=='web')||!weekId(r.week)||slots.has(r.kind+':'+r.week)||
+   (r.kind!=='local'&&r.kind!=='web')||!weekId(r.week)||slots.has(r.kind+':'+r.week+':'+r.at.slice(0,10))||
    !stamp(r.at)||typeof r.title!=='string'||!r.title.trim()||r.title.length>120||
    typeof r.sourceLabel!=='string'||r.sourceLabel.length>180||
    typeof r.projectId!=='string'||!/^studio-[a-z0-9-]{1,80}$/.test(r.projectId)||
    typeof r.seconds!=='number'||!Number.isFinite(r.seconds)||r.seconds<=0||r.seconds>3600)continue;
   const mix=generatedAudioPath(r.mix),vocal=generatedAudioPath(r.vocal);
   if(!mix||!vocal)continue;
-  ids.add(r.id);slots.add(r.kind+':'+r.week);
+  ids.add(r.id);slots.add(r.kind+':'+r.week+':'+r.at.slice(0,10));
   state.records.push({id:r.id,kind:r.kind,week:r.week,at:r.at,title:r.title,sourceLabel:r.sourceLabel,
    projectId:r.projectId,mix,vocal,seconds:r.seconds,
    ...(typeof r.sourceUrl==='string'&&r.sourceUrl.startsWith('https://')&&r.sourceUrl.length<=2048?
@@ -118,15 +118,20 @@ export function dueWeeklyCover(state:WeeklyCovers,kind:WeeklyCoverKind,now=new D
  const today=new Date(local.date+'T12:00:00Z');
  const week=new Date(today);week.setUTCDate(week.getUTCDate()-week.getUTCDay());
  const slot=week.toISOString().slice(0,10);
- const due=new Date(week);due.setUTCDate(due.getUTCDate()+COVER_WEEKDAY[kind]);
- const date=due.toISOString().slice(0,10);
- if(local.date+'T'+local.time<date+'T'+COVER_TIME)return null;
  const enabledAt=journalClock(new Date(cfg.enabledAt),state.timeZone);
- if(enabledAt.date+'T'+enabledAt.time>date+'T'+COVER_TIME)return null;
- if(state.records.some(r=>r.kind===kind&&r.week===slot))return null;
- if(cfg.lastSlot?.week===slot){
-  if(kind!=='web'||!state.web.retryAt||!(Date.parse(state.web.retryAt)<=now.getTime()))return null;
- }
+ const dueDates=COVER_WEEKDAYS[kind].map(day=>{
+  const due=new Date(week);due.setUTCDate(due.getUTCDate()+day);
+  return due.toISOString().slice(0,10);
+ }).filter(date=>local.date+'T'+local.time>=date+'T'+COVER_TIME&&
+  enabledAt.date+'T'+enabledAt.time<=date+'T'+COVER_TIME);
+ const date=dueDates.filter(candidate=>{
+  const alreadyDone=state.records.some(record=>record.kind===kind&&
+   journalClock(new Date(record.at),state.timeZone).date===candidate);
+  const reserved=cfg.lastSlot?.week===slot&&
+   journalClock(new Date(cfg.lastSlot.at),state.timeZone).date===candidate;
+  return !alreadyDone&&!reserved;
+ }).at(-1);
+ if(!date)return null;
  return slot;
 }
 export function reserveWeeklyCover(state:WeeklyCovers,kind:WeeklyCoverKind,week:string,now=new Date()):WeeklyCovers{
@@ -156,11 +161,14 @@ export function recordCoverOutcome(state:WeeklyCovers,message:string,now=new Dat
 }
 export function nextCoverDay(state:WeeklyCovers,kind:WeeklyCoverKind,now=new Date()):string{
  const local=journalClock(now,state.timeZone),base=new Date(local.date+'T12:00:00Z');
- const diff=(COVER_WEEKDAY[kind]-base.getUTCDay()+7)%7;
- base.setUTCDate(base.getUTCDate()+diff);
- let date=base.toISOString().slice(0,10);
- if(diff===0&&local.time>=COVER_TIME){
-  base.setUTCDate(base.getUTCDate()+7);date=base.toISOString().slice(0,10);
+ const candidates:Array<{date:string;day:number}>=[];
+ for(let offset=0;offset<8;offset++){
+  const day=(base.getUTCDay()+offset)%7;
+  if(!COVER_WEEKDAYS[kind].includes(day))continue;
+  const candidate=new Date(base);candidate.setUTCDate(candidate.getUTCDate()+offset);
+  const date=candidate.toISOString().slice(0,10);
+  if(offset===0&&local.time>=COVER_TIME)continue;
+  candidates.push({date,day});
  }
- return date;
+ return candidates[0]?.date??local.date;
 }
