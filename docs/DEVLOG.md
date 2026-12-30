@@ -3836,3 +3836,8 @@ Two complete-sheet attempts used only Soren’s approved standing sprite and Lun
 
 - The latest Songbook status is the native fetcher's generic inaccessible-download error. Inspection found `curl.exe` did not follow redirects at all. Many public catalog download buttons redirect to CDN/object-storage URLs, so the importer was rejecting those before seeing the audio/ZIP payload.
 - Updated the fetcher to follow at most five redirects, with both the initial protocol and redirect protocol restricted to HTTPS. This preserves anonymous access and existing size/time limits. Added a regression assertion for the redirect flags. Runtime confirmation remains outstanding.
+
+## 2026-12-30 — Stop duplicate discovery errors masking download failures
+
+- Latest screenshot shows `That cover source is already saved.` Inspection found the manual discovery flow compared normalized candidate URLs against unnormalized saved URLs, then attempted to save the chosen source even when every import attempt had failed. This allowed a previously saved URL to bypass duplicate filtering and throw at the final save step, hiding the actual importer failure.
+- Normalize saved and candidate URLs consistently for duplicate filtering, search up to ten fresh candidates, and only create a new cover idea after a validated native download succeeds. If downloads fail, report the last importer error and do not attempt to save a duplicate idea. Added a regression test and updated this diary.
