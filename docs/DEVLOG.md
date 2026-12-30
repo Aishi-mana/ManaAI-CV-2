@@ -3825,3 +3825,9 @@ Two complete-sheet attempts used only Soren’s approved standing sprite and Lun
 
 - The user's latest runtime screenshot showed `ReferenceError: subject is not defined`. The download-before-screening refactor had moved the `subject` uses above the original declaration, which was removed with the old block. Defined the subject immediately after selecting the candidate track, using the anime song/title/artist when available and otherwise the candidate title.
 - This is a narrow runtime fix to the Friday download flow. Added a regression assertion that the subject declaration precedes its status/import use. Rebuild and runtime download confirmation remain outstanding.
+
+## 2026-12-30 — Allow bounded inspection of large catalog pages
+
+- Latest Songbook screenshot showed `The music source page is too large to inspect safely.` The native importer fetched up to the audio payload limit, then rejected any non-audio page larger than its small HTML inspection cap. Catalog pages with large scripts/embedded metadata therefore failed before their public download anchors could be examined.
+- Increased the bounded HTML inspection prefix to 8 MB and parse only that prefix for download anchors rather than rejecting the whole page. Audio and ZIP signature handling remains ahead of this branch and the 64 MB audio/archive cap is unchanged. No scripts are executed and no login/payment flows are used.
+- Added a regression assertion for bounded-prefix parsing. Runtime download still requires confirmation in the rebuilt desktop app.
