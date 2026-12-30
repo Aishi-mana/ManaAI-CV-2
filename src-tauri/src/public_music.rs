@@ -161,6 +161,14 @@ fn downloadable_links(page: &str, base: &tauri::Url) -> Vec<(String, String)> {
     found
 }
 
+fn safe_download_stem(title: &str) -> String {
+    let stem: String = title.trim().chars()
+        .filter(|ch| ch.is_alphanumeric() || matches!(ch, ' ' | '-' | '_' | '(' | ')'))
+        .take(90).collect();
+    let stem = stem.trim().trim_matches('.');
+    if stem.is_empty() { "Mana song".into() } else { stem.to_string() }
+}
+
 fn import_bytes(bytes: Vec<u8>, title: &str, source_url: &str, download_url: &str) -> Result<serde_json::Value, String> {
     let extension = audio_signature(&bytes).ok_or("The public download was not a supported audio file.")?;
     if bytes.len() < 2048 || bytes.len() > AUDIO_LIMIT {
@@ -168,6 +176,13 @@ fn import_bytes(bytes: Vec<u8>, title: &str, source_url: &str, download_url: &st
     }
     let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)
         .map_err(|e| e.to_string())?.as_nanos();
+    let project_root = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .parent().ok_or("Could not locate Mana's project folder.")?;
+    let download_dir = project_root.join("public").join("downloaded-songs");
+    fs::create_dir_all(&download_dir).map_err(|e| format!("Could not create public\\downloaded-songs: {e}"))?;
+    let download_path = download_dir.join(format!("{}-{stamp}.{extension}", safe_download_stem(title)));
+    fs::write(&download_path, &bytes).map_err(|e| format!("Could not save the public song: {e}"))?;
+
     let id = format!("public-{stamp}");
     let temp = std::env::temp_dir().join(format!("mana-{id}.{extension}"));
     let mut file = fs::OpenOptions::new().write(true).create_new(true).open(&temp)
@@ -181,6 +196,7 @@ fn import_bytes(bytes: Vec<u8>, title: &str, source_url: &str, download_url: &st
     let name = title.trim().chars().filter(|ch| !ch.is_control()).take(100).collect::<String>();
     let name = if name.is_empty() { "Public music download".to_string() } else { name };
     audio["name"] = json!(name);
+    audio["downloadedPath"] = json!(download_path.to_string_lossy().to_string());
     let path = Path::new(audio["path"].as_str().ok_or("Missing imported audio path.")?)
         .with_file_name("credits.json");
     let credits = json!({
