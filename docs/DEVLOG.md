@@ -3783,3 +3783,10 @@ Two complete-sheet attempts used only Soren’s approved standing sprite and Lun
 - Added a dedicated `search_public_music` Tauri command, reusing the existing SearXNG service and Docker startup behavior but applying a music-specific parser: accepts title-only HTTPS results, deduplicates URLs, and returns up to 20 results per query. Existing general `search_web` parsing and all unrelated search features remain unchanged.
 - Registered the new command and routed only the four weekly music-discovery queries through it. Added native parser tests for title-only results, the 20-result limit, HTTPS filtering, and deduplication, plus an app-level integration regression test.
 - This addresses the zero-candidate failure before evidence review. Build/test and end-to-end audio download verification remain pending; do not claim a download succeeded until the desktop app is rebuilt and the downloaded file is observed.
+
+## 2026-12-30 — Remove general-category restriction from music search
+
+- User reports that the dedicated music parser still returns the zero-candidate error, though attempts take variable amounts of time. This indicates the command is running but the post-search candidate pool is still empty.
+- Traced the dedicated search command's curl arguments and found it still explicitly sent `categories=general` to SearXNG. This could exclude music/catalog results indexed under other categories, despite using a music-specific parser and multiple music queries.
+- Changed only `search_public_music` to omit the category restriction and let SearXNG search its configured categories/engines. The shared general `search_web` command remains restricted to its original general category. Added a regression test for this separation.
+- Build/runtime verification remains pending. If the result pool remains empty after this change, the next patch should expose raw-result and filter counts per query rather than making another blind candidate-selection change.
