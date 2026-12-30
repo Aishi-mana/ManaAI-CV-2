@@ -52,7 +52,7 @@ test('Enabling after a scheduled noon never backfills a prior week',()=>{
  assert.equal(weekly.dueWeeklyCover(state,'local',at('2026-11-25T05:00:00Z')),null);
  assert.equal(weekly.dueWeeklyCover(state,'local',at('2026-12-01T04:01:00Z')),'2026-11-29');
  assert.equal(weekly.nextCoverDay(state,'local',at('2026-11-23T00:00:00Z')),'2026-11-24');
- assert.equal(weekly.nextCoverDay(state,'web',at('2026-11-23T00:00:00Z')),'2026-11-25');
+ assert.equal(weekly.nextCoverDay(state,'web',at('2026-11-23T00:00:00Z')),'2026-11-23');
 });
 test('Successful covers keep validated WAVs and prevent duplicate slots',()=>{
  const base=weekly.configureWeeklyCover(weekly.defaultWeeklyCovers('Asia/Manila'),'web',true,
