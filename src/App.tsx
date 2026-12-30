@@ -1539,10 +1539,14 @@ export default function App() {
   // Manual cover discovery now completes the public-download handoff.
   // Downloading never skips the separate content and rights review before singing.
   async function discoverCoverIdea(theme:string,requestedByUser=false){
-    if(!inTauri||songbookRunning.current||abortRef.current||
-       busy||reflecting||mediaOccupied()||showSinging||
-       sketchbookPlanning.current||sketchbookJob||storage.error||
-       llama.status!=='ready')return;
+    const blocked=!inTauri?'Public music downloads require the Mana desktop application.':
+      songbookRunning.current||abortRef.current?'Mana is already working on another Songbook task.':
+      busy||reflecting||mediaOccupied()||showSinging?'Finish Mana’s current activity before searching for music.':
+      sketchbookPlanning.current||sketchbookJob?'Wait for the current Sketchbook task to finish.':
+      storage.error?'Storage is unavailable.':
+      llama.status!=='ready'?'Start Mana’s local chat model first.':
+      songbookRef.current.coverIdeas.length>=20?'Mana’s cover idea shelf is full. Remove an old idea before searching.':'';
+    if(blocked){setSongbookStatus(blocked);return;}
     const ctrl=new AbortController();
     songbookController.current=ctrl;
     songbookRunningMode.current='manual';
@@ -1550,14 +1554,15 @@ export default function App() {
     abortRef.current=ctrl;
     setSongbookBusy(true);setReflecting(true);
     try{
-      const request=theme.trim().replace(/\s+/g,' ');
+      const request=theme.trim().replace(/\\s+/g,' ');
       if(!request||request.length>120)throw Error('Enter a song, artist, or mood of up to 120 characters.');
       const preference=requestedByUser?'any':songbookRef.current.weeklyCovers.musicPreference;
       const query=coverSearchQuery(request,preference)+' free public audio download MP3 OGG FLAC WAV M4A';
-      setSongbookStatus(requestedByUser?'Mana is searching for your requested song and a free public download…':'Mana is looking for public music downloads…');
+      setSongbookStatus('Searching public music downloads for '+request+'…');
       const sources=await invoke<CoverSearchSource[]>('search_web',{query});
       if(ctrl.signal.aborted)throw Error('Cover exploration stopped.');
-      setSongbookStatus('Mana is choosing a song source to download…');
+      if(!sources.length)throw Error('SearXNG returned no music results for this search.');
+      setSongbookStatus('Mana is choosing a source and checking its public download…');
       const chosen=await pickCoverSource({
         sources,exclude:songbookRef.current.coverIdeas.map(i=>i.url),theme:request,
         name:settings.charName,port:llama.port,signal:ctrl.signal,preference,
@@ -1565,34 +1570,53 @@ export default function App() {
         curiosityHistory:requestedByUser?[]:recentCoverCuriosities(songbookRef.current.coverIdeas),
       });
       if(ctrl.signal.aborted)throw Error('Cover exploration stopped.');
+      const existing=new Set(songbookRef.current.coverIdeas.map(i=>i.url));
+      const seen=new Set<string>();
+      const candidates=[chosen.source,...sources].filter(source=>{
+        const url=safeCoverUrl(source.url);
+        if(!url||existing.has(url)||seen.has(url))return false;
+        seen.add(url);return true;
+      }).slice(0,5);
+      let imported:{path:string;seconds:number;name:string;downloadedPath?:string}|undefined;
+      let downloadedSource=chosen.source;
+      let downloadError='No search result offered a usable public audio download.';
+      for(let index=0;index<candidates.length;index++){
+        if(ctrl.signal.aborted)throw Error('Cover download stopped.');
+        const candidate=candidates[index];
+        setSongbookStatus('Checking public download '+(index+1)+' of '+candidates.length+': '+candidate.title+'…');
+        try{
+          const result=await invoke<{path:string;seconds:number;name:string;downloadedPath?:string}>(
+            'public_music_import',{
+              url:candidate.url,title:candidate.title,
+              evidence:[candidate.title,...candidate.snippets,'public download'].join(' ').slice(0,1800),
+            });
+          if(!result.path||!Number.isFinite(result.seconds)||result.seconds<1||result.seconds>3600||
+             !result.downloadedPath)throw Error('The importer did not return a validated downloaded audio file.');
+          imported=result;downloadedSource=candidate;break;
+        }catch(error){
+          if(ctrl.signal.aborted)throw error;
+          downloadError=String(error);
+        }
+      }
+      const ideaSource=imported?downloadedSource:chosen.source;
       const next=addCoverIdea(songbookRef.current,{
         id:'cover-'+uid(),createdAt:new Date().toISOString(),
-        query:theme.trim()||(preference==='japanese-anime'?'Japanese anime themes':preference==='english-anime'?'English anime openings':'traditional music'),
-        title:chosen.source.title,url:chosen.source.url,
-        excerpt:chosen.source.snippets.join(' ').slice(0,850),
-        reason:chosen.reason,...(chosen.intent?{intent:chosen.intent}:{}),requestedByUser,
+        query:request,title:ideaSource.title,url:ideaSource.url,
+        excerpt:ideaSource.snippets.join(' ').slice(0,850),
+        reason:imported?'Mana found and downloaded this public audio source. '+chosen.reason:chosen.reason,
+        ...(chosen.intent?{intent:chosen.intent}:{}),requestedByUser,
       });
       setSongbookState(next);
       await flushPersistence();
       if(ctrl.signal.aborted)throw Error('Cover exploration stopped.');
-      setSongbookStatus('Mana found '+chosen.source.title+'. Checking its public download link…');
-      try{
-        const imported=await invoke<{path:string;seconds:number;name:string;downloadedPath?:string}>(
-          'public_music_import',{
-            url:chosen.source.url,title:chosen.source.title,
-            evidence:[chosen.reason,chosen.source.title,...chosen.source.snippets,'public download'].join(' ').slice(0,1800),
-          });
-        if(ctrl.signal.aborted)throw Error('Cover download stopped.');
-        if(!imported.path||!Number.isFinite(imported.seconds)||imported.seconds<1||imported.seconds>3600||
-           !imported.downloadedPath)throw Error('The importer did not return a validated downloaded audio file.');
-        setSongbookStatus('Downloaded '+(imported.name||chosen.source.title)+' to public/downloaded-songs. Open the saved idea, complete its content and rights review, then select this downloaded file when making the cover.');
-      }catch(downloadError){
-        if(ctrl.signal.aborted)throw downloadError;
-        setSongbookStatus('Mana saved the source, but could not download audio from it: '+String(downloadError)+' Try another result with a public download link.');
+      if(imported){
+        setSongbookStatus('Downloaded '+(imported.name||downloadedSource.title)+' to '+imported.downloadedPath+'. It is saved in public/downloaded-songs. Complete the content and rights review before making a cover.');
+      }else{
+        setSongbookStatus('Mana found music pages, but none of the '+candidates.length+' checked results provided a usable public audio download. The source idea was saved. Last download error: '+downloadError);
       }
     }catch(error){
-      setSongbookStatus(ctrl.signal.aborted?'Cover exploration stopped. Nothing new was saved.':
-        'Cover discovery unavailable: '+String(error));
+      setSongbookStatus(ctrl.signal.aborted?'Cover exploration stopped. Nothing further was saved.':
+        'Music search/download failed: '+String(error));
     }finally{
       if(songbookController.current===ctrl)songbookController.current=null;
       if(abortRef.current===ctrl)abortRef.current=null;
