@@ -115,9 +115,9 @@ export function coverSearchQuery(theme:string,preference:CoverMusicPreference='a
   preference==='japanese-anime'?'Japanese anime song':'';
  return [value||'songs and music across genres artists and languages',preferenceHint].filter(Boolean).join(' ');
 }
-export function verifiedCoverSources(sources:CoverSearchSource[]):CoverSearchSource[]{
+export function verifiedCoverSources(sources:CoverSearchSource[],limit=5):CoverSearchSource[]{
  const urls=new Set<string>();
- return sources.slice(0,5).flatMap(source=>{
+ return sources.slice(0,Math.max(1,Math.min(20,limit))).flatMap(source=>{
   const url=safeCoverUrl(source.url);
   if(!url||urls.has(url)||typeof source.title!=='string'||!source.title.trim())return [];
   urls.add(url);
@@ -182,7 +182,7 @@ export function readEvidencePagePick(text:string,sourceCount:number):{index:numb
 export async function pickMusicEvidencePage(args:{
  sources:CoverSearchSource[];songTitle:string;kind:MusicEvidenceKind;port:number;signal:AbortSignal;
 }):Promise<CoverSearchSource>{
- const sources=verifiedCoverSources(args.sources);
+ const sources=verifiedCoverSources(args.sources,args.kind==='rating'?15:5);
  if(!sources.length)throw Error('No safe public evidence pages were found. Try another search.');
  let output='';
  const purpose=args.kind==='rating'?
