@@ -685,3 +685,12 @@ test('successful weekly downloads reuse an existing discovery instead of failing
  assert.match(app,/Audio download succeeded\. This source was already in Mana’s discoveries/);
  assert.match(app,/existingIdea\?\.id\?\?'cover-'/);
 });
+
+
+test('public music progress history resets when a new task starts',()=>{
+ const ui=fs.readFileSync('src/components/SongbookWorkspace.tsx','utf8');
+ assert.match(ui,/const wasCoverBusy=useRef\(false\)/);
+ assert.match(ui,/if\(busy&&!wasCoverBusy\.current\)/);
+ assert.match(ui,/setCoverProgress\(\[\]\)/);
+ assert.match(ui,/wasCoverBusy\.current=busy/);
+});
