@@ -1949,17 +1949,34 @@ export default function App() {
             scheduled.musicPreference==='english-anime'?'English anime songs':
             scheduled.musicPreference==='japanese-anime'?'Japanese anime songs':'songs from any genre, artist and language';
           setSongbookStatus('Mana is exploring '+preferenceTheme+' and looking for free public downloads…');
-          const sources=await invoke<CoverSearchSource[]>('search_web',{
-            query:'music and songs across genres artists and languages free public audio download MP3 OGG FLAC '+preferenceTheme,
-          });
+          const discoveryQueries=[
+            'free public music download MP3 OGG FLAC '+preferenceTheme,
+            'free music archive free download songs MP3',
+            'Pixabay music free download audio songs',
+            'Musopen public domain music download recordings',
+          ];
+          const discoveryBatches=await Promise.all(discoveryQueries.map(query=>
+            invoke<CoverSearchSource[]>('search_web',{query})));
           if(ctrl.signal.aborted)throw Error('Public music search stopped.');
-          const existingUrls=new Set(songbookRef.current.coverIdeas.map(idea=>idea.url));
-          const candidates=sources.filter(item=>safeCoverUrl(item.url)&&!existingUrls.has(safeCoverUrl(item.url)))
-            .map((item,index)=>({
-              id:'cover-'+uid()+'-'+index,url:safeCoverUrl(item.url),title:item.title,
-              reason:item.snippets.join(' ').slice(0,300)||'Public music source page',
-            }));
-          if(!candidates.length)throw Error('No new public music source pages were found. Nothing was downloaded.');
+          const seenUrls=new Set<string>();
+          const usedUrls=new Set(scheduled.records.filter(record=>record.kind==='web')
+            .map(record=>record.sourceUrl).filter((url):url is string=>!!url));
+          const candidates: Array<{id:string;url:string;title:string;reason:string}>=[];
+          const addCandidate=(item:CoverSearchSource)=>{
+            const url=safeCoverUrl(item.url);
+            if(!url||seenUrls.has(url)||usedUrls.has(url)||!item.title.trim())return;
+            seenUrls.add(url);
+            candidates.push({id:'cover-'+uid()+'-'+candidates.length,url,
+              title:item.title.trim().slice(0,200),
+              reason:item.snippets.join(' ').slice(0,300)||'Public music source page'});
+          };
+          // Search results are supplemented with previously saved, unused discoveries.
+          // A failed evidence attempt must not permanently discard a potentially usable page.
+          discoveryBatches.flat().forEach(addCandidate);
+          songbookRef.current.coverIdeas.forEach(idea=>{
+            if(!idea.approvedAudio)addCandidate({url:idea.url,title:idea.title,snippets:[idea.excerpt,idea.reason]});
+          });
+          if(!candidates.length)throw Error('SearXNG returned no new usable public music pages across four searches, and there are no unused saved discoveries.');
           const history=scheduled.records.map(record=>({title:record.sourceLabel,at:record.at}));
           const id=await chooseReadyWebCover({
             ideas:candidates.map(item=>({id:item.id,title:item.title,reason:item.reason})),
