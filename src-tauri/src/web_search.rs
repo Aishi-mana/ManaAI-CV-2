@@ -274,4 +274,27 @@ mod tests {
         assert_eq!(sources.len(), 1);
         assert_eq!(sources[0].title, "Example");
     }
+    #[test]
+    fn music_search_keeps_title_only_https_results_and_returns_more_than_five() {
+        let results = (0..24).map(|i| format!(
+            r#"{{"url":"https://music{i}.example.org/song","title":"Song {i}","content":""}}"#
+        )).collect::<Vec<_>>().join(",");
+        let body = format!(r#"{{"results":[{results}]}}"#);
+        let parsed = parse_music_sources(body.as_bytes()).unwrap();
+        assert_eq!(parsed.len(), 20);
+        assert!(parsed.iter().all(|source| source.snippets.is_empty()));
+    }
+
+    #[test]
+    fn music_search_rejects_http_and_deduplicates_urls() {
+        let body = br#"{"results":[
+            {"url":"http://music.example.org/song","title":"HTTP","content":"Free download"},
+            {"url":"https://music.example.org/song","title":"HTTPS","content":""},
+            {"url":"https://music.example.org/song","title":"Duplicate","content":"Free download"}
+        ]}"#;
+        let parsed = parse_music_sources(body).unwrap();
+        assert_eq!(parsed.len(), 1);
+        assert_eq!(parsed[0].title, "HTTPS");
+    }
+
 }
