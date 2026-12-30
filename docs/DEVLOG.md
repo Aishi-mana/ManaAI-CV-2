@@ -3862,3 +3862,10 @@ Two complete-sheet attempts used only Soren’s approved standing sprite and Lun
 
 - Screenshot confirms the native importer reported `Downloaded Breathe — Fullmetal Alchemist: Brotherhood (Luna Lotus) to public/downloaded-songs` at 7:46:28 PM. The later `No safe public evidence pages were found` is a content-clearance failure after download, not a failed download. The `0 queued recordings` badge is the singing queue count, not the downloaded-file count.
 - Changed Songbook progress history to clear when a new cover operation starts, while retaining the finished operation's trace until the next task. Added a regression test and documented the distinction between downloaded archive files and queued/cleared singing tracks.
+
+## 2026-12-30 — Scheduled download success is independent of screening
+
+- User confirmed multiple FLAC files are present in `public/downloaded-songs`; the visible `0 queued recordings` badge is not a download count.
+- Scheduled web-cover runs now retain and report a confirmed archive download as success if subsequent rating/lyrics evidence screening fails or is stopped. They do not schedule a retry that would re-download the same track. The track remains not cleared for singing until its content and rights review passes.
+- The local Tuesday toggle is intentionally locked until a folder is selected and the user checks the permission confirmation. Added explicit helper text for both prerequisites.
+- Added regression tests. Build/runtime test execution remains pending in the user's Windows environment.
