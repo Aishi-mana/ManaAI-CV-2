@@ -1962,10 +1962,19 @@ export default function App() {
           let animeIdea:Awaited<ReturnType<typeof suggestAnimeSongSearch>>|undefined;
           if(scheduled.web.openingPicks||scheduled.musicPreference!=='any'){
             try{
+              const recentSongNames=[
+                ...scheduled.records.map(record=>record.sourceLabel||record.title),
+                ...songbookRef.current.coverIdeas.map(idea=>idea.title),
+              ].filter(Boolean).slice(0,24);
               animeIdea=await suggestAnimeSongSearch({
                 name:settings.charName,port:llama.port,signal:ctrl.signal,
                 preference:scheduled.musicPreference,mood:stateMood(companion.state),
+                recentSongs:recentSongNames,
               });
+              const normalizedSong=(value:string)=>value.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+              const suggested=normalizedSong(animeIdea.song);
+              if(recentSongNames.some(value=>normalizedSong(value).includes(suggested)||suggested.includes(normalizedSong(value))&&normalizedSong(value).length>5))
+                throw Error('Mana suggested a song that is already in her recent music history. No repeat was downloaded.');
             }catch(error){
               if(ctrl.signal.aborted)throw error;
               reportSongbook('Anime-song suggestion was unavailable; continuing broad music discovery.');
@@ -1980,11 +1989,11 @@ export default function App() {
           // zero matches for those restrictive queries. Search each catalog by name,
           // in a fixed order, and finish all five before trying general web discovery.
           const prioritySites=[
-            {name:'Free Music Archive',query:'Free Music Archive "'+songSearch+'" free download MP3'},
-            {name:'Pixabay Music',query:'Pixabay Music "'+songSearch+'" free download'},
-            {name:'Internet Archive Audio',query:'Internet Archive audio "'+songSearch+'" MP3 download'},
-            {name:'Bandcamp',query:'Bandcamp "'+songSearch+'" free download name your price'},
-            {name:'SoundClick',query:'SoundClick "'+songSearch+'" free MP3 download'},
+            {name:'Free Music Archive',query:'Free Music Archive "'+songSearch+'" vocal song free download MP3 -instrumental -karaoke'},
+            {name:'Pixabay Music',query:'Pixabay Music "'+songSearch+'" vocal song free download -instrumental -karaoke'},
+            {name:'Internet Archive Audio',query:'Internet Archive audio "'+songSearch+'" vocal song MP3 download -instrumental -karaoke'},
+            {name:'Bandcamp',query:'Bandcamp "'+songSearch+'" vocal song free download -instrumental -karaoke'},
+            {name:'SoundClick',query:'SoundClick "'+songSearch+'" vocal song free MP3 download -instrumental -karaoke'},
           ];
           const specialtyQueries=[
             'Musopen "'+songSearch+'" free music download',
@@ -1995,8 +2004,8 @@ export default function App() {
             '"'+animeIdea.anime+'" opening ending song OST ZIP download',
           ]:[];
           const fallbackQueries=[
-            'anime opening ending OST ZIP MP3 public download '+songSearch,
-            'free public music download MP3 OGG FLAC '+songSearch,
+            'anime opening ending vocal song MP3 public download '+songSearch,
+            'free public vocal song download MP3 OGG FLAC '+songSearch,
           ];
           const discoveryBatches:CoverSearchSource[][]=[];
           const queryDiagnostics:Array<{name:string;results:number;usable:number}>=[];
@@ -2019,6 +2028,19 @@ export default function App() {
           const addCandidate=(item:CoverSearchSource)=>{
             const url=safeCoverUrl(item.url);
             if(!url||seenUrls.has(url)||usedUrls.has(url)||!item.title.trim())return;
+            const searchable=(item.title+' '+item.snippets.join(' ')).toLocaleLowerCase();
+            // Do not mistake generic soundtrack/score/instrumental pages for a vocal song.
+            if(/\\b(instrumental|karaoke|backing track|off vocal|no vocals|background music|\\bbgm\\b|soundtrack score|piano cover|guitar cover)\\b/i.test(searchable))return;
+            if(animeIdea){
+              const normalized=(value:string)=>value.toLocaleLowerCase().replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();
+              const text=normalized(searchable);
+              const phrase=normalized(animeIdea.song);
+              const tokens=phrase.split(/\\s+/).filter(token=>token.length>2);
+              const matched=tokens.filter(token=>text.split(/\\s+/).includes(token)).length;
+              const related=normalized(animeIdea.anime).split(/\\s+/).some(token=>token.length>3&&text.includes(token))||
+                normalized(animeIdea.artist).split(/\\s+/).some(token=>token.length>3&&text.includes(token));
+              if(!text.includes(phrase)&&(tokens.length?matched<Math.min(2,tokens.length):true)||!related)return;
+            }
             seenUrls.add(url);
             candidates.push({id:'cover-'+uid()+'-'+candidates.length,url,
               title:item.title.trim().slice(0,200),
@@ -2051,8 +2073,8 @@ export default function App() {
           // it only prevents the track from being cleared for singing.
           setSongbookStatus('Checking the selected public audio download for '+subject+'…');
           const imported=await invoke<{path:string;seconds:number;name:string;downloadedPath?:string;archiveSongs?:number;archiveAdditionalSongs?:number;archiveNote?:string}>(
-            'public_music_import',{url:track.url,title:animeIdea?subject:track.title,
-              evidence:track.reason+' '+track.title+' '+(animeIdea?animeIdea.anime+' '+animeIdea.song+' '+animeIdea.artist:'')+' public download ZIP audio'});
+            'public_music_import',{url:track.url,title:animeIdea?subject:track.title,allowArchive:false,
+              evidence:track.reason+' '+track.title+' '+(animeIdea?animeIdea.anime+' '+animeIdea.song+' '+animeIdea.artist:'')+' public single-song vocal download'});
           if(ctrl.signal.aborted||!Number.isFinite(imported.seconds)||imported.seconds<1||imported.seconds>3600)
             throw Error('The public audio download could not be imported.');
           if(!imported.downloadedPath)throw Error('The importer did not confirm a saved file in public/downloaded-songs.');
