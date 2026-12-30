@@ -335,16 +335,17 @@ export default function SongbookWorkspace({
      </div>
      <span className="songbook-small-status">Ideas · {state.coverIdeas.length} · Liked {state.coverIdeas.filter(idea=>idea.feedback==='liked').length} · Skipped {state.coverIdeas.filter(idea=>idea.feedback==='skipped').length}</span>
     </div>
-    <form className="songbook-cover-form" onSubmit={event=>{event.preventDefault();setCoverSourceError('');onDiscoverCover(coverTheme);}}>
+    <form className="songbook-cover-form" onSubmit={event=>{event.preventDefault();const request=coverTheme.trim();if(!request){setCoverSourceError('Enter a song, artist, or music mood first.');return;}setCoverSourceError('Search request sent for “'+request+'”. Waiting for Mana…');onDiscoverCover(request);}}>
      <label htmlFor="songbook-cover-theme">Song, artist, or music mood</label>
      <div className="songbook-cover-input-row">
       <input id="songbook-cover-theme" value={coverTheme} maxLength={120}
        onChange={event=>setCoverTheme(event.target.value)} placeholder={state.weeklyCovers.musicPreference==='english-anime'?'Song title, artist, anime opening…':'Song title, artist, or music mood…'}/>
       <button className="btn" type="submit" disabled={busy}>Explore music</button>
       <button className="btn primary" type="button" disabled={busy||!coverTheme.trim()}
-       onClick={()=>{setCoverSourceError('');onDiscoverCover(coverTheme,true);}}>Request this song</button>
+       onClick={()=>{const request=coverTheme.trim();setCoverSourceError('Song request sent for “'+request+'”. Waiting for Mana…');onDiscoverCover(request,true);}}>Request this song</button>
      </div>
      <small className="songbook-muted">Search uses Mana's installed SearXNG. A search result isn't proof that a song or recording is free to use.</small>
+     {(coverSourceError||status)&&<p className="songbook-cover-search-status" role="status" aria-live="polite">{status||coverSourceError}</p>}
     </form>
     {state.coverIdeas.some(idea=>idea.feedback)&&(()=>{const taste=summarizeCoverTaste(state.coverIdeas);return <section className="songbook-taste-summary" aria-label="Mana's saved music taste"><strong>Mana's current taste</strong><p className="songbook-muted">Based only on your explicit feedback: {taste.likedCount} liked · {taste.skippedCount} skipped.</p>{taste.likedTitles.length>0&&<p><strong>Likes:</strong> {taste.likedTitles.join(' · ')}</p>}{taste.skippedTitles.length>0&&<p><strong>Skips:</strong> {taste.skippedTitles.join(' · ')}</p>}</section>;})()}
     {state.coverIdeas.length>0&&(()=>{const memories=summarizeMusicMemories(state.coverIdeas);return <section className="songbook-taste-summary" aria-label="Mana's music memories">
