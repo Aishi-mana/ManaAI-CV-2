@@ -52,7 +52,7 @@ test('Enabling after a scheduled noon never backfills a prior week',()=>{
  assert.equal(weekly.dueWeeklyCover(state,'local',at('2026-11-25T05:00:00Z')),null);
  assert.equal(weekly.dueWeeklyCover(state,'local',at('2026-12-01T04:01:00Z')),'2026-11-29');
  assert.equal(weekly.nextCoverDay(state,'local',at('2026-11-23T00:00:00Z')),'2026-11-24');
- assert.equal(weekly.nextCoverDay(state,'web',at('2026-11-23T00:00:00Z')),'2026-11-27');
+ assert.equal(weekly.nextCoverDay(state,'web',at('2026-11-23T00:00:00Z')),'2026-11-25');
 });
 test('Successful covers keep validated WAVs and prevent duplicate slots',()=>{
  const base=weekly.configureWeeklyCover(weekly.defaultWeeklyCovers('Asia/Manila'),'web',true,
@@ -111,6 +111,8 @@ test('The UI only offers automated covers with opt-in and owner review',()=>{
  assert.match(app,/const voiceProfile=config\.singingVoiceProfile/);
  assert.match(app,/if\(!ready\.length\)/);
  assert.match(ui,/Weekly local cover/);
+ assert.match(ui,/Four weekly download sessions/);
+ assert.match(ui,/Three weekly singing sessions/);
  assert.match(ui,/Weekly web cover/);
  assert.match(ui,/public download link/i);
  assert.match(ui,/Queue audio for Friday/);
@@ -162,4 +164,19 @@ test('Ongoing searches resume across weeks with capped waits and require opening
  }
  state.web.openingPicks=false;
  assert.equal(weekly.validateWeeklyCovers(plain(state)).web.hunt,undefined);
+});
+
+
+test('Four download days and three separate singing days are due independently',()=>{
+ let state=weekly.defaultWeeklyCovers('Asia/Manila');
+ state=weekly.setLocalCoverFolder(state,folder);
+ state=weekly.configureWeeklyCover(state,'local',true,at('2026-11-23T00:00:00Z'));
+ state=weekly.configureWeeklyCover(state,'web',true,at('2026-11-23T00:00:00Z'));
+ const week='2026-11-22';
+ for(const [day,kind] of [['2026-11-23','web'],['2026-11-24','local'],['2026-11-25','web'],['2026-11-26','local'],['2026-11-27','web'],['2026-11-28','local'],['2026-11-29','web']]){
+  const now=at(day+'T04:05:00Z');
+  assert.equal(weekly.dueWeeklyCover(state,kind,now),week,day+' should have its independent scheduled task');
+  state=weekly.reserveWeeklyCover(state,kind,week,now);
+  assert.equal(weekly.dueWeeklyCover(state,kind,now),null,'same-day task must not repeat');
+ }
 });
