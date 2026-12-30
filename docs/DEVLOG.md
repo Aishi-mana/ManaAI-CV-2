@@ -1,6 +1,10 @@
 # Devlog
 
+## 2026-12-30 — Manual public music download handoff
 
+The Songbook's manual **Explore music** and **Request this song** actions now search for public audio downloads (MP3, OGG, FLAC, WAV and M4A), let Mana select a source, and call the existing native `public_music_import` command. The importer retains the original download in `public/downloaded-songs/` and imports a separate working copy through the existing singing pipeline. If no accessible anonymous public download exists, Mana keeps the discovered source and reports the download failure instead of silently implying that audio was imported. The content-safety and explicit composition/recording-rights gates remain unchanged; download does not automatically start singing or assert a license.
+
+Scope was deliberately limited to the manual cover-discovery handoff, its Songbook status copy, its focused test, and the public-music documentation. Existing search infrastructure, native importer, weekly cover routine, and singing pipeline were not otherwise changed. Automated test execution has not yet been run in this environment.
 
 ## 2026-12-19 — Supervised shopping route and focus release
 
