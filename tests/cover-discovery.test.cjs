@@ -649,3 +649,16 @@ test('public music fetch follows HTTPS-only CDN redirects',()=>{
  const native=fs.readFileSync('src-tauri/src/public_music.rs','utf8');
  assert.match(native,/"--location", "--max-redirs", "5", "--proto", "=https", "--proto-redir", "=https"/);
 });
+
+
+test('manual discovery never saves a duplicate source when downloads fail',()=>{
+ const app=fs.readFileSync('src/App.tsx','utf8');
+ const start=app.indexOf('async function discoverCoverIdea(');
+ const end=app.indexOf('async function ',start+30);
+ const body=app.slice(start,end);
+ assert.match(body,/normalizeSourceUrl/);
+ assert.match(body,/existing\.has\(key\)/);
+ assert.match(body,/if\(imported\)\{/);
+ assert.match(body,/No duplicate discovery was saved/);
+ assert.ok(body.indexOf('if(imported){')<body.indexOf('addCoverIdea(songbookRef.current'), 'only confirmed downloads may add a new discovery');
+});
