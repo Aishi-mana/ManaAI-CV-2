@@ -29,32 +29,32 @@ fn search_once(query: &str, videos: bool, music: bool) -> Result<Vec<WebSource>,
         use std::os::windows::process::CommandExt;
         command.creation_flags(0x08000000);
     }
+    let mut args = vec![
+        "--disable".to_string(),
+        "--silent".to_string(),
+        "--fail".to_string(),
+        "--max-time".to_string(),
+        "20".to_string(),
+        "--connect-timeout".to_string(),
+        "3".to_string(),
+        "--max-filesize".to_string(),
+        "1048576".to_string(),
+        "--noproxy".to_string(),
+        "*".to_string(),
+        "--get".to_string(),
+        "--data-urlencode".to_string(),
+        format!("q={query}"),
+        "--data-urlencode".to_string(),
+        "format=json".to_string(),
+    ];
+    if videos {
+        args.extend(["--data-urlencode".into(), "engines=youtube".into()]);
+    } else if !music {
+        args.extend(["--data-urlencode".into(), "categories=general".into()]);
+    }
+    args.push(SEARCH_URL.to_string());
     let output = command
-        .args([
-            "--disable",
-            "--silent",
-            "--fail",
-            "--max-time",
-            "20",
-            "--connect-timeout",
-            "3",
-            "--max-filesize",
-            "1048576",
-            "--noproxy",
-            "*",
-            "--get",
-            "--data-urlencode",
-            &format!("q={query}"),
-            "--data-urlencode",
-            "format=json",
-            "--data-urlencode",
-            if videos {
-                "engines=youtube"
-            } else {
-                "categories=general"
-            },
-            SEARCH_URL,
-        ])
+        .args(args)
         .stdin(Stdio::null())
         .stderr(Stdio::null())
         .output()
