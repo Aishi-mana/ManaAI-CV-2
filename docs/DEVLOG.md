@@ -3896,3 +3896,13 @@ Two complete-sheet attempts used only Soren’s approved standing sprite and Lun
 - Added regression coverage for the seven independent weekly slots and updated the public music workflow documentation.
 - YouTube: arbitrary ripping of copyrighted streams is not part of this change. The current workflow continues to accept publicly offered download links; a future YouTube integration should be limited to creator-authorized downloads or appropriately licensed material.
 - Desktop build and test execution have not been run in this environment; validate the updated desktop app before relying on the schedule.
+
+
+## 2026-12-31 — Fix empty weekly public music search
+
+- Investigated the user's latest run log: all catalog and fallback searches returned zero results, so the downloader was never called. The app's normal SearXNG search explicitly requests the general category, but the dedicated music search omitted the category parameter and therefore depended on the instance's default category set. Updated music search to explicitly use categories=general.
+- Replaced highly restrictive generated exact-song/artist queries and layered vocal/negative-term filters with broad public catalog queries (Free Music Archive, Pixabay, Internet Archive, Jamendo, optional anime openings) and two broad fallbacks. Mana now ranks returned candidate pages after search instead of inventing one exact song first and requiring every result to match it.
+- Scheduled web download slots now always run the fresh download path, even if a cleared recording is queued; they do not accidentally switch to singing. Existing discovery URLs and previously used weekly sources are excluded to reduce repeats.
+- Successful scheduled downloads are reported immediately and remain in public/downloaded-songs for the separate local singing days. Optional content evidence no longer blocks the separate download routine.
+- Added regression assertions for general-category search, broad query flow, fresh download-only scheduled slots, and visible success reporting.
+- Windows desktop build and test suite have not been run here. Rebuild and run one manual search first; the next diagnostic should now show non-zero results from the general index if its engines are available.
