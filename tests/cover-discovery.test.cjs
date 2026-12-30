@@ -473,17 +473,20 @@ test('Songbook displays read-only music memories from saved cover ideas',()=>{
 });
 
 
-test('Friday automatic public downloads fetch and pass local screening before import',()=>{
+test('Friday automatic downloads persist audio before optional evidence screening',()=>{
  const app=fs.readFileSync('src/App.tsx','utf8');
- const start=app.indexOf("const ratingSources=await invoke<CoverSearchSource[]>('search_web'");
- const review=app.indexOf('const screening=await reviewMusicEvidence',start);
- const persist=app.indexOf('recordCoverScreening(idea,ideaId,screening.report)',review);
- const gate=app.indexOf("if(screening.decision!=='allow')",persist);
- const download=app.indexOf("'public_music_import'",gate);
- assert.ok(start>=0&&review>start&&persist>review&&gate>persist&&download>gate,
-  'scheduled download must follow evidence retrieval, local review, report persistence, and ALLOW gate');
+ const start=app.indexOf("const ratingQueries=[");
+ const download=app.lastIndexOf("'public_music_import'",start);
+ const persist=app.indexOf('setSongbookState(idea)',download);
+ const rating=app.indexOf('const ratingBatches=',persist);
+ const review=app.indexOf('const screening=await reviewMusicEvidence',rating);
+ const screeningPersist=app.indexOf('recordCoverScreening(songbookRef.current,ideaId,screening.report)',review);
+ const gate=app.indexOf("if(screening.decision!=='allow')",screeningPersist);
+ assert.ok(download>=0&&persist>download&&rating>persist&&review>rating&&screeningPersist>review&&gate>screeningPersist,
+  'public audio must be saved before evidence lookup; screening remains required before singing');
+ assert.match(app,/Evidence lookup is a singing-clearance gate, not a download gate/);
+ assert.match(app,/Downloaded audio was retained, but content screening returned/);
  assert.match(app,/evaluateMusicScreening\(idea\.screeningReport\)\.decision==='allow'/);
- assert.match(app,/No audio was downloaded/);
 });
 
 test('Manual music search acknowledges the click beside the search controls',()=>{
