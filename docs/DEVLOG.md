@@ -3847,3 +3847,8 @@ Two complete-sheet attempts used only Soren’s approved standing sprite and Lun
 - Added live Songbook status updates for SearXNG result counts, local-model source selection, fresh candidate count, each candidate download attempt and its failure reason, validated audio, and save completion.
 - SongbookWorkspace now captures these status transitions into a timestamped, expandable progress history (up to 30 entries) and displays the current step with an accessible live region. This makes slow searches and individual candidate failures visible instead of showing only the final activity outcome.
 - Added regression coverage for all progress milestones and the visible activity log. Runtime confirmation remains pending a desktop rebuild.
+
+## 2026-12-30 — Duplicate discovery masked a completed download
+
+- The visible activity trace showed the weekly web-cover path reaching `public_music_import`, then reporting `That cover source is already saved.` Inspection confirmed the duplicate exception came later, when `addCoverIdea` tried to create a second discovery for a URL already in the Songbook. The native importer runs before that exception, so the downloaded audio may already have been written to `public/downloaded-songs`; the final UI error was misleading and did not prove the download failed.
+- Updated the handoff to reuse the existing discovery ID when the source URL is already saved, preserve the successful download, and continue the content-evidence workflow. Added a regression test. Runtime verification requires rebuilding the desktop app.
