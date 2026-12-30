@@ -49,7 +49,10 @@ fn search_once(query: &str, videos: bool, music: bool) -> Result<Vec<WebSource>,
     ];
     if videos {
         args.extend(["--data-urlencode".into(), "engines=youtube".into()]);
-    } else if !music {
+    } else {
+        // Music discovery must use the same known-working general index as normal web search.
+        // Omitting categories lets SearXNG apply its default category set, which can be empty
+        // on a customized local instance even while /search?q=...&format=json works.
         args.extend(["--data-urlencode".into(), "categories=general".into()]);
     }
     args.push(SEARCH_URL.to_string());
