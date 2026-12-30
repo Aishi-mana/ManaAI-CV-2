@@ -161,7 +161,10 @@ test('Evidence page selection only accepts an indexed public search result',asyn
 test('Evidence discovery is optional and never bypasses fetched-page review',()=>{
  const app=fs.readFileSync('src/App.tsx','utf8');
  const ui=fs.readFileSync('src/components/SongbookWorkspace.tsx','utf8');
- assert.match(app,/search_web',\{\s*query:subject\+' song age rating parental guide content advisory'/);
+ assert.match(app,/const ratingQueries=\[/);
+ assert.match(app,/parental advisory explicit clean version/);
+ assert.match(app,/album content advisory age rating parental guide/);
+ assert.match(app,/ratingBatches\.flat\(\)/);
  assert.match(app,/search_web',\{query:subject\+' song lyrics'/);
  assert.match(app,/pickMusicEvidencePage\(/);
  assert.match(ui,/onReviewCover\(idea\.id,found\.ratingUrl,found\.lyricsUrl\)/);
@@ -510,4 +513,16 @@ test('Weekly public music search remains clickable without a configured singing 
  const body=app.slice(start,end);
  assert.match(body,/Starting public music search/);
  assert.match(body,/recordCoverOutcome\(book\.weeklyCovers,message\)/);
+});
+
+test('Rating evidence selection falls back to public advisory metadata candidates',async()=>{
+ const cover=load(async options=>options.onToken('{"index":0,"reason":"No obvious result."}'));
+ const sources=[
+  {url:'https://example.org/song',title:'Song page',snippets:['A music page']},
+  {url:'https://example.org/album',title:'Album parental advisory information',snippets:['Explicit content advisory for this album']},
+ ];
+ const picked=await cover.pickMusicEvidencePage({
+  sources,songTitle:'Example Song',kind:'rating',port:8080,signal:new AbortController().signal,
+ });
+ assert.equal(picked.url,'https://example.org/album');
 });
