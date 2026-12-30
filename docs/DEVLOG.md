@@ -3746,3 +3746,10 @@ Two complete-sheet attempts used only Soren’s approved standing sprite and Lun
 - Traced this specific button to runCover('web','',true), which is separate from the manual cover-inspiration search. Its early guard collapsed every condition into a generic busy message and returned without updating the persisted latest cover outcome; its manual catch also updated only transient status. This allowed the old persisted SearXNG failure to remain displayed and made the click appear to do nothing.
 - Changed only the weekly web-cover manual path: it now reports the exact blocking prerequisite, immediately sets a starting status, persists precondition failures, and persists search/download/conversion failures as the latest cover outcome. Existing SearXNG and public audio importer behavior are unchanged.
 - Added a regression test for exact blocker and failure persistence. Desktop runtime/build verification is still pending; do not claim that the music download now succeeds until the rebuilt desktop app confirms it.
+
+## 2026-12-30 — Unblock the weekly public-music button itself
+
+- Further inspection after the user still saw no change found the exact UI-level blocker: the weekly Find and sing free public music now button was disabled whenever `voiceUnavailableReason` was non-empty. This prevented the click handler from running at all, even though public search/download should not require a configured singing voice.
+- Removed only the singing-voice availability condition from that button's disabled state; it remains disabled while Songbook is busy. The web search/download path can now run independently of voice readiness, and any later singing-stage error will be reported by the existing handler.
+- Also persist the immediate Starting public music search status as the latest cover outcome, so the UI's visible Latest cover activity changes as soon as the action starts rather than continuing to show stale history.
+- Added regression coverage for button availability and immediate persisted status. Runtime verification of the rebuilt desktop app remains pending.
