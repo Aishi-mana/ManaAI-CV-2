@@ -1559,7 +1559,7 @@ export default function App() {
       const preference=requestedByUser?'any':songbookRef.current.weeklyCovers.musicPreference;
       const query=coverSearchQuery(request,preference)+' free public audio download MP3 OGG FLAC WAV M4A';
       setSongbookStatus('Searching public music downloads for '+request+'…');
-      const sources=await invoke<CoverSearchSource[]>('search_web',{query});
+      const sources=await invoke<CoverSearchSource[]>('search_public_music',{query});
       if(ctrl.signal.aborted)throw Error('Cover exploration stopped.');
       if(!sources.length)throw Error('SearXNG returned no music results for this search.');
       setSongbookStatus('Mana is choosing a source and checking its public download…');
@@ -1956,7 +1956,7 @@ export default function App() {
             'Musopen public domain music download recordings',
           ];
           const discoveryBatches=await Promise.all(discoveryQueries.map(query=>
-            invoke<CoverSearchSource[]>('search_web',{query})));
+            invoke<CoverSearchSource[]>('search_public_music',{query})));
           if(ctrl.signal.aborted)throw Error('Public music search stopped.');
           const seenUrls=new Set<string>();
           const usedUrls=new Set(scheduled.records.filter(record=>record.kind==='web')
@@ -1995,7 +1995,7 @@ export default function App() {
             subject+' song explicit lyrics rating official music',
           ];
           const ratingBatches=await Promise.all(ratingQueries.map(query=>
-            invoke<CoverSearchSource[]>('search_web',{query})));
+            invoke<CoverSearchSource[]>('search_public_music',{query})));
           if(ctrl.signal.aborted)throw Error('Scheduled music screening stopped.');
           const ratingSources=ratingBatches.flat();
           const ratingSource=await pickMusicEvidencePage({
@@ -2007,7 +2007,7 @@ export default function App() {
             subject+' '+track.title+' lyrics artist',
           ];
           const lyricsBatches=await Promise.all(lyricsQueries.map(query=>
-            invoke<CoverSearchSource[]>('search_web',{query})));
+            invoke<CoverSearchSource[]>('search_public_music',{query})));
           if(ctrl.signal.aborted)throw Error('Scheduled music screening stopped.');
           const lyricsSources=lyricsBatches.flat();
           const lyricsSource=await pickMusicEvidencePage({
