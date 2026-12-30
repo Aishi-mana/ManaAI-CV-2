@@ -23,7 +23,7 @@ const at=s=>new Date(s);
 const folder='C:/Users/Owner/Music/Mana-approved';
 const plain=x=>JSON.parse(JSON.stringify(x));
 
-test('Two cover slots are separate, default off and require owner permission',()=>{
+test('Two cover slots are separate, default off and local scheduling needs a selected folder',()=>{
  let state=weekly.defaultWeeklyCovers('Asia/Manila');
  assert.equal(state.local.enabled,false);
  assert.equal(state.web.enabled,false);
@@ -31,10 +31,8 @@ test('Two cover slots are separate, default off and require owner permission',()
  const migrated=weekly.validateWeeklyCovers({web:{licensedImports:false}},'Asia/Manila');
  assert.equal('licensedImports' in migrated.web,false);
  assert.equal(weekly.dueWeeklyCover(state,'local',at('2026-11-24T04:30:00Z')),null);
- assert.throws(()=>weekly.configureWeeklyCover(state,'local',true),/Choose and approve/);
+ assert.throws(()=>weekly.configureWeeklyCover(state,'local',true),/Choose a local music folder/);
  state=weekly.setLocalCoverFolder(state,folder);
- assert.equal(state.local.rightsApproved,false);
- state=weekly.approveLocalCoverFolder(state,true);
  state=weekly.configureWeeklyCover(state,'local',true,at('2026-11-23T00:00:00Z'));
  state=weekly.configureWeeklyCover(state,'web',true,at('2026-11-23T00:00:00Z'));
  assert.equal(weekly.dueWeeklyCover(state,'local',at('2026-11-24T03:59:00Z')),null);
@@ -46,13 +44,10 @@ test('Two cover slots are separate, default off and require owner permission',()
  assert.equal(weekly.dueWeeklyCover(reserved,'local',at('2026-11-24T05:00:00Z')),null);
  assert.equal(weekly.dueWeeklyCover(reserved,'web',at('2026-11-27T04:01:00Z')),'2026-11-22');
  assert.equal(weekly.dueWeeklyCover(weekly.validateWeeklyCovers(plain(reserved),'Asia/Manila'),'local',at('2026-11-25T05:00:00Z')),null);
- const disabled=weekly.approveLocalCoverFolder(reserved,false);
- assert.equal(disabled.local.enabled,false);
- assert.equal(disabled.web.enabled,true);
+
 });
 test('Enabling after a scheduled noon never backfills a prior week',()=>{
  let state=weekly.setLocalCoverFolder(weekly.defaultWeeklyCovers('Asia/Manila'),folder);
- state=weekly.approveLocalCoverFolder(state,true);
  state=weekly.configureWeeklyCover(state,'local',true,at('2026-11-24T05:00:00Z'));
  assert.equal(weekly.dueWeeklyCover(state,'local',at('2026-11-25T05:00:00Z')),null);
  assert.equal(weekly.dueWeeklyCover(state,'local',at('2026-12-01T04:01:00Z')),'2026-11-29');
@@ -73,15 +68,13 @@ test('Successful covers keep validated WAVs and prevent duplicate slots',()=>{
  assert.equal(weekly.dueWeeklyCover(done,'web',at('2026-11-27T06:00:00Z')),null);
  assert.equal(weekly.validateWeeklyCovers({...done,records:[{...record,mix:'C:/sneaky.wav'}]},'Asia/Manila').records.length,0);
 });
-test('Local folder re-selection revokes approval and old playlist usage',()=>{
+test('Local folder re-selection clears old playlist usage',()=>{
  const base=weekly.defaultWeeklyCovers('Asia/Manila');
  let state=weekly.setLocalCoverFolder(base,folder);
- state=weekly.approveLocalCoverFolder(state,true);
  state=weekly.configureWeeklyCover(state,'local',true,at('2026-11-23T00:00:00Z'));
  state={...state,local:{...state.local,used:['C:/test/song.wav']}};
  const changed=weekly.setLocalCoverFolder(state,'D:/MyMusic');
  assert.equal(changed.local.enabled,false);
- assert.equal(changed.local.rightsApproved,false);
  assert.deepEqual(plain(changed.local.used),[]);
 });
 test('Mana selects only listed tracks, prioritizing fresh recordings',async()=>{
