@@ -1554,7 +1554,7 @@ export default function App() {
     abortRef.current=ctrl;
     setSongbookBusy(true);setReflecting(true);
     try{
-      const request=theme.trim().replace(/\\s+/g,' ');
+      const request=theme.trim().replace(/\s+/g,' ');
       if(!request||request.length>120)throw Error('Enter a song, artist, or mood of up to 120 characters.');
       const preference=requestedByUser?'any':songbookRef.current.weeklyCovers.musicPreference;
       const query=coverSearchQuery(request,preference)+' free public audio download MP3 OGG FLAC WAV M4A';
@@ -2030,15 +2030,15 @@ export default function App() {
             if(!url||seenUrls.has(url)||usedUrls.has(url)||!item.title.trim())return;
             const searchable=(item.title+' '+item.snippets.join(' ')).toLocaleLowerCase();
             // Do not mistake generic soundtrack/score/instrumental pages for a vocal song.
-            if(/\\b(instrumental|karaoke|backing track|off vocal|no vocals|background music|\\bbgm\\b|soundtrack score|piano cover|guitar cover)\\b/i.test(searchable))return;
+            if(/\b(instrumental|karaoke|backing track|off vocal|no vocals|background music|\bbgm\b|soundtrack score|piano cover|guitar cover)\b/i.test(searchable))return;
             if(animeIdea){
-              const normalized=(value:string)=>value.toLocaleLowerCase().replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();
+              const normalized=(value:string)=>value.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
               const text=normalized(searchable);
               const phrase=normalized(animeIdea.song);
-              const tokens=phrase.split(/\\s+/).filter(token=>token.length>2);
-              const matched=tokens.filter(token=>text.split(/\\s+/).includes(token)).length;
-              const related=normalized(animeIdea.anime).split(/\\s+/).some(token=>token.length>3&&text.includes(token))||
-                normalized(animeIdea.artist).split(/\\s+/).some(token=>token.length>3&&text.includes(token));
+              const tokens=phrase.split(/\s+/).filter(token=>token.length>2);
+              const matched=tokens.filter(token=>text.split(/\s+/).includes(token)).length;
+              const related=normalized(animeIdea.anime).split(/\s+/).some(token=>token.length>3&&text.includes(token))||
+                normalized(animeIdea.artist).split(/\s+/).some(token=>token.length>3&&text.includes(token));
               if(!text.includes(phrase)&&(tokens.length?matched<Math.min(2,tokens.length):true)||!related)return;
             }
             seenUrls.add(url);
