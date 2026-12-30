@@ -82,6 +82,15 @@ export default function SongbookWorkspace({
  const [selectedId,setSelectedId]=useState('');
  const [coverProgress,setCoverProgress]=useState<string[]>([]);
  const lastCoverStatus=useRef('');
+ const wasCoverBusy=useRef(false);
+ useEffect(()=>{
+  if(busy&&!wasCoverBusy.current){
+   // A new operation gets a fresh log; retain the completed run until this point.
+   setCoverProgress([]);
+   lastCoverStatus.current='';
+  }
+  wasCoverBusy.current=busy;
+ },[busy]);
  useEffect(()=>{
   if(!status||status===lastCoverStatus.current)return;
   lastCoverStatus.current=status;
