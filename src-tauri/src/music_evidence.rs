@@ -3,7 +3,7 @@
 use serde::Serialize;
 use std::{net::IpAddr, process::{Command, Stdio}, time::{SystemTime, UNIX_EPOCH}};
 
-const PAGE_LIMIT: usize = 1_000_000;
+const PAGE_LIMIT: usize = 5_000_000;
 const TEXT_LIMIT: usize = 12_000;
 
 #[derive(Serialize)]
@@ -99,7 +99,7 @@ fn fetch_page(url: &tauri::Url) -> Result<Vec<u8>, String> {
     ]).stdin(Stdio::null()).output()
         .map_err(|_| "Could not start the public evidence fetch client.")?;
     if !output.status.success() || output.stdout.is_empty() || output.stdout.len() > PAGE_LIMIT {
-        return Err("The public evidence page was unavailable or exceeded the 1 MB limit.".into());
+        return Err("The public evidence page was unavailable or exceeded the 5 MB limit.".into());
     }
     Ok(output.stdout)
 }
