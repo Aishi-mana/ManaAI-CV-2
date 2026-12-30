@@ -3869,3 +3869,12 @@ Two complete-sheet attempts used only Soren’s approved standing sprite and Lun
 - Scheduled web-cover runs now retain and report a confirmed archive download as success if subsequent rating/lyrics evidence screening fails or is stopped. They do not schedule a retry that would re-download the same track. The track remains not cleared for singing until its content and rights review passes.
 - The local Tuesday toggle is intentionally locked until a folder is selected and the user checks the permission confirmation. Added explicit helper text for both prerequisites.
 - Added regression tests. Build/runtime test execution remains pending in the user's Windows environment.
+
+
+## 2026-12-31 — Remove local-folder agreement and tighten music matching
+
+- Removed the extra local-folder rights checkbox and its state gate. The Tuesday local schedule now requires only choosing a folder; existing folder paths migrate without the removed field.
+- User screenshots showed that downloaded filenames advertised Fullmetal Alchemist songs while embedded file metadata identified unrelated Ghost in the Shell tracks by Kenji Kawai. The importer had accepted every audio entry from ZIP archives and prefixed the requested search title to each extracted filename. This could create misleading labels and unrelated instrumentals.
+- Scheduled web discovery now asks Mana to avoid recent Songbook/download titles, rejects repeated suggestions, requires search-result text to match the selected song and its anime or artist, and filters instrumental/karaoke/backing-track/off-vocal/score/cover listings.
+- Scheduled imports now reject ZIP/multi-track archives and require a single audio file, avoiding bulk extraction of unrelated or instrumental album tracks. The native importer retains opt-in archive support for callers that explicitly pass allowArchive: true; default is false.
+- Updated regression tests for the folder flow, relevance filters and archive rejection. Desktop build and runtime verification remain pending.
