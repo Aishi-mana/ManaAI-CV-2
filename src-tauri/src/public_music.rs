@@ -163,7 +163,7 @@ fn downloadable_links(page: &str, base: &tauri::Url) -> Vec<(String, String)> {
 }
 
 fn zip_signature(bytes: &[u8]) -> bool {
-    bytes.starts_with(b"PK\\x03\\x04") || bytes.starts_with(b"PK\\x05\\x06") || bytes.starts_with(b"PK\\x07\\x08")
+    bytes.starts_with(b"PK\x03\x04") || bytes.starts_with(b"PK\x05\x06") || bytes.starts_with(b"PK\\x07\\x08")
 }
 
 /// Extract only validated audio entries. Never writes archive paths to disk.
@@ -353,9 +353,9 @@ mod tests {
     }
     #[test]
     fn recognizes_zip_signatures_without_treating_them_as_audio() {
-        assert!(zip_signature(b"PK\\x03\\x04archive"));
-        assert!(zip_signature(b"PK\\x05\\x06archive"));
-        assert!(!zip_signature(b"ID3\\x04\\x00"));
+        assert!(zip_signature(b"PK\x03\x04archive"));
+        assert!(zip_signature(b"PK\x05\x06archive"));
+        assert!(!zip_signature(b"ID3\x04\x00"));
         assert!(!zip_signature(b"not a zip"));
     }
 
