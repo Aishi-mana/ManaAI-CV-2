@@ -3761,3 +3761,11 @@ Two complete-sheet attempts used only Soren’s approved standing sprite and Lun
 - Broadened the evidence-page selection purpose and added a conservative keyword-based fallback when the local model declines every candidate. The fallback only chooses a public page for subsequent fetch; it does not mark the song safe or bypass fetched-page content review. The review still fails closed if the page does not actually provide adequate rating and lyrics evidence.
 - Added regression coverage for fallback selection and multiple rating query variants. Runtime build/test verification is pending.
 - Follow-up correction: rating evidence selection now retains up to 15 deduplicated results from the three search variants (rather than the default five), so results from the second and third queries are actually available to Mana's selector and keyword fallback.
+
+## 2026-12-30 — Fix the next public music evidence blockers
+
+- User supplied two successive failure states from the weekly web-cover flow: one candidate page was unavailable or exceeded the 1 MB fetch limit; another run could not identify a suitable lyrics evidence page after five results. No audio had reached the importer yet.
+- Increased the bounded public evidence HTML fetch limit from 1 MB to 5 MB. Visible extracted text remains capped at 12,000 characters; HTTPS/public-host restrictions and no-credentials behavior remain unchanged.
+- Added three targeted lyrics searches (official lyrics, full-text lyrics, and song/artist lyrics) and combined their results. Evidence candidate selection now retains up to 15 results for both rating and lyrics.
+- Added conservative metadata-keyword fallback for lyrics candidates, alongside the rating fallback. This only selects a candidate for subsequent fetch; the actual page content must still pass Mana's existing fetched-page review. No safety gate is bypassed.
+- Added regression tests for lyrics fallback and expanded search variants. Runtime/build verification is pending; successful audio download is not yet established.
