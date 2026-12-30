@@ -182,7 +182,7 @@ export function readEvidencePagePick(text:string,sourceCount:number):{index:numb
 export async function pickMusicEvidencePage(args:{
  sources:CoverSearchSource[];songTitle:string;kind:MusicEvidenceKind;port:number;signal:AbortSignal;
 }):Promise<CoverSearchSource>{
- const sources=verifiedCoverSources(args.sources,args.kind==='rating'?15:5);
+ const sources=verifiedCoverSources(args.sources,15);
  if(!sources.length)throw Error('No safe public evidence pages were found. Try another search.');
  let output='';
  const purpose=args.kind==='rating'?
