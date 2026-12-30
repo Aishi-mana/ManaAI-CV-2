@@ -182,7 +182,8 @@ fn import_audio_zip(bytes: Vec<u8>, title: &str, source_url: &str, download_url:
         let mut entry = archive.by_index(index)
             .map_err(|_| "A ZIP entry could not be read safely.")?;
         if entry.is_dir() || entry.enclosed_name().is_none() { continue; }
-        let entry_name = entry.name().rsplit('/').next().unwrap_or("Song").trim();
+        // Own the archive filename before taking a mutable borrow to read the entry.
+        let entry_name = entry.name().rsplit('/').next().unwrap_or("Song").trim().to_string();
         if entry_name.is_empty() { continue; }
         let mut audio = Vec::new();
         entry.by_ref().take((AUDIO_LIMIT + 1) as u64).read_to_end(&mut audio)
@@ -193,7 +194,7 @@ fn import_audio_zip(bytes: Vec<u8>, title: &str, source_url: &str, download_url:
         let Some(_) = audio_signature(&audio) else { continue; };
         if audio.len() < 2048 { continue; }
         total += audio.len();
-        let label = Path::new(entry_name).file_stem().and_then(|s| s.to_str()).unwrap_or("Song");
+        let label = Path::new(&entry_name).file_stem().and_then(|s| s.to_str()).unwrap_or("Song");
         let song_title = format!("{} - {}", title.trim(), label).chars().take(180).collect::<String>();
         imported.push(import_bytes(audio, &song_title, source_url, download_url)?);
     }

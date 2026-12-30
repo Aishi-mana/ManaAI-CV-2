@@ -1961,19 +1961,31 @@ export default function App() {
               reportSongbook('Anime-song suggestion was unavailable; continuing broad music discovery.');
             }
           }
-          const discoveryQueries=[
-            'free public music download MP3 OGG FLAC '+preferenceTheme,
-            'free music archive free download songs MP3',
-            'Pixabay music free download audio songs',
-            'Musopen public domain music download recordings',
-            'anime opening ending OST ZIP MP3 public download',
-            ...(animeIdea?[
-              '"'+animeIdea.song+'" "'+animeIdea.anime+'" "'+animeIdea.artist+'" download',
-              '"'+animeIdea.anime+'" opening ending song OST ZIP download',
-            ]:[]),
+          // Search known public-download catalogs first, then creator-enabled SoundCloud
+          // downloads, and only then broaden to the rest of the web.
+          const priorityQueries=[
+            'site:freemusicarchive.org music free download MP3 '+preferenceTheme,
+            'site:pixabay.com/music/ free music download MP3 '+preferenceTheme,
+            'site:musopen.org/music/ free public domain music download',
+            'site:jamendo.com/track free download music '+preferenceTheme,
+            'site:archive.org/details/audio music download MP3 '+preferenceTheme,
           ];
-          const discoveryBatches=await Promise.all(discoveryQueries.map(query=>
-            invoke<CoverSearchSource[]>('search_public_music',{query})));
+          const animeQueries=animeIdea?[
+            '"'+animeIdea.song+'" "'+animeIdea.anime+'" "'+animeIdea.artist+'" download',
+            '"'+animeIdea.anime+'" opening ending song OST ZIP download',
+          ]:[];
+          const fallbackQueries=[
+            'anime opening ending OST ZIP MP3 public download',
+            'free public music download MP3 OGG FLAC '+preferenceTheme,
+          ];
+          const discoveryBatches:CoverSearchSource[][]=[];
+          // Keep priority order so the model sees established download catalogs first.
+          for(const query of [...priorityQueries,...animeQueries,...fallbackQueries]){
+            if(ctrl.signal.aborted)throw Error('Public music search stopped.');
+            const batch=await invoke<CoverSearchSource[]>('search_public_music',{query});
+            discoveryBatches.push(batch);
+            if(discoveryBatches.reduce((count,items)=>count+items.length,0)>=80)break;
+          }
           if(ctrl.signal.aborted)throw Error('Public music search stopped.');
           const seenUrls=new Set<string>();
           const usedUrls=new Set(scheduled.records.filter(record=>record.kind==='web')

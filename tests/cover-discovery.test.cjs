@@ -555,10 +555,14 @@ test('Weekly public music discovery searches multiple sources and retries saved 
  const start=app.indexOf('async function runCover(');
  const end=app.indexOf('// Local songs on Tuesday',start);
  const body=app.slice(start,end);
- assert.match(body,/const discoveryQueries=\[/);
- assert.match(body,/free music archive free download songs MP3/);
- assert.match(body,/Pixabay music free download audio songs/);
- assert.match(body,/Musopen public domain music download recordings/);
+ assert.match(body,/const priorityQueries=\[/);
+ assert.match(body,/site:freemusicarchive\.org music free download MP3/);
+ assert.match(body,/site:pixabay\.com\/music\//);
+ assert.match(body,/site:musopen\.org\/music\//);
+ assert.match(body,/site:jamendo\.com\/track/);
+ assert.match(body,/site:archive\.org\/details\/audio/);
+ assert.doesNotMatch(body,/site:soundcloud\.com/);
+ assert.match(body,/for\(const query of \[\.\.\.priorityQueries/);
  assert.match(body,/discoveryBatches\.flat\(\)\.forEach\(addCandidate\)/);
  assert.match(body,/songbookRef\.current\.coverIdeas\.forEach/);
  assert.match(body,/usedUrls\.has\(url\)/);
@@ -596,6 +600,7 @@ test('Public music importer supports bounded ZIP archives and documents extracte
  assert.match(rust,/const MAX_ENTRIES: usize = 40/);
  assert.match(rust,/const MAX_TOTAL_AUDIO: usize = 128_000_000/);
  assert.match(rust,/entry\.enclosed_name\(\)/);
+ assert.match(rust,/entry\.name\(\)\.rsplit\('\/'\)\.next\(\)\.unwrap_or\("Song"\)\.trim\(\)\.to_string\(\)/);
  assert.match(rust,/archiveAdditionalSongs/);
  assert.match(rust,/zip_signature\(&page\)/);
  assert.match(rust,/zip_signature\(&bytes\)/);
