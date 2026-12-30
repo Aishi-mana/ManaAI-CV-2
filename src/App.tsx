@@ -2032,6 +2032,9 @@ export default function App() {
           });
           const track=candidates.find(item=>item.id===id);
           if(!track||ctrl.signal.aborted)throw Error('No public music source selected.');
+          const subject=animeIdea
+            ?animeIdea.song+' — '+animeIdea.anime+' ('+animeIdea.artist+')'
+            :track.title.trim();
 
           // Save an eligible public download before optional evidence lookup. A missing
           // rating/lyrics page must never erase the user's requested archive download;
