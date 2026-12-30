@@ -34,3 +34,5 @@ The Songbook's Explore music and Request this song actions now append public-dow
 The manual search controls also show an immediate inline acknowledgement and display the discovery status directly beneath the controls, so a click or a blocker is visible without needing to find the general Songbook activity panel.
 
 The weekly Find and sing free public music now action uses a separate web-cover path from the manual cover-inspiration search. Its manual path persists exact prerequisite blockers and search/download failures as the latest cover activity, preventing an earlier SearXNG error from remaining visible after a later attempt.
+
+Public web discovery is available even when the selected singing voice is not ready; search and anonymous download do not depend on voice configuration. The weekly button stays disabled only while another Songbook task is busy, and its starting/failure status is persisted to the visible latest-cover activity.
