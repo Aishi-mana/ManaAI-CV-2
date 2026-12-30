@@ -3886,3 +3886,13 @@ Two complete-sheet attempts used only Soren’s approved standing sprite and Lun
 - Added a final fallback pass with four ordinary-language public music queries covering free vocal MP3 downloads, anime openings, Creative Commons vocal songs and independent artists. If exact-song queries return no usable candidate, Mana now broadens discovery instead of immediately ending the task.
 - The final failure message now distinguishes a genuinely empty set after broad fallback from an importer/download failure. No download is claimed unless the native importer confirms it.
 - Added a regression assertion for the broad fallback. Desktop runtime verification remains pending.
+
+
+## 2026-12-31 — Separate weekly music downloads and singing
+
+- Reworked weekly cover scheduling to use four independent web-download days (Monday, Wednesday, Friday and Sunday) and three independent local singing days (Tuesday, Thursday and Saturday), all at noon in the configured journal timezone.
+- Scheduled web sessions now run the discovery, public-download and content-screening workflow, then stop successfully after the download is confirmed. They no longer start the singing pipeline. Local sessions continue to choose an unused supported recording from the selected folder and sing it separately.
+- Updated the Songbook schedule labels and descriptions to make the two workflows explicit. Weekly cover records can now hold multiple local singing sessions in one week, and per-day reservations prevent duplicate same-day runs without blocking later days.
+- Added regression coverage for the seven independent weekly slots and updated the public music workflow documentation.
+- YouTube: arbitrary ripping of copyrighted streams is not part of this change. The current workflow continues to accept publicly offered download links; a future YouTube integration should be limited to creator-authorized downloads or appropriately licensed material.
+- Desktop build and test execution have not been run in this environment; validate the updated desktop app before relying on the schedule.
