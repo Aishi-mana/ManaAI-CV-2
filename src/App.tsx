@@ -2036,9 +2036,9 @@ export default function App() {
           if(!track||ctrl.signal.aborted)throw Error('No public music source selected.');
           let imported:{path:string;seconds:number;name:string;downloadedPath?:string;archiveSongs?:number;archiveAdditionalSongs?:number;archiveNote?:string}|undefined;
           let lastDownloadError='No candidate exposed a usable public audio download.';
-          for(const candidate of [track,...candidates.filter(item=>item.id!==track!.id)].slice(0,5)){
+          for(const [index,candidate] of [track,...candidates.filter(item=>item.id!==track!.id)].slice(0,5).entries()){
             if(ctrl.signal.aborted)throw Error('Public music download stopped.');
-            setSongbookStatus('Trying public download candidate '+(imported?2:1)+' of up to 5: '+candidate.title+'…');
+            setSongbookStatus('Trying public download candidate '+(index+1)+' of up to 5: '+candidate.title+'…');
             try{
               const result=await invoke<{path:string;seconds:number;name:string;downloadedPath?:string;archiveSongs?:number;archiveAdditionalSongs?:number;archiveNote?:string}>(
                 'public_music_import',{url:candidate.url,title:candidate.title,allowArchive:false,
