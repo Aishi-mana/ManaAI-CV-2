@@ -694,3 +694,19 @@ test('public music progress history resets when a new task starts',()=>{
  assert.match(ui,/setCoverProgress\(\[\]\)/);
  assert.match(ui,/wasCoverBusy\.current=busy/);
 });
+
+
+test('scheduled web cover reports a confirmed archive download as success when later screening fails',()=>{
+ const app=fs.readFileSync('src/App.tsx','utf8');
+ assert.match(app,/let downloadedArchive:\{name:string;path:string;songs:number\}\|undefined/);
+ assert.match(app,/downloadedArchive=\{name:imported\.name\|\|subject,path:imported\.downloadedPath,songs:imported\.archiveSongs\?\?1\}/);
+ assert.match(app,/if\(downloadedArchive\)\{/);
+ assert.match(app,/Download succeeded: '\+downloadedArchive\.name/);
+ assert.match(app,/Not yet cleared for singing\./);
+});
+
+test('local weekly cover explains folder and rights prerequisites',()=>{
+ const ui=fs.readFileSync('src/components/SongbookWorkspace.tsx','utf8');
+ assert.match(ui,/Choose a music folder first, then confirm you have permission/);
+ assert.match(ui,/Confirm the permission checkbox above to enable Tuesday's local cover schedule/);
+});
