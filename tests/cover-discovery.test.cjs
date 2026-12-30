@@ -549,3 +549,18 @@ test('Lyrics evidence selection falls back to a relevant public lyrics candidate
  });
  assert.equal(picked.url,'https://example.org/lyrics');
 });
+
+test('Weekly public music discovery searches multiple sources and retries saved unused pages',()=>{
+ const app=fs.readFileSync('src/App.tsx','utf8');
+ const start=app.indexOf('async function runCover(');
+ const end=app.indexOf('// Local songs on Tuesday',start);
+ const body=app.slice(start,end);
+ assert.match(body,/const discoveryQueries=\[/);
+ assert.match(body,/free music archive free download songs MP3/);
+ assert.match(body,/Pixabay music free download audio songs/);
+ assert.match(body,/Musopen public domain music download recordings/);
+ assert.match(body,/discoveryBatches\.flat\(\)\.forEach\(addCandidate\)/);
+ assert.match(body,/songbookRef\.current\.coverIdeas\.forEach/);
+ assert.match(body,/usedUrls\.has\(url\)/);
+ assert.doesNotMatch(body,/existingUrls\.has\(safeCoverUrl\(item\.url\)\)/);
+});
