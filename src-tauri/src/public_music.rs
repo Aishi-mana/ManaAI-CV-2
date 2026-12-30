@@ -39,7 +39,9 @@ fn fetch(url: &str, limit: usize) -> Result<Vec<u8>, String> {
     let max_size = limit.to_string();
     let output = command.args([
         "--disable", "--fail", "--silent", "--show-error",
-        "--proto", "=https",
+        // Public download endpoints commonly redirect to a CDN/object-storage URL.
+        // Follow only HTTPS redirects and cap the chain to avoid downgrade loops.
+        "--location", "--max-redirs", "5", "--proto", "=https", "--proto-redir", "=https",
         "--connect-timeout", "8", "--max-time", "60", "--max-filesize",
         &max_size, "--noproxy", "*", url,
     ]).stdin(Stdio::null()).output()
