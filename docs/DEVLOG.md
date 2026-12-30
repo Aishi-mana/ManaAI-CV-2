@@ -3814,3 +3814,9 @@ Two complete-sheet attempts used only Soren’s approved standing sprite and Lun
 - Removed the previous aggregate-result early exit so a large result count from one catalog cannot prevent the remaining preferred catalogs from being checked.
 - Added per-query result and usable-URL counts to the no-results status so the next failure identifies which catalogs SearXNG can actually see. Updated regression tests and this source-priority documentation.
 - No claim of a successful download: build and live SearXNG behavior still need confirmation in the user's desktop app.
+
+## 2026-12-30 — Preserve public downloads when evidence lookup fails
+
+- The latest Songbook screenshot's exact error text maps to `pickMusicEvidencePage` in the Friday scheduled-cover flow, not the initial catalog search or native importer. The scheduled path selected a music page, then searched for rating and lyrics evidence before calling `public_music_import`; when either evidence search returned zero safe pages, the flow exited with no download. This was the wrong ordering for the user's goal of building a local download library.
+- Reordered the Friday flow: validate/import the public audio or ZIP first, persist the saved discovery, then attempt rating/lyrics evidence. If evidence is missing or screening does not pass, the downloaded files remain in `public/downloaded-songs/` but the song is not cleared for singing. Explicit rights approval and content screening remain required before a cover.
+- Updated the regression test to assert download persistence precedes evidence lookup while the singing gate remains intact. Updated `docs/FREE_PUBLIC_MUSIC.md`. Runtime download still requires confirmation from the rebuilt desktop app.
