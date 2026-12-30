@@ -1570,15 +1570,17 @@ export default function App() {
         curiosityHistory:requestedByUser?[]:recentCoverCuriosities(songbookRef.current.coverIdeas),
       });
       if(ctrl.signal.aborted)throw Error('Cover exploration stopped.');
-      const existing=new Set(songbookRef.current.coverIdeas.map(i=>i.url));
+      const normalizeSourceUrl=(value:string)=>safeCoverUrl(value)?.replace(/#.*$/,'').replace(/\/$/,'')??'';
+      const existing=new Set(songbookRef.current.coverIdeas.map(i=>normalizeSourceUrl(i.url)).filter(Boolean));
       const seen=new Set<string>();
-      const candidates=[chosen.source,...sources]
+      const candidates=[...sources,...[chosen.source]]
         .map(source=>({...source,url:safeCoverUrl(source.url)}))
         .filter(source=>{
           const url=source.url;
-          if(!url||existing.has(url)||seen.has(url))return false;
-          seen.add(url);return true;
-        }).slice(0,5);
+          const key=url?normalizeSourceUrl(url):'';
+          if(!key||existing.has(key)||seen.has(key))return false;
+          seen.add(key);return true;
+        }).slice(0,10);
       let imported:{path:string;seconds:number;name:string;downloadedPath?:string}|undefined;
       let downloadedSource=chosen.source;
       let downloadError='No search result offered a usable public audio download.';
@@ -1600,21 +1602,23 @@ export default function App() {
           downloadError=String(error);
         }
       }
-      const ideaSource=imported?downloadedSource:chosen.source;
-      const next=addCoverIdea(songbookRef.current,{
-        id:'cover-'+uid(),createdAt:new Date().toISOString(),
-        query:request,title:ideaSource.title,url:ideaSource.url,
-        excerpt:ideaSource.snippets.join(' ').slice(0,850),
-        reason:imported?'Mana found and downloaded this public audio source. '+chosen.reason:chosen.reason,
-        ...(chosen.intent?{intent:chosen.intent}:{}),requestedByUser,
-      });
-      setSongbookState(next);
-      await flushPersistence();
-      if(ctrl.signal.aborted)throw Error('Cover exploration stopped.');
       if(imported){
+        const next=addCoverIdea(songbookRef.current,{
+          id:'cover-'+uid(),createdAt:new Date().toISOString(),
+          query:request,title:downloadedSource.title,url:downloadedSource.url,
+          excerpt:downloadedSource.snippets.join(' ').slice(0,850),
+          reason:'Mana found and downloaded this public audio source. '+chosen.reason,
+          ...(chosen.intent?{intent:chosen.intent}:{}),requestedByUser,
+        });
+        setSongbookState(next);
+        await flushPersistence();
+        if(ctrl.signal.aborted)throw Error('Cover exploration stopped.');
         setSongbookStatus('Downloaded '+(imported.name||downloadedSource.title)+' to '+imported.downloadedPath+'. It is saved in public/downloaded-songs. Complete the content and rights review before making a cover.');
       }else{
-        setSongbookStatus('Mana found music pages, but none of the '+candidates.length+' checked results provided a usable public audio download. The source idea was saved. Last download error: '+downloadError);
+        const alreadySaved=normalizeSourceUrl(chosen.source.url)&&existing.has(normalizeSourceUrl(chosen.source.url));
+        setSongbookStatus(alreadySaved
+          ?'Mana selected a source already in her saved discoveries. No new download was confirmed. Trying a fresh search will be needed; last download error: '+downloadError
+          :'Mana found music pages, but none of the '+candidates.length+' checked results provided a usable public audio download. No duplicate discovery was saved. Last download error: '+downloadError);
       }
     }catch(error){
       setSongbookStatus(ctrl.signal.aborted?'Cover exploration stopped. Nothing further was saved.':
