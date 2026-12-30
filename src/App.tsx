@@ -1984,10 +1984,15 @@ export default function App() {
           const ratingSource=await pickMusicEvidencePage({
             sources:ratingSources,songTitle:subject,kind:'rating',port:llama.port,signal:ctrl.signal,
           });
-          const lyricsSources=await invoke<CoverSearchSource[]>('search_web',{
-            query:subject+' song lyrics',
-          });
+          const lyricsQueries=[
+            subject+' official lyrics',
+            subject+' song lyrics full text',
+            subject+' '+track.title+' lyrics artist',
+          ];
+          const lyricsBatches=await Promise.all(lyricsQueries.map(query=>
+            invoke<CoverSearchSource[]>('search_web',{query})));
           if(ctrl.signal.aborted)throw Error('Scheduled music screening stopped.');
+          const lyricsSources=lyricsBatches.flat();
           const lyricsSource=await pickMusicEvidencePage({
             sources:lyricsSources,songTitle:subject,kind:'lyrics',port:llama.port,signal:ctrl.signal,
           });
