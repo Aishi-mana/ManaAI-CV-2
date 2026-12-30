@@ -1913,6 +1913,7 @@ export default function App() {
     songbookRunningMode.current=manual?'manual':kind==='local'?'cover-local':'cover-web';
     abortRef.current=ctrl;setSongbookBusy(true);setReflecting(true);
     let nativeStarted=false,releaseGPU:(()=>Promise<void>)|undefined;
+    let downloadedArchive:{name:string;path:string;songs:number}|undefined;
     try{
       await flushPersistence(); // Reserve before discovery or any file/model work.
       if(ctrl.signal.aborted||(!manual&&!songbookRef.current.weeklyCovers[kind].enabled))
@@ -2055,6 +2056,7 @@ export default function App() {
           if(ctrl.signal.aborted||!Number.isFinite(imported.seconds)||imported.seconds<1||imported.seconds>3600)
             throw Error('The public audio download could not be imported.');
           if(!imported.downloadedPath)throw Error('The importer did not confirm a saved file in public/downloaded-songs.');
+          downloadedArchive={name:imported.name||subject,path:imported.downloadedPath,songs:imported.archiveSongs??1};
           // The importer has already saved the audio at this point. Reuse an
           // existing discovery for the same URL instead of letting duplicate
           // metadata turn a successful download into a misleading failure.
@@ -2278,6 +2280,18 @@ export default function App() {
         return;
       }
       const current=songbookRef.current.weeklyCovers;
+      if(downloadedArchive){
+        // The file is already safely archived. Screening/lyrics evidence failure must
+        // not label the download as failed or trigger a retry that downloads it again.
+        const detail=ctrl.signal.aborted?' Screening was stopped.':' Screening could not be completed: '+String(error);
+        const msg='Download succeeded: '+downloadedArchive.name+
+          (downloadedArchive.songs>1?' ('+downloadedArchive.songs+' audio tracks)':'')+
+          ' saved in public/downloaded-songs. Not yet cleared for singing.'+detail;
+        setSongbookState({...songbookRef.current,
+          weeklyCovers:recordCoverOutcome(current,msg)});
+        setSongbookStatus(msg);
+        return;
+      }
       const after=searching&&canRetry&&!ctrl.signal.aborted?retryWebDiscovery(current,week):current;
       const msg=(after!==current?'Retrying discovery once in 30 minutes. ':'')+(ctrl.signal.aborted?'Weekly cover stopped.':
         kind==='local'?'Local weekly cover unavailable: ':'Web weekly cover unavailable: ')+
