@@ -2058,9 +2058,16 @@ export default function App() {
           // The importer has already saved the audio at this point. Reuse an
           // existing discovery for the same URL instead of letting duplicate
           // metadata turn a successful download into a misleading failure.
+          const normalizeCoverSourceUrl=(value:string)=>{
+            const safe=safeCoverUrl(value);
+            if(!safe)return '';
+            let normalized=safe.split('#')[0];
+            while(normalized.endsWith('/'))normalized=normalized.slice(0,-1);
+            return normalized;
+          };
+          const selectedSourceUrl=normalizeCoverSourceUrl(track.url);
           const existingIdea=songbookRef.current.coverIdeas.find(idea=>
-            safeCoverUrl(idea.url)?.replace(/#.*$/,'').replace(/\\/$/,'')===
-            safeCoverUrl(track.url)?.replace(/#.*$/,'').replace(/\\/$/,''));
+            normalizeCoverSourceUrl(idea.url)===selectedSourceUrl);
           const ideaId=existingIdea?.id??'cover-'+uid();
           if(existingIdea){
             setSongbookStatus('Audio download succeeded. This source was already in Mana’s discoveries, so attaching the downloaded audio to the existing record…');
