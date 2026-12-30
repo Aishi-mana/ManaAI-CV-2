@@ -3806,3 +3806,11 @@ Two complete-sheet attempts used only Soren’s approved standing sprite and Lun
 - Checked SoundCloud's current official help: downloads are only available when the uploader enables them, require the listener to sign in, and are not available for every track. Since Mana's importer intentionally refuses credentials/cookies and login-gated sources, SoundCloud is excluded as a direct downloader source rather than creating a dead-end candidate. Official reference: https://help.soundcloud.com/hc/en-us/articles/115003448787-Downloading-tracks.
 - Updated tests and music-source documentation. No local Windows build or runtime download test was run in this environment; user should rebuild and report the next compiler/runtime status.
 - Follow-up compile review: updated the filename stem lookup to borrow the owned `String` (`Path::new(&entry_name)`) rather than move it, so the filename remains available for title generation after the mutable archive read.
+
+## 2026-12-30 — Five preferred music catalogs and zero-result diagnostics
+
+- User screenshot shows the previous Rust E0502 in the scrollback, but the subsequent Tauri dev rebuild completed successfully and launched `target\\debug\\mana.exe`. The active runtime blocker is now SearXNG returning zero usable music results.
+- Found the preferred catalog queries relied on restrictive `site:` operators. Changed weekly discovery to query five named catalogs using natural-language catalog/song searches, in strict order: Free Music Archive, Pixabay Music, Internet Archive Audio, Bandcamp, and SoundClick. All five are checked before Musopen/Jamendo, anime OST/ZIP searches, or broad web fallback.
+- Removed the previous aggregate-result early exit so a large result count from one catalog cannot prevent the remaining preferred catalogs from being checked.
+- Added per-query result and usable-URL counts to the no-results status so the next failure identifies which catalogs SearXNG can actually see. Updated regression tests and this source-priority documentation.
+- No claim of a successful download: build and live SearXNG behavior still need confirmation in the user's desktop app.
