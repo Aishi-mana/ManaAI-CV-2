@@ -23,3 +23,6 @@ The importer does not claim that a free download grants commercial-use rights or
 5. Mana's finished cover is saved in Music Studio with the source page recorded in weekly history.
 
 If a page offers only streaming or playback, the importer deliberately stops. It does not capture a stream or extract audio from a player.
+## Local download library
+
+After the public audio response passes validation, Mana saves the original downloaded audio file in the project folder `public/downloaded-songs/` before importing a separate working WAV through the existing singing pipeline. Filenames are sanitized and timestamped to avoid collisions. This folder is excluded from Git so downloaded music stays on the user's computer and is not committed with source code.
