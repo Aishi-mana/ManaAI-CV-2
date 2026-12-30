@@ -662,3 +662,18 @@ test('manual discovery never saves a duplicate source when downloads fail',()=>{
  assert.match(body,/No duplicate discovery was saved/);
  assert.ok(body.indexOf('if(imported){')<body.indexOf('addCoverIdea(songbookRef.current'), 'only confirmed downloads may add a new discovery');
 });
+
+
+test('manual public music search exposes each discovery and download stage',()=>{
+ const app=fs.readFileSync('src/App.tsx','utf8');
+ const ui=fs.readFileSync('src/components/SongbookWorkspace.tsx','utf8');
+ assert.match(app,/Search completed: SearXNG returned/);
+ assert.match(app,/Asking Mana to rank/);
+ assert.match(app,/Mana selected:/);
+ assert.match(app,/Prepared .* fresh candidate/);
+ assert.match(app,/Candidate .* failed:/);
+ assert.match(app,/Download validated:/);
+ assert.match(ui,/Public music search progress/);
+ assert.match(ui,/Search and download steps/);
+ assert.match(ui,/aria-live="polite"/);
+});
