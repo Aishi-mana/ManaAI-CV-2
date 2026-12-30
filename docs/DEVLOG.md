@@ -3731,3 +3731,11 @@ Two complete-sheet attempts used only Soren’s approved standing sprite and Lun
 ## 2026-12-17 —
 
 2026-12-18 migration follow-up: a previously persisted Unix-epoch clock is recognized as the old missing-clock sentinel and resets to detection time. Modern saved clocks are preserved. Focused recovery tests pass 7/7, including sentinel migration (`work/recovery-sentinel-verified.log`).
+
+## 2026-12-30 — Make manual music search feedback visible beside the controls
+
+- Follow-up report: the user still saw no visible response after pulling the previous search/download fixes.
+- Inspected the live Songbook component and found the manual search form only relied on the shared Songbook activity status, which is rendered elsewhere in the workspace. The search controls themselves gave no immediate acknowledgement that the submit handler had fired.
+- Updated the Explore music form to validate an empty request locally, show an immediate live status beside the controls, and then invoke the existing discovery callback. The Request this song control now does the same while preserving the requested-song flag.
+- The inline status prefers the native discovery status once it arrives, so blocker, search, and download messages appear in the same location as the controls.
+- No search, downloader, rights-review, singing, or unrelated functionality was changed. Runtime validation still requires rebuilding and testing the desktop app.
