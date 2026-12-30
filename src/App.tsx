@@ -2033,11 +2033,32 @@ export default function App() {
           const track=candidates.find(item=>item.id===id);
           if(!track||ctrl.signal.aborted)throw Error('No public music source selected.');
 
-          // Scheduled downloads must pass the same fetched-page content review as Songbook.
-          const subject=animeIdea
-            ?animeIdea.song+' — '+animeIdea.anime+' ('+animeIdea.artist+')'
-            :track.title.trim();
-          setSongbookStatus('Finding age-rating and lyrics evidence for '+subject+'…');
+          // Save an eligible public download before optional evidence lookup. A missing
+          // rating/lyrics page must never erase the user's requested archive download;
+          // it only prevents the track from being cleared for singing.
+          setSongbookStatus('Checking the selected public audio download for '+subject+'…');
+          const imported=await invoke<{path:string;seconds:number;name:string;downloadedPath?:string;archiveSongs?:number;archiveAdditionalSongs?:number;archiveNote?:string}>(
+            'public_music_import',{url:track.url,title:animeIdea?subject:track.title,
+              evidence:track.reason+' '+track.title+' '+(animeIdea?animeIdea.anime+' '+animeIdea.song+' '+animeIdea.artist:'')+' public download ZIP audio'});
+          if(ctrl.signal.aborted||!Number.isFinite(imported.seconds)||imported.seconds<1||imported.seconds>3600)
+            throw Error('The public audio download could not be imported.');
+          if(!imported.downloadedPath)throw Error('The importer did not confirm a saved file in public/downloaded-songs.');
+          const ideaId='cover-'+uid();
+          const idea=addCoverIdea(songbookRef.current,{
+            id:ideaId,createdAt:new Date().toISOString(),
+            query:preferenceTheme,title:animeIdea?subject:track.title,url:track.url,
+            excerpt:track.reason.slice(0,850),
+            reason:'Public audio downloaded anonymously to public/downloaded-songs. Content and rights screening is still required before singing.',
+          });
+          setSongbookState(idea);
+          await flushPersistence();
+          if(imported.archiveSongs&&imported.archiveSongs>1)
+            setSongbookStatus('Downloaded '+imported.archiveSongs+' audio tracks from the public ZIP to public/downloaded-songs. Screening '+subject+' before singing…');
+          else setSongbookStatus('Downloaded '+(imported.name||subject)+' to public/downloaded-songs. Checking content evidence before singing…');
+
+          // Evidence lookup is a singing-clearance gate, not a download gate.
+          // If SearXNG has no suitable rating/lyrics pages, keep the download and
+          // saved idea for later review instead of throwing away the successful import.
           const ratingQueries=[
             subject+' song parental advisory explicit clean version',
             subject+' album content advisory age rating parental guide',
@@ -2067,35 +2088,19 @@ export default function App() {
           if(ctrl.signal.aborted)throw Error('Scheduled music screening stopped.');
           const lyricsPage=await invoke<MusicEvidencePage>('fetch_music_evidence',{url:lyricsSource.url});
           if(ctrl.signal.aborted)throw Error('Scheduled music screening stopped.');
-          setSongbookStatus('Mana is reviewing the scheduled song with her local model…');
+          setSongbookStatus('Mana is reviewing the downloaded song with her local model…');
           const screening=await reviewMusicEvidence({
             ratingPage,lyricsPage,port:llama.port,signal:ctrl.signal,
           });
           if(ctrl.signal.aborted)throw Error('Scheduled music screening stopped.');
-          if(!screening.report)throw Error('Music screening returned no valid evidence report.');
-          const ideaId='cover-'+uid();
-          const idea=addCoverIdea(songbookRef.current,{
-            id:ideaId,createdAt:new Date().toISOString(),
-            query:preferenceTheme,title:animeIdea?subject:track.title,url:track.url,
-            excerpt:track.reason.slice(0,850),reason:'Selected for Friday discovery; '+(animeIdea?animeIdea.reason+' ':'')+'content review completed before download.',
-          });
-          const reviewed=recordCoverScreening(idea,ideaId,screening.report);
+          if(!screening.report)throw Error('Music screening returned no valid evidence report. The audio remains downloaded but is not cleared for singing.');
+          const reviewed=recordCoverScreening(songbookRef.current,ideaId,screening.report);
           setSongbookState(reviewed);
           await flushPersistence();
           if(screening.decision!=='allow')
-            throw Error('Scheduled song did not pass content screening ('+screening.decision+'). No audio was downloaded.');
-
-          setSongbookStatus('Content review passed. Checking that '+track.title+' offers a free public audio download…');
-          const imported=await invoke<{path:string;seconds:number;name:string;downloadedPath?:string;archiveSongs?:number;archiveAdditionalSongs?:number;archiveNote?:string}>(
-            'public_music_import',{url:track.url,title:animeIdea?subject:track.title,
-              evidence:track.reason+' '+track.title+' '+(animeIdea?animeIdea.anime+' '+animeIdea.song+' '+animeIdea.artist:'')+' public download ZIP audio'});
-          if(ctrl.signal.aborted||!Number.isFinite(imported.seconds)||imported.seconds<1||imported.seconds>3600)
-            throw Error('The public audio download could not be imported.');
-          if(!imported.downloadedPath)throw Error('The importer did not confirm a saved file in public/downloaded-songs.');
+            throw Error('Downloaded audio was retained, but content screening returned '+screening.decision+'. It will not be sung.');
           source=generatedAudioPath(imported.path);
           sourceLabel=imported.name||subject;
-          if(imported.archiveSongs&&imported.archiveSongs>1)
-            setSongbookStatus('Extracted '+imported.archiveSongs+' audio tracks from the public ZIP; saved them in public/downloaded-songs. Preparing '+sourceLabel+' first…');
           title=sourceLabel.slice(0,94)+' · Mana cover';
           sourceUrl=track.url;
           reason='Content screening passed; public download fetched anonymously without an account, subscription or payment.';
