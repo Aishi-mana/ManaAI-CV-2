@@ -526,3 +526,11 @@ test('Rating evidence selection falls back to public advisory metadata candidate
  });
  assert.equal(picked.url,'https://example.org/album');
 });
+
+test('Rating evidence selection keeps merged results from all targeted searches',()=>{
+ const cover=load();
+ const sources=Array.from({length:12},(_,i)=>({url:'https://example.org/r'+i,title:'Ordinary music result '+i,snippets:['Music result']}));
+ sources[10]={url:'https://example.org/advisory',title:'Album parental advisory',snippets:['Explicit content advisory']};
+ assert.equal(cover.verifiedCoverSources(sources).length,5);
+ assert.equal(cover.verifiedCoverSources(sources,15).length,12);
+});
