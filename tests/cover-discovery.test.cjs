@@ -600,3 +600,28 @@ test('Public music importer supports bounded ZIP archives and documents extracte
  assert.match(rust,/zip_signature\(&page\)/);
  assert.match(rust,/zip_signature\(&bytes\)/);
 });
+
+test('Weekly anime preference asks Mana for a real OP or ED search lead and searches its anime title',()=>{
+ const app=fs.readFileSync('src/App.tsx','utf8');
+ const selector=fs.readFileSync('src/core/coverSelection.ts','utf8');
+ const start=app.indexOf('async function runCover(');
+ const end=app.indexOf('// Local songs on Tuesday',start);
+ const body=app.slice(start,end);
+ assert.match(selector,/suggestAnimeSongSearch/);
+ assert.match(selector,/real, well-known anime series and one real opening or ending vocal song/);
+ assert.match(body,/animeIdea\.song/);
+ assert.match(body,/animeIdea\.anime/);
+ assert.match(body,/opening ending song OST ZIP MP3 public download/);
+ assert.match(body,/archiveSongs/);
+ assert.match(body,/downloadedPath/);
+});
+
+test('Public ZIP importer extracts supported audio entries into the download library',()=>{
+ const rust=fs.readFileSync('src-tauri/src/public_music.rs','utf8');
+ assert.match(rust,/fn import_audio_zip/);
+ assert.match(rust,/const MAX_ENTRIES: usize = 40/);
+ assert.match(rust,/audio_signature\(&audio\)/);
+ assert.match(rust,/import_bytes\(audio, &song_title/);
+ assert.match(rust,/archiveAdditionalSongs/);
+ assert.match(rust,/public.*downloaded-songs/);
+});
