@@ -1975,7 +1975,6 @@ export default function App() {
             '"'+animeIdea.anime+'" opening ending song OST ZIP download',
           ]:[];
           const fallbackQueries=[
-            'site:soundcloud.com "'+(animeIdea?animeIdea.song:preferenceTheme)+'" download enabled',
             'anime opening ending OST ZIP MP3 public download',
             'free public music download MP3 OGG FLAC '+preferenceTheme,
           ];
