@@ -1879,19 +1879,19 @@ export default function App() {
   },[]);
 
   async function runScheduledCover(kind:WeeklyCoverKind,week:string){
-    return runCover(kind,week,false);
+    return runCover(kind,week,false,kind==='web');
   }
 
-  async function runCover(kind:WeeklyCoverKind,week:string,manual:boolean){
+  async function runCover(kind:WeeklyCoverKind,week:string,manual:boolean,downloadOnly=false){
     const manualBlock=!inTauri?'This action requires the Mana desktop app.':
       songbookRunning.current||abortRef.current?'Another Songbook task is already running.':
       llama.status!=='ready'?'Mana’s local chat model is not ready.':
       busy||reflecting||mediaOccupied()?'Mana is busy with another activity.':
       storage.error?'Songbook storage is unavailable.':
       sketchbookPlanning.current||sketchbookJob?'Sketchbook is currently working.':
-      showSinging?'Close Music Studio singing before starting a web cover.':
-      !initiativeRef.current.studio?'Music Studio has not finished initializing.':
-      initiativeRef.current.studio.projects.length>=STUDIO_PROJECT_LIMIT?'Music Studio project storage is full.':'';
+      !downloadOnly&&showSinging?'Close Music Studio singing before starting a cover.':
+      !downloadOnly&&!initiativeRef.current.studio?'Music Studio has not finished initializing.':
+      !downloadOnly&&initiativeRef.current.studio.projects.length>=STUDIO_PROJECT_LIMIT?'Music Studio project storage is full.':'';
     if(manual){
       const message=manualBlock||'Starting public music search…';
       setSongbookStatus(message);
@@ -2174,6 +2174,13 @@ export default function App() {
           await flushPersistence();
           if(screening.decision!=='allow')
             throw Error('Downloaded audio was retained, but content screening returned '+screening.decision+'. It will not be sung.');
+          if(downloadOnly){
+            const msg='Download succeeded: '+(imported.name||subject)+' saved in public/downloaded-songs and passed content screening. Mana will choose it during a separate singing session.';
+            setSongbookState({...songbookRef.current,weeklyCovers:recordCoverOutcome(songbookRef.current.weeklyCovers,msg)});
+            await flushPersistence();
+            setSongbookStatus(msg);
+            return;
+          }
           source=generatedAudioPath(imported.path);
           sourceLabel=imported.name||subject;
           title=sourceLabel.slice(0,94)+' · Mana cover';
