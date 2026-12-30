@@ -194,7 +194,7 @@ fn import_audio_zip(bytes: Vec<u8>, title: &str, source_url: &str, download_url:
         let Some(_) = audio_signature(&audio) else { continue; };
         if audio.len() < 2048 { continue; }
         total += audio.len();
-        let label = Path::new(entry_name).file_stem().and_then(|s| s.to_str()).unwrap_or("Song");
+        let label = Path::new(&entry_name).file_stem().and_then(|s| s.to_str()).unwrap_or("Song");
         let song_title = format!("{} - {}", title.trim(), label).chars().take(180).collect::<String>();
         imported.push(import_bytes(audio, &song_title, source_url, download_url)?);
     }
