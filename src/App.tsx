@@ -2060,8 +2060,23 @@ export default function App() {
             if(!idea.approvedAudio)addCandidate({url:idea.url,title:idea.title,snippets:[idea.excerpt,idea.reason]});
           });
           if(!candidates.length){
+            // Strict song/catalog queries can be empty even while SearXNG itself is healthy.
+            // Retry with broad, ordinary-language queries before declaring discovery failed.
+            reportSongbook('The exact-song searches returned no usable pages. Trying broader public music searches…');
+            animeIdea=undefined;
+            const broadQueries=[
+              'free music download MP3 public vocal songs',
+              'anime opening song free MP3 download',
+              'creative commons music free download vocal song',
+              'free legal music downloads MP3 independent artists',
+            ];
+            for(const [index,query] of broadQueries.entries())
+              await runMusicQuery('Broad fallback '+(index+1),query);
+            discoveryBatches.flat().forEach(addCandidate);
+          }
+          if(!candidates.length){
             const summary=queryDiagnostics.map(item=>item.name+': '+item.results+' results ('+item.usable+' usable)').join('; ');
-            throw Error('No new usable public music pages were found. Priority and fallback checks: '+summary+'. There are no unused saved discoveries.');
+            throw Error('No new usable public music pages were found after broad fallback searches. Search checks: '+summary+'. SearXNG may be returning no indexed results for these queries; no download was attempted.');
           }
           const history=scheduled.records.map(record=>({title:record.sourceLabel,at:record.at}));
           const id=await chooseReadyWebCover({
