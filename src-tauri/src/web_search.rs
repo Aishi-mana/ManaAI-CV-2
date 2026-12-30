@@ -1,5 +1,5 @@
 use serde::{Deserialize, Serialize};
-use std::process::{Command, Stdio};
+use std::{path::Path, process::{Command, Stdio}, thread, time::Duration};
 
 const SEARCH_URL: &str = "http://127.0.0.1:8879/search";
 
@@ -22,7 +22,7 @@ fn web_url(raw: &str) -> Result<tauri::Url, String> {
     Ok(url)
 }
 
-fn search(query: &str, videos: bool) -> Result<Vec<WebSource>, String> {
+fn search_once(query: &str, videos: bool) -> Result<Vec<WebSource>, String> {
     let mut command = Command::new("curl.exe");
     #[cfg(windows)]
     {
@@ -60,12 +60,54 @@ fn search(query: &str, videos: bool) -> Result<Vec<WebSource>, String> {
         .output()
         .map_err(|_| "Could not start the Windows web search client.")?;
     if output.status.code() == Some(7) {
-        return Err("Local SearXNG is stopped. Start Docker Desktop and the Mana web search service, then try again.".into());
+        return Err("Local SearXNG is stopped.".into());
     }
     if !output.status.success() {
         return Err("Local SearXNG could not return search results. Check that it is running with JSON search enabled.".into());
     }
     parse_sources(&output.stdout, videos)
+}
+
+
+fn start_local_search() -> Result<(), String> {
+    let project_root = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .parent()
+        .ok_or("Could not locate Mana's project folder.")?;
+    let compose = project_root.join("tools").join("searxng").join("compose.yml");
+    if !compose.is_file() {
+        return Err("Mana's local search configuration is missing. Restore tools/searxng/compose.yml.".into());
+    }
+    let output = Command::new("docker.exe")
+        .args(["compose", "-f"])
+        .arg(&compose)
+        .args(["up", "-d"])
+        .stdin(Stdio::null())
+        .output()
+        .map_err(|_| "Docker Desktop is unavailable. Start Docker Desktop, then retry music search.")?;
+    if !output.status.success() {
+        let detail = String::from_utf8_lossy(&output.stderr).chars().take(500).collect::<String>();
+        return Err(format!("Could not start Mana's local search service. Start Docker Desktop and check its status. {detail}"));
+    }
+    Ok(())
+}
+
+fn search(query: &str, videos: bool) -> Result<Vec<WebSource>, String> {
+    match search_once(query, videos) {
+        Err(error) if error == "Local SearXNG is stopped." => {
+            start_local_search()?;
+            for attempt in 0..15 {
+                match search_once(query, videos) {
+                    Ok(results) => return Ok(results),
+                    Err(error) if error == "Local SearXNG is stopped." && attempt < 14 => {
+                        thread::sleep(Duration::from_secs(1));
+                    }
+                    Err(error) => return Err(error),
+                }
+            }
+            Err("Mana's local search service did not become ready. Check Docker Desktop.".into())
+        }
+        result => result,
+    }
 }
 
 fn parse_sources(body: &[u8], videos: bool) -> Result<Vec<WebSource>, String> {
