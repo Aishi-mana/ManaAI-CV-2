@@ -58,3 +58,7 @@ Weekly discovery searches established public-download catalogs first (Free Music
 ## Five preferred download catalogs, checked first
 
 Weekly discovery now checks these five catalogs in strict priority order before any other catalog or general-web fallback: Free Music Archive, Pixabay Music, Internet Archive Audio, Bandcamp, and SoundClick. Each query uses the catalog name plus the requested song/theme instead of restrictive `site:` operators, which had been producing empty result sets in the user's SearXNG setup. Only after all five preferred catalog searches complete does Mana check Musopen and Jamendo, anime-specific OST/ZIP searches, and general web discovery. The UI status reports result and usable-candidate counts per source when no candidates are found. Availability is track-specific; the importer still requires an anonymous public HTTPS audio or ZIP download link and never bypasses login, payment, or rights checks.
+
+## Downloading versus singing clearance
+
+The Friday routine now saves an eligible public audio/ZIP download to `public/downloaded-songs/` and persists its discovery record before attempting rating and lyrics evidence searches. Missing evidence therefore no longer prevents the requested download from being kept. It does still prevent automatic singing: a track must pass the existing fetched-page content screening and explicit rights approval before it can be queued for a cover. An unreviewed download remains an ordinary local file and is not automatically played or sung.
