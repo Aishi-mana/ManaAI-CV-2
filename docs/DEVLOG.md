@@ -3753,3 +3753,10 @@ Two complete-sheet attempts used only Soren’s approved standing sprite and Lun
 - Removed only the singing-voice availability condition from that button's disabled state; it remains disabled while Songbook is busy. The web search/download path can now run independently of voice readiness, and any later singing-stage error will be reported by the existing handler.
 - Also persist the immediate Starting public music search status as the latest cover outcome, so the UI's visible Latest cover activity changes as soon as the action starts rather than continuing to show stale history.
 - Added regression coverage for button availability and immediate persisted status. Runtime verification of the rebuilt desktop app remains pending.
+
+## 2026-12-30 — Broaden weekly music content-rating evidence search
+
+- User confirmed the weekly discovery button now executes, but five attempts ended with `Mana could not identify a suitable rating evidence page.` This isolates the next blocker to the evidence-discovery stage, before public audio import.
+- Replaced the single generic rating query with three targeted SearXNG searches covering parental advisory, explicit/clean labels, album content advisories, age ratings, and official music metadata. Their results are combined before source selection.
+- Broadened the evidence-page selection purpose and added a conservative keyword-based fallback when the local model declines every candidate. The fallback only chooses a public page for subsequent fetch; it does not mark the song safe or bypass fetched-page content review. The review still fails closed if the page does not actually provide adequate rating and lyrics evidence.
+- Added regression coverage for fallback selection and multiple rating query variants. Runtime build/test verification is pending.
