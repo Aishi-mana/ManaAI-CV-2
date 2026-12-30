@@ -83,13 +83,13 @@ test('No relevant source fails without saving a fabricated cover',async()=>{
 test('Manual cover discovery searches for and invokes the public audio downloader',()=>{
  const app=fs.readFileSync('src/App.tsx','utf8');
  const discover=app.slice(app.indexOf('async function discoverCoverIdea'),app.indexOf('async function convertRecordedSongToManaVoice'));
- assert.match(discover,/invoke<CoverSearchSource\\[\\]>\\('search_web',\\{query\\}\\)/);
+ assert.match(discover,/invoke<CoverSearchSource\[\]>\('search_web',\{query\}\)/);
  assert.match(discover,/free public audio download MP3 OGG FLAC WAV M4A/);
- assert.match(discover,/pickCoverSource\\(/);
+ assert.match(discover,/pickCoverSource\(/);
  assert.match(discover,/public_music_import/);
- assert.match(discover,/public\\/downloaded-songs/);
+ assert.match(discover,/public\/downloaded-songs/);
  assert.match(discover,/content and rights review/);
- assert.doesNotMatch(discover,/invoke\\('singing_start'|invoke\\('original_song_start'/);
+ assert.doesNotMatch(discover,/invoke\('singing_start'|invoke\('original_song_start'/);
  const ui=fs.readFileSync('src/components/SongbookWorkspace.tsx','utf8');
  assert.match(ui,/open_web_source/);
  assert.match(ui,/Find a cover idea/);
