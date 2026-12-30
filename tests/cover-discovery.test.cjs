@@ -580,3 +580,23 @@ test('Dedicated public music search is not restricted to general SearXNG categor
  const rust=fs.readFileSync('src-tauri/src/web_search.rs','utf8');
  assert.match(rust,/else if !music \{\s*args\.extend\(\["--data-urlencode"\.into\(\), "categories=general"\.into\(\)\]\);/);
 });
+test('Evidence search errors report received and retained result counts',()=>{
+ const cover=load();
+ assert.throws(()=>cover.pickMusicEvidencePage({
+  sources:[{url:'http://insecure.example/song',title:'Song lyrics',snippets:[]}],
+  songTitle:'Song',kind:'lyrics',port:8080,signal:new AbortController().signal,
+ }),/Search returned 1 results; 0 had a usable HTTPS URL and title/);
+});
+
+test('Public music importer supports bounded ZIP archives and documents extracted audio',()=>{
+ const rust=fs.readFileSync('src-tauri/src/public_music.rs','utf8');
+ const cargo=fs.readFileSync('src-tauri/Cargo.toml','utf8');
+ assert.match(cargo,/zip = \{ version = "2\.2"/);
+ assert.match(rust,/fn import_audio_zip/);
+ assert.match(rust,/const MAX_ENTRIES: usize = 40/);
+ assert.match(rust,/const MAX_TOTAL_AUDIO: usize = 128_000_000/);
+ assert.match(rust,/entry\.enclosed_name\(\)/);
+ assert.match(rust,/archiveAdditionalSongs/);
+ assert.match(rust,/zip_signature\(&page\)/);
+ assert.match(rust,/zip_signature\(&bytes\)/);
+});
