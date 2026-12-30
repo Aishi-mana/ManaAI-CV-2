@@ -2055,14 +2055,24 @@ export default function App() {
           if(ctrl.signal.aborted||!Number.isFinite(imported.seconds)||imported.seconds<1||imported.seconds>3600)
             throw Error('The public audio download could not be imported.');
           if(!imported.downloadedPath)throw Error('The importer did not confirm a saved file in public/downloaded-songs.');
-          const ideaId='cover-'+uid();
-          const idea=addCoverIdea(songbookRef.current,{
-            id:ideaId,createdAt:new Date().toISOString(),
-            query:preferenceTheme,title:animeIdea?subject:track.title,url:track.url,
-            excerpt:track.reason.slice(0,850),
-            reason:'Public audio downloaded anonymously to public/downloaded-songs. Content and rights screening is still required before singing.',
-          });
-          setSongbookState(idea);
+          // The importer has already saved the audio at this point. Reuse an
+          // existing discovery for the same URL instead of letting duplicate
+          // metadata turn a successful download into a misleading failure.
+          const existingIdea=songbookRef.current.coverIdeas.find(idea=>
+            safeCoverUrl(idea.url)?.replace(/#.*$/,'').replace(/\\/$/,'')===
+            safeCoverUrl(track.url)?.replace(/#.*$/,'').replace(/\\/$/,''));
+          const ideaId=existingIdea?.id??'cover-'+uid();
+          if(existingIdea){
+            setSongbookStatus('Audio download succeeded. This source was already in Mana’s discoveries, so attaching the downloaded audio to the existing record…');
+          }else{
+            const idea=addCoverIdea(songbookRef.current,{
+              id:ideaId,createdAt:new Date().toISOString(),
+              query:preferenceTheme,title:animeIdea?subject:track.title,url:track.url,
+              excerpt:track.reason.slice(0,850),
+              reason:'Public audio downloaded anonymously to public/downloaded-songs. Content and rights screening is still required before singing.',
+            });
+            setSongbookState(idea);
+          }
           await flushPersistence();
           if(imported.archiveSongs&&imported.archiveSongs>1)
             setSongbookStatus('Downloaded '+imported.archiveSongs+' audio tracks from the public ZIP to public/downloaded-songs. Screening '+subject+' before singing…');
