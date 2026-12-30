@@ -97,3 +97,11 @@ A scheduled web-cover task reports a confirmed file saved in `public/downloaded-
 Scheduled anime-opening discovery now includes recent Songbook/download titles in Mana's selection prompt and rejects an exact repeat. Search results must mention the selected song plus its anime or artist, and listings labeled instrumental, karaoke, backing track, off-vocal, background music, score, or cover are skipped. Scheduled imports accept a verified single audio file only; ZIP/multi-track archives are rejected because their contents can be unrelated instrumentals even when the search result title looks relevant. The download filename must not be treated as proof of the embedded track metadata.
 
 The local folder setup no longer asks for an extra rights checkbox in this personal project. Selecting the folder is sufficient to enable Tuesday's schedule.
+
+
+## Separate weekly download and singing routine
+
+- Optional web-download sessions are scheduled for Monday, Wednesday, Friday and Sunday at noon in the configured journal timezone. These sessions search and download a public audio file into `public/downloaded-songs`, then perform the existing content-evidence review; they do not start singing.
+- Optional local singing sessions are scheduled for Tuesday, Thursday and Saturday at noon. They choose an unused supported audio file from the selected folder and create the cover separately.
+- Both schedules remain opt-in and run only while Mana is open and idle. Each scheduled day is reserved independently so a missed day does not block the other days in the same week, and a task does not repeat on the same day after it has been reserved.
+- The download workflow still requires a publicly offered audio download. It does not rip arbitrary YouTube streams; creator-authorized downloads or other public download links are the supported path.
