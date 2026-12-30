@@ -352,6 +352,14 @@ mod tests {
         assert!(!public_download_context("Listening page only"));
     }
     #[test]
+    fn recognizes_zip_signatures_without_treating_them_as_audio() {
+        assert!(zip_signature(b"PK\\x03\\x04archive"));
+        assert!(zip_signature(b"PK\\x05\\x06archive"));
+        assert!(!zip_signature(b"ID3\\x04\\x00"));
+        assert!(!zip_signature(b"not a zip"));
+    }
+
+    #[test]
     fn recognizes_common_audio_signatures() {
         assert_eq!(audio_signature(b"ID3\x04\x00\x00"), Some("mp3"));
         assert_eq!(audio_signature(b"OggSxxxx"), Some("ogg"));
