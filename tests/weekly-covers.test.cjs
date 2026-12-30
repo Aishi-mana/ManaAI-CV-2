@@ -191,6 +191,9 @@ test('Scheduled web sessions always search and download fresh music instead of s
  assert.match(app,/creative commons vocal music free download/);
  assert.match(app,/SearXNG returned no usable public music candidates/);
  assert.match(app,/Download succeeded: /);
+ assert.match(app,/Trying public download candidate '\+\(index\+1\)\+' of up to 5/);
+ assert.match(app,/Public audio downloaded anonymously/);
+ assert.match(app,/downloadOnly\|\|!ready\.length/);
  assert.match(app,/const usedUrls=new Set\(\[/);
  assert.match(rust,/categories=general/);
 });
