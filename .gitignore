@@ -70,3 +70,6 @@ exports/
 
 # Approved local clothing parser weights (download manifest is stored beside them).
 /models/clothing-segformer-b2/
+
+# Public songs downloaded by Mana stay local and are not committed.
+/public/downloaded-songs/

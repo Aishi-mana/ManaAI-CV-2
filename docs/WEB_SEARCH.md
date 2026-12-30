@@ -2,10 +2,9 @@
 
 Mana uses a local SearXNG service. It sends only the submitted question to the service. SearXNG forwards the query to its configured search engines. Mana uses the returned snippets to draft an answer locally and displays the source links.
 
-Open Docker Desktop and run these commands in PowerShell. The first downloads the official public image.
+Open Docker Desktop once so its engine is running. Mana now attempts to start the local SearXNG container automatically when a web or music search is requested. The first start may download the official SearXNG image and take a little longer. You can also start it manually from PowerShell.
 
 ```powershell
-docker pull ghcr.io/searxng/searxng:latest
 docker compose -f C:\AI\ManaAI-CV-2\tools\searxng\compose.yml up -d
 ```
 
