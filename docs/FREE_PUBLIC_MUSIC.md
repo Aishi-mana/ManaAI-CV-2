@@ -26,3 +26,7 @@ If a page offers only streaming or playback, the importer deliberately stops. It
 ## Local download library
 
 After the public audio response passes validation, Mana saves the original downloaded audio file in the project folder `public/downloaded-songs/` before importing a separate working WAV through the existing singing pipeline. Filenames are sanitized and timestamped to avoid collisions. This folder is excluded from Git so downloaded music stays on the user's computer and is not committed with source code.
+
+## Manual Songbook discovery
+
+The Songbook's Explore music and Request this song actions now append public-download terms and supported audio formats to the SearXNG query. Mana chooses a candidate page and immediately calls the native `public_music_import` command. A successful import stores the original audio in `public/downloaded-songs/` and creates a separate working copy through the existing singing importer. If the page is streaming-only, paid, login-gated, or has no usable public download link, the source idea remains saved and the status reports that the download was skipped. Downloading does not itself authorize a cover: the existing content-safety review and the user's explicit composition/recording rights confirmation remain required before singing.
