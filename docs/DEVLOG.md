@@ -3841,3 +3841,9 @@ Two complete-sheet attempts used only Soren’s approved standing sprite and Lun
 
 - Latest screenshot shows `That cover source is already saved.` Inspection found the manual discovery flow compared normalized candidate URLs against unnormalized saved URLs, then attempted to save the chosen source even when every import attempt had failed. This allowed a previously saved URL to bypass duplicate filtering and throw at the final save step, hiding the actual importer failure.
 - Normalize saved and candidate URLs consistently for duplicate filtering, search up to ten fresh candidates, and only create a new cover idea after a validated native download succeeds. If downloads fail, report the last importer error and do not attempt to save a duplicate idea. Added a regression test and updated this diary.
+
+## 2026-12-30 — Visible public music search and download trace
+
+- Added live Songbook status updates for SearXNG result counts, local-model source selection, fresh candidate count, each candidate download attempt and its failure reason, validated audio, and save completion.
+- SongbookWorkspace now captures these status transitions into a timestamped, expandable progress history (up to 30 entries) and displays the current step with an accessible live region. This makes slow searches and individual candidate failures visible instead of showing only the final activity outcome.
+- Added regression coverage for all progress milestones and the visible activity log. Runtime confirmation remains pending a desktop rebuild.
