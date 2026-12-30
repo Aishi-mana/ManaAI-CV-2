@@ -5,7 +5,7 @@ use sha2::{Digest, Sha256};
 use std::{net::IpAddr, process::{Command, Stdio}, fs, io::{Cursor, Read, Write}, path::Path};
 use zip::ZipArchive;
 
-const PAGE_LIMIT: usize = 1_000_000;
+const PAGE_LIMIT: usize = 8_000_000;
 const AUDIO_LIMIT: usize = 64_000_000;
 
 fn public_https(raw: &str) -> Result<tauri::Url, String> {
@@ -279,10 +279,11 @@ pub async fn public_music_import(url: String, title: Option<String>, evidence: O
             let name = title.as_deref().filter(|s| !s.trim().is_empty()).unwrap_or("Public music download");
             return import_bytes(page, name, page_url.as_str(), page_url.as_str());
         }
-        if page.len() > PAGE_LIMIT {
-            return Err("The music source page is too large to inspect safely.".into());
-        }
-        let html = String::from_utf8_lossy(&page);
+        // Some legitimate catalog pages contain several megabytes of scripts and
+        // embedded metadata. Inspect a bounded prefix for ordinary download anchors
+        // instead of rejecting the entire source page. Audio and ZIP payloads were
+        // already signature-checked above and retain their separate AUDIO_LIMIT.
+        let html = String::from_utf8_lossy(&page[..page.len().min(PAGE_LIMIT)]);
         let candidates = downloadable_links(&html, &page_url);
         if candidates.is_empty() {
             return Err("No public audio download link was found. Listening pages, paid sources and login-only downloads are skipped.".into());
